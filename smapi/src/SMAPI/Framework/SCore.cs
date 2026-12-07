@@ -718,6 +718,13 @@ internal partial class SCore : IDisposable
             /*********
             ** Reset crash timer
             *********/
+            if (SCore.TicksElapsed == 2)
+            {
+#if SMAPI_FOR_ANDROID
+                AndroidModLoaderManager.StopLoggerToScreen();
+#endif
+                this.Toolkit.JsonHelper.ClearPreloadedJsonBytes();
+            }
             this.UpdateCrashTimer.Reset();
         }
         catch (Exception ex)
@@ -2096,6 +2103,12 @@ internal partial class SCore : IDisposable
         // initialize translations
         this.ReloadTranslations(loaded);
 
+#if SMAPI_FOR_ANDROID
+        // Pre-warm content pack FileLookups and pre-read non-i18n JSON bytes in parallel on background
+        // threads while Mod.Entry() / Harmony runs on the main thread, hiding FUSE latency on Tick 1.
+        this.StartBackgroundContentPackPrewarm(loadedContentPacks, jsonHelper);
+#endif
+
         // initialize loaded non-content-pack mods
         this.Monitor.Log("Launching mods...", LogLevel.Debug);
         foreach (IModMetadata metadata in loadedMods)
@@ -2152,6 +2165,54 @@ internal partial class SCore : IDisposable
 
         this.Monitor.Log("Mods loaded and ready!", LogLevel.Debug);
     }
+
+#if SMAPI_FOR_ANDROID
+    /// <summary>Pre-warm directory caches and raw JSON bytes for content packs in parallel during boot.</summary>
+    private void StartBackgroundContentPackPrewarm(IModMetadata[] contentPacks, JsonHelper jsonHelper)
+    {
+        if (contentPacks.Length == 0)
+            return;
+
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var parallelOpts = new ParallelOptions { MaxDegreeOfParallelism = 4 };
+                Parallel.ForEach(contentPacks, parallelOpts, pack =>
+                {
+                    try
+                    {
+                        // Populate CaseInsensitiveFileLookup off the UI thread
+                        IFileLookup lookup = this.GetFileLookup(pack.DirectoryPath);
+                        _ = lookup.GetFile("content.json");
+
+                        // Pre-read non-i18n JSON files (content.json, config.json, Include files) into one-shot byte cache
+                        foreach (string filePath in Directory.EnumerateFiles(pack.DirectoryPath, "*.json", SearchOption.AllDirectories))
+                        {
+                            string fileName = Path.GetFileName(filePath);
+                            if (fileName.Equals("manifest.json", StringComparison.OrdinalIgnoreCase))
+                                continue;
+                            if (filePath.Contains($"{Path.DirectorySeparatorChar}i18n{Path.DirectorySeparatorChar}", StringComparison.OrdinalIgnoreCase))
+                                continue;
+
+                            var fi = new FileInfo(filePath);
+                            if (fi.Length > 0 && fi.Length <= 2 * 1024 * 1024)
+                                jsonHelper.PreloadJsonFileBytes(filePath);
+                        }
+                    }
+                    catch
+                    {
+                        // non-fatal prewarm
+                    }
+                });
+            }
+            catch
+            {
+                // non-fatal prewarm
+            }
+        });
+    }
+#endif
 
     /// <summary>Load a given mod.</summary>
     /// <param name="mod">The mod to load.</param>

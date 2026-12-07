@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -20,6 +21,31 @@ public class JsonHelper
     *********/
     /// <summary>Thread-local cached serializer matching <see cref="JsonSettings"/> to avoid re-creating one on every file.</summary>
     private readonly ThreadLocal<Newtonsoft.Json.JsonSerializer> CachedSerializer;
+
+    /// <summary>Optional one-shot pre-read byte cache populated in parallel during Android boot to hide FUSE I/O latency.</summary>
+    private ConcurrentDictionary<string, byte[]>? PreloadedJsonBytes;
+
+    /// <summary>Pre-read a JSON file's raw UTF-8 bytes into the one-shot boot cache (safe to call from background threads).</summary>
+    public void PreloadJsonFileBytes(string fullPath)
+    {
+        try
+        {
+            var dict = this.PreloadedJsonBytes ??= new ConcurrentDictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            if (!dict.ContainsKey(fullPath))
+                dict[fullPath] = File.ReadAllBytes(fullPath);
+        }
+        catch
+        {
+            // non-fatal; normal disk read path will handle errors
+        }
+    }
+
+    /// <summary>Release any remaining pre-read JSON bytes once boot initialization completes.</summary>
+    public void ClearPreloadedJsonBytes()
+    {
+        this.PreloadedJsonBytes?.Clear();
+        this.PreloadedJsonBytes = null;
+    }
 
 
     /*********
@@ -90,9 +116,13 @@ public class JsonHelper
 #endif
 
         // Fast streaming deserialize (avoids allocating multi-MB UTF-16 string + per-call JsonSerializer)
+        byte[]? preloadedBytes = null;
+        this.PreloadedJsonBytes?.TryRemove(fullPath, out preloadedBytes);
         try
         {
-            using FileStream fs = new(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, 16384);
+            using Stream fs = preloadedBytes != null
+                ? new MemoryStream(preloadedBytes, writable: false)
+                : new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, 16384);
             using StreamReader sr = new(fs);
             using JsonTextReader reader = new(sr);
             result = this.CachedSerializer.Value!.Deserialize<TModel>(reader);

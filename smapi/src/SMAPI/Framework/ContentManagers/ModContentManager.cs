@@ -504,22 +504,20 @@ internal sealed partial class ModContentManager : BaseContentManager
         }
 
         // get from game assets
+        // NOTE: Only check asset existence here instead of eagerly loading & GPU-uploading every
+        // tilesheet into each mod's separate GameContentManager (which duplicated hundreds of
+        // textures in VRAM and re-ran EditImage patches 8-25x during loadForNewGame).
         AssetName contentKey = this.Coordinator.ParseAssetName(this.GetContentKeyForTilesheetImageSource(relativePath), allowLocales: false);
         try
         {
-            this.GameContentManager.LoadLocalized<Texture2D>(contentKey, this.GameContentManager.Language, useCache: true); // no need to bypass cache here, since we're not storing the asset
-            assetName = contentKey;
-            return true;
+            if (this.GameContentManager.DoesAssetExist<Texture2D>(contentKey))
+            {
+                assetName = contentKey;
+                return true;
+            }
         }
         catch
         {
-            // ignore file-not-found errors
-            // TODO: while it's useful to suppress an asset-not-found error here to avoid
-            // confusion, this is a pretty naive approach. Even if the file doesn't exist,
-            // the file may have been loaded through a load operation which failed. So even
-            // if the content file doesn't exist, that doesn't mean the error here is a
-            // content-not-found error. Unfortunately XNA doesn't provide a good way to
-            // detect the error type.
             if (this.GetContentFolderFileExists(contentKey.Name))
                 throw;
         }

@@ -156,7 +156,8 @@ public class LauncherActivity : AppCompatActivity
     /// </summary>
     private void ProcessAdbExtras()
     {
-        if (AdbExtraTool.ConsumeIsClickStartGame(Intent))
+        if (AdbExtraTool.ConsumeIsClickStartGame(Intent)
+            || Preferences.Get(SettingsPage.AutoLaunchPrefKey, false))
         {
             OnClickStartGame();
         }

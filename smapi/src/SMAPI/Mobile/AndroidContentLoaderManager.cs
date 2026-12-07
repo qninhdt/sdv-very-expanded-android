@@ -38,7 +38,16 @@ internal static class AndroidContentLoaderManager
             OnSetupFirstTick();
 
         var currentLoaderEnumerator = SGame.LoadContentEnumerator;
-        bool isLoadContentFinish = currentLoaderEnumerator.MoveNext() is false;
+        bool isLoadContentFinish = false;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        while (sw.Elapsed.TotalMilliseconds < 100.0)
+        {
+            if (currentLoaderEnumerator.MoveNext() is false)
+            {
+                isLoadContentFinish = true;
+                break;
+            }
+        }
         if (isLoadContentFinish)
         {
             FinishedFirstLoadContent = true;

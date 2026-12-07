@@ -19,6 +19,8 @@ namespace Launcher.UI.Pages;
 /// </summary>
 internal sealed class SettingsPage : LinearLayout
 {
+    internal const string AutoLaunchPrefKey = "launcher_auto_launch_game";
+
     public SettingsPage(Context context) : base(context)
     {
         Orientation = Orientation.Vertical;
@@ -78,6 +80,13 @@ internal sealed class SettingsPage : LinearLayout
             [L10nTool.T("Auto"), L10nTool.T("Portrait"), L10nTool.T("Landscape")],
             LauncherOrientation.Current,
             index => ApplyOrientation(context, index)),
+            new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
+            { TopMargin = UI.Dp(context, 16) });
+
+        body.AddView(CreateSelectField(context, "Auto-Launch Game",
+            ["Off", "On"],
+            Xamarin.Essentials.Preferences.Get(AutoLaunchPrefKey, false) ? 1 : 0,
+            index => Xamarin.Essentials.Preferences.Set(AutoLaunchPrefKey, index == 1)),
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 

@@ -77,7 +77,8 @@ internal partial class SCore
 
             if (Game1.activeClickableMenu != null)
             {
-                AndroidModLoaderManager.StopLoggerToScreen();
+                // Keep boot overlay active until Tick 2 (after Content Patcher finishes Tick 1 init)
+                // so the interactive Title Screen never appears half-frozen.
                 SGameRunner.Instance.OnGameUpdating = this.OnGameUpdating;
             }
         }
