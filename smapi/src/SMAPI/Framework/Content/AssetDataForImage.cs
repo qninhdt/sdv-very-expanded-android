@@ -435,17 +435,18 @@ internal sealed class ImageEditBatchContext : IDisposable
         {
             Color[] buf = this.Pixels;
             int count = totalPixels;
+            Rectangle fullRect = new(0, 0, this.Width, this.Height);
 #if SMAPI_FOR_ANDROID
             if (AndroidMainThread.IsOnBackgroundThread)
             {
-                AndroidMainThread.InvokeOnMainThread(() => target.GetData(0, null, buf, 0, count), null);
+                AndroidMainThread.InvokeOnMainThread(() => target.GetData(0, fullRect, buf, 0, count), null);
             }
             else
             {
-                target.GetData(0, null, buf, 0, count);
+                target.GetData(0, fullRect, buf, 0, count);
             }
 #else
-            target.GetData(0, null, buf, 0, count);
+            target.GetData(0, fullRect, buf, 0, count);
 #endif
         }
     }
