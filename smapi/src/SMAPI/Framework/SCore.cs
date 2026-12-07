@@ -617,6 +617,9 @@ internal partial class SCore : IDisposable
 #endif
     }
 
+    /// <summary>The number of full game update ticks completed after Android boot loading finished.</summary>
+    private int AndroidBootUpdateTicks;
+
     /// <summary>Raised when the game is updating its state (roughly 60 times per second).</summary>
     /// <param name="gameTime">A snapshot of the game timing state.</param>
     /// <param name="runGameUpdate">Invoke the game's update logic.</param>
@@ -718,7 +721,7 @@ internal partial class SCore : IDisposable
             /*********
             ** Reset crash timer
             *********/
-            if (SCore.TicksElapsed == 2)
+            if (this.AndroidBootUpdateTicks < 2 && ++this.AndroidBootUpdateTicks == 2)
             {
 #if SMAPI_FOR_ANDROID
                 AndroidModLoaderManager.StopLoggerToScreen();
