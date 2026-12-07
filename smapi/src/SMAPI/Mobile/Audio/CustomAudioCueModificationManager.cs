@@ -71,11 +71,6 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
 
             //starting
             this.loadStage = LoadStage.Loading;
-            if (!this.loggerToScreenActive)
-            {
-                this.loggerToScreenActive = true;
-                AndroidModLoaderManager.StartLoggerToScreen();
-            }
             AndroidGameLoopManager.RegisterOnGameUpdating(this.OnGameUpdating);
 
             this.totalCueCount = this.cueModificationData.Count;
@@ -97,16 +92,30 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
                     lastKeyByCueId[cue_id] = key;
             }
 
-            foreach (string key in this.cueModificationData.Keys)
+            // Prepare all cues in a single main-thread batch instead of enqueueing 250+ separate
+            // frame-throttled main-thread tasks, and skip unchanged cues already in the sound bank.
+            var keysSnapshot = this.cueModificationData.Keys.ToList();
+            AndroidSModHooks.AddTaskRunOnMainThread(() =>
             {
-                var item = this.cueModificationData[key];
-                string displayName = $"Apply CueModify key: {key}, filePath[0]: {item.FilePaths?.FirstOrDefault()}";
+                int skippedUnchanged = 0;
+                foreach (string key in keysSnapshot)
+                {
+                    if (generation != Volatile.Read(ref this.loadGeneration))
+                        return;
 
-                // Decoding a (sometimes multi-minute) OGG is CPU and allocation heavy, so only do the
-                // cheap cue lookup on the main thread and let the thread pool decode the audio.
-                AndroidSModHooks.AddTaskRunOnMainThread(() => this.PrepareCue(key, displayName, generation, lastKeyByCueId),
-                    $"Prepare CueModify key: {key}, filePath[0]: {item.FilePaths?.FirstOrDefault()}");
-            }
+                    if (this.TrySkipUnchangedCue(key, generation, lastKeyByCueId))
+                    {
+                        skippedUnchanged++;
+                        continue;
+                    }
+
+                    var item = this.cueModificationData[key];
+                    string displayName = $"Apply CueModify key: {key}, filePath[0]: {item.FilePaths?.FirstOrDefault()}";
+                    this.PrepareCue(key, displayName, generation, lastKeyByCueId);
+                }
+                if (skippedUnchanged > 0)
+                    this.monitor.Log($"Audio cue loader skipped {skippedUnchanged} unchanged cues already in sound bank.", LogLevel.Trace);
+            }, "Prepare All CueModifications Batch");
         }
         catch (Exception ex)
         {
@@ -171,6 +180,39 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
     }
 
     ConcurrentDictionary<string, CueDefinition> cueLoadedDict = new();
+    ConcurrentDictionary<string, string> loadedCueFingerprints = new(StringComparer.Ordinal);
+
+    static string BuildCueFingerprint(StardewValley.GameData.AudioCueData data)
+    {
+        string paths = data.FilePaths != null ? string.Join("|", data.FilePaths) : "";
+        return $"{data.Id}|{data.Category}|{data.Looped}|{data.UseReverb}|{data.StreamedVorbis}|{paths}";
+    }
+
+    bool TrySkipUnchangedCue(string key, int generation, Dictionary<string, string> lastKeyByCueId)
+    {
+        if (!this.cueModificationData.TryGetValue(key, out var data))
+            return false;
+
+        if (!string.IsNullOrEmpty(data.Id)
+            && lastKeyByCueId.TryGetValue(data.Id, out string? winner)
+            && winner != key)
+        {
+            this.Settle(key, generation);
+            return true;
+        }
+
+        string fp = BuildCueFingerprint(data);
+        if (this.loadedCueFingerprints.TryGetValue(key, out string? existingFp) && existingFp == fp)
+        {
+            var sb = (Game1.soundBank as SoundBankWrapper)?.GetSoundBank();
+            if (sb != null && !string.IsNullOrEmpty(data.Id) && sb.Exists(data.Id))
+            {
+                this.Settle(key, generation);
+                return true;
+            }
+        }
+        return false;
+    }
 
     sealed class CueLoadContext
     {
@@ -429,6 +471,8 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
             sound_bank.AddCue(ctx.Definition);
             //successfully
             this.cueLoadedDict.TryAdd(ctx.Key, ctx.Definition);
+            if (this.cueModificationData.TryGetValue(ctx.Key, out var appliedData))
+                this.loadedCueFingerprints[ctx.Key] = BuildCueFingerprint(appliedData);
         }
         catch (NoAudioHardwareException)
         {

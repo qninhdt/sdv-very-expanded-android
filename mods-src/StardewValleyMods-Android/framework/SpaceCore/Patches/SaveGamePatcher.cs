@@ -50,6 +50,7 @@ namespace SpaceCore.Patches
         /// <inheritdoc />
         public override void Apply(Harmony harmony, IMonitor monitor)
         {
+            SpaceCore.Instance.Helper.Events.GameLoop.GameLaunched += GameLoop_GameLaunched;
             SpaceCore.Instance.Helper.Events.GameLoop.UpdateTicked += GameLoop_Ticked;
 
             harmony.Patch(
@@ -91,9 +92,18 @@ namespace SpaceCore.Patches
 
         }
 
+        [EventPriority(EventPriority.Low)]
+        void GameLoop_GameLaunched(object sender, GameLaunchedEventArgs e)
+        {
+            // Kick off XmlSerializer generation early on background threads so it overlaps
+            // with Content Patcher's main-thread JSON parsing on Tick 1 (saving ~5s wall-clock).
+            SpaceCore.Instance.Helper.Events.GameLoop.GameLaunched -= GameLoop_GameLaunched;
+            SerializerManager.RunTaskInitializeSerializers();
+        }
+
         void GameLoop_Ticked(object sender, UpdateTickedEventArgs e)
         {
-            // after event GameLaunched
+            // Fallback check in case any mod registered serializer types late on Tick 1
             SpaceCore.Instance.Helper.Events.GameLoop.UpdateTicked -= GameLoop_Ticked;
             SerializerManager.RunTaskInitializeSerializers();
         }

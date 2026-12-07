@@ -82,36 +82,52 @@ namespace SpaceCore.Framework
         }
 
         Task? m_taskInitializeSerializers;
+        int m_initializedTypeCount = -1;
+        readonly object m_initLock = new();
+
         public void RunTaskInitializeSerializers()
         {
-            if (m_taskInitializeSerializers == null)
+            lock (m_initLock)
             {
-                Log.Trace($"Reinitializing serializers for {SpaceCore.ModTypes.Count} mod types...");
+                int currentCount = SpaceCore.ModTypes.Count;
+                if (m_taskInitializeSerializers != null && m_initializedTypeCount == currentCount)
+                    return;
+
+                // If more mod types were registered after early start, clear cache and rebuild with full set
+                if (m_taskInitializeSerializers != null && m_initializedTypeCount != currentCount)
+                {
+                    serializersAlreadyDone.Clear();
+                    this.InitializedSerializers = false;
+                }
+
+                m_initializedTypeCount = currentCount;
+                Type[] modTypesSnapshot = SpaceCore.ModTypes.ToArray();
+                Log.Trace($"Reinitializing serializers for {modTypesSnapshot.Length} mod types...");
                 m_taskInitializeSerializers = Task.Run(() =>
                 {
                     var task1 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(SaveGame), this.VanillaMainTypes);
+                        InitializeSerializer(typeof(SaveGame), this.VanillaMainTypes, isLegacy: false, modTypesSnapshot);
                         Log.Info("done init SaveGame.serializer ");
                     });
                     var task2 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(Farmer), this.VanillaFarmerTypes);
+                        InitializeSerializer(typeof(Farmer), this.VanillaFarmerTypes, isLegacy: false, modTypesSnapshot);
                         Log.Info("done init SaveGame.farmerSerializer ");
                     });
                     var task3 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(GameLocation), this.VanillaGameLocationTypes);
+                        InitializeSerializer(typeof(GameLocation), this.VanillaGameLocationTypes, isLegacy: false, modTypesSnapshot);
                         Log.Info("done init SaveGame.locationSerializer ");
                     });
                     var task4 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(DescriptionElement), this.VanillaDescriptionElementTypes);
+                        InitializeSerializer(typeof(DescriptionElement), this.VanillaDescriptionElementTypes, isLegacy: false, modTypesSnapshot);
                         Log.Info("done init SaveGame.descriptionElementSerializer ");
                     });
                     var task5 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(DescriptionElement), this.VanillaLegacyDescriptionElementTypes);
+                        InitializeSerializer(typeof(DescriptionElement), this.VanillaLegacyDescriptionElementTypes, isLegacy: true, modTypesSnapshot);
                         Log.Info("done init SaveGame.legacyDescriptionElementSerializer ");
                     });
                     Task.WaitAll(task1, task2, task3, task4, task5);
@@ -120,6 +136,10 @@ namespace SpaceCore.Framework
         }
         public void InitializeSerializers()
         {
+            // Ensure serializers include all currently registered ModTypes
+            if (m_taskInitializeSerializers == null || m_initializedTypeCount != SpaceCore.ModTypes.Count)
+                RunTaskInitializeSerializers();
+
             // skip if already initialized
             if (this.InitializedSerializers)
                 return;
@@ -132,21 +152,27 @@ namespace SpaceCore.Framework
             Game1.otherFarmers.Serializer = SaveSerializer.GetSerializer(typeof(Farmer));
         }
 
-        private ConcurrentDictionary<Type, XmlSerializer> serializersAlreadyDone = new();
+        private ConcurrentDictionary<(Type baseType, bool isLegacy), XmlSerializer> serializersAlreadyDone = new();
 
         object NotifyPyTK_Lock = new object();
         public XmlSerializer InitializeSerializer(Type baseType, Type[] extra = null)
         {
-            //Console.WriteLine($"on getting InitializeSerializer: baseType: {baseType}");
-            if (serializersAlreadyDone.TryGetValue(baseType, out var tryGetValue))
+            bool isLegacy = extra != null && extra.Contains(typeof(DescriptionElement));
+            return InitializeSerializer(baseType, extra, isLegacy, SpaceCore.ModTypes.ToArray());
+        }
+
+        private XmlSerializer InitializeSerializer(Type baseType, Type[] extra, bool isLegacy, Type[] modTypesSnapshot)
+        {
+            var key = (baseType, isLegacy);
+            if (serializersAlreadyDone.TryGetValue(key, out var tryGetValue))
                 return tryGetValue;
 
             var types = extra?.Length > 0
-                ? extra.Concat(SpaceCore.ModTypes)
-                : SpaceCore.ModTypes;
+                ? extra.Concat(modTypesSnapshot)
+                : modTypesSnapshot;
 
             XmlSerializer serializer = new(baseType, types.ToArray());
-            serializersAlreadyDone.TryAdd(baseType, serializer);
+            serializersAlreadyDone.TryAdd(key, serializer);
             lock (NotifyPyTK_Lock)
                 this.NotifyPyTk(serializer);
             return serializer;

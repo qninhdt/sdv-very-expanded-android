@@ -172,10 +172,6 @@ namespace SpaceCore
         /// <param name="helper">Provides simplified APIs for writing mods.</param>
         static SpaceCore()
         {
-            Console.WriteLine("Init type SpaceCore");
-            Console.WriteLine("enable mono log level");
-            Environment.SetEnvironmentVariable("MONO_LOG_LEVEL", "debug");
-            Environment.SetEnvironmentVariable("MONO_LOG_MASK", "all");
         }
 
         public override void Entry(IModHelper helper)
