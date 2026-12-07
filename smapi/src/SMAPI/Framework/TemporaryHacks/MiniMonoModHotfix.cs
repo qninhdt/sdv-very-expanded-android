@@ -50,6 +50,9 @@ static class MiniMonoModHotfix
 
     public static void Apply()
     {
+        if (t_RuntimeType == null || p_RuntimeType_Cache == null || m_RuntimeTypeCache_GetFieldList == null || m_RuntimeTypeCache_GetPropertyList == null)
+            return;
+
         var harmony = new Harmony("MiniMonoModHotfix");
 
         harmony.Patch(

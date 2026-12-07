@@ -66,6 +66,7 @@ internal static class AndroidPatcher
         FashionSenseModFix.Init(modFix);
         DisableSaveBackup.Init(modFix);
         ModQuickSaveOptionPage.Init(modFix);
+        Optimizer.ContentPatcherAnimationsOptimizer.Init(modFix);
     }
     internal static void OnBeforeSCoreRun()
     {

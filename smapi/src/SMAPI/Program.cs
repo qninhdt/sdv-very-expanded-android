@@ -36,7 +36,6 @@ internal class Program
     {
 #if SMAPI_FOR_ANDROID
         AndroidPatcher.Setup();
-        AndroidMainThread.Init(args);
 #endif
         Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture; // per StardewValley.Program.Main
 #if !SMAPI_FOR_ANDROID

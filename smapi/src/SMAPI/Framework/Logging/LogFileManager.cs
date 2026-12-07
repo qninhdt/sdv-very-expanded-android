@@ -51,10 +51,13 @@ internal class LogFileManager : IDisposable
         // always use Windows-style line endings for convenience
         // (Linux/macOS editors are fine with them, Windows editors often require them)
 #if SMAPI_FOR_ANDROID
+        long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         lock (this._lock_WriteLine)
         {
             this.Stream.Write(message + "\r\n");
         }
+        if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+            StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordLogWrite(System.Diagnostics.Stopwatch.GetTimestamp() - t0);
 #else
         this.Stream.Write(message + "\r\n");
 #endif

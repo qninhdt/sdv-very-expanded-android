@@ -132,6 +132,20 @@ internal class GameContentManager : BaseContentManager
             {
                 IAssetInfo info = new AssetInfo(assetName.LocaleCode, assetName, typeof(T), this.AssertAndNormalizeAssetName);
                 AssetOperationGroup? operations = this.Coordinator.GetAssetOperations(info);
+#if SMAPI_FOR_ANDROID
+                if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                {
+                    long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                    IAssetData? loaded = this.ApplyLoader<T>(info, operations?.LoadOperations);
+                    long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
+                    IAssetData profAsset = loaded ?? new AssetDataForObject(info, this.RawLoad<T>(assetName, useCache), this.AssertAndNormalizeAssetName, this.Reflection);
+                    long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
+                    profAsset = this.ApplyEditors<T>(info, profAsset, operations?.EditOperations);
+                    long t3 = System.Diagnostics.Stopwatch.GetTimestamp();
+                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordAssetExact(assetName.Name, t1 - t0, loaded == null ? (t2 - t1) : 0, t3 - t2);
+                    return (T)profAsset.Data;
+                }
+#endif
                 IAssetData asset =
                     this.ApplyLoader<T>(info, operations?.LoadOperations)
                     ?? new AssetDataForObject(info, this.RawLoad<T>(assetName, useCache), this.AssertAndNormalizeAssetName, this.Reflection);

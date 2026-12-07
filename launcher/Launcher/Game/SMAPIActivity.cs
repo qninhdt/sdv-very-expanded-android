@@ -325,6 +325,8 @@ public class SMAPIActivity : AndroidGameActivity
     static string GetSMAPIFilePath => Path.Combine(GameAssemblyManager.AssembliesDirPath, "StardewModdingAPI.dll");
     public Exception StartGameWithSMAPI()
     {
+        // Keep the Android looper free to acknowledge input while the game loads.
+        RenderOnUIThread = false;
         Exception exOut = null;
         try
         {

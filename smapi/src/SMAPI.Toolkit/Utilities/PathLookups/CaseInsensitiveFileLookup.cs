@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 
@@ -14,10 +15,10 @@ internal class CaseInsensitiveFileLookup : IFileLookup
     private readonly string RootPath;
 
     /// <summary>A case-insensitive lookup of file paths within the <see cref="RootPath"/>. Each path is listed in both file path and asset name format, so it's usable in both contexts without needing to re-parse paths.</summary>
-    private readonly Lazy<Dictionary<string, string>> RelativePathCache;
+    private readonly Lazy<ConcurrentDictionary<string, string>> RelativePathCache;
 
     /// <summary>The case-insensitive file lookups by root path.</summary>
-    private static readonly Dictionary<string, CaseInsensitiveFileLookup> CachedRoots = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, CaseInsensitiveFileLookup> CachedRoots = new(StringComparer.OrdinalIgnoreCase);
 
 
     /*********
@@ -51,6 +52,26 @@ internal class CaseInsensitiveFileLookup : IFileLookup
     }
 
     /// <inheritdoc />
+    public bool Exists(string relativePath)
+    {
+        if (string.IsNullOrWhiteSpace(relativePath))
+            throw new InvalidOperationException("Can't get a file from an empty relative path.");
+
+        // Cache was built from Directory.EnumerateFiles(RootPath, "*", AllDirectories) and
+        // stays updated via Add() on WriteJsonFile: any hit is guaranteed on disk without FUSE stat().
+        if (this.RelativePathCache.Value.ContainsKey(relativePath))
+            return true;
+
+        FileInfo file = new(Path.Combine(this.RootPath, relativePath));
+        if (file.Exists)
+        {
+            this.RelativePathCache.Value[relativePath] = relativePath;
+            return true;
+        }
+        return false;
+    }
+
+    /// <inheritdoc />
     public void Add(string relativePath)
     {
         // skip if cache isn't created yet (no need to add files manually in that case)
@@ -75,11 +96,7 @@ internal class CaseInsensitiveFileLookup : IFileLookup
     public static CaseInsensitiveFileLookup GetCachedFor(string rootPath)
     {
         rootPath = PathUtilities.NormalizePath(rootPath);
-
-        if (!CaseInsensitiveFileLookup.CachedRoots.TryGetValue(rootPath, out CaseInsensitiveFileLookup? cache))
-            CaseInsensitiveFileLookup.CachedRoots[rootPath] = cache = new CaseInsensitiveFileLookup(rootPath);
-
-        return cache;
+        return CaseInsensitiveFileLookup.CachedRoots.GetOrAdd(rootPath, static path => new CaseInsensitiveFileLookup(path));
     }
 
 
@@ -88,9 +105,9 @@ internal class CaseInsensitiveFileLookup : IFileLookup
     *********/
     /// <summary>Get a case-insensitive lookup of file paths (see <see cref="RelativePathCache"/>).</summary>
     /// <param name="searchOption">Which directories to scan from the root.</param>
-    private Dictionary<string, string> GetRelativePathCache(SearchOption searchOption)
+    private ConcurrentDictionary<string, string> GetRelativePathCache(SearchOption searchOption)
     {
-        Dictionary<string, string> cache = new(StringComparer.OrdinalIgnoreCase);
+        ConcurrentDictionary<string, string> cache = new(StringComparer.OrdinalIgnoreCase);
 
         foreach (string path in Directory.EnumerateFiles(this.RootPath, "*", searchOption))
         {

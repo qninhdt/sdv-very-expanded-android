@@ -63,10 +63,11 @@ namespace SpaceCore.Patches
         {
             List<CodeInstruction> ret = new List<CodeInstruction>();
             var codes = new List<CodeInstruction>(insns);
+            MethodInfo canRespecMethod = PatchHelper.RequireMethod<GameLocation>(nameof(GameLocation.canRespec));
             bool isPatched = false;
             for (int i = 0; i < codes.Count; i++)
             {
-                if (!isPatched && i < codes.Count - 1 && CodeInstructionExtensions.Is(codes[i + 1], OpCodes.Call, PatchHelper.RequireMethod<GameLocation>(nameof(GameLocation.canRespec))))
+                if (!isPatched && i < codes.Count - 1 && CodeInstructionExtensions.Is(codes[i + 1], OpCodes.Call, canRespecMethod))
                 {
                     Label canRespec = gen.DefineLabel();
 

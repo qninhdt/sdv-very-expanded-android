@@ -336,6 +336,9 @@ internal partial class SCore : IDisposable
             Console.WriteLine("try Game.Run()");
             this.IsGameRunning = true;
             StardewValley.Program.releaseBuild = true; // game's debug logic interferes with SMAPI opening the game window
+            // The render worker can run before Activity.OnResume sets its initial state.
+            if (gameView is MonoGameAndroidGameView { RenderOnUIThread: false } androidGameView)
+                androidGameView.Resume();
             this.Game.Run();
             Console.WriteLine("done Game.Run()");
         }
@@ -725,6 +728,12 @@ internal partial class SCore : IDisposable
             {
 #if SMAPI_FOR_ANDROID
                 AndroidModLoaderManager.StopLoggerToScreen();
+                if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                {
+                    var jp = JsonHelper.ResetProfileStats();
+                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.DumpAndReset(this.Monitor, "BOOT_TO_TITLE", jp.Calls, jp.Ticks, jp.PreloadedHits);
+                }
+                StardewModdingAPI.Mobile.Optimizer.FastMapCache.StartParallelPreload(lowPriority: true);
 #endif
                 this.Toolkit.JsonHelper.ClearPreloadedJsonBytes();
             }
@@ -993,6 +1002,13 @@ internal partial class SCore : IDisposable
                     events.SaveLoaded.RaiseEmpty();
                     this.Monitor.Log("Try raise DayStarted");
                     events.DayStarted.RaiseEmpty();
+#if SMAPI_FOR_ANDROID
+                    if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                    {
+                        var jp = JsonHelper.ResetProfileStats();
+                        StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.DumpAndReset(this.Monitor, "SAVE_LOAD_TO_FARMHOUSE", jp.Calls, jp.Ticks, jp.PreloadedHits);
+                    }
+#endif
                 }
 
                 /*********

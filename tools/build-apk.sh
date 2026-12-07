@@ -38,6 +38,7 @@ fi
 if [ ! -f "$ROOT/launcher/SharedLibs/native/$ABI/libmonosgen-2.0.so" ]; then
     echo "ERROR: Missing patched libmonosgen-2.0.so for $ABI."
     [ "$ARCH" = "x64" ] && echo "Run: python3 tools/native-x64/patch-monosgen-x64.py"
+    [ "$ARCH" = "arm64" ] && echo "Run: python3 tools/native-arm64/patch-monosgen-arm64.py"
     exit 1
 fi
 

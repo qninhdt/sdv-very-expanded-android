@@ -106,7 +106,13 @@ internal sealed partial class ModContentManager : BaseContentManager
         try
         {
             // get file
+#if SMAPI_FOR_ANDROID
+            long mt0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+#endif
             FileInfo file = this.GetModFile<T>(assetName.Name);
+#if SMAPI_FOR_ANDROID
+            long mt1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+#endif
             if (!file.Exists)
                 this.ThrowLoadError(assetName, ContentLoadErrorType.AssetDoesNotExist, "the specified path doesn't exist.");
 
@@ -120,6 +126,15 @@ internal sealed partial class ModContentManager : BaseContentManager
                 ".xnb" => this.LoadXnbFile<T>(assetName),
                 _ => (T)this.HandleUnknownFileType(assetName, file, typeof(T))
             };
+#if SMAPI_FOR_ANDROID
+            if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+            {
+                long mt2 = Stopwatch.GetTimestamp();
+                this.TrackAsset(assetName, asset, useCache: false);
+                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordModContentOverhead(mt1 - mt0, Stopwatch.GetTimestamp() - mt2);
+                return asset;
+            }
+#endif
         }
         catch (Exception ex)
         {
@@ -205,10 +220,22 @@ internal sealed partial class ModContentManager : BaseContentManager
         this.AssertValidType<T>(assetName, file, typeof(Texture2D), typeof(IRawTextureData));
         bool returnRawData = typeof(T).IsAssignableTo(typeof(IRawTextureData));
 
+#if SMAPI_FOR_ANDROID
+        long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+#endif
         IRawTextureData raw = this.LoadRawImageData(file, returnRawData);
+#if SMAPI_FOR_ANDROID
+        long t1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+#endif
 
         if (returnRawData)
+        {
+#if SMAPI_FOR_ANDROID
+            if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, 0);
+#endif
             return (T)raw;
+        }
         else
         {
 #if SMAPI_FOR_ANDROID
@@ -220,11 +247,17 @@ internal sealed partial class ModContentManager : BaseContentManager
                     bgTexture = new Texture2D(Game1.graphics.GraphicsDevice, raw.Width, raw.Height).SetName(assetName);
                     bgTexture.SetData(raw.Data);
                 }, null);
+                if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
                 return (T)(object)bgTexture!;
             }
 #endif
             Texture2D texture = new Texture2D(Game1.graphics.GraphicsDevice, raw.Width, raw.Height).SetName(assetName);
             texture.SetData(raw.Data);
+#if SMAPI_FOR_ANDROID
+            if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+#endif
             return (T)(object)texture;
         }
     }
@@ -300,10 +333,19 @@ internal sealed partial class ModContentManager : BaseContentManager
     {
         this.AssertValidType<T>(assetName, file, typeof(Map));
 
+        long t0 = Stopwatch.GetTimestamp();
+#if SMAPI_FOR_ANDROID
+        Map map = StardewModdingAPI.Mobile.Optimizer.FastMapCache.LoadMap(file);
+#else
         FormatManager formatManager = FormatManager.Instance;
         Map map = formatManager.LoadMap(file.FullName);
+#endif
+        long t1 = Stopwatch.GetTimestamp();
         map.assetPath = assetName.Name;
         this.FixTilesheetPaths(map, relativeMapPath: assetName.Name, fixEagerPathPrefixes: false);
+#if SMAPI_FOR_ANDROID
+        StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordMapLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+#endif
         return (T)(object)map;
     }
 

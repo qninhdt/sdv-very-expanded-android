@@ -75,6 +75,25 @@ internal static class AndroidGameLoopManager
 
     static System.Reflection.FieldInfo? _accumulatedElapsedTime_Field;
 
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(Game1), nameof(Game1.IsOnMainThread))]
+    static bool Prefix_IsOnMainThread(ref bool __result)
+    {
+        __result = AndroidMainThread.IsOnMainThread;
+        return false;
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(GraphicsDeviceManager), "ForceSetFullScreen")]
+    static bool Prefix_ForceSetFullScreen(GraphicsDeviceManager __instance, System.Reflection.MethodBase __originalMethod)
+    {
+        if (Looper.MainLooper!.IsCurrentThread)
+            return true;
+
+        SMAPIActivityTool.MainActivity.RunOnUiThread(() => __originalMethod.Invoke(__instance, null));
+        return false;
+    }
+
     //fix game update freeze on GameTick & IsFixedTimeStep
     [HarmonyPostfix]
     [HarmonyPatch(typeof(Game), "DoUpdate")]

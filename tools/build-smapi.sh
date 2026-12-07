@@ -35,6 +35,7 @@ cp "$SMAPI_BIN/StardewModdingAPI.xml" "$SDK_DIR/" 2>/dev/null || true
 cp "$SMAPI_BIN/SMAPI.Toolkit.dll" "$SDK_DIR/smapi-internal/"
 cp "$SMAPI_BIN/SMAPI.Toolkit.CoreInterfaces.dll" "$SDK_DIR/smapi-internal/"
 cp "$SMAPI_BIN/Newtonsoft.Json.dll" "$SDK_DIR/smapi-internal/" 2>/dev/null || true
+cp "$SMAPI_BIN/TMXTile.dll" "$SDK_DIR/smapi-internal/" 2>/dev/null || true
 # Also copy SMAPI Toolkit DLLs to root of SDK_DIR for ModBuildConfig discovery
 cp "$SMAPI_BIN/SMAPI.Toolkit.dll" "$SDK_DIR/"
 cp "$SMAPI_BIN/SMAPI.Toolkit.CoreInterfaces.dll" "$SDK_DIR/"

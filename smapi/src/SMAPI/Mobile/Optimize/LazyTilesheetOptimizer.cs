@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using StardewValley;
 using xTile;
@@ -19,6 +20,8 @@ internal static class LazyTilesheetOptimizer
 {
     [ThreadStatic]
     private static int DeferDepth;
+
+    private static readonly ConditionalWeakTable<AnimatedSprite, StrongBox<int>> PendingDirections = new();
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Game1), nameof(Game1.loadForNewGame), new[] { typeof(bool) })]
@@ -55,5 +58,117 @@ internal static class LazyTilesheetOptimizer
     private static bool Prefix_MapLoadTileSheets()
     {
         return DeferDepth <= 0;
+    }
+
+    /// <summary>
+    /// Defer eager villager portrait PNG decode &amp; GPU upload during <see cref="SaveGame.loadDataToLocations"/>.
+    /// <see cref="NPC.Portrait"/> getter already calls <see cref="NPC.ChooseAppearance"/> lazily when <c>portrait == null</c>,
+    /// so portraits load transparently the first time an NPC's dialogue or social portrait is displayed.
+    /// </summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(NPC), nameof(NPC.TryLoadPortraits), new[] { typeof(string), typeof(string), typeof(LocalizedContentManager) }, new[] { ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+    private static bool Prefix_TryLoadPortraits(NPC __instance, out string? error, ref bool __result)
+    {
+        error = null;
+        if (DeferDepth > 0 && __instance.IsVillager)
+        {
+            __instance.Portrait = null;
+            __result = true;
+            return false;
+        }
+        return true;
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(AnimatedSprite), nameof(AnimatedSprite.LoadTexture), new[] { typeof(string), typeof(bool) })]
+    private static bool Prefix_AnimatedSprite_LoadTexture(AnimatedSprite __instance, string textureName, bool syncTextureName)
+    {
+        if (DeferDepth <= 0)
+            return true;
+
+        if (Game1.content.DoesAssetExist<Microsoft.Xna.Framework.Graphics.Texture2D>(textureName))
+        {
+            if (syncTextureName)
+            {
+                __instance.textureName.Value = textureName;
+                __instance.overrideTextureName = null;
+            }
+            else
+            {
+                __instance.overrideTextureName = textureName;
+            }
+
+            // Leave spriteTexture/loadedTexture null so AnimatedSprite.Texture getter calls loadTexture() lazily when first drawn/inspected.
+            __instance.loadedTexture = null;
+            __instance.spriteTexture = null;
+            UpdateSourceRectDeferred(__instance);
+        }
+        return false;
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(AnimatedSprite), nameof(AnimatedSprite.UpdateSourceRect))]
+    private static bool Prefix_AnimatedSprite_UpdateSourceRect(AnimatedSprite __instance)
+    {
+        if (DeferDepth <= 0 || __instance.spriteTexture != null)
+            return true;
+
+        UpdateSourceRectDeferred(__instance);
+        return false;
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(AnimatedSprite), nameof(AnimatedSprite.faceDirection), new[] { typeof(int) })]
+    private static bool Prefix_AnimatedSprite_faceDirection(AnimatedSprite __instance, int direction)
+    {
+        if (DeferDepth <= 0 || __instance.spriteTexture != null)
+            return true;
+
+        if (__instance.ignoreStopAnimation || __instance.CurrentAnimation != null)
+            return false;
+
+        int sw = Math.Max(1, __instance.SpriteWidth);
+        int cols = 4;
+        switch (direction)
+        {
+            case 0:
+                __instance.currentFrame = cols * 2 + __instance.currentFrame % cols;
+                break;
+            case 1:
+                __instance.currentFrame = cols + __instance.currentFrame % cols;
+                break;
+            case 2:
+                __instance.currentFrame %= cols;
+                break;
+            case 3:
+                __instance.currentFrame = (__instance.textureUsesFlippedRightForLeft ? cols : cols * 3) + __instance.currentFrame % cols;
+                break;
+        }
+        PendingDirections.AddOrUpdate(__instance, new StrongBox<int>(direction));
+        UpdateSourceRectDeferred(__instance);
+        return false;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AnimatedSprite), "loadTexture")]
+    private static void Postfix_AnimatedSprite_loadTexture(AnimatedSprite __instance)
+    {
+        if (__instance.spriteTexture != null && PendingDirections.TryGetValue(__instance, out StrongBox<int>? dirBox))
+        {
+            PendingDirections.Remove(__instance);
+            if (!__instance.ignoreStopAnimation && __instance.CurrentAnimation == null)
+                __instance.faceDirection(dirBox.Value);
+        }
+    }
+
+    private static void UpdateSourceRectDeferred(AnimatedSprite sprite)
+    {
+        if (sprite.ignoreSourceRectUpdates)
+            return;
+
+        int sw = sprite.SpriteWidth;
+        int sh = sprite.SpriteHeight;
+        int fallbackTexWidth = sw >= 16 ? sw * 4 : 96;
+        sprite.SourceRect = AnimatedSprite.GetSourceRect(fallbackTexWidth, sw, sh, sprite.currentFrame);
     }
 }

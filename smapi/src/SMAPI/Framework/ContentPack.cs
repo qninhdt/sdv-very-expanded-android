@@ -63,8 +63,10 @@ internal class ContentPack : IContentPack
     public bool HasFile(string path)
     {
         path = PathUtilities.NormalizePath(path);
+        if (!PathUtilities.IsSafeRelativePath(path))
+            throw new InvalidOperationException($"You must call {nameof(IContentPack)} methods with a relative path.");
 
-        return this.GetFile(path).Exists;
+        return this.FileLookup.Exists(path);
     }
 
     /// <inheritdoc />

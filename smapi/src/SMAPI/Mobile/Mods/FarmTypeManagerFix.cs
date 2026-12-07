@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,6 +17,7 @@ namespace StardewModdingAPI.Mobile.Mods;
 internal static class FarmTypeManagerFix
 {
     public const string DllFileName = "FarmTypeManager.dll";
+    private static readonly ConcurrentDictionary<(Type BaseClass, int AssemblyCount), List<Type>> SubclassTypeCache = new();
     internal static void Init(AndroidModFixManager modFix)
     {
         modFix.RegisterOnModLoaded(DllFileName, OnAsmLoaded);
@@ -40,6 +42,16 @@ internal static class FarmTypeManagerFix
         IMonitor monitor = SCore.Instance.SMAPIMonitor;
         monitor.Log("Start patching fix");
         Harmony harmony = new Harmony(nameof(FarmTypeManagerFix));
+        Type? utilityType = ftm.GetType("FarmTypeManager.ModEntry+Utility");
+        MethodInfo? getAllSubclassTypes = AccessTools.Method(utilityType, "GetAllSubclassTypes", new[] { typeof(Type) });
+        if (getAllSubclassTypes != null)
+        {
+            harmony.Patch(
+                original: getAllSubclassTypes,
+                prefix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(GetAllSubclassTypes_Prefix)),
+                postfix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(GetAllSubclassTypes_Postfix))
+            );
+        }
         Type? HarmonyPatch_OptimizeMonsterCode = ftm.GetType("FarmTypeManager.ModEntry+HarmonyPatch_OptimizeMonsterCode");
         MethodInfo ApplyPatch_Original = AccessTools.Method(HarmonyPatch_OptimizeMonsterCode, "ApplyPatch");
         harmony.Patch(
@@ -138,5 +150,30 @@ internal static class FarmTypeManagerFix
             monitor.LogOnce($"Harmony patch \"{nameof(Monster_findPlayer_Postfix)}\" has encountered an error. Full error message: \n{ex.ToString()}", LogLevel.Error);
             return; //call the original method
         }
+    }
+
+    private static bool GetAllSubclassTypes_Prefix(Type baseClass, ref List<Type> __result, out (Type BaseClass, int AssemblyCount) __state)
+    {
+        if (baseClass != null)
+        {
+            int asmCount = AppDomain.CurrentDomain.GetAssemblies().Length;
+            __state = (baseClass, asmCount);
+            if (SubclassTypeCache.TryGetValue(__state, out List<Type>? cached))
+            {
+                __result = new List<Type>(cached);
+                return false;
+            }
+        }
+        else
+        {
+            __state = default;
+        }
+        return true;
+    }
+
+    private static void GetAllSubclassTypes_Postfix((Type BaseClass, int AssemblyCount) __state, List<Type> __result)
+    {
+        if (__state.BaseClass != null && __result != null)
+            SubclassTypeCache.TryAdd(__state, new List<Type>(__result));
     }
 }

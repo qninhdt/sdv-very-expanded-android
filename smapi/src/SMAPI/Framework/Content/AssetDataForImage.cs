@@ -205,7 +205,6 @@ internal class AssetDataForImage : AssetData<Texture2D>, IAssetDataForImage
         if (AndroidMainThread.IsOnMainThread is false)
         {
             Console.WriteLine("Warning!! you are try to patchImage with thread ID: " + Thread.CurrentThread.ManagedThreadId);
-            Console.WriteLine("but your main thread id: " + AndroidMainThread.MainThread.ManagedThreadId);
             //try invoke on main thread
             AndroidMainThread.InvokeOnMainThread(() =>
             {

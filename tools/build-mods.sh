@@ -76,4 +76,21 @@ cp "$AUIF_SRC/bin/Release/net9.0/AndroidUIFixes.dll" "$OUT_DIR/AndroidUIFixes/"
 cp "$AUIF_SRC/manifest.json" "$OUT_DIR/AndroidUIFixes/"
 ls -la "$OUT_DIR/AndroidUIFixes/"
 
+echo "=== Building ContentPatcher (2.9.1 parallelized) from mods-src/ ==="
+CP_SRC="$ROOT/mods-src/ContentPatcher/ContentPatcher"
+dotnet build "$CP_SRC/ContentPatcher.csproj" \
+    -c Release \
+    -p:GamePath="$SDK_DIR" \
+    -p:EnableModDeploy=false \
+    -p:EnableModZip=false \
+    -p:MinimumGameVersion_Behavior=Ignore \
+    -p:MinimumApiVersion_Behavior=Ignore \
+    -p:MinimumGameVersion=1.6.15 \
+    -p:MinimumApiVersion=4.1.10
+mkdir -p "$OUT_DIR/ContentPatcher"
+cp "$CP_SRC/bin/Release/ContentPatcher.dll" "$OUT_DIR/ContentPatcher/"
+cp "$CP_SRC/manifest.json" "$OUT_DIR/ContentPatcher/"
+[ -d "$CP_SRC/i18n" ] && cp -r "$CP_SRC/i18n" "$OUT_DIR/ContentPatcher/"
+ls -la "$OUT_DIR/ContentPatcher/"
+
 echo "=== mods-src build complete ==="

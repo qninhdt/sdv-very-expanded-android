@@ -107,16 +107,22 @@ namespace SpaceCore.Patches
         {
             try
             {
-                Type game1CompilerType = null;
-                foreach (var t in typeof(Game1).Assembly.GetTypes())
+                Type game1CompilerType = typeof(Game1).GetNestedType("<>c", BindingFlags.NonPublic);
+                if (game1CompilerType == null)
                 {
-                    if (t.FullName == "StardewValley.Game1+<>c")
-                        game1CompilerType = t;
+                    foreach (var t in typeof(Game1).Assembly.GetTypes())
+                    {
+                        if (t.FullName == "StardewValley.Game1+<>c")
+                        {
+                            game1CompilerType = t;
+                            break;
+                        }
+                    }
                 }
 
                 foreach (var m in game1CompilerType.GetRuntimeMethods())
                 {
-                    if (m.FullDescription().Contains(nameof(Game1.showEndOfNightStuff)))
+                    if (m.Name.Contains(nameof(Game1.showEndOfNightStuff)))
                     {
                         method = m;
                         return true;

@@ -43,7 +43,11 @@
 		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
 		<IsAotCompatible>False</IsAotCompatible>
 		<AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
-		<RunAOTCompilation>False</RunAOTCompilation>
+		<RunAOTCompilation>True</RunAOTCompilation>
+		<_AndroidXA1030>false</_AndroidXA1030>
+		<AndroidStripILAfterAOT>False</AndroidStripILAfterAOT>
+		<EnableLLVM>True</EnableLLVM>
+		<AndroidEnableLLVM>True</AndroidEnableLLVM>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Dev|AnyCPU'">
 		<!-- Dev คือ debug mode หลักของโปรเจกต์ จึงต้องมี DEBUG ให้โค้ด debug-only (เช่น McpDebugReceiver) ถูกคอมไพล์ด้วย -->
@@ -129,6 +133,65 @@
 	<ItemGroup>
 		<FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="9.0.14" />
 	</ItemGroup>
+
+	<!-- Allow selective AOT with PublishTrimmed=False (mods dynamically invoke arbitrary BCL APIs via reflection) -->
+	<Target Name="_AllowSelectiveUntrimmedAot" BeforeTargets="_CheckNonIdealAppConfigurations" Condition="'$(RunAOTCompilation)' == 'True'">
+		<PropertyGroup>
+			<_AndroidXA1030>false</_AndroidXA1030>
+		</PropertyGroup>
+	</Target>
+
+	<!-- Selective LLVM AOT: compile hot, never-Harmony-patched BCL/JSON/XML/Cecil/SkiaSharp assemblies
+	     into native libaot-*.so while keeping MonoGame.Framework, Harmony, MonoMod, and IL metadata intact. -->
+	<Target Name="InvalidateStaleAotOutputs" Inputs="$(MSBuildProjectFullPath)" Outputs="$(IntermediateOutputPath)aot-proj.stamp" AfterTargets="_AndroidAotInputs" BeforeTargets="FilterSafeAotAssemblies" Condition="'$(RunAOTCompilation)' == 'True'">
+		<RemoveDir Directories="$(IntermediateOutputPath)aot" />
+		<Delete Files="$(_AndroidStampDirectory)_AndroidAot.stamp" />
+		<Touch Files="$(IntermediateOutputPath)aot-proj.stamp" AlwaysCreate="true" />
+	</Target>
+
+	<Target Name="FilterSafeAotAssemblies" AfterTargets="_AndroidAotInputs" BeforeTargets="_AndroidAotCompilation" Condition="'$(RunAOTCompilation)' == 'True'">
+		<RemoveDir Directories="$(IntermediateOutputPath)aot" Condition="Exists('$(IntermediateOutputPath)aot/libaot-System.Private.Xml.dll.so')" />
+		<!-- Stage all referenced assemblies into aot-in/ so mono-aot-cross can resolve System.Runtime/netstandard -->
+		<MakeDir Directories="$(IntermediateOutputPath)aot-in" />
+		<Copy SourceFiles="@(_AndroidAotInputs)" DestinationFolder="$(IntermediateOutputPath)aot-in" SkipUnchangedFiles="true" />
+		<ItemGroup>
+			<!-- Exclude System.Private.Xml* because SpaceCore.Patches.SerializationPatcher Harmony-patches XmlSerializer -->
+			<_AllowedAot Include="@(_AndroidAotInputs)" Condition="
+				'%(Filename)' == 'System.Private.CoreLib' Or
+				'%(Filename)' == 'System.Linq' Or
+				'%(Filename)' == 'System.Linq.Expressions' Or
+				'%(Filename)' == 'System.Linq.Parallel' Or
+				'%(Filename)' == 'System.Collections' Or
+				'%(Filename)' == 'System.Collections.Concurrent' Or
+				'%(Filename)' == 'System.Collections.Immutable' Or
+				'%(Filename)' == 'System.Collections.Specialized' Or
+				'%(Filename)' == 'System.Text.RegularExpressions' Or
+				'%(Filename)' == 'System.Text.Json' Or
+				'%(Filename)' == 'System.IO.Compression' Or
+				'%(Filename)' == 'System.IO.MemoryMappedFiles' Or
+				'%(Filename)' == 'System.Reflection.Metadata' Or
+				'%(Filename)' == 'System.Runtime.Intrinsics' Or
+				'%(Filename)' == 'System.Security.Cryptography' Or
+				'%(Filename)' == 'System.ComponentModel.TypeConverter' Or
+				'%(Filename)' == 'System.Threading.Tasks.Parallel' Or
+				'%(Filename)' == 'Newtonsoft.Json' Or
+				'%(Filename)' == 'Mono.Cecil' Or
+				'%(Filename)' == 'Mono.Cecil.Rocks' Or
+				'%(Filename)' == '0Harmony' Or
+				'%(Filename)' == 'MonoMod.Backports' Or
+				'%(Filename)' == 'MonoMod.Core' Or
+				'%(Filename)' == 'MonoMod.Iced' Or
+				'%(Filename)' == 'MonoMod.ILHelpers' Or
+				'%(Filename)' == 'MonoMod.Utils' Or
+				'%(Filename)' == 'SharpCompress' Or
+				'%(Filename)' == 'K4os.Compression.LZ4' Or
+				'%(Filename)' == 'SkiaSharp'
+			" />
+			<_AndroidAotInputs Remove="@(_AndroidAotInputs)" />
+			<_AndroidAotInputs Include="@(_AllowedAot)" />
+		</ItemGroup>
+		<Message Text="Selective LLVM AOT compiling @(_AndroidAotInputs->'%(Filename)%(Extension)', ', ')" Importance="High" />
+	</Target>
 
 	<!-- Use custom patched libmonosgen-2.0.so (unrestricted reflection for Harmony/SMAPI) cleanly without mutating global ~/.dotnet/packs -->
 	<Target Name="UseCustomMonoRuntime" BeforeTargets="_BuildApkEmbed;_BuildApkFastDev;_CreateBaseApk">

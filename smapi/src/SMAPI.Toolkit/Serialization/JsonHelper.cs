@@ -86,7 +86,43 @@ public class JsonHelper
     /// <returns>Returns false if the file doesn't exist, else true.</returns>
     /// <exception cref="ArgumentException">The given <paramref name="fullPath"/> is empty or invalid.</exception>
     /// <exception cref="JsonReaderException">The file contains invalid JSON.</exception>
+    public const bool ProfileEnabled = false;
+    public static long ProfileReadCalls;
+    public static long ProfileReadTicks;
+    public static long ProfilePreloadedHits;
+
+    public static (long Calls, long Ticks, long PreloadedHits) ResetProfileStats()
+    {
+        return (
+            System.Threading.Interlocked.Exchange(ref ProfileReadCalls, 0),
+            System.Threading.Interlocked.Exchange(ref ProfileReadTicks, 0),
+            System.Threading.Interlocked.Exchange(ref ProfilePreloadedHits, 0)
+        );
+    }
+
     public bool ReadJsonFileIfExists<TModel>(string fullPath,
+#if NET6_0_OR_GREATER
+        [NotNullWhen(true)]
+#endif
+        out TModel? result
+    )
+    {
+        if (!ProfileEnabled)
+            return this.ReadJsonFileIfExistsCore(fullPath, out result);
+
+        long profT0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        System.Threading.Interlocked.Increment(ref ProfileReadCalls);
+        try
+        {
+            return this.ReadJsonFileIfExistsCore(fullPath, out result);
+        }
+        finally
+        {
+            System.Threading.Interlocked.Add(ref ProfileReadTicks, System.Diagnostics.Stopwatch.GetTimestamp() - profT0);
+        }
+    }
+
+    private bool ReadJsonFileIfExistsCore<TModel>(string fullPath,
 #if NET6_0_OR_GREATER
         [NotNullWhen(true)]
 #endif
@@ -117,7 +153,8 @@ public class JsonHelper
 
         // Fast streaming deserialize (avoids allocating multi-MB UTF-16 string + per-call JsonSerializer)
         byte[]? preloadedBytes = null;
-        this.PreloadedJsonBytes?.TryRemove(fullPath, out preloadedBytes);
+        if (this.PreloadedJsonBytes?.TryRemove(fullPath, out preloadedBytes) == true && ProfileEnabled)
+            System.Threading.Interlocked.Increment(ref ProfilePreloadedHits);
         try
         {
             using Stream fs = preloadedBytes != null

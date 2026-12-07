@@ -203,6 +203,11 @@ internal static class AndroidSModHooks
         {
             try
             {
+                if (nameID == "Load_ReadSave")
+                    Optimizer.FastMapCache.StartParallelPreload();
+                else if (nameID == "Load_LoadForNewGame")
+                    Optimizer.FastMapCache.OnLoadForNewGameStarted();
+
                 var st = Stopwatch.StartNew();
                 Monitor.Log($"Starting Task On Background id: '{nameID}'");
                 gameTask.RunSynchronously();
@@ -216,6 +221,9 @@ internal static class AndroidSModHooks
             }
             finally
             {
+                if (nameID == "Load_LoadForNewGame")
+                    Optimizer.FastMapCache.OnLoadForNewGameCompleted();
+
                 Interlocked.Decrement(ref activeBackgroundTaskCount);
                 mainThreadWakeEvent.Set();
             }

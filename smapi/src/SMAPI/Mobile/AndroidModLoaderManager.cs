@@ -99,8 +99,11 @@ internal static class AndroidModLoaderManager
         //main thread safe
         Task taskModEntry = new Task(() =>
         {
+            long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
             mod.Entry(mod.Helper);
             AndroidModFixManager.Instance.OnPostfixModEntry(mod);
+            if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordModEntry(mod.ModManifest.Name, System.Diagnostics.Stopwatch.GetTimestamp() - t0);
         });
 
         lock (_lock_queueTaskStartModEntry)

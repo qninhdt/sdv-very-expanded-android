@@ -103,10 +103,15 @@ internal class ManagedEvent<TEventArgs> : IManagedEvent
             return;
 
         // raise event
+#if SMAPI_FOR_ANDROID
+        bool profileThis = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled && this.EventName is "GameLoop.GameLaunched" or "GameLoop.SaveLoaded" or "GameLoop.DayStarted" or "Specialized.LoadStageChanged" or "GameLoop.UpdateTicked";
+#endif
         foreach (ManagedEventHandler<TEventArgs> handler in this.GetHandlers())
         {
             Context.HeuristicModsRunningCode.Push(handler.SourceMod);
-
+#if SMAPI_FOR_ANDROID
+            long t0 = profileThis ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+#endif
             try
             {
                 handler.Handler(null, args);
@@ -117,6 +122,10 @@ internal class ManagedEvent<TEventArgs> : IManagedEvent
             }
             finally
             {
+#if SMAPI_FOR_ANDROID
+                if (profileThis)
+                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordEventHandler(this.EventName, handler.SourceMod.DisplayName, System.Diagnostics.Stopwatch.GetTimestamp() - t0);
+#endif
                 Context.HeuristicModsRunningCode.TryPop(out _);
             }
         }
