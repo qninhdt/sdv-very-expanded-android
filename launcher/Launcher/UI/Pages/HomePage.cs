@@ -3,6 +3,7 @@ using Android.Graphics;
 using Android.Util;
 using Android.Views;
 using Android.Widget;
+using Launcher.Tool;
 using System;
 
 namespace Launcher.UI.Pages;
@@ -64,6 +65,11 @@ public class HomePage : LinearLayout
         return PlayGameState.GameInstalled;
     }
 
+    public void RefreshPlayButton()
+    {
+        _playGameButton.Text = GetPlayGameButtonText();
+    }
+
     string GetPlayGameButtonText()
     {
         switch (GetPlayGameState())
@@ -73,7 +79,9 @@ public class HomePage : LinearLayout
             case PlayGameState.GameInstalledButNotSupport:
                 return L10nTool.T("Please Update Game");
             case PlayGameState.GameInstalled:
-                return L10nTool.T("Play Game");
+                return GameProcessTool.IsGameRunning(Context!)
+                    ? "Resume Game"
+                    : L10nTool.T("Play Game");
             default:
                 throw new ArgumentOutOfRangeException();
         }

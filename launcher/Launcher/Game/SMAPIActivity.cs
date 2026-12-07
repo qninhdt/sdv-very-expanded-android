@@ -19,19 +19,22 @@ using System.Reflection;
 namespace Launcher;
 
 [Activity(
-    Label = "@string/app_name",
+    Label = "Stardew Valley",
     Icon = "@drawable/smapi_icon",
     Theme = "@style/Theme.Splash",
+    TaskAffinity = "abc.smapi.gameloader.game",
+    Exported = false,
     AlwaysRetainTaskState = true,
-    LaunchMode = LaunchMode.SingleInstance,
+    LaunchMode = LaunchMode.SingleTask,
     ScreenOrientation = ScreenOrientation.SensorLandscape,
     ConfigurationChanges = (ConfigChanges.Keyboard
         | ConfigChanges.KeyboardHidden | ConfigChanges.Orientation
         | ConfigChanges.ScreenLayout | ConfigChanges.ScreenSize
-        | ConfigChanges.UiMode))]
+        | ConfigChanges.SmallestScreenSize | ConfigChanges.UiMode))]
 public class SMAPIActivity : AndroidGameActivity
 {
     public static SMAPIActivity Instance { get; private set; }
+    public static bool IsAlive => Instance is { IsFinishing: false, IsDestroyed: false };
 
     Bundle currentBundle;
     protected override void OnCreate(Bundle bundle)
@@ -52,6 +55,7 @@ public class SMAPIActivity : AndroidGameActivity
         Instance = this;
         currentBundle = bundle;
         ActivityTool.Init(this);
+        GameKeepAliveService.Start(this);
 
         //ready
         LaunchGame();
@@ -144,6 +148,24 @@ public class SMAPIActivity : AndroidGameActivity
 
         Game1.emergencyBackup();
         base.OnPause();
+    }
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        if (!IsChangingConfigurations)
+        {
+            GameKeepAliveService.Stop(this);
+            if (ReferenceEquals(Instance, this))
+                Instance = null;
+
+            // Only terminate the process when the game activity is actually destroyed (Quit / swiped
+            // from Recents) so the next Play Game starts with clean SMAPI static state.
+            if (IsFinishing || GameSession.HasStarted)
+            {
+                Console.WriteLine("SMAPIActivity.OnDestroy(): exiting finished game process");
+                Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
+            }
+        }
     }
     public override void OnWindowFocusChanged(bool hasFocus)
     {

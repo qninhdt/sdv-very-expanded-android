@@ -25,10 +25,13 @@ namespace Launcher.UI;
 
 [Activity(
     Label = "@string/app_name",
-    MainLauncher = true,
+    Icon = "@drawable/smapi_icon",
+    MainLauncher = false,
+    Exported = true,
+    TaskAffinity = "abc.smapi.gameloader.launcher",
     Theme = "@style/Theme.SMAPILauncher",
     AlwaysRetainTaskState = true,
-    LaunchMode = LaunchMode.SingleInstance,
+    LaunchMode = LaunchMode.SingleTask,
     ScreenOrientation = ScreenOrientation.FullSensor
 )]
 public class LauncherActivity : AppCompatActivity
@@ -42,14 +45,6 @@ public class LauncherActivity : AppCompatActivity
         Instance = this;
         base.OnCreate(savedInstanceState);
         InstallDebug.Log("app: onCreate");
-
-        // เปิดจากไอคอน = session ใหม่ (Home/recents ไม่มาทาง OnCreate). ถ้า process นี้เคยรันเกม
-        // ไปแล้วต้อง restart process: SMAPI/Stardew init ซ้ำใน process เดิมไม่ได้ (ItemRegistry duplicate)
-        if (GameSession.HasStarted)
-        {
-            RestartAppProcess();
-            return;
-        }
 
         Platform.Init(this, savedInstanceState);
         ActivityTool.Init(this);
@@ -112,6 +107,7 @@ public class LauncherActivity : AppCompatActivity
     {
         base.OnResume();
         InstallDebug.Log("app: onResume");
+        _homePage?.RefreshPlayButton();
 
         if (FilePickerTool.HasPending is false)
             return;
@@ -171,13 +167,6 @@ public class LauncherActivity : AppCompatActivity
             OnClickStartGame();
     }
 
-    // เปิดจากไอคอน = session ใหม่: ถ้า process นี้เคยรันเกมมาแล้ว (กด Home/recents ไม่ผ่าน OnCreate)
-    // ต้องฆ่า process ทิ้งให้ระบบเปิด launcher ใหม่ เพราะ SMAPI/Stardew static state init ซ้ำใน process เดิมไม่ได้
-    static void RestartAppProcess()
-    {
-        Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
-    }
-
     private static bool AssetGameVerify()
     {
         try
@@ -213,7 +202,7 @@ public class LauncherActivity : AppCompatActivity
     public string CurrentPageName { get; private set; } = "home";
 
     private FrameLayout _container = null!;
-    private View _homePage = null!;
+    private HomePage _homePage = null!;
     private ModManagerPage _modPage = null!;
     private SaveManagerPage _savePage = null!;
     private LogPage _logPage = null!;
@@ -460,6 +449,11 @@ public class LauncherActivity : AppCompatActivity
     public void OnClickStartGame()
     {
         Console.WriteLine("On click start game");
+        if (GameProcessTool.IsGameRunning(this))
+        {
+            GameProcessTool.BringGameToFront(this);
+            return;
+        }
         LaunchGameActivity(this);
         Console.WriteLine("done continue UI runner");
     }
@@ -509,12 +503,11 @@ public class LauncherActivity : AppCompatActivity
     //prevent Load Game Assembly in scope function LaunchGameActivityInternal()
     static void StartSMAPIActivity(Activity launcherActivity)
     {
+        // Launch SMAPIActivity in its own :game process & Recents task while keeping
+        // LauncherActivity alive in its own Recents task so the user can switch between them.
         var intent = new Intent(launcherActivity, typeof(SMAPIActivity));
-        //ไม่ใช้ ClearTask: ถ้าเกมยังอยู่ใน background การสร้าง activity ใหม่ใน process เดิม
-        //ทำให้ SMAPI init รอบสองพัง (ItemRegistry duplicate) แล้วจอขาว — ปล่อยให้ SingleInstance resume แทน
         intent.AddFlags(ActivityFlags.NewTask);
         launcherActivity.StartActivity(intent);
-        launcherActivity.Finish();
     }
 
 }
