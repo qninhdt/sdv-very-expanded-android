@@ -35,6 +35,8 @@ public class SMAPIActivity : AndroidGameActivity
 {
     public static SMAPIActivity Instance { get; private set; }
     public static bool IsAlive => Instance is { IsFinishing: false, IsDestroyed: false };
+    /// <summary>Optional hook registered by SMAPI to run background mid-day backup on the game worker thread right before pausing.</summary>
+    public static Action OnWorkerThreadPausing;
 
     Bundle currentBundle;
     protected override void OnCreate(Bundle bundle)
@@ -151,21 +153,23 @@ public class SMAPIActivity : AndroidGameActivity
     }
     protected override void OnDestroy()
     {
-        base.OnDestroy();
         if (!IsChangingConfigurations)
         {
             GameKeepAliveService.Stop(this);
             if (ReferenceEquals(Instance, this))
                 Instance = null;
 
-            // Only terminate the process when the game activity is actually destroyed (Quit / swiped
-            // from Recents) so the next Play Game starts with clean SMAPI static state.
+            // Exit the finished game process BEFORE base.OnDestroy(): AndroidGameActivity.OnDestroy()
+            // invokes MonoGameAndroidGameView.Stop(), which blocks the UI thread indefinitely waiting on
+            // the worker thread and deadlocks Recents/EntryActivity across the whole app.
             if (IsFinishing || GameSession.HasStarted)
             {
-                Console.WriteLine("SMAPIActivity.OnDestroy(): exiting finished game process");
+                Console.WriteLine("SMAPIActivity.OnDestroy(): exiting finished game process cleanly");
                 Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
+                return;
             }
         }
+        base.OnDestroy();
     }
     public override void OnWindowFocusChanged(bool hasFocus)
     {

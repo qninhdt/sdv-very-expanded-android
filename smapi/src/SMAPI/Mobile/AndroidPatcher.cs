@@ -5,6 +5,7 @@ using StardewModdingAPI.Internal;
 using StardewModdingAPI.Mobile.Facade;
 using StardewModdingAPI.Mobile.Mods;
 using StardewModdingAPI.Mobile.Vectors;
+using StardewValley;
 using StardewValley.Menus;
 
 namespace StardewModdingAPI.Mobile;
@@ -81,13 +82,118 @@ internal static class AndroidPatcher
     }
 
 
-    // Disable checkForAndLoadEmergencySave for Emergency Save
+    static WeakReference<ConfirmationDialog>? _pendingEmergencyDialog;
+    static string? _pendingEmergencyPrompt;
+    static int _lastEmergencyDialogLayoutW;
+    static int _lastEmergencyDialogLayoutH;
+
+    // Route native Stardew Mobile TitleMenu emergency restore dialog to QuickSave backup engine
     [HarmonyPatch(typeof(TitleMenu), nameof(TitleMenu.checkForAndLoadEmergencySave))]
     [HarmonyPrefix]
     static bool Disable_checkForAndLoadEmergencySave(ref bool __result)
     {
+        if (TitleMenu.PromptedEmergencySave)
+        {
+            __result = false;
+            return false;
+        }
+
         TitleMenu.PromptedEmergencySave = true;
+
+        if (ModQuickSaveOptionPage.HasValidEmergencyBackup())
+        {
+            string prompt = Game1.content.LoadString("Strings\\UI:question_restore_backup");
+            var dialog = new ConfirmationDialog(
+                prompt,
+                onConfirm: _ =>
+                {
+                    TitleMenu.subMenu = null;
+                    _pendingEmergencyDialog = null;
+                    if (ModQuickSaveOptionPage.TryLoadFromTitle())
+                        Game1.exitActiveMenu();
+                },
+                onCancel: _ =>
+                {
+                    TitleMenu.subMenu = null;
+                    _pendingEmergencyDialog = null;
+                    ModQuickSaveOptionPage.DiscardEmergencyBackup();
+                }
+            );
+
+            _pendingEmergencyDialog = new WeakReference<ConfirmationDialog>(dialog);
+            _pendingEmergencyPrompt = prompt;
+            _lastEmergencyDialogLayoutW = 0;
+            _lastEmergencyDialogLayoutH = 0;
+
+            TitleMenu.subMenu = dialog;
+            TitleMenu.SkipSplashScreens = true;
+            __result = true;
+            return false;
+        }
+
         __result = false;
         return false;
+    }
+
+    // Center the TitleMenu emergency restore ConfirmationDialog using the actual GraphicsDevice
+    // viewport bound during draw() (works on any Android DPI/uiScale where TitleMenu.update
+    // constructed the dialog before uiScreen/uiViewport scaling took effect).
+    [HarmonyPatch(typeof(ConfirmationDialog), nameof(ConfirmationDialog.draw))]
+    [HarmonyPrefix]
+    static void Prefix_ConfirmationDialog_Draw(ConfirmationDialog __instance, Microsoft.Xna.Framework.Graphics.SpriteBatch b)
+    {
+        if (_pendingEmergencyDialog is null || !_pendingEmergencyDialog.TryGetTarget(out var target) || !ReferenceEquals(target, __instance))
+            return;
+
+        var vp = b.GraphicsDevice.Viewport;
+        int viewW = vp.Width;
+        int viewH = vp.Height;
+        if (viewW <= 0 || viewH <= 0 || (viewW == _lastEmergencyDialogLayoutW && viewH == _lastEmergencyDialogLayoutH))
+            return;
+
+        _lastEmergencyDialogLayoutW = viewW;
+        _lastEmergencyDialogLayoutH = viewH;
+
+        int marginX = Math.Max(Game1.xEdge + 32, 64);
+        int boxW = Math.Max(480, Math.Min(viewW - marginX * 2, 1100));
+        int boxH = 260;
+        var centeredBox = new Microsoft.Xna.Framework.Rectangle(
+            (viewW - boxW) / 2,
+            (viewH - boxH) / 2,
+            boxW,
+            boxH
+        );
+
+        AccessTools.Field(typeof(ConfirmationDialog), "box")?.SetValue(__instance, centeredBox);
+        if (!string.IsNullOrEmpty(_pendingEmergencyPrompt))
+        {
+            AccessTools.Field(typeof(ConfirmationDialog), "message")?.SetValue(
+                __instance,
+                Game1.parseText(_pendingEmergencyPrompt, Game1.dialogueFont, boxW - 64)
+            );
+        }
+        __instance.width = viewW;
+        __instance.height = viewH;
+        __instance.xPositionOnScreen = 0;
+        __instance.yPositionOnScreen = 0;
+
+        if (__instance.okButton is not null)
+        {
+            __instance.okButton.bounds = new Microsoft.Xna.Framework.Rectangle(
+                centeredBox.X + centeredBox.Width / 2 + 24,
+                centeredBox.Y + centeredBox.Height - 28 - 80,
+                80,
+                80
+            );
+        }
+        if (__instance.cancelButton is not null)
+        {
+            __instance.cancelButton.bounds = new Microsoft.Xna.Framework.Rectangle(
+                centeredBox.X + centeredBox.Width / 2 - 24 - 80,
+                centeredBox.Y + centeredBox.Height - 28 - 80,
+                80,
+                80
+            );
+        }
     }
 }

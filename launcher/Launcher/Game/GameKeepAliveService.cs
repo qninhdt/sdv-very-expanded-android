@@ -90,6 +90,22 @@ public sealed class GameKeepAliveService : Service
         return StartCommandResult.NotSticky;
     }
 
+    public override void OnTaskRemoved(Intent? rootIntent)
+    {
+        // Only exit if the user swiped the Game task (SMAPIActivity) away in Recents,
+        // NOT if they swiped the Launcher card away while keeping the game running.
+        string? cls = rootIntent?.Component?.ClassName;
+        if (cls is null || cls.Contains(nameof(SMAPIActivity), StringComparison.Ordinal))
+        {
+            Console.WriteLine("GameKeepAliveService.OnTaskRemoved(): game task removed from Recents, exiting cleanly");
+            try { StopForeground(StopForegroundFlags.Remove); } catch { }
+            StopSelf();
+            Android.OS.Process.KillProcess(Android.OS.Process.MyPid());
+            return;
+        }
+        base.OnTaskRemoved(rootIntent);
+    }
+
     public override void OnDestroy()
     {
         try

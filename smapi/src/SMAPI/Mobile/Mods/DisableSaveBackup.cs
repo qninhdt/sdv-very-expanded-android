@@ -86,6 +86,11 @@ static class DisableSaveBackup
     {
         try
         {
+            // When QuickSave is installed, keep Stardew Mobile's native "Save Backup" button enabled
+            // and let Prefix_saveWholeBackup route it cleanly to QuickSave.
+            if (ModQuickSaveOptionPage.IsAvailable)
+                return;
+
             var saveBackupString = Game1.content.LoadString("Strings\\UI:save_backup");
             var btn = ___options.Find(e =>
             {
@@ -115,6 +120,13 @@ static class DisableSaveBackup
     static bool Prefix_saveWholeBackup()
     {
         var monitor = SCore.Instance.SMAPIMonitor;
+        if (ModQuickSaveOptionPage.IsAvailable)
+        {
+            monitor.Log("Routing native Save Backup button -> QuickSave engine", LogLevel.Trace);
+            ModQuickSaveOptionPage.TrySaveManualBackup();
+            return false;
+        }
+
         monitor.Log("bypass saveWholeBackup()");
         return false;
     }

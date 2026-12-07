@@ -114,6 +114,20 @@ internal static class MonoGamePauseFix
         _wantResume = true;
     }
 
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(MonoGameAndroidGameView), "processStatePausing")]
+    static void Prefix_processStatePausing()
+    {
+        try
+        {
+            SMAPIActivity.OnWorkerThreadPausing?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("MonoGamePauseFix.Prefix_processStatePausing backup hook error: " + ex.Message);
+        }
+    }
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MonoGameAndroidGameView), "processStatePausing")]
     static void Postfix_processStatePausing(MonoGameAndroidGameView __instance)

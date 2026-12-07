@@ -93,4 +93,21 @@ cp "$CP_SRC/manifest.json" "$OUT_DIR/ContentPatcher/"
 [ -d "$CP_SRC/i18n" ] && cp -r "$CP_SRC/i18n" "$OUT_DIR/ContentPatcher/"
 ls -la "$OUT_DIR/ContentPatcher/"
 
+echo "=== Building QuickSave (Android built-in backup engine) from mods-src/ ==="
+QS_SRC="$ROOT/mods-src/QuickSave/QuickSave"
+dotnet build "$QS_SRC/QuickSave.csproj" \
+    -c Release \
+    -p:GamePath="$SDK_DIR" \
+    -p:EnableModDeploy=false \
+    -p:EnableModZip=false \
+    -p:MinimumGameVersion_Behavior=Ignore \
+    -p:MinimumApiVersion_Behavior=Ignore \
+    -p:MinimumGameVersion=1.6.15 \
+    -p:MinimumApiVersion=4.1.10
+mkdir -p "$OUT_DIR/QuickSave"
+cp "$QS_SRC/bin/Release/net9.0/QuickSave.dll" "$OUT_DIR/QuickSave/"
+cp "$QS_SRC/manifest.json" "$OUT_DIR/QuickSave/"
+[ -d "$QS_SRC/i18n" ] && cp -r "$QS_SRC/i18n" "$OUT_DIR/QuickSave/"
+ls -la "$OUT_DIR/QuickSave/"
+
 echo "=== mods-src build complete ==="
