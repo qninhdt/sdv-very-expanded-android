@@ -1,0 +1,16 @@
+{
+  "Changes": [
+    {
+      "LogName": "JJ EditImage Slime Hutch exterior texture",
+      "Action": "EditImage",
+      "Update": "OnLocationChange",
+      "Target": "Buildings/Slime Hutch",
+      "FromFile": "assets/Buildings/SlimeHutch.{{Lowercase:{{SlimeHutchRecolor}}}}.png",
+      "PatchMode": "Replace",
+      "When": {
+        "BuildingTextureStyle |contains=auto, basic, earthy, vpr": true,
+        "HasFile:assets/Buildings/SlimeHutch.{{Lowercase:{{SlimeHutchRecolor}}}}.png": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Track large binary mod assets with Git LFS
+mods-content/**/*.png filter=lfs diff=lfs merge=lfs -text
+mods-content/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+mods-content/**/*.wav filter=lfs diff=lfs merge=lfs -text
+mods-content/**/*.tbin filter=lfs diff=lfs merge=lfs -text
+mods-content/**/*.xnb filter=lfs diff=lfs merge=lfs -text
+mods-prebuilt/**/*.dll filter=lfs diff=lfs merge=lfs -text
+mods-prebuilt/**/*.png filter=lfs diff=lfs merge=lfs -text
+mods-prebuilt/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+mods-prebuilt/**/*.wav filter=lfs diff=lfs merge=lfs -text
+mods-prebuilt/**/*.xnb filter=lfs diff=lfs merge=lfs -text
+launcher/SharedLibs/**/*.dll filter=lfs diff=lfs merge=lfs -text
+launcher/SharedLibs/**/*.so filter=lfs diff=lfs merge=lfs -text
+* !text !filter !merge !diff

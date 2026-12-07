@@ -1,0 +1,19 @@
+{
+  "Name": "Downhill Reset",
+  "Author": "Kiyugamods",
+  "Version": "1.0.16",
+  "Description": "Downhill Terrain Reset",
+  "UniqueID": "DH.Kiyuga.TerrainReset",
+  "EntryDll": "DownhillTerrainReset.dll",
+  "MinimumApiVersion": "4.1.0",
+  "Dependencies": [
+    {
+      "UniqueID": "DH.Kiyuga.Main",
+      "IsRequired": true
+    },
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ]
+}

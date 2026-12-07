@@ -1,0 +1,161 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Configurations>Dev;Release</Configurations>
+		<TargetFramework>net9.0-android</TargetFramework>
+		<OutputType>Exe</OutputType>
+		<!-- ชื่อ assembly ต้องคงเป็น SMAPIGameLoader: เปลี่ยนเป็นชื่ออื่น (เช่น Launcher) แล้วแอป abort ตอน start
+		     ด้วย "Encountered infinite recursion while looking up resource 'IO_FileName_Name' in System.Private.CoreLib" -->
+		<AssemblyName>SMAPIGameLoader</AssemblyName>
+		<ApplicationId>com.companyname.SMAPIGameLoader</ApplicationId>
+		<SupportedOSPlatformVersion>28.0</SupportedOSPlatformVersion>
+		<!-- Default arm64 for real phones; pass -p:LauncherRid=android-x64 for native x86_64 KVM emulator -->
+		<LauncherRid Condition="'$(LauncherRid)' == ''">android-arm64</LauncherRid>
+		<RuntimeIdentifiers>$(LauncherRid)</RuntimeIdentifiers>
+		<AndroidSigningKeyStore>debug.keystore</AndroidSigningKeyStore>
+		<PackageIcon>smapi_icon.png</PackageIcon>
+		<Version></Version>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>2.3.0</ApplicationDisplayVersion>
+		<ApplicationVersion>$([System.DateTimeOffset]::Now.ToUnixTimeSeconds())</ApplicationVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+		<!-- Fix for .NET9 -->
+		<NoWarn>$(NoWarn);CS1705;MSB3277</NoWarn>
+		<GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+		<UserSecretsId>cf038a8b-f687-4737-9fa2-3fd11f1ceec7</UserSecretsId>
+
+		<StartupHookSupport>true</StartupHookSupport>
+
+		<!-- ต้องเป็น True เท่านั้น (SDK default = True): False ทำให้ launcher dll ไม่ถูก extract ลง
+		     "Stardew Assemblies" แล้ว SMAPI หา BCL ไม่เจอ — mod ขึ้น "Broken code ... (no such method)" -->
+		<!-- Store bundled SMAPI & modpack zips uncompressed inside APK for fast streaming extraction -->
+		<AndroidStoreUncompressedFileExtensions>.zip</AndroidStoreUncompressedFileExtensions>
+		<AndroidUseAssemblyStore>True</AndroidUseAssemblyStore>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+		<PublishTrimmed>False</PublishTrimmed>
+		<AndroidEnableSGenConcurrent>True</AndroidEnableSGenConcurrent>
+		<AndroidKeyStore>True</AndroidKeyStore>
+		<AndroidSigningStorePass>android</AndroidSigningStorePass>
+		<AndroidSigningKeyAlias>androiddebugkey</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
+		<IsAotCompatible>False</IsAotCompatible>
+		<AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
+		<RunAOTCompilation>False</RunAOTCompilation>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Dev|AnyCPU'">
+		<!-- Dev คือ debug mode หลักของโปรเจกต์ จึงต้องมี DEBUG ให้โค้ด debug-only (เช่น McpDebugReceiver) ถูกคอมไพล์ด้วย -->
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+		<EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
+		<PublishTrimmed>False</PublishTrimmed>
+		<AndroidLinkMode>None</AndroidLinkMode>
+		<RunAOTCompilation>False</RunAOTCompilation>
+		<AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
+		<AndroidEnableLLVM>False</AndroidEnableLLVM>
+		<AndroidEnableMarshalMethods>False</AndroidEnableMarshalMethods>
+		<IsAotCompatible>False</IsAotCompatible>
+		<AndroidEnableSGenConcurrent>True</AndroidEnableSGenConcurrent>
+		<AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
+		<AndroidKeyStore>True</AndroidKeyStore>
+		<AndroidSigningStorePass>android</AndroidSigningStorePass>
+		<AndroidSigningKeyAlias>androiddebugkey</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
+		<EnableNETAnalyzers>False</EnableNETAnalyzers>
+		<RunAnalyzers>False</RunAnalyzers>
+		<AnalysisLevel>none</AnalysisLevel>
+		<!-- pdb เก็บไว้ใน bin เพื่ออ่าน stack trace แต่ไม่ยัดเข้า APK
+		     (SDK จะเปิด AndroidIncludeDebugSymbols ให้เองเมื่อ Optimize ไม่ใช่ True) -->
+		<DebugSymbols>True</DebugSymbols>
+		<DebugType>portable</DebugType>
+		<Optimize>True</Optimize>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.1" />
+		<PackageReference Include="Mono.Cecil" Version="0.11.5" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Octokit" Version="13.0.1" />
+		<PackageReference Include="SharpCompress" Version="0.48.0" />
+		<PackageReference Include="SkiaSharp" Version="2.88.9" />
+		<PackageReference Include="System.IO.Compression" Version="4.3.0" />
+		<PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.7.1.4" />
+		<PackageReference Include="Xamarin.Essentials" Version="1.7.7" />
+		<PackageReference Include="Xamarin.Google.Android.Material" Version="1.14.0.6" />
+
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\AssemblyStore\AssemblyStore.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="0Harmony">
+			<HintPath>..\SharedLibs\0Harmony.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoMod.Backports">
+			<HintPath>..\SharedLibs\MonoMod.Backports.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoMod.Core">
+			<HintPath>..\SharedLibs\MonoMod.Core.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoMod.Iced">
+			<HintPath>..\SharedLibs\MonoMod.Iced.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoMod.ILHelpers">
+			<HintPath>..\SharedLibs\MonoMod.ILHelpers.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoMod.Utils">
+			<HintPath>..\SharedLibs\MonoMod.Utils.dll</HintPath>
+		</Reference>
+		<Reference Include="MonoGame.Framework">
+			<HintPath>..\..\game-refs\MonoGame.Framework.dll</HintPath>
+		</Reference>
+		<Reference Include="StardewValley">
+			<HintPath>..\..\game-refs\StardewValley.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="StardewValley.GameData">
+			<HintPath>..\..\game-refs\StardewValley.GameData.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="Resources\Drawable\smapi_icon.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+	</ItemGroup>
+	<!-- Pin Microsoft.NETCore.App Mono runtime pack to 9.0.14 to match custom patched libmonosgen-2.0.so -->
+	<ItemGroup>
+		<FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="9.0.14" />
+	</ItemGroup>
+
+	<!-- Use custom patched libmonosgen-2.0.so (unrestricted reflection for Harmony/SMAPI) cleanly without mutating global ~/.dotnet/packs -->
+	<Target Name="UseCustomMonoRuntime" BeforeTargets="_BuildApkEmbed;_BuildApkFastDev;_CreateBaseApk">
+		<ItemGroup>
+			<_StockMono Include="@(FrameworkNativeLibrary)" Condition="'%(Filename)%(Extension)' == 'libmonosgen-2.0.so'" />
+			<FrameworkNativeLibrary Remove="@(_StockMono)" />
+		</ItemGroup>
+		<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-arm64'))">
+			<FrameworkNativeLibrary Include="..\SharedLibs\native\arm64-v8a\libmonosgen-2.0.so">
+				<Abi>arm64-v8a</Abi>
+				<Link>arm64-v8a\libmonosgen-2.0.so</Link>
+				<ArchiveFileName>libmonosgen-2.0.so</ArchiveFileName>
+			</FrameworkNativeLibrary>
+		</ItemGroup>
+		<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-x64'))">
+			<FrameworkNativeLibrary Include="..\SharedLibs\native\x86_64\libmonosgen-2.0.so">
+				<Abi>x86_64</Abi>
+				<Link>x86_64\libmonosgen-2.0.so</Link>
+				<ArchiveFileName>libmonosgen-2.0.so</ArchiveFileName>
+			</FrameworkNativeLibrary>
+		</ItemGroup>
+		<Message Text="Injected custom patched libmonosgen-2.0.so for $(RuntimeIdentifiers)." Importance="High" />
+	</Target>
+
+	<!-- mgcb tools ไม่ได้ใช้ใน build ปกติ: ข้ามใน Dev เพื่อตัดเวลาออก -->
+	<Target Name="RestoreDotnetTools" BeforeTargets="Restore" Condition="'$(Configuration)' != 'Dev' AND Exists('..\.config\dotnet-tools.json')">
+		<Message Text="Restoring dotnet tools" Importance="High" />
+		<Exec Command="dotnet tool restore" />
+	</Target>
+</Project>

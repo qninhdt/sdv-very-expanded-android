@@ -1,0 +1,126 @@
+{
+	"Changes":[
+		{
+			"Action": "EditData",
+			"Target": "Strings/1_6_Strings",
+			"Priority": "Late + 50",		
+			"TextOperations": [	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","FishingDerbyBooth_Intro"],
+					"Value": "Portraits/MasterFisher_Default Strings/DolphINaF.ExtraPortraits:Name.MasterFisher",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","FishingDerbyBooth_BagFull"],
+					"Value": "Portraits/MasterFisher_Default Strings/DolphINaF.ExtraPortraits:Name.MasterFisher",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","FishingDerbyBooth_NoTags"],
+					"Value": "Portraits/MasterFisher_Default Strings/DolphINaF.ExtraPortraits:Name.MasterFisher",
+					"Delimiter": "🐬"
+				},		
+				
+			]
+		},	
+		{
+			"Action": "EditData",
+			"Target": "Strings/SimpleNonVillagerDialogues",
+			"Priority": "Late + 50",		
+			"TextOperations": [	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent0"],
+					"Value": "Portraits/Fisherman_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},			
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent1"],
+					"Value": "Portraits/DerbyMariner_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Append",
+					"Target": ["Entries","derby_contestent2"],
+					"Value": "$1",
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent2"],
+					"Value": "Portraits/DerbyMariner2_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent3"],
+					"Value": "Portraits/Fisherman4_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},				
+				{
+					"Operation": "Append",
+					"Target": ["Entries","derby_contestent4"],
+					"Value": "$1",
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent4"],
+					"Value": "Portraits/FishingSisters_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent5"],
+					"Value": "Portraits/Angler_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries","derby_contestent6"],
+					"Value": "$1",
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent6"],
+					"Value": "Portraits/TroutMan_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent7"],
+					"Value": "Portraits/Fisherman2_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent8"],
+					"Value": "Portraits/FishingPro_Default Strings/DolphINaF.ExtraPortraits:Name.FishingPro {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},					
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","derby_contestent9"],
+					"Value": "Portraits/Fisherman3_Default @ {{i18n:colon}}",
+					"Delimiter": "🐬"
+				},							
+			]
+		},	
+	
+		{
+			"Action": "EditImage",
+			"Target": "Characters/Assorted_Fishermen",
+			"FromFile": "assets/LooseSprites/{{TargetWithoutPath}}.png",
+			"ToArea": { "X": 32, "Y": 160, "Width": 32, "Height": 32 }
+		},		
+		{
+			"Action": "EditImage",
+			"Target": "Characters/Assorted_Fishermen",
+			"FromFile": "assets/LooseSprites/SCC.{{TargetWithoutPath}}.png",
+			"ToArea": { "X": 32, "Y": 160, "Width": 32, "Height": 32 },
+			"When": {"HasMod": "Poltergeister.SeasonalCuteCharacters"}
+		},			
+	],
+}

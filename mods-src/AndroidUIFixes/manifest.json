@@ -1,0 +1,20 @@
+{
+  "Name": "Android UI Fixes",
+  "Author": "SDV Very Expanded Android",
+  "Version": "1.0.0",
+  "Description": "Mobile UI redesign and layout fixes for MapPage, NPCMapLocations, Ridgeside Village Map, GameMenu tabs, and Calendar on Android.",
+  "UniqueID": "qninh.AndroidUIFixes",
+  "EntryDll": "AndroidUIFixes.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [],
+  "Dependencies": [
+    {
+      "UniqueID": "Bouhm.NPCMapLocations",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Rafseazz.RidgesideVillage",
+      "IsRequired": false
+    }
+  ]
+}

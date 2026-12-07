@@ -1,0 +1,28 @@
+{
+  "Changes": [
+    {
+      "LogName": "JJ Load Slime Hutch map (custom)",
+      "Action": "Load",
+      "Update": "OnLocationChange",
+      "Target": "Maps/SlimeHutch",
+      "FromFile": "assets/Maps/SlimeHutch.custom.tbin",
+      "When": {
+        "MapStyle": "custom"
+      }
+    },
+    {
+      "LogName": "JJ TownInterior slime bowl overlay",
+      "Action": "EditImage",
+      "Update": "OnLocationChange",
+      "Target": "Maps/townInterior",
+      "FromFile": "assets/Maps/townInterior.bowl.{{Lowercase:{{SlimeHutchAccessoryRecolor}}}}.png",
+      "FromArea": { "X": 0, "Y": 0, "Width": 32, "Height": 16 },
+      "ToArea": { "X": 352, "Y": 1056, "Width": 32, "Height": 16 },
+      "PatchMode": "Overlay",
+      "Priority": "Late",
+      "When": {
+        "HasFile:assets/Maps/townInterior.bowl.{{Lowercase:{{SlimeHutchAccessoryRecolor}}}}.png": true
+      }
+    }
+  ]
+}

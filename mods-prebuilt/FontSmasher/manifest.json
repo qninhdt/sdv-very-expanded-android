@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Font Smasher",
+  "Author": "ichortower",
+  "Description": "A framework for adding and editing glyphs in the latin-alphabet game fonts.",
+  "Version": "1.1.1",
+  "UniqueID": "ichortower.FontSmasher",
+  "EntryDll": "FontSmasher.dll",
+  "MinimumApiVersion": "4.1.10",
+  "UpdateKeys": ["Nexus:38900", "GitHub:ichortower/FontSmasher"],
+  "Dependencies": [
+    {
+      "UniqueID": "Pathoschild.ContentPatcher"
+    }
+  ]
+}

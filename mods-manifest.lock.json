@@ -1,0 +1,1215 @@
+{
+  "sourcePack": "Stardew Valley Very Expanded.zip",
+  "summary": {
+    "contentPacks": 65,
+    "prebuiltCSharp": 50,
+    "sourceBuilt": 1,
+    "disabled": 9
+  },
+  "sourceBuilt": [
+    {
+      "UniqueID": "spacechase0.SpaceCore",
+      "Name": "SpaceCore",
+      "Source": "mods-src/StardewValleyMods-Android/framework/SpaceCore"
+    }
+  ],
+  "disabled": [
+    {
+      "UniqueID": "leclair.bettercrafting",
+      "Name": "Better Crafting",
+      "Reason": "PC-only UI incompatible with Android Stardew Valley"
+    },
+    {
+      "UniqueID": "gaussfire.ConvenientInventory",
+      "Name": "Convenient Inventory",
+      "Reason": "PC-only inventory UI incompatible with Android"
+    },
+    {
+      "UniqueID": "MolsonCAD.DeluxeJournal",
+      "Name": "Deluxe Journal",
+      "Reason": "MissingMethodException on Android QuestLog..ctor() when opening Journal"
+    },
+    {
+      "UniqueID": "ES.BarberShop",
+      "Name": "East Scarp: Barber Shop",
+      "Reason": "PC-only UI menu incompatible with Android"
+    },
+    {
+      "UniqueID": "mushymato.ModNameTooltip",
+      "Name": "Mod Name Tooltip",
+      "Reason": "PC hover tooltip Harmony error (Patch_HoverText.Toggle)"
+    },
+    {
+      "UniqueID": "mouahrara.RelocateBuildingsAndFarmAnimals",
+      "Name": "Relocate Buildings And Farm Animals",
+      "Reason": "PC-only CarpenterMenu hooks incompatible with Android"
+    },
+    {
+      "UniqueID": "aedenthorn.ShowMissingCollectionEntries",
+      "Name": "Show Missing Collection Entries",
+      "Reason": "PC-only CollectionsPage hooks incompatible with Android"
+    },
+    {
+      "UniqueID": "SinZ.SpeedySolutions",
+      "Name": "SinZational Speedy Solutions",
+      "Reason": "Harmony patch crashes on Android StardewValley.dll"
+    },
+    {
+      "UniqueID": "shekurika.worldMaps",
+      "Name": "World Maps",
+      "Reason": "Harmony patch crashes on Android StardewValley.dll"
+    }
+  ],
+  "mods": [
+    {
+      "UniqueID": "7eventy7.StandardizedSeedSprites",
+      "Name": "Standardized Seed Sprites",
+      "Version": "2.3.3",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Standardized Seed Sprites",
+      "Archive": "Standardized Seed Sprites v2.3.3 21305 2.3.3 2026-10-02T22-47Z Ukcm5dgdJ"
+    },
+    {
+      "UniqueID": "7thAxis.LitD.CP",
+      "Name": "Lurking in the Dark",
+      "Version": "3.0.11",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Lurking in the Dark",
+      "Archive": "Lurking in the Dark (ESR)-10770-3-0-11-1762323807"
+    },
+    {
+      "UniqueID": "Bagi.Nora.CP",
+      "Name": "Nora The Herpetologist",
+      "Version": "2.9.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[NPC] Nora the Herpetologist v.2.9.2 ESR/[CP] The Herpetologist",
+      "Archive": "Nora the Herpetologist-18176-2-9-2-1769998485"
+    },
+    {
+      "UniqueID": "CasualInvidia.SpousesReactToDeath",
+      "Name": "Spouses React To Player Death",
+      "Version": "1.1.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] SpousesReactToDeath",
+      "Archive": "Spouses React to Player 'Death'-7493-1-1-0-1611516699"
+    },
+    {
+      "UniqueID": "DaisyNiko.Tilesheets",
+      "Name": "DaisyNiko's Tilesheets",
+      "Version": "2.0.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] DaisyNiko's Tilesheets",
+      "Archive": "DaisyNiko's Tilesheets 4736 2.0.1 2026-10-18T05-56Z CvWHxpcrF"
+    },
+    {
+      "UniqueID": "DH.Kiyuga.Characters",
+      "Name": "Downhill Project NPCs",
+      "Version": "1.0.16",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Downhill Project/[NPC] Downhill Characters",
+      "Archive": "Downhill Project 32872 1.0.16 2026-10-24T03-39Z hwxa9nQAG"
+    },
+    {
+      "UniqueID": "DH.Kiyuga.Extras",
+      "Name": "Downhill Project Extras",
+      "Version": "1.0.16",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Downhill Project/[FTM] Downhill Extras",
+      "Archive": "Downhill Project 32872 1.0.16 2026-10-24T03-39Z hwxa9nQAG"
+    },
+    {
+      "UniqueID": "DH.Kiyuga.Main",
+      "Name": "Downhill Project",
+      "Version": "1.0.16",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Downhill Project/[CP] Downhill Main",
+      "Archive": "Downhill Project 32872 1.0.16 2026-10-24T03-39Z hwxa9nQAG"
+    },
+    {
+      "UniqueID": "DN.SnS",
+      "Name": "Sword & Sorcery [CP]",
+      "Version": "2.3.10",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Sword & Sorcery/[CP] Sword & Sorcery",
+      "Archive": "Sword and Sorcery for East Scarp Remastered-12369-2-3-10-1764951289"
+    },
+    {
+      "UniqueID": "DolphINaF.ESPortraits",
+      "Name": "TDIT - Portraits for East Scarp",
+      "Version": "1.0.3",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/TDIT - Portraits for East Scarp",
+      "Archive": "TDIT Portraits For East Scarp 48630 1.0.3 2026-09-17T03-40Z Ukcm5d6Yj"
+    },
+    {
+      "UniqueID": "DolphINaF.ExtraPortraits",
+      "Name": "TDIT - Portraits for Extras",
+      "Version": "1.4.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/TDIT - Portraits for Extras/[CP] Portraits for Extras",
+      "Archive": "Portraits for Extras - All the Rest 35358 1.4.1 2026-09-22T06-51Z 5shDRtZAy"
+    },
+    {
+      "UniqueID": "DolphINaF.VendorPortraits",
+      "Name": "TDIT - Portraits for Vendors",
+      "Version": "1.10.4",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/TDIT - Portraits for Vendors",
+      "Archive": "Portraits for Vendors - ESR 20414 1.10.4 2026-08-29T07-06Z KAEi8aXbg"
+    },
+    {
+      "UniqueID": "dylanjames.skiporsocialize.cp",
+      "Name": "[CP] Skip or Socialize",
+      "Version": "0.1.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Skip or Socialize",
+      "Archive": "Skip or Socialize (0.1.0) 42940 0.1.0 2026-10-22T21-27Z p52oAOXgN"
+    },
+    {
+      "UniqueID": "Fippsie.TinyPam",
+      "Name": "Tidy Pam",
+      "Version": "3.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Fippsie's Tidy Pam",
+      "Archive": "Tidy Pam 3.0-2306-3-0-1713192783"
+    },
+    {
+      "UniqueID": "flashshifter.FrontierFarm",
+      "Name": "Frontier Farm",
+      "Version": "1.15.11",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Frontier Farm/[CP] Frontier Farm",
+      "Archive": "Frontier Farm-3753-1-15-11-1751325482"
+    },
+    {
+      "UniqueID": "FlashShifter.FrontierFarmFTM",
+      "Name": "Frontier Farm Forage Locations",
+      "Version": "1.15.11",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Frontier Farm/[FTM] Frontier Farm",
+      "Archive": "Frontier Farm-3753-1-15-11-1751325482"
+    },
+    {
+      "UniqueID": "FlashShifter.StardewValleyExpandedCP",
+      "Name": "Stardew Valley Expanded",
+      "Version": "1.15.11",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Stardew Valley Expanded/[CP] Stardew Valley Expanded",
+      "Archive": "-Stardew Valley Expanded--3753-1-15-11-1751325459"
+    },
+    {
+      "UniqueID": "FlashShifter.SVE-FTM",
+      "Name": "Stardew Valley Expanded Farm Type Manager",
+      "Version": "1.15.11",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Stardew Valley Expanded/[FTM] Stardew Valley Expanded",
+      "Archive": "-Stardew Valley Expanded--3753-1-15-11-1751325459"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedClothes",
+      "Name": "Animated Clothes",
+      "Version": "1.2.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP-A] Animated Clothes",
+      "Archive": "Animated Clothes-6117-1-2-0-1590929045"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedESFish",
+      "Name": "Animated East Scarp Fish",
+      "Version": "1.3.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated East Scarp Fish",
+      "Archive": "Animated East Scarp Fish-10913-1-3-2-1769035148"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedFish",
+      "Name": "Animated Fish",
+      "Version": "1.4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Fish",
+      "Archive": "Animated Fish-5735-1-4-0-1735766904"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedFishSVE",
+      "Name": "Animated Fish SVE",
+      "Version": "1.9.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Fish SVE",
+      "Archive": "Animated Fish SVE-6089-1-9-0-1735767572"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedFood",
+      "Name": "Animated Food and Drinks",
+      "Version": "3.5.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Food and Drinks",
+      "Archive": "Animated Food and Drinks-5607-3-5-0-1735767725"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedFurnitureAndStuff",
+      "Name": "Animated Furniture and Stuff",
+      "Version": "1.2.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Furniture and Stuff",
+      "Archive": "Animated Furniture and Stuff-5662-1-2-0-1735767284"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedRSVFish",
+      "Name": "Animated Ridgeside Village Fish",
+      "Version": "1.4.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Ridgeside Village Fish",
+      "Archive": "Animated Ridgeside Village Fish-7353-1-4-1-1735801721"
+    },
+    {
+      "UniqueID": "Gervig91.AnimatedSlimeEggandLoot",
+      "Name": "Animated Slime Eggs and Loot",
+      "Version": "2.2.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Animated Slime Eggs and Loot",
+      "Archive": "Animated Slime Eggs and Loot-5642-2-2-0-1735767864"
+    },
+    {
+      "UniqueID": "hxw.tilesheets",
+      "Name": "HxW Tilesheets",
+      "Version": "2.0.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] HxW Tilesheets",
+      "Archive": "HxW Tilesheets-20139-2-0-0-1752884272"
+    },
+    {
+      "UniqueID": "ichortower.FontSmasherSamplePack",
+      "Name": "Font Smasher Sample Content Pack",
+      "Version": "1.1.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/FontSmasherSamplePack",
+      "Archive": "FontSmasher-1.1.1-38900-1-1-1-1764781924"
+    },
+    {
+      "UniqueID": "IMS.CP.MarnieDeservesBetter",
+      "Name": "[CP] Marnie Deserves Better",
+      "Version": "1.0.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Marnie Deserves Better",
+      "Archive": "CP - Marnie Deserves Better-7686-1-0-1-1621149711"
+    },
+    {
+      "UniqueID": "Inmognito.BerryCalendar",
+      "Name": "Add Berry Seasons to Calendar",
+      "Version": "1.1.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Add Berry Seasons to Calendar",
+      "Archive": "Add Berry seasons to calendar-10477-1-1-0-1649276680"
+    },
+    {
+      "UniqueID": "JennaJuffuffles.CustomSlimeShed",
+      "Name": "Customizable Slime Hutch",
+      "Version": "1.1.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Customizable Slime Hutch/[CP] Customizable Slime Hutch",
+      "Archive": "Customizable Slime Hutch 45529 1.1.2 2026-10-22T15-34Z NuyTYgGwo"
+    },
+    {
+      "UniqueID": "jennajuffuffles.CuterSlimesRefreshed",
+      "Name": "Cuter Slimes Refreshed",
+      "Version": "1.2.8",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Cuter Slimes Refreshed/[CP] Cuter Slimes Refreshed",
+      "Archive": "Cuter Slimes Refreshed-21889-1-2-8-1781040548"
+    },
+    {
+      "UniqueID": "JennaJuffuffles.MarinerToMermaid",
+      "Name": "Seasonal Mariner to Mermaid",
+      "Version": "1.6.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Seasonal Mariner To Mermaid/[CP] Seasonal Mariner To Mermaid",
+      "Archive": "Seasonal Mariner To Mermaid 22799 1.6.1 2026-09-22T15-39Z 2hI4jbph8"
+    },
+    {
+      "UniqueID": "JennaJuffuffles.NoFontShadow",
+      "Name": "No Font Shadow",
+      "Version": "1.0.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/No Font Shadow",
+      "Archive": "No Font Shadow 20870 1 2026-10-20T03-29Z kQYlsJbAr"
+    },
+    {
+      "UniqueID": "JennaJuffuffles.Obelisk",
+      "Name": "Tiny Totem Statue Obelisks",
+      "Version": "2.2.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Tiny Totem Statue Obelisks/[CP] Tiny Totem Statue Obelisks",
+      "Archive": "Tiny Totem Statue Obelisks-23118-2-2-1-1776105060"
+    },
+    {
+      "UniqueID": "jennajuffuffles.SpaSolariumRevisited",
+      "Name": "Solarium at the Spa Revisited",
+      "Version": "1.1.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Solarium at the Spa Revisited/[CP] Solarium at the Spa Revisited",
+      "Archive": "Solarium At The Spa Revisited 42636 1.1.1 2026-10-22T15-42Z Sm0Vok2NC"
+    },
+    {
+      "UniqueID": "jibb.minecarts",
+      "Name": "Integrated Minecarts (CP Component)",
+      "Version": "4.6.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Integrated Minecarts/[CP] Integrated Minecarts",
+      "Archive": "Integrated Minecarts for SDV 1.6.15-11881-4-6-0-1773566501"
+    },
+    {
+      "UniqueID": "joiinks.IFixedHim",
+      "Name": "(CP) I Fixed Him - Shane Dialogue Consistency",
+      "Version": "1.4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] I Fixed Him Shane Mod",
+      "Archive": "(CP) I Fixed Him 1.4.0-21660-1-4-0-1713231622"
+    },
+    {
+      "UniqueID": "LemurKat.CommunityCenter.CP",
+      "Name": "Community Center",
+      "Version": "1.3.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Community Center",
+      "Archive": "Community Center Reimagined-6966-1-3-2-1767898393"
+    },
+    {
+      "UniqueID": "Lemurkat.EastScarp",
+      "Name": "East Scarp: Locations",
+      "Version": "3.0.9",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/East Scarp REMASTERED/East Scarp Core",
+      "Archive": "East Scarp Remastered-5787-3-0-10-1780105585"
+    },
+    {
+      "UniqueID": "LemurKat.EastScarpe.CP",
+      "Name": "East Scarp TileSheet Fixes",
+      "Version": "3.0.6",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/CompatibilityFixes",
+      "Archive": "Compatibility Fixes-5787-3-0-6-1768468005"
+    },
+    {
+      "UniqueID": "Lemurkat.EastScarpe.FTM",
+      "Name": "Forage Settings East Scarp",
+      "Version": "3.0.9",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/East Scarp REMASTERED/East Scarp FTM",
+      "Archive": "East Scarp Remastered-5787-3-0-10-1780105585"
+    },
+    {
+      "UniqueID": "Lemurkat.EastScarpNPCs",
+      "Name": "East Scarp: NPCs",
+      "Version": "3.0.9",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/East Scarp REMASTERED/East Scarp NPCs",
+      "Archive": "East Scarp Remastered-5787-3-0-10-1780105585"
+    },
+    {
+      "UniqueID": "Lumisteria.LumiTilesheetsIndoor",
+      "Name": "Lumisteria Tilesheets - Indoor",
+      "Version": "1.4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Lumisteria Tilesheets - Indoor",
+      "Archive": "Lumisteria Tilesheets - Indoor-9599-1-4-0-1711044159"
+    },
+    {
+      "UniqueID": "Lumisteria.TtilesheetsOutdoor",
+      "Name": "Lumisteria Tilesheets - Outdoor",
+      "Version": "1.4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Lumisteria Tilesheets - Outdoor",
+      "Archive": "Lumisteria Tilesheets - Outdoor-10448-1-4-0-1710966924"
+    },
+    {
+      "UniqueID": "mistyspring.GiEXredux",
+      "Name": "GI Extra locations - ContentPatcher",
+      "Version": "1.5.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/GI Extra Locations - Redux/[CP] GiEX redux",
+      "Archive": "Ginger Island Extra Locations - Redux-42648-1-5-1-1772362265"
+    },
+    {
+      "UniqueID": "mistyspring.GiEXreduxFTM",
+      "Name": "GI Extra locations - FarmTypeManager",
+      "Version": "1.1.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/GI Extra Locations - Redux/[FTM] Extra GI Maps redux",
+      "Archive": "Ginger Island Extra Locations - Redux-42648-1-5-1-1772362265"
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteCharacters",
+      "Name": "Seasonal Cute Characters",
+      "Version": "6.1.4",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Seasonal Cute Characters",
+      "Archive": "Seasonal Cute Characters 5450 6.1.4 2026-10-25T17-35Z sewzgC37U"
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteSpritesES",
+      "Name": "Seasonal Cute Characters ES",
+      "Version": "1.0.6",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Seasonal Cute Characters East Scarp",
+      "Archive": "Seasonal Cute Characters for East Scarp-16045-1-0-6-1769639759"
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteSpritesSVE",
+      "Name": "Seasonal Cute Characters SVE",
+      "Version": "3.0.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Seasonal Cute Characters SVE",
+      "Archive": "Seasonal Cute Characters- SVE-5969-3-0-0-1715713453"
+    },
+    {
+      "UniqueID": "Rafseazz.RSVCC",
+      "Name": "Ridgeside Village [Custom Companions component]",
+      "Version": "2.5.17",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "PeacefulEnd.CustomCompanions",
+      "Path": "mods-content/Ridgeside Village/[CC] Ridgeside Village",
+      "Archive": "Ridgeside Village 2.5.17-7286-2-5-17-1731446698"
+    },
+    {
+      "UniqueID": "Rafseazz.RSVCP",
+      "Name": "Ridgeside Village [Content Patcher component]",
+      "Version": "2.5.17",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Ridgeside Village/[CP] Ridgeside Village",
+      "Archive": "Ridgeside Village 2.5.17-7286-2-5-17-1731446698"
+    },
+    {
+      "UniqueID": "Rafseazz.RSVFTM",
+      "Name": "Ridgeside Village [Farm Type Manager component]",
+      "Version": "2.5.17",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Ridgeside Village/[FTM] Ridgeside Village",
+      "Archive": "Ridgeside Village 2.5.17-7286-2-5-17-1731446698"
+    },
+    {
+      "UniqueID": "Rafseazz.RSVSeasonalOutfits",
+      "Name": "Ridgeside Village Seasonal Outfits",
+      "Version": "1.1.3",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] RSV Seasonal Outfits",
+      "Archive": "Seasonal Outfits for Ridgeside Village-18202-1-1-3-1717733406"
+    },
+    {
+      "UniqueID": "recon88.NoPamEnabling",
+      "Name": "No Pam Enabling",
+      "Version": "1.0.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] No Pam Enabling",
+      "Archive": "No Pam Enabling-23080-1-0-0-1713874087"
+    },
+    {
+      "UniqueID": "ReMapping.Vlgor",
+      "Name": "Remapping",
+      "Version": "1.6.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Remapping",
+      "Archive": "Remapping 29049 1.6.1 2026-06-29T16-27Z 86fcHSMZ9"
+    },
+    {
+      "UniqueID": "SoftPandaBoi.ClintReforged",
+      "Name": "[CP] Clint Reforged",
+      "Version": "1.2.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Clint Reforged",
+      "Archive": "Clint Reforged 1.2.1-18345-1-2-1-1713152768"
+    },
+    {
+      "UniqueID": "TenebrousNova.EliDylan.CP",
+      "Name": "Eli & Dylan",
+      "Version": "1.4.4",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[NPC] Eli and Dylan/[CP] Eli and Dylan",
+      "Archive": "Eli and Dylan-13883-1-4-4-1762808696"
+    },
+    {
+      "UniqueID": "TenebrousNova.EliDylanCC",
+      "Name": "Eli & Dylan- Soot",
+      "Version": "1.4.4",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "PeacefulEnd.CustomCompanions",
+      "Path": "mods-content/[NPC] Eli and Dylan/[CC] Soot",
+      "Archive": "Eli and Dylan-13883-1-4-4-1762808696"
+    },
+    {
+      "UniqueID": "TheFrenchDodo.RodneyOBrien",
+      "Name": "[NPC] Rodney O'Brien",
+      "Version": "3.3.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Rodney O'Brien",
+      "Archive": "Creative Differences 3.3.1 13437 3.3.1 2026-07-06T00-08Z LKuxQ4e0u"
+    },
+    {
+      "UniqueID": "Tikamin557.CP.AdditionalFarmCave",
+      "Name": "[CP] Additional Farm Cave",
+      "Version": "4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Additional Farm Cave/[CP] Additional Farm Cave",
+      "Archive": "Additional Farm Cave-14109-4-0-1780166846"
+    },
+    {
+      "UniqueID": "Tikamin557.FTM.AdditionalFarmCave",
+      "Name": "[FTM] Additional Farm Cave",
+      "Version": "4.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Additional Farm Cave/[FTM] Additional Farm Cave",
+      "Archive": "Additional Farm Cave-14109-4-0-1780166846"
+    },
+    {
+      "UniqueID": "Undare.AnimatedGemstones",
+      "Name": "AnimatedGemstones",
+      "Version": "1.1.8",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP-SC] AnimatedGemstones",
+      "Archive": "Animated Gemstones 1.1.8 SpaceCore conversion-4986-1-1-8-1737582404"
+    },
+    {
+      "UniqueID": "Yagisan.NPCMapLocationsForNPCs",
+      "Name": "[CP] Yagisan - Custom NPCs for NPC Map Locations",
+      "Version": "1.2.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Yagisan - Custom NPCs for NPC Map Locations",
+      "Archive": "Yagisan - Custom NPCs for NPC Map Locations-8174-1-2-1-1716720023"
+    },
+    {
+      "UniqueID": "ZoeDoll.NPCLeilani",
+      "Name": "Leilani",
+      "Version": "1.5.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[NPC] Leilani",
+      "Archive": "Leilani (NPC for Ridgeside Village)-9375-1-5-0-1748348708"
+    },
+    {
+      "UniqueID": "aedenthorn.QuestHelper",
+      "Name": "Quest Helper",
+      "Version": "0.4.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "QuestHelper.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/QuestHelper",
+      "Archive": "Quest Helper 41150 0.4.1 2026-10-23T12-07Z uESdBXpL8"
+    },
+    {
+      "UniqueID": "atravita.EastScarp",
+      "Name": "East Scarp: C#",
+      "Version": "3.0.9",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "EastScarp.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/East Scarp REMASTERED/East Scarp C#",
+      "Archive": "East Scarp Remastered-5787-3-0-10-1780105585"
+    },
+    {
+      "UniqueID": "atravita.NovaNPCTest",
+      "Name": "Eli and Dylan Code",
+      "Version": "1.4.4",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "NovaNPCTest.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/[NPC] Eli and Dylan/NovaNPCTest",
+      "Archive": "Eli and Dylan-13883-1-4-4-1762808696"
+    },
+    {
+      "UniqueID": "Bouhm.NPCMapLocations",
+      "Name": "NPC Map Locations",
+      "Version": "3.5.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "NPCMapLocations.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/NPCMapLocations",
+      "Archive": "NPC Map Locations 3.5.2-239-3-5-2-1777140225"
+    },
+    {
+      "UniqueID": "Cabbose.Sage.TimeMaster.ItsStardewTime",
+      "Name": "ItsStardewTime",
+      "Version": "1.0.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ItsStardewTime.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/ItsStardewTime",
+      "Archive": "ItsStardewTime-43187-1-0-2-1773176734"
+    },
+    {
+      "UniqueID": "Coldopa.MiniBars",
+      "Name": "Mini Bars",
+      "Version": "1.0.5",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "MiniBars.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/MiniBars",
+      "Archive": "Mini Bars 1.0.5-8329-1-0-5-1736507424"
+    },
+    {
+      "UniqueID": "DazUki.UIInfoSuite2Alt",
+      "Name": "UI Info Suite 2 Alternative",
+      "Version": "2.9.3",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "UIInfoSuite2Alt.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/UIInfoSuite2Alt",
+      "Archive": "UI Info Suite 2 Alternative 43127 2.9.3 2026-10-28T17-33Z q0sG1crzO"
+    },
+    {
+      "UniqueID": "DecidedlyHuman.MappingExtensionsAndExtraProperties",
+      "Name": "Mapping Extensions and Extra Properties (MEEP)",
+      "Version": "2.5.3",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "MappingExtensionsAndExtraProperties.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/MappingExtensionsAndExtraProperties",
+      "Archive": "MEEP-14493-2-5-3-1776948801"
+    },
+    {
+      "UniqueID": "DH.Kiyuga.TerrainReset",
+      "Name": "Downhill Reset",
+      "Version": "1.0.16",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "DownhillTerrainReset.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Downhill Project/[C#] Downhill Code",
+      "Archive": "Downhill Project 32872 1.0.16 2026-10-24T03-39Z hwxa9nQAG"
+    },
+    {
+      "UniqueID": "DIGUS.MailFrameworkMod",
+      "Name": "Mail Framework Mod",
+      "Version": "1.20.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "MailFrameworkMod.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/MailFrameworkMod",
+      "Archive": "MailFrameworkMod-v1.20.0-1536-1-20-0-1743142619"
+    },
+    {
+      "UniqueID": "DLX.Bundles",
+      "Name": "Unlockable Bundles",
+      "Version": "4.3.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "Unlockable Bundles.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Unlockable Bundles",
+      "Archive": "Unlockable Bundles-17265-4-3-1-1778852761"
+    },
+    {
+      "UniqueID": "dylanjames.alwaysactive",
+      "Name": "Better Always Active",
+      "Version": "0.0.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "BetterAlwaysActive.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/BetterAlwaysActive",
+      "Archive": "Better Always Active (0.0.1)-43356-0-0-1-1772977432"
+    },
+    {
+      "UniqueID": "dylanjames.sittingrestoresenergy",
+      "Name": "Sitting Restores Energy",
+      "Version": "0.0.8",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SittingRestoresEnergy.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/SittingRestoresEnergy",
+      "Archive": "Sitting Restores Energy (0.0.8)-42891-0-0-8-1777183072"
+    },
+    {
+      "UniqueID": "dylanjames.skiporsocialize",
+      "Name": "Skip or Socialize",
+      "Version": "0.1.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SkipOrSocialize.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Skip or Socialize",
+      "Archive": "Skip or Socialize (0.1.0) 42940 0.1.0 2026-10-22T21-27Z p52oAOXgN"
+    },
+    {
+      "UniqueID": "dylanjames.smallmods",
+      "Name": "Small Mods For Collections",
+      "Version": "0.0.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SmallMods.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/SmallMods",
+      "Archive": "Small Mods (0.0.2) 49704 0.0.2 2026-09-25T13-43Z KAEi8ab6K"
+    },
+    {
+      "UniqueID": "Esca.FarmTypeManager",
+      "Name": "Farm Type Manager (FTM)",
+      "Version": "1.26.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "FarmTypeManager.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/FarmTypeManager",
+      "Archive": "Farm Type Manager v1.26.1-3231-1-26-1-1763142930"
+    },
+    {
+      "UniqueID": "FlashShifter.SVECode",
+      "Name": "Stardew Valley Expanded",
+      "Version": "1.15.11",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "StardewValleyExpanded.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Stardew Valley Expanded/Stardew Valley Expanded Code",
+      "Archive": "-Stardew Valley Expanded--3753-1-15-11-1751325459"
+    },
+    {
+      "UniqueID": "FlyingTNT.SocialPageOrderRedux",
+      "Name": "Social Page Order Redux",
+      "Version": "1.3.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SocialPageOrderRedux.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/SocialPageOrderRedux",
+      "Archive": "Social Page Order Redux-23374-1-3-1-1748640863"
+    },
+    {
+      "UniqueID": "focustense.StardewUI",
+      "Name": "StardewUI",
+      "Version": "0.6.4-unofficial-mushymato.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "StardewUI.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/StardewUI",
+      "Archive": "StardewUI Continued 43861 0.6.4-unofficial-mushymato.1 2026-09-17T01-22Z Sm0Vokc7Z"
+    },
+    {
+      "UniqueID": "gaussfire.FasterPathSpeed",
+      "Name": "Faster Path Speed",
+      "Version": "1.3.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "FasterPathSpeed.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/FasterPathSpeed",
+      "Archive": "FasterPathSpeed-1.3.1-9344-1-3-1-1716947333"
+    },
+    {
+      "UniqueID": "greentodd.CalendarAnniversary",
+      "Name": "Anniversary on Calendar",
+      "Version": "1.3.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "CalendarAnniversary.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/CalendarAnniversary",
+      "Archive": "Anniversary on Calendar (1.3.1)-8351-1-3-1-1716743476"
+    },
+    {
+      "UniqueID": "ichortower.FontSmasher",
+      "Name": "Font Smasher",
+      "Version": "1.1.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "FontSmasher.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/FontSmasher",
+      "Archive": "FontSmasher-1.1.1-38900-1-1-1-1764781924"
+    },
+    {
+      "UniqueID": "irocendar.Renamer",
+      "Name": "Renamer",
+      "Version": "1.0.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "Renamer.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Renamer",
+      "Archive": "Renamer 47846 1.0.0 2026-06-18T17-47Z tCneIGon8"
+    },
+    {
+      "UniqueID": "IsaacS.FriendsForever",
+      "Name": "Friends Forever",
+      "Version": "1.2.3",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "FriendsForever.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/FriendsForever",
+      "Archive": "Friends Forever 20702 1.2.11 2026-06-30T14-30Z vo1bi5cuA"
+    },
+    {
+      "UniqueID": "JennaJuffuffles.SignLock",
+      "Name": "Sign Lock",
+      "Version": "1.0.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SignLockSMAPI.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Sign Lock/[SMAPI] Sign Lock",
+      "Archive": "Sign Lock 52538 1.0.1 2026-10-22T15-37Z XMkjqiO16"
+    },
+    {
+      "UniqueID": "jibb.minecarts.C",
+      "Name": "Integrated Minecarts (SMAPI Component)",
+      "Version": "4.6.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "IntegratedMinecarts.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Integrated Minecarts/IntegratedMinecarts",
+      "Archive": "Integrated Minecarts for SDV 1.6.15-11881-4-6-0-1773566501"
+    },
+    {
+      "UniqueID": "JohnPeters.WhatDoesTrashBearWant",
+      "Name": "What Does Trash Bear Want",
+      "Version": "1.0.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "WhatDoesTrashBearWant.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/WhatDoesTrashBearWant 1.0.1/WhatDoesTrashBearWant",
+      "Archive": "WhatDoesTrashBearWant 1.0.1.zip-28577-1-0-1-1737231667"
+    },
+    {
+      "UniqueID": "KCC.SnS",
+      "Name": "Sword and Sorcery (SMAPI Component)",
+      "Version": "2.3.10",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SwordAndSorcerySMAPI.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Sword & Sorcery/[SMAPI] Sword & Sorcery",
+      "Archive": "Sword and Sorcery for East Scarp Remastered-12369-2-3-10-1764951289"
+    },
+    {
+      "UniqueID": "mistyspring.GiEXredux.code",
+      "Name": "Ginger Island Extra Locations - redux",
+      "Version": "1.5.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ExtraGIMapsRedux.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/GI Extra Locations - Redux/ExtraGIMapsRedux",
+      "Archive": "Ginger Island Extra Locations - Redux-42648-1-5-1-1772362265"
+    },
+    {
+      "UniqueID": "mistyspring.ItemExtensions",
+      "Name": "Item extensions",
+      "Version": "1.16.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ItemExtensions.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/ItemExtensions",
+      "Archive": "Item Extensions-20357-1-16-0-1751655045"
+    },
+    {
+      "UniqueID": "mistyspring.mistycore",
+      "Name": "MistyCore",
+      "Version": "1.1.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "MistyCore.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/MistyCore",
+      "Archive": "MistyCore-41330-1-1-0-1771694944"
+    },
+    {
+      "UniqueID": "mouahrara.BuildableGingerIslandFarm",
+      "Name": "Buildable Ginger Island Farm",
+      "Version": "1.1.7",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "BuildableGingerIslandFarm.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Buildable Ginger Island Farm",
+      "Archive": "Buildable Ginger Island Farm 1.1.7 20600 1.1.7 2026-08-19T03-55Z Zq5fWP4Q9"
+    },
+    {
+      "UniqueID": "mushymato.LivestockBazaar",
+      "Name": "Livestock Bazaar",
+      "Version": "1.8.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "LivestockBazaar.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/LivestockBazaar",
+      "Archive": "Livestock Bazaar 29997 1.8.1 2026-09-13T03-38Z ySq6vUPXb"
+    },
+    {
+      "UniqueID": "mushymato.PortraitsForAll",
+      "Name": "PortraitsForAll",
+      "Version": "1.2.5",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "PortraitsForAll.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/TDIT - Portraits for Extras/PortraitsForAll",
+      "Archive": "Portraits for Extras - All the Rest 35358 1.4.1 2026-09-22T06-51Z 5shDRtZAy"
+    },
+    {
+      "UniqueID": "mushymato.TrinketTinker",
+      "Name": "TrinketTinker",
+      "Version": "1.9.3",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "TrinketTinker.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/TrinketTinker",
+      "Archive": "TrinketTinker 29073 1.9.3 2026-09-23T00-35Z EjmJfMKwp"
+    },
+    {
+      "UniqueID": "Pathoschild.Automate",
+      "Name": "Automate",
+      "Version": "2.6.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "Automate.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Automate",
+      "Archive": "Automate 2.6.1-1063-2-6-1-1773591401"
+    },
+    {
+      "UniqueID": "Pathoschild.ChestsAnywhere",
+      "Name": "Chests Anywhere",
+      "Version": "1.30.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ChestsAnywhere.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/ChestsAnywhere",
+      "Archive": "Chests Anywhere 1.30.1-518-1-30-1-1773542861"
+    },
+    {
+      "UniqueID": "Pathoschild.ContentPatcher",
+      "Name": "Content Patcher",
+      "Version": "2.9.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ContentPatcher.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/ContentPatcher",
+      "Archive": "Content Patcher 2.9.1-1915-2-9-1-1773542770"
+    },
+    {
+      "UniqueID": "Pathoschild.LookupAnything",
+      "Name": "Lookup Anything",
+      "Version": "1.55.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "LookupAnything.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/LookupAnything",
+      "Archive": "Lookup Anything 1.55.0-541-1-55-0-1773543281"
+    },
+    {
+      "UniqueID": "PeacefulEnd.CustomCompanions",
+      "Name": "Custom Companions",
+      "Version": "5.1.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "CustomCompanions.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/CustomCompanions",
+      "Archive": "Custom Companions 5.1.0-8626-5-1-0-1766182318"
+    },
+    {
+      "UniqueID": "PeacefulEnd.DynamicReflections",
+      "Name": "Dynamic Reflections",
+      "Version": "4.0.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "DynamicReflections.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/DynamicReflections",
+      "Archive": "Dynamic Reflections 4.0.1-12831-4-0-1-1768098608"
+    },
+    {
+      "UniqueID": "pneuma163.WorldNavigator",
+      "Name": "World Navigator",
+      "Version": "1.4.4",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "World Navigator.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/World Navigator",
+      "Archive": "World Navigator 28256 1.4.4 2026-10-03T00-43Z OtbsrflfQ"
+    },
+    {
+      "UniqueID": "Rafseazz.RidgesideVillage",
+      "Name": "Ridgeside Village [SMAPI component]",
+      "Version": "2.5.17",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "RidgesideVillage.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Ridgeside Village/RidgesideVillage",
+      "Archive": "Ridgeside Village 2.5.17-7286-2-5-17-1731446698"
+    },
+    {
+      "UniqueID": "recon88.MultiSave",
+      "Name": "MultiSave - Continued",
+      "Version": "1.0.7",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "MultiSave.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/MultiSave",
+      "Archive": "MultiSaveContinued 1.0.7-22953-1-0-7-1779905914"
+    },
+    {
+      "UniqueID": "SpaceBaby.PartOfTheCommunity",
+      "Name": "Part of the Community",
+      "Version": "2.0.1",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "PartOfTheCommunity.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/PartOfTheCommunity",
+      "Archive": "Part of the Community 923 2.0.1 2026-09-24T22-13Z LKuxQ4HsG"
+    },
+    {
+      "UniqueID": "spacechase0.ContentPatcherAnimations",
+      "Name": "Content Patcher Animations",
+      "Version": "1.2.4",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "ContentPatcherAnimations.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/ContentPatcherAnimations",
+      "Archive": "Content Patcher Animations 1.2.4-3853-1-2-4-1667084621"
+    },
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "Name": "Generic Mod Config Menu",
+      "Version": "1.16.0",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "GenericModConfigMenu.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/GenericModConfigMenu",
+      "Archive": "Generic Mod Config Menu 1.16.0-5098-1-16-0-1760816937"
+    },
+    {
+      "UniqueID": "Spiderbuttons.BETAS",
+      "Name": "Button's Extra Trigger Action Stuff",
+      "Version": "3.5.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "BETAS.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/BETAS",
+      "Archive": "Button's Extra Trigger Action Stuff 27100 3.5.2 2026-09-11T21-46Z KAEi8aXDI"
+    },
+    {
+      "UniqueID": "TheMightyAmondee.EventLimiter",
+      "Name": "Event Limiter",
+      "Version": "1.3.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "EventLimiter.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/EventLimiter",
+      "Archive": "Event Limiter 10735 1.3.2 2026-07-17T05-44Z CvWHxpPnz"
+    },
+    {
+      "UniqueID": "YunHikari.PredictReactionToGift",
+      "Name": "PredictReactionToGift",
+      "Version": "1.0.5",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "PredictReactionToGift.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/PredictReactionToGift",
+      "Archive": "PredictReactionToGift_1.0.5.zip-28556-1-0-5-1730813784"
+    }
+  ]
+}

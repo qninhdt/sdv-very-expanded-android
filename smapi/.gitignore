@@ -1,0 +1,53 @@
+# user-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio cache/options
+.config/
+.vs/
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Rider
+.idea/
+
+# NuGet packages
+*.nupkg
+**/packages/*
+*.nuget.props
+*.nuget.targets
+
+# sensitive files
+appsettings.Development.json
+
+# Azure generated files
+src/SMAPI.Web/Properties/PublishProfiles
+src/SMAPI.Web/Properties/ServiceDependencies
+
+# macOS
+.DS_Store
+src/ReferenceAssemblies/Game/Lidgren.Network.dll
+src/ReferenceAssemblies/Game/MonoGame.Framework.dll
+src/ReferenceAssemblies/Game/StardewValley.dll
+src/ReferenceAssemblies/Game/StardewValley.GameData.dll
+src/ReferenceAssemblies/Game/xTile.dll
+src/ReferenceAssemblies/Game/BmFont.dll
+
+# Android
+src/SMAPI.Tests
+src/SMAPI.ModBuildConfig
+src/SMAPI.ModBuildConfig.Analyzer.Tests
+src/SMAPI.Mods.ConsoleCommands
+src/SMAPI.Mods.SaveBackup
+/src/PackSMAPIZip/PackSMAPIZip BinOutput.lnk

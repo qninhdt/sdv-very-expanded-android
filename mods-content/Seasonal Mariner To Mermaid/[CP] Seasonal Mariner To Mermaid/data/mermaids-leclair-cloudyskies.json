@@ -1,0 +1,203 @@
+{
+  "Changes": [
+    {
+      "LogName": "JJ CS Mariner Sprite",
+      "Action": "EditImage",
+      "Target": "Characters/Mariner",
+      "FromFile": "assets/{{AssetSet}}/Character/{{Season}}_Rain.png",
+      "Priority": "Late + 1",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "Query: '{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')": true,
+        "HasFile:assets/{{AssetSet}}/Character/{{Season}}_Rain.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Mariner Sprite Green Rain",
+      "Action": "EditImage",
+      "Target": "Characters/Mariner",
+      "FromFile": "{{FirstValidFile: assets/{{AssetSet}}/Character/{{Season}}_GreenRain.png, assets/{{AssetSet}}/Character/{{Season}}_Rain.png }}",
+      "Priority": "Late + 1",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true,
+        "HasFile:assets/{{AssetSet}}/Character/{{Season}}_Rain.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Portrait",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "FromFile": "assets/{{AssetSet}}/Portrait/{{Season}}_Rain.png",
+      "Priority": "Late + 1",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "Query: '{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')": true
+      }
+    },
+    {
+      "LogName": "JJ CS Portrait Green Rain",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "FromFile": "{{FirstValidFile: assets/{{AssetSet}}/Portrait/{{Season}}_GreenRain.png, assets/{{AssetSet}}/Portrait/{{Season}}_Rain.png }}",
+      "Priority": "Late + 1",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true
+      }
+    },
+    {
+      "LogName": "JJ CS Overlay Pendant Poly",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "PatchMode": "Overlay",
+      "Update": "OnLocationChange",
+      "Priority": "Late + 1",
+      "FromFile": "assets/{{AssetSet}}/Overlay/{{Season}}.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "Query: ('{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')) AND ('{{HasMod |contains=ApryllForever.PolyamorySweetLove}}' = 'true' OR '{{HasMod |contains=ApryllForever.CPPolyamorySweet}}' = 'true' OR '{{HasMod |contains=aedenthorn.FreeLove}}' = 'true')": true,
+        "HasFile:assets/{{AssetSet}}/Overlay/{{Season}}.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Overlay Pendant",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "PatchMode": "Overlay",
+      "Update": "OnLocationChange",
+      "Priority": "Late + 1",
+      "FromFile": "assets/{{AssetSet}}/Overlay/{{Season}}.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "HasMod |contains=ApryllForever.PolyamorySweetLove": false,
+        "HasMod |contains=ApryllForever.CPPolyamorySweet": false,
+        "HasMod |contains=aedenthorn.FreeLove": false,
+        "Query: '{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')": true,
+        "HasValue:{{spouse}}": "false",
+        "HasFlag |contains=DolphINaF.MermaidMariner_PendantAcquired": false,
+        "HasFlag |contains=JennaJuffuffles.SeasonalMarinerToMermaid_PendantAcquired": false,
+        "HasFile:assets/{{AssetSet}}/Overlay/{{Season}}.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Overlay Pendant Green Rain Poly",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "PatchMode": "Overlay",
+      "Update": "OnLocationChange",
+      "Priority": "Late + 1",
+      "FromFile": "assets/{{AssetSet}}/Overlay/{{Season}}.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true,
+        "Query: '{{HasMod |contains=ApryllForever.PolyamorySweetLove}}' = 'true' OR '{{HasMod |contains=ApryllForever.CPPolyamorySweet}}' = 'true' OR '{{HasMod |contains=aedenthorn.FreeLove}}' = 'true'": true,
+        "HasFile:assets/{{AssetSet}}/Overlay/{{Season}}.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Overlay Pendant Green Rain",
+      "Action": "EditImage",
+      "Target": "Portraits/OldMariner_Default",
+      "PatchMode": "Overlay",
+      "Update": "OnLocationChange",
+      "Priority": "Late + 1",
+      "FromFile": "assets/{{AssetSet}}/Overlay/{{Season}}.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true,
+        "HasMod |contains=ApryllForever.PolyamorySweetLove": false,
+        "HasMod |contains=ApryllForever.CPPolyamorySweet": false,
+        "HasMod |contains=aedenthorn.FreeLove": false,
+        "HasValue:{{spouse}}": "false",
+        "HasFlag |contains=DolphINaF.MermaidMariner_PendantAcquired": false,
+        "HasFlag |contains=JennaJuffuffles.SeasonalMarinerToMermaid_PendantAcquired": false,
+        "HasFile:assets/{{AssetSet}}/Overlay/{{Season}}.png": true
+      }
+    },
+    {
+      "LogName": "JJ CS Seasonal Dialogue",
+      "Action": "EditData",
+      "Priority": "Late + 1",
+      "Target": "Strings/Locations",
+      "Entries": {
+        "Beach_Mariner_PlayerMarried": "{{CurrentMermaidName}}: {{i18n:{{Season}}.Rain.married}}",
+        "Beach_Mariner_PlayerHasItem": "{{CurrentMermaidName}}: {{i18n:{{Season}}.Rain.hasItem}}",
+        "Beach_Mariner_PlayerNotUpgradedHouse": "{{CurrentMermaidName}}: {{i18n:{{Season}}.Rain.notUpgradedHouse}}",
+        "Beach_Mariner_PlayerBuyItem_Question": "{{CurrentMermaidName}}: {{i18n:{{Season}}.Rain.buyItemQuestion}}",
+        "Beach_Mariner_PlayerNoRelationship": "{{CurrentMermaidName}}: {{i18n:{{Season}}.Rain.noRelationship}}"
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "Query: '{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')": true
+      }
+    },
+    {
+      "LogName": "JJ CS Seasonal Dialogue Green Rain",
+      "Action": "EditData",
+      "Priority": "Late + 1",
+      "Target": "Strings/Locations",
+      "Entries": {
+        "Beach_Mariner_PlayerMarried": "{{CurrentMermaidName}}: {{i18n:{{Season}}.GreenRain.married |defaultKeys={{Season}}.Rain.married}}",
+        "Beach_Mariner_PlayerHasItem": "{{CurrentMermaidName}}: {{i18n:{{Season}}.GreenRain.hasItem |defaultKeys={{Season}}.Rain.hasItem}}",
+        "Beach_Mariner_PlayerNotUpgradedHouse": "{{CurrentMermaidName}}: {{i18n:{{Season}}.GreenRain.notUpgradedHouse |defaultKeys={{Season}}.Rain.notUpgradedHouse}}",
+        "Beach_Mariner_PlayerBuyItem_Question": "{{CurrentMermaidName}}: {{i18n:{{Season}}.GreenRain.buyItemQuestion |defaultKeys={{Season}}.Rain.buyItemQuestion}}",
+        "Beach_Mariner_PlayerNoRelationship": "{{CurrentMermaidName}}: {{i18n:{{Season}}.GreenRain.noRelationship |defaultKeys={{Season}}.Rain.noRelationship}}"
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true
+      }
+    },
+    {
+      "LogName": "JJ CS Pendant Question",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/OldMariner",
+      "Priority": "Late + 1",
+      "Entries": {
+        "PendantQuestion": "{{i18n:MermaidLine}}#$b#$y '{{i18n:MermaidBuyPrompt}}_{{i18n:MermaidBuyYes}}_{{i18n:{{Season}}.Rain.MermaidBuyYesAnswer}}_{{i18n:MermaidBuyNo}}_{{i18n:{{Season}}.Rain.MermaidBuyNoAnswer}}'"
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=Raining": true,
+        "leclair.cloudyskies/Weather |contains=GreenRain": false,
+        "Query: '{{HasMod |contains=DolphINaF.MermaidMariner}}' = 'false' OR ('{{Weather}}' <> 'Storm' AND '{{Weather}}' <> 'Kana.WeatherWonders_Deluge' AND '{{Weather}}' <> 'kath.weathering_HeavyRain')": true
+      }
+    },
+    {
+      "LogName": "JJ CS Pendant Question Green Rain",
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/OldMariner",
+      "Priority": "Late + 1",
+      "Entries": {
+        "PendantQuestion": "{{i18n:MermaidLine}}#$b#$y '{{i18n:MermaidBuyPrompt}}_{{i18n:MermaidBuyYes}}_{{i18n:{{Season}}.GreenRain.MermaidBuyYesAnswer |defaultKeys={{Season}}.Rain.MermaidBuyYesAnswer}}_{{i18n:MermaidBuyNo}}_{{i18n:{{Season}}.GreenRain.MermaidBuyNoAnswer |defaultKeys={{Season}}.Rain.MermaidBuyNoAnswer}}'"
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "leclair.cloudyskies",
+        "leclair.cloudyskies/Weather |contains=GreenRain": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+    "config.EnableThisMod.name": "MODを有効にする",
+    "config.EnableThisMod.description": "このMOD自体のOn/Off設定です。",
+
+
+    "config.section.S_1stArea.name": "１つ目の追加エリアの設定",
+    "config.section.S_1stArea.description": "バニラの農場の洞窟からアクセスできる１つ目の追加エリアに関する設定項目です。",
+
+    "config.OpenImmediately.name": "直ぐに使用可能にする",
+    "config.OpenImmediately.description": "開放条件を無くして直ぐに追加のエリアに入れるようにします。",
+
+    "config.AvoidCertainBugs.name": "(注意) 特定のバグを回避する",
+    "config.AvoidCertainBugs.description": "近々の更新でこの項目は削除され、この項目を有効にしていた場合の部屋は消失します。もし貴方がこの項目をONにしている場合は現在の部屋にある物を回収して、この項目を無効にしてください。この項目を無効にしてある状態で入室出来る部屋がこれから継続して使用されます。トーテムのバグは現在発生しませんので安心してください。(以下は以前のこの項目の説明文「ほこらの前の収集アイテムにワープトーテムが表れて消えなくなってしまうバグがv1.3まででありました。もしこの状態になっている場合はこの項目をONにしてください。注意点があります！これをONにした場合見た目は同じですが別のMAPとして洞窟が生成されます。OFFにすることで以前のMAPに戻れますが、もし洞窟に貴重なアイテムなどを設置している場合はそれらを取り除いてから設定を変更してください。」)",
+
+
+    "config.section.S_2ndArea.name": "２つ目の追加エリアの設定",
+    "config.section.S_2ndArea.description": "１つ目の追加エリアからアクセスできる２つ目の追加エリアに関する設定項目です。",
+
+    "config.OpenImmediately_2nd.name": "直ぐに使用可能にする",
+    "config.OpenImmediately_2nd.description": "開放条件を無くして直ぐに追加のエリアに入れるようにします。",
+
+    "config.2ndArea_Minecart.name": "トロッコを設置する",
+    "config.2ndArea_Minecart.description": "設定を有効にすると２つ目の追加エリアにトロッコが設置されます。トロッコの行先に表示される為には２つ目の追加エリアを一度でも訪れている必要があります。",
+
+
+    "config.section.S_KisaaFCP.name": "以下は Kisaa's Farm Cave Pack modを^使用している場合の設定です",
+    "config.section.S_KisaaFCP.description": "Kisaa's Farm Cave Pack modの設定と完全に同じ設定にしてください。 設定が完全に同じになっていないと予期せぬパッチ適用が起き、表示に不具合が生じる場合があります。(洞窟のタイプが Fantasy の場合、入り口は洞窟の右側に表示されます。)",
+
+    "config.KisaaFCP_CaveType.name": "Farm Cave Type",
+
+
+    "config.section.S_XiddavFC.name": "以下は Xiddav's Farm Cave modを^使用している場合の設定です",
+    "config.section.S_XiddavFC.description": "Xiddav's Farm Cave modの設定と完全に同じ設定にしてください。 設定が完全に同じになっていないと予期せぬパッチ適用が起き、表示に不具合が生じる場合があります。",
+
+    "config.XiddavFC_CaveType.name": "Cave",
+
+
+    "config.section.S_HFCV.name": "以下は Hippo's Farm Cave Variety modを^使用している場合の設定です",
+    "config.section.S_HFCV.description": "Hippo's Farm Cave Variety modの設定と完全に同じ設定にしてください。 設定が完全に同じになっていないと予期せぬパッチ適用が起き、表示に不具合が生じる場合があります。",
+
+    "config.HFCV_CaveType.name": "CaveType",
+    "config.HFCV_MatchFarm.name": "MatchFarm",
+    "config.HFCV_AlternateCombat.name": "AlternateCombat",
+    "config.HFCV_AlternateIsland.name": "AlternateIsland",
+
+
+    "DisplayName_AFC": "農場の洞窟の小部屋",
+
+    "AdFCms01": "小さなほこらの奥で何かがゴソゴソしている...？",
+    "AdFCms02": "不思議な苗木が生えている。^実はなりそうにないが緩やかに成長はしているようだ。",
+    "AdFCms03": "小さな穴から風が吹き込んできている。^どうやら外につながっているようだ。^小さな生物の通り道になっているのかな？",
+    "AdFCms04": "小さなほこらがある。^おや、住人の姿がある...？",
+    "AdFCms05": "配達人はこの子だったのか！",
+    "AdFCms06": "中には何も入っていない。",
+    "AdFCms07": "底に液体が溜まっているが何なのかは分からない。#……触らない方がよさそうだ。",
+    "AdFCms08": "年季の入った工具がいくつか置かれている。#まだ使えそうな物もあるが持っていくのはやめておこう。",
+
+    "Ev01_01": "…？？？",
+    "Ev01_02": "洞窟の方から何か音が聞こえた気がした…",
+    "Ev01_03": "見に行ってみよう。",
+
+    "Ev02_01": "この子は…",
+    "Ev02_02": "通れるようにしてくれたのかな？",
+    "Ev02_03": "…",
+
+    "Mail Title 01": "農場の洞窟の奥への道を開けておいたよ",
+    "Mail Text 01": "@ へ^^前に農場の洞窟に奥へ行けそうな道があるけど板が打ち付けられているってディメトリウスから聞いてたんだ。^勝手だけど昨日の仕事の帰りにちょっと寄らせてもらって板を撤去しておいたよ！^なんだか不思議なものがあったけどあれは...^^まあ良いように使ってね！^^-ロビン より",
+}

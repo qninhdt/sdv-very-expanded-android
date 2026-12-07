@@ -1,0 +1,18 @@
+{
+  "Changes": [
+    {
+      "LogName": "JJ TileSheets/Craftables slime incubator overlay",
+      "Action": "EditImage",
+      "Update": "OnLocationChange",
+      "Target": "TileSheets/Craftables",
+      "FromFile": "assets/Tilesheets/Craftables.{{Lowercase:{{SlimeHutchAccessoryRecolor}}}}.png",
+      "FromArea": { "X": 0, "Y": 0, "Width": 48, "Height": 32 },
+      "ToArea": { "X": 64, "Y": 608, "Width": 48, "Height": 32 },
+      "PatchMode": "Overlay",
+      "Priority": "Late",
+      "When": {
+        "HasFile:assets/Tilesheets/Craftables.{{Lowercase:{{SlimeHutchAccessoryRecolor}}}}.png": true
+      }
+    }
+  ]
+}

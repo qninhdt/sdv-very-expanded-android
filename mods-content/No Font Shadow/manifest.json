@@ -1,0 +1,20 @@
+
+{
+  "Name": "No Font Shadow",
+  "Author": "JennaJuffuffles",
+  "Version": "1.0.0",
+  "MinimumApiVersion": "4.1.10",
+  "Description": "Removes text shadows using Font Smasher.",
+  "UniqueID": "JennaJuffuffles.NoFontShadow",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher",
+    "MinimumVersion": "2.8.1"
+  },
+  "Dependencies": [
+    {
+      "UniqueID": "ichortower.FontSmasher",
+      "IsRequired": true
+    }
+  ],
+  "DeleteOldVersion": true
+}

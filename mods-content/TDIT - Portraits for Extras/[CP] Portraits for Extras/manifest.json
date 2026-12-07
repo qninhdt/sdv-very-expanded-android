@@ -1,0 +1,37 @@
+{
+  "Name": "TDIT - Portraits for Extras",
+  "Author": "cresolyn & Dolphin Is Not a Fish",
+  "Description": "Give portraits to various extra NPCs",
+  "Version": "1.4.1",
+  "UniqueID": "DolphINaF.ExtraPortraits",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  },
+   "UpdateKeys": [ "Nexus:35358" ],  
+   "Dependencies": [
+      {
+         "UniqueID": "mushymato.PortraitsForAll",
+         "IsRequired": true
+      },
+      {
+         "UniqueID": "Spiderbuttons.CMCT",
+         "IsRequired": false
+      },  
+      {
+         "UniqueID": "Goldenrevolver.MaritimeSecrets",
+         "IsRequired": false
+      },    
+      {
+         "UniqueID": "thatotterthing.Biscuit",
+         "IsRequired": false
+      }, 
+      {
+         "UniqueID": "Poltergeister.SeasonalCuteCharacters",
+         "IsRequired": false
+      }, 		
+      {
+         "UniqueID": "Logophile.SVFS",
+         "IsRequired": false
+      },    
+   ],  
+}

@@ -1,0 +1,719 @@
+{
+	"Changes":[
+		{
+			"Action": "EditData",
+			"Target": "Strings/StringsFromCSFiles",
+			"Priority": "Late + 50",			
+			"TextOperations": [
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","Cursed_Doll"],
+					"Value": "Portraits/Television_CursedDoll ???",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13128"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13130"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13132"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13133"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13134"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13135"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},			
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13191"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13191"],
+					"Value": "$5",
+				},				
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13192"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13192"],
+					"Value": "$5",
+				},				
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13193"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13193"],
+					"Value": "$4",
+				},				
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13195"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13195"],
+					"Value": "$4",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13197"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13197"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13198"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13198"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13199"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13199"],
+					"Value": "$2",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13200"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13200"],
+					"Value": "$3",
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13201"],
+					"Value": "Portraits/Television_Welwick Strings/NPCNames:Welwick",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13201"],
+					"Value": "$3",
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13127"],
+					"Value": "Portraits/Television_{{TVQoS}} Strings/DolphINaF.ExtraPortraits:Name.{{TVQoS}}",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","TV.cs.13124"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},			  
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13136"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13164"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13164"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13175"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13175"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13180"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13180"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13181"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13181"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13182"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13182"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13183"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13183"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13184"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13184"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13185"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13185"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13187"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13187"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13189"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13189"],
+					"Value": "$1",
+				},
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV.cs.13190"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "TV.cs.13190"],
+					"Value": "$1",
+				},
+				  {
+					"Operation": "Prepend",
+					"Target": ["Entries", "TV_IslandWeatherIntro"],
+					"Value": "Portraits/Television_WeatherManGI Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				  },	
+				  {
+					"Operation": "Append",
+					"Target": ["Entries", "TV_IslandWeatherIntro"],
+					"Value": "#",
+				  }			
+			]
+		},	
+		{
+			"Action": "EditData",
+			"Target": "Data/TV/TipChannel",
+			"Priority": "Late + 50",			
+			"TextOperations": [
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","1"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","4"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","8"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","11"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","15"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","18"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","22"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","25"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","29"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","32"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","36"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","39"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","43"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","46"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","50"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","53"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","57"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","60"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","64"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","67"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","71"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","74"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","78"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","81"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","85"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","88"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","92"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","95"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","99"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","102"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","106"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","109"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","113"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","116"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","120"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","123"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","127"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","130"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","134"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","137"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","141"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","144"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","148"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","151"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","155"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","158"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","162"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","165"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","169"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","172"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","176"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","179"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","183"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","186"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","190"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","193"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","197"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","200"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","204"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","207"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","211"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","214"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","218"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},	
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries","221"],
+					"Value": "Portraits/Television_Livin Strings/DolphINaF.ExtraPortraits:Name.Livin",
+					"Delimiter": "🐬"
+				},				
+			]
+		},		
+		{
+			"Action": "EditData",
+			"Target": "Strings/1_6_Strings",
+			"Priority": "Late + 50",	
+			"TextOperations": [	  
+				{
+					"Operation": "Prepend",
+					"Target": ["Entries", "GreenRainForecast"],
+					"Value": "Portraits/Television_WeatherMan Strings/DolphINaF.ExtraPortraits:Name.Weathercaster",
+					"Delimiter": "🐬"
+				},		
+				{
+					"Operation": "Append",
+					"Target": ["Entries", "GreenRainForecast"],
+					"Value": "$2",
+				}	
+			]
+		},	
+		{
+			"Action": "EditData",
+			"Target": "Strings/StringsFromCSFiles",
+			"Priority": "Late + 50",	
+			"Entries": {
+				"Fishing_Channel_Intro": "Portraits/Television_Tunar Strings/DolphINaF.ExtraPortraits:Name.FIBS🐬$query !PLAYER_HAS_MAIL Current {{ModId}}_FIBS#{{i18n:FIBS.1}}#$action AddMail Current {{ModId}}_FIBS received#{{i18n:FIBS.2}}|{{i18n:FIBS.1}}"
+			},
+		},			
+	],
+}

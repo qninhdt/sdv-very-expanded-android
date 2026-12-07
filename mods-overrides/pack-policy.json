@@ -1,0 +1,21 @@
+{
+  "disabledByUniqueId": {
+    "leclair.bettercrafting": "PC-only UI incompatible with Android Stardew Valley",
+    "gaussfire.ConvenientInventory": "PC-only inventory UI incompatible with Android",
+    "ES.BarberShop": "PC-only UI menu incompatible with Android",
+    "mouahrara.RelocateBuildingsAndFarmAnimals": "PC-only CarpenterMenu hooks incompatible with Android",
+    "aedenthorn.ShowMissingCollectionEntries": "PC-only CollectionsPage hooks incompatible with Android",
+    "SinZ.SpeedySolutions": "Harmony patch crashes on Android StardewValley.dll",
+    "shekurika.worldMaps": "Harmony patch crashes on Android StardewValley.dll",
+    "MolsonCAD.DeluxeJournal": "MissingMethodException on Android QuestLog..ctor() when opening Journal",
+    "mushymato.ModNameTooltip": "PC hover tooltip Harmony error (Patch_HoverText.Toggle)",
+    "recon88.MultiSave": "Hardcodes PC 4-slot LoadGameMenu.deleteButtons, crashes Load screen every frame on Android (SMAPI Launcher has built-in Saves manager)",
+    "dylanjames.smallmods": "100% PC window utilities (window title, window-size toggle, Discord button)"
+  },
+  "sourceBuiltByUniqueId": {
+    "spacechase0.SpaceCore": "mods-src/StardewValleyMods-Android/framework/SpaceCore",
+    "FlyingTNT.SocialPageOrderRedux": "mods-src/SocialPageOrderRedux",
+    "greentodd.CalendarAnniversary": "mods-src/CalendarAnniversary",
+    "qninh.AndroidUIFixes": "mods-src/AndroidUIFixes"
+  }
+}

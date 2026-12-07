@@ -1,0 +1,20 @@
+{
+  "Name": "Seasonal Mariner to Mermaid",
+  "Author": "JennaJuffuffles",
+  "Version": "1.6.1",
+  "Description": "Replaces Mariner with Mermaid for Stardew Valley 1.6",
+  "UniqueID": "JennaJuffuffles.MarinerToMermaid",
+  "MinimumApiVersion": "4.1.10",
+  "UpdateKeys": ["Nexus:22799"],
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher",
+    "MinimumVersion": "2.8.1"
+  },
+  "Dependencies": [
+    {"UniqueID": "poltergeister.seasonalcutecharacters","IsRequired": false},
+    {"UniqueID": "DolphINaF.ExtraPortraits","IsRequired": false},
+    {"UniqueID": "leclair.cloudyskies","IsRequired": false},
+    {"UniqueID": "DaisyNiko.EarthyRecolour","IsRequired": false}
+  ],
+  "DeleteOldVersion": false
+}

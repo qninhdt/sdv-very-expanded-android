@@ -1,0 +1,67 @@
+{
+  "Format": "2.8.1",
+  "ConfigSchema": {
+    "Enabled": {
+      "AllowValues": "true, false",
+      "Default": "true",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.Enabled.name}}",
+      "Description": "{{i18n:config.Enabled.description}}",
+      "Section": "General"
+    },
+    "Recolor": {
+      "AllowValues": "Auto, default, dnearthyrecolour",
+      "Default": "Auto",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.Recolor.name}}",
+      "Description": "{{i18n:config.Recolor.description}}",
+      "Section": "Appearance"
+    },
+    "CustomSpringName": {
+      "Default": "Sprynglynn",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.CustomSpringName.name}}",
+      "Description": "{{i18n:config.CustomSpringName.description}}",
+      "Section": "Appearance"
+    },
+    "CustomSummerName": {
+      "Default": "Sunneigh",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.CustomSummerName.name}}",
+      "Description": "{{i18n:config.CustomSummerName.description}}",
+      "Section": "Appearance"
+    },
+    "CustomFallName": {
+      "Default": "Pumpkyn",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.CustomFallName.name}}",
+      "Description": "{{i18n:config.CustomFallName.description}}",
+      "Section": "Appearance"
+    },
+    "CustomWinterName": {
+      "Default": "Glaciaire",
+      "AllowBlank": false,
+      "Name": "{{i18n:config.CustomWinterName.name}}",
+      "Description": "{{i18n:config.CustomWinterName.description}}",
+      "Section": "Appearance"
+    }
+  },
+  "DynamicTokens": [
+    {"Name": "AssetSet", "Value": "default"},
+    {"Name": "AssetSet", "Value": "default", "When": {"Recolor": "Auto"}},
+    {"Name": "AssetSet", "Value": "dnearthyrecolour", "When": {"Recolor": "Auto", "HasMod": "DaisyNiko.EarthyRecolour"}},
+    {"Name": "AssetSet", "Value": "{{Recolor}}", "When": {"Recolor |contains=default, dnearthyrecolour": true}},
+    {"Name": "CurrentMermaidName", "Value": "{{CustomSpringName}}", "When": {"Season": "spring"}},
+    {"Name": "CurrentMermaidName", "Value": "{{CustomSummerName}}", "When": {"Season": "summer"}},
+    {"Name": "CurrentMermaidName", "Value": "{{CustomFallName}}", "When": {"Season": "fall"}},
+    {"Name": "CurrentMermaidName", "Value": "{{CustomWinterName}}", "When": {"Season": "winter"}},
+    {"Name": "CurrentMermaidName", "Value": "Tempysta", "When": {
+      "HasMod": "DolphINaF.MermaidMariner",
+      "Weather": "Storm, Kana.WeatherWonders_Deluge, kath.weathering_HeavyRain"
+    }}
+  ],
+  "Changes": [
+    {"LogName": "JJ Include Mermaids", "Action": "Include", "FromFile": "data/mermaids.json"},
+    {"LogName": "JJ Include Mermaids Cloudy Skies", "Action": "Include", "FromFile": "data/mermaids-leclair-cloudyskies.json", "When": {"HasMod": "leclair.cloudyskies"}}
+  ]
+}

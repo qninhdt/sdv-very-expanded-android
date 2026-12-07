@@ -1,0 +1,31 @@
+# Build outputs & generated bundles
+build/
+dist/
+launcher/Launcher/Assets/bundle/
+
+# Copyrighted Stardew Valley game DLLs (extracted from owned APK)
+game-refs/
+smapi/src/ReferenceAssemblies/Game/*.dll
+
+# Persistent signing keystore (KEEP LOCAL, NEVER COMMIT TO PUBLIC GIT)
+signing/*.keystore
+signing/*.jks
+signing/*.env
+
+# .NET / MSBuild artifacts
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+*.user
+*.suo
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db

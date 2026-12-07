@@ -1,0 +1,945 @@
+{
+  "Format": "2.8.0",
+
+
+    "ConfigSchema": {
+
+      "EnableThisMod": { 
+        "AllowValues": "true, false",
+        "Default": "true" 
+      },
+
+      "OpenImmediately": { 
+        "AllowValues": "true, false",
+        "Default": "false",
+        "Section": "S_1stArea"
+      },
+      "AvoidCertainBugs": { 
+        "AllowValues": "true, false",
+        "Default": "false",
+        "Section": "S_1stArea"
+      },
+
+      "OpenImmediately_2nd": { 
+        "AllowValues": "true, false",
+        "Default": "false",
+        "Section": "S_2ndArea"
+      },
+      "2ndArea_Minecart": { 
+        "AllowValues": "true, false",
+        "Default": "false",
+        "Section": "S_2ndArea"
+      },
+
+      "KisaaFCP_CaveType": { //Kisaa's Farm Cave Packの設定
+        "AllowValues": "Off, Green, Quarry, Springs, Cove, Fantasy",
+        "Default": "Off",
+        "Section": "S_KisaaFCP"
+      },
+
+      "XiddavFC_CaveType": { //Xiddav's Farm Caveの設定
+        "AllowValues": "Default, Dark, Desert, Dino, Lava, Quarry, Dangerous, DarkDanger, DesertDanger, LavaDanger, LavaDark, LavaDarkDangerous",
+        "Default": "Default",
+        "Section": "S_XiddavFC"
+      },
+
+      "HFCV_CaveType": { //Hippo'sFarmCaveVarietyの設定
+        "AllowValues": "farming, foraging, fishing, mining, combat, island, beach, hotspring",
+        "AllowBlank": true,
+        "Default": "farming",
+        "Section": "S_HFCV"
+      },
+      "HFCV_MatchFarm": {
+        "AllowValues": "true, false",
+        "Default": "true",
+        "Section": "S_HFCV"
+      },
+      "HFCV_AlternateCombat": {
+        "AllowValues": "combat, hotspring",
+        "Default": "combat",
+        "Section": "S_HFCV"
+      },
+      "HFCV_AlternateIsland": {
+        "AllowValues": "island, beach",
+        "Default": "island",
+        "Section": "S_HFCV"
+      }
+
+    },//▼"ConfigSchema"の終了▼
+
+
+    "DynamicTokens": [
+
+    //●以下、「FarmCaveからAFCへの入り口制御」用トークン
+      {
+        "Name": "DT_Entrance",
+        "Value": "Entrance_Open",
+        "When": {
+          "OpenImmediately": "true"
+        }
+      },
+      {
+        "Name": "DT_Entrance",
+        "Value": "Entrance_Close",
+        "When": {
+          "OpenImmediately": "false",
+          "HasFlag |contains={{ModId}}_CaveOpenMail": "false"
+        }
+      },
+      {
+        "Name": "DT_Entrance",
+        "Value": "Entrance_Open",
+        "When": {
+          "OpenImmediately": "false",
+          "HasFlag": "{{ModId}}_CaveOpenMail"
+        }
+      },
+
+    //●以下、「AddFarmCaveのマップ選択」用トークン
+      {
+        "Name": "DT_AddFarmCaveName",
+        "Value": "Custom_AdditionalFarmCave_1stArea",
+        "When": {
+          "AvoidCertainBugs": "false"
+        }
+      },
+      {
+        "Name": "DT_AddFarmCaveName",
+        "Value": "Custom_AdditionalFarmCave2",
+        "When": {
+          "AvoidCertainBugs": "true"
+        }
+      },
+
+    //●以下、「各Modのjson選択」用トークン
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_01_HotSpringFarmCave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "Hesper.HotSpringFarmcave",
+          "HasMod |contains=acearohippo.PCFCVariety": "false"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_02_Hippo'sFarmCaveVariety",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "acearohippo.PCFCVariety"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_03_Aimon'sMoreLivelyFarmCave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "Aimon.MoreLivelyFarmCave"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_04_HiddenSpringFarmCave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "neuralwiles.HiddenSpringFarmCave"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_05_HipposCliffsideFallsFarmCave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "Wildflour.Hippo_Cliffside_FarmCave"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_06_KurisPlantableFarmcave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "Kurimiu.PlantableFarmcave"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Edit_Vanilla",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "crystalinerose.FarmCaves",
+          "KisaaFCP_CaveType": "Off"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_07_KisaaFarmCavePack",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "crystalinerose.FarmCaves",
+          "KisaaFCP_CaveType |contains=Off": "false"
+        }
+      },
+      {
+        "Name": "DT_ModJsonName",
+        "Value": "Mod_08_XiddavFarmCave",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod": "Xiddav.FarmCave"
+        }
+      },
+
+    //●以下、「Hippo's Farm Cave Varietyの編集」用トークン
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Standard",
+        "When": {
+          "HFCV_CaveType": "farming"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Forest",
+        "When": {
+          "HFCV_CaveType": "foraging"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Riverland",
+        "When": {
+          "HFCV_CaveType": "fishing"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Hilltop",
+        "When": {
+          "HFCV_CaveType": "mining"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Wilderness",
+        "When": {
+          "HFCV_CaveType": "combat"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Island",
+        "When": {
+          "HFCV_CaveType": "island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Beach",
+        "When": {
+          "HFCV_CaveType": "beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_CaveType",
+        "Value": "Hotspring",
+        "When": {
+          "HFCV_CaveType": "hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "5",
+        "When": {
+          "HFCV_CaveType": "farming"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "2",
+        "When": {
+          "HFCV_CaveType": "foraging"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "10",
+        "When": {
+          "HFCV_CaveType": "fishing, beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "1",
+        "When": {
+          "HFCV_CaveType": "mining, island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "4",
+        "When": {
+          "HFCV_CaveType": "combat"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_X",
+        "Value": "6",
+        "When": {
+          "HFCV_CaveType": "hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Width",
+        "Value": "3",
+        "When": {
+          "HFCV_CaveType": "farming, hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Width",
+        "Value": "5",
+        "When": {
+          "HFCV_CaveType": "foraging, mining, beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Width",
+        "Value": "8",
+        "When": {
+          "HFCV_CaveType": "fishing"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Width",
+        "Value": "4",
+        "When": {
+          "HFCV_CaveType": "combat"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Width",
+        "Value": "10",
+        "When": {
+          "HFCV_CaveType": "island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Height",
+        "Value": "5",
+        "When": {
+          "HFCV_CaveType": "farming, foraging, fishing, mining"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Height",
+        "Value": "4",
+        "When": {
+          "HFCV_CaveType": "combat, beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Height",
+        "Value": "6",
+        "When": {
+          "HFCV_CaveType": "island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_ToArea_Height",
+        "Value": "3",
+        "When": {
+          "HFCV_CaveType": "hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "7 2",
+        "When": {
+          "HFCV_CaveType": "farming"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "4 1",
+        "When": {
+          "HFCV_CaveType": "foraging"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "13 -1",
+        "When": {
+          "HFCV_CaveType": "fishing"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "3 1",
+        "When": {
+          "HFCV_CaveType": "mining"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "6 1",
+        "When": {
+          "HFCV_CaveType": "combat, island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "12 1",
+        "When": {
+          "HFCV_CaveType": "beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_FC_WarpIN",
+        "Value": "7 0",
+        "When": {
+          "HFCV_CaveType": "hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "7 3",
+        "When": {
+          "HFCV_CaveType": "farming"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "4 2",
+        "When": {
+          "HFCV_CaveType": "foraging"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "13 1",
+        "When": {
+          "HFCV_CaveType": "fishing"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "3 2",
+        "When": {
+          "HFCV_CaveType": "mining"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "6 2",
+        "When": {
+          "HFCV_CaveType": "combat, island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "12 2",
+        "When": {
+          "HFCV_CaveType": "beach"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_WarpOUT",
+        "Value": "7 1",
+        "When": {
+          "HFCV_CaveType": "hotspring"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_Close_FromFile",
+        "Value": "TsAFC_Entrance_Close",
+        "When": {
+          "HFCV_CaveType": "fishing, mining, combat, island"
+        }
+      },
+      {
+        "Name": "DT_HFCV_AFC_Close_FromFile",
+        "Value": "Mod_02_Hippo'sFarmCaveVariety/TsAFC_HFCV_AFC_Close",
+        "When": {
+          "HFCV_CaveType": "farming, foraging, beach, hotspring"
+        }
+      },
+
+    //●以下、「Kisaa's Farm Cave Packの編集」用トークン
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_X",
+        "Value": "4",
+        "When": {
+          "KisaaFCP_CaveType": "Green"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_X",
+        "Value": "5",
+        "When": {
+          "KisaaFCP_CaveType": "Quarry, Springs, Cove"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_X",
+        "Value": "27",
+        "When": {
+          "KisaaFCP_CaveType": "Fantasy"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Y",
+        "Value": "0",
+        "When": {
+          "KisaaFCP_CaveType": "Green, Quarry, Springs, Cove"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Y",
+        "Value": "4",
+        "When": {
+          "KisaaFCP_CaveType": "Fantasy"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Width",
+        "Value": "4",
+        "When": {
+          "KisaaFCP_CaveType": "Green, Springs, Fantasy"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Width",
+        "Value": "3",
+        "When": {
+          "KisaaFCP_CaveType": "Quarry, Cove"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Height",
+        "Value": "4",
+        "When": {
+          "KisaaFCP_CaveType": "Green, Quarry, Cove, Fantasy"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_ToArea_Height",
+        "Value": "5",
+        "When": {
+          "KisaaFCP_CaveType": "Springs"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_WarpIN",
+        "Value": "6 2",
+        "When": {
+          "KisaaFCP_CaveType": "Green, Quarry, Springs, Cove"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_FC_WarpIN",
+        "Value": "29 6",
+        "When": {
+          "KisaaFCP_CaveType": "Fantasy"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_AFC_Close_FromFile",
+        "Value": "TsAFC_Entrance_Close",
+        "When": {
+          "KisaaFCP_CaveType": "Quarry"
+        }
+      },
+      {
+        "Name": "DT_KisaaFCP_AFC_Close_FromFile",
+        "Value": "Mod_07_KisaaFarmCavePack/TsAFC_KisaaFCP_{{KisaaFCP_CaveType}}_AFC_Close",
+        "When": {
+          "KisaaFCP_CaveType": "Green, Springs, Cove, Fantasy"
+        }
+      },
+
+    //●以下、「Xiddav's Farm Caveの編集」用トークン
+      {
+        "Name": "DT_XiddavFC_FC_WarpIN_Y",
+        "Value": "3",
+        "When": {
+          "XiddavFC_CaveType": "Default"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_FC_WarpIN_Y",
+        "Value": "0",
+        "When": {
+          "XiddavFC_CaveType": "Dark, Desert, Dino, Lava, Quarry, Dangerous, DarkDanger, DesertDanger, LavaDanger, LavaDark, LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_FC_WarpOut_Y",
+        "Value": "14",
+        "When": {
+          "XiddavFC_CaveType": "Default"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_FC_WarpOut_Y",
+        "Value": "15",
+        "When": {
+          "XiddavFC_CaveType": "Dark, Desert, Dino, Lava, Quarry, Dangerous, DarkDanger, DesertDanger, LavaDanger, LavaDark, LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC_WarpIN_Y",
+        "Value": "15",
+        "When": {
+          "XiddavFC_CaveType": "Default"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC_WarpIN_Y",
+        "Value": "16",
+        "When": {
+          "XiddavFC_CaveType": "Dark, Desert, Dino, Lava, Quarry, Dangerous, DarkDanger, DesertDanger, LavaDanger, LavaDark, LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC_WarpOUT_Y",
+        "Value": "4",
+        "When": {
+          "XiddavFC_CaveType": "Default"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC_WarpOUT_Y",
+        "Value": "1",
+        "When": {
+          "XiddavFC_CaveType": "Dark, Desert, Dino, Lava, Quarry, Dangerous, DarkDanger, DesertDanger, LavaDanger, LavaDark, LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC-2nd_WarpIN_Y",
+        "Value": "4",
+        "When": {
+          "XiddavFC_CaveType": "Default, Dark, Dino, Lava, Quarry, Dangerous, DarkDanger, LavaDanger, LavaDark, LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_XiddavFC_AFC-2nd_WarpIN_Y",
+        "Value": "-1",
+        "When": {
+          "XiddavFC_CaveType": "Desert, DesertDanger"
+        }
+      },
+
+    //●以下、「2ndAreaイベのジュニモ小屋入り口の上書き」用トークン
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "393"
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "413",
+        "When": {
+          "HasMod": "crystalinerose.FarmCaves",
+          "KisaaFCP_CaveType": "Cove"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "414",
+        "When": {
+          "HasMod": "crystalinerose.FarmCaves",
+          "KisaaFCP_CaveType": "Green, Springs"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "414",
+        "When": {
+          "HasMod": "acearohippo.PCFCVariety",
+          "HFCV_CaveType": "farming, foraging, beach, hotspring"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "433",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Dangerous"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "434",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Dark"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "435",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "DarkDanger"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "436",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Desert"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "437",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "DesertDanger"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "438",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Dino"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "453",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Lava"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "454",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "LavaDanger"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "455",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "LavaDark"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "456",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "LavaDarkDangerous"
+        }
+      },
+      {
+        "Name": "DT_2ndEv_JunimoTileID",
+        "Value": "457",
+        "When": {
+          "HasMod": "Xiddav.FarmCave",
+          "XiddavFC_CaveType": "Quarry"
+        }
+      }
+
+    ],//▼"DynamicTokens"の終了▼
+
+
+    "CustomLocations": [
+
+      {
+        "Name": "Custom_AdditionalFarmCave_1stArea",
+        "FromMapFile": "assets/tmx/TsAFC_AdditionalFarmCave.tmx"
+      },
+      {
+        "Name": "Custom_AdditionalFarmCave2",
+        "FromMapFile": "assets/tmx/TsAFC_AdditionalFarmCave.tmx"
+      },
+      {
+        "Name": "Custom_AdditionalFarmCave_2ndArea",
+        "FromMapFile": "assets/tmx/TsAFC_AdditionalFarmCave_2ndArea.tmx"
+      }
+
+    ],//▼"CustomLocations"の終了▼
+
+
+    "Changes": [
+
+
+  //★★★ ロード関係 ★★★
+
+    //●タイルシートとアクタージュニモのテクスチャ
+      {
+        "Action": "Load",
+        "Target": "Maps/z_AdditionalFarmCave,
+                   Maps/z_AdditionalFarmCave_KsPF,
+                   Maps/z_AdditionalFarmCave_XiddavFC,
+                   Characters/TsAFC_JunimoNPC
+                  ",
+        "FromFile": "assets/png/{{TargetWithoutPath}}.png"
+      },
+
+    //●AFCイベント用のブランクデータ
+      {
+        "Action": "Load",
+        "Target": "Data/Events/Custom_AdditionalFarmCave_1stArea,
+                   Data/Events/Custom_AdditionalFarmCave2
+                  ",
+        "FromFile": "assets/json/Blank.json"
+      },
+
+
+  //★★★ 共通項目(ロケデータ、日光、ジュニモ、メッセージ、メール＆トリガー)の編集 ★★★
+
+    //●ロケーションデータ
+      {
+        "Action": "EditData",
+        "Target": "Data/Locations",
+        "Entries": {
+          "Custom_AdditionalFarmCave_1stArea": {
+            "DisplayName": "{{i18n:DisplayName_AFC}}",
+            "ExcludeFromNpcPathfinding": true,
+            "CreateOnLoad": {
+              "MapPath": "Maps\\Custom_AdditionalFarmCave_1stArea",
+              "AlwaysActive": false
+            },
+            "FormerLocationNames": [ "Custom_AdditionalFarmCave" ]
+          },
+          "Custom_AdditionalFarmCave2": {
+            "DisplayName": "{{i18n:DisplayName_AFC}}",
+            "ExcludeFromNpcPathfinding": true,
+            "CreateOnLoad": {
+              "MapPath": "Maps\\Custom_AdditionalFarmCave2",
+              "AlwaysActive": false
+            }
+          },
+        }
+      },
+
+    //●日光の追加
+      {
+        "Priority": "Late",
+        "Action": "EditMap",
+        "Target": "Maps/{{DT_AddFarmCaveName}}",
+        "FromFile": "assets/tmx/TsAFC_Sunlight.tmx",
+        "ToArea": { "X": 6, "Y": 0, "Width": 13, "Height": 12 },
+        "When": {
+          "EnableThisMod": "true",
+          "LocationName": "{{DT_AddFarmCaveName}}",
+          "Time": "{{range:0600,1800}}",
+          "Weather |contains=Rain,Storm,GreenRain": "false"
+        },
+        "Update": "OnLocationChange, OnTimeChange"
+      },
+
+    //●夜のジュニモ追加
+      {
+        "Action": "EditMap",
+        "Priority": "Late",
+        "Target": "Maps/{{DT_AddFarmCaveName}}",
+        "FromFile": "assets/tmx/TsAFC_Nightjunimo.tmx",
+        "ToArea": { "X": 4, "Y": 7, "Width": 3, "Height": 1 },
+        "When": {
+          "EnableThisMod": "true",
+          "LocationName": "{{DT_AddFarmCaveName}}",
+          "Time": "{{range:1800,2600}}"
+        },
+        "Update": "OnLocationChange, OnTimeChange"
+      },
+
+    //●メールデータ追加
+      {
+        "Action":"EditData",
+        "Target":"Data/Mail",
+        "Entries":{
+          "{{ModId}}_CaveOpenMail": "{{i18n:Mail Text 01}}[#]{{i18n:Mail Title 01}}"
+        },
+        "When": {
+          "EnableThisMod": "true"
+        }
+      },
+
+    //●トリガーアクションデータ追加(洞窟開放メール用)
+      {
+        "Action": "EditData",
+        "Target": "Data/TriggerActions",
+        "Entries": {
+          "{{ModId}}_CaveOpenMail_Trigger": {
+            "Id": "{{ModId}}_CaveOpenMail_Trigger",
+            "Trigger": "DayStarted",
+            "Actions": [
+              "AddMail All {{ModId}}_CaveOpenMail now"
+            ],
+            "Condition": "PLAYER_FRIENDSHIP_POINTS Current Robin 750,PLAYER_FRIENDSHIP_POINTS Current Demetrius 500,PLAYER_HAS_SEEN_EVENT Current 65"
+          }
+        },
+        "When": {
+          "EnableThisMod": "true"
+        }
+      },
+
+    //●メッセージの追加
+      {
+        "Action":"EditData",
+        "Target":"Strings/StringsFromMaps",
+        "Entries":{
+          "AdFCms01":"{{i18n:AdFCms01}}",
+          "AdFCms02":"{{i18n:AdFCms02}}",
+          "AdFCms03":"{{i18n:AdFCms03}}",
+          "AdFCms04":"{{i18n:AdFCms04}}",
+          "AdFCms05":"{{i18n:AdFCms05}}",
+          "AdFCms06":"{{i18n:AdFCms06}}",
+          "AdFCms07":"{{i18n:AdFCms07}}",
+          "AdFCms08":"{{i18n:AdFCms08}}"
+        },
+        "When": {
+          "EnableThisMod": "true"
+        }
+      },
+
+
+  //★★★ バニラ環境時のエディットjson読み込み ★★★
+      {
+        "Action": "Include",
+        "FromFile": "assets/json/Edit_Vanilla.json",
+        "When": {
+          "EnableThisMod": "true",
+          "HasMod |contains=Hesper.HotSpringFarmcave,
+                            acearohippo.PCFCVariety,
+                            Aimon.MoreLivelyFarmCave,
+                            neuralwiles.HiddenSpringFarmCave,
+                            Wildflour.Hippo_Cliffside_FarmCave,
+                            Kurimiu.PlantableFarmcave,
+                            crystalinerose.FarmCaves,
+                            Xiddav.FarmCave": "false"
+        }
+      },
+
+
+  //★★★ 共通項目(奥のエリア)json読み込み ★★★
+      {
+        "Action": "Include",
+        "FromFile": "assets/json/Edit_2ndArea.json",
+        "When": {
+          "EnableThisMod": "true"
+        }
+      },
+
+
+  //★★★ 出入口変更の必要があるMODへの対応(それぞれのjsonへ飛ばす) ★★★
+
+      {
+        "Action": "Include",
+        "FromFile": "assets/json/{{DT_ModJsonName}}.json",
+        "When": {
+          "HasValue:{{DT_ModJsonName}}": "true"
+        }
+      }
+
+
+    ]//▼▼"Changes"の終了▼▼
+}

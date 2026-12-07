@@ -1,0 +1,44 @@
+{
+  "Format": "2.8.1",
+  "ConfigSchema": {
+    "BuildingTextureStyle": {
+      "AllowValues": "auto, disable, basic, earthy, vpr",
+      "Default": "auto",
+      "Name": "{{i18n:config.BuildingTextureStyle.name}}",
+      "Description": "{{i18n:config.BuildingTextureStyle.description}}"
+    },
+    "AccessoryTextureStyle": {
+      "AllowValues": "auto, disable, basic, blue, earthy, green, red, silver, vpr, yellow",
+      "Default": "auto",
+      "Name": "{{i18n:config.AccessoryTextureStyle.name}}",
+      "Description": "{{i18n:config.AccessoryTextureStyle.description}}"
+    },
+    "MapStyle": {
+      "AllowValues": "custom, disable",
+      "Default": "custom",
+      "Name": "{{i18n:config.MapStyle.name}}",
+      "Description": "{{i18n:config.MapStyle.description}}"
+    }
+  },
+  "DynamicTokens": [
+    { "Name": "SlimeHutchRecolor", "Value": "basic" },
+    { "Name": "SlimeHutchRecolor", "Value": "basic", "When": { "BuildingTextureStyle": "auto" } },
+    { "Name": "SlimeHutchRecolor", "Value": "earthy", "When": { "BuildingTextureStyle": "auto", "HasMod": "DaisyNiko.EarthyRecolour" } },
+    { "Name": "SlimeHutchRecolor", "Value": "vpr", "When": { "BuildingTextureStyle": "auto", "HasMod": "grapeponta.VibrantPastoralRecolor" } },
+    { "Name": "SlimeHutchRecolor", "Value": "disable", "When": { "BuildingTextureStyle": "auto", "HasMod": "TangaJJ.forestBuildings" } },
+    { "Name": "SlimeHutchRecolor", "Value": "disable", "When": { "BuildingTextureStyle": "auto", "HasMod": "Gweniaczek.Medieval_buildings" } },
+    { "Name": "SlimeHutchRecolor", "Value": "disable", "When": { "BuildingTextureStyle": "disable" } },
+    { "Name": "SlimeHutchRecolor", "Value": "{{BuildingTextureStyle}}", "When": { "BuildingTextureStyle |contains=basic, earthy, vpr": true } },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "basic" },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "basic", "When": { "AccessoryTextureStyle": "auto" } },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "earthy", "When": { "AccessoryTextureStyle": "auto", "HasMod": "DaisyNiko.EarthyRecolour" } },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "vpr", "When": { "AccessoryTextureStyle": "auto", "HasMod": "grapeponta.VibrantPastoralRecolor" } },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "disable", "When": { "AccessoryTextureStyle": "disable" } },
+    { "Name": "SlimeHutchAccessoryRecolor", "Value": "{{AccessoryTextureStyle}}", "When": { "AccessoryTextureStyle |contains=basic, earthy, vpr, silver, red, yellow, green, blue": true } }
+  ],
+  "Changes": [
+    { "LogName": "JJ Include Maps", "Action": "Include", "FromFile": "data/Maps.json" },
+    { "LogName": "JJ Include Tilesheets", "Action": "Include", "FromFile": "data/Tilesheets.json" },
+    { "LogName": "JJ Include Buildings", "Action": "Include", "FromFile": "data/Buildings.json" }
+  ]
+}

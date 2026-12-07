@@ -1,0 +1,38 @@
+{
+	"Changes":[
+	
+		{
+			"Action": "EditData",
+			"Target": "Strings/Locations",
+			"Priority": "Late + 50",	
+			"Entries": {
+				"Woods_Statue": "Portraits/Cannoli_Default Strings/DolphINaF.ExtraPortraits:Name.Cannoli🐬{{i18n:Cannoli}}"
+			},
+		},
+		{
+			"Action": "EditData",
+			"Target": "Strings/Locations",
+			"Priority": "Late + 50",	
+			"Entries": {
+				"Woods_Statue": "Portraits/Cannoli_Default 老克诺比大师🐬{{i18n:Cannoli}}"
+			},
+			"When": {
+				"Language": "zh",
+				"HasMod": "FarAways.TiebaChineseRevision"
+			}
+		},			
+		{
+			"Action": "EditData",
+			"Target": "Strings/Locations",
+			"Priority": "Late + 50",	
+			"Entries": {
+				"Woods_Statue": "Portraits/Cannoli_Default {{Spiderbuttons.CMCT/Config: FarAways.TiebaChineseRevision, 老师傅香炸奶酪卷}}🐬{{i18n:Cannoli}}"
+			},
+			"When": {
+				"Language": "zh",
+				"HasMod |contains=FarAways.TiebaChineseRevision": true,
+				"HasMod |contains=Spiderbuttons.CMCT": true,
+			}
+		},		
+	],
+}
