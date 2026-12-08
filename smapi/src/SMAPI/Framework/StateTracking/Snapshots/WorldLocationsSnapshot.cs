@@ -13,6 +13,9 @@ internal class WorldLocationsSnapshot
     /// <summary>A map of tracked locations.</summary>
     private readonly Dictionary<GameLocation, LocationSnapshot> LocationsDict = new(new ObjectReferenceComparer<GameLocation>());
 
+    /// <summary>Snapshots that had changes on the current tick (typically 0–2 instead of 440).</summary>
+    private readonly List<LocationSnapshot> ActiveSnapshots = [];
+
     /// <summary>The pooled list instance for <see cref="GetMissingLocations"/>.</summary>
     private static readonly List<GameLocation> PooledMissingLocations = [];
 
@@ -26,6 +29,9 @@ internal class WorldLocationsSnapshot
     /// <summary>The tracked locations.</summary>
     public IEnumerable<LocationSnapshot> Locations => this.LocationsDict.Values;
 
+    /// <summary>The locations that had at least one change this tick.</summary>
+    public IReadOnlyList<LocationSnapshot> ChangedLocations => this.ActiveSnapshots;
+
 
     /*********
     ** Public methods
@@ -35,19 +41,46 @@ internal class WorldLocationsSnapshot
     public void Update(WorldLocationsTracker watcher)
     {
         // update location list
-        this.LocationList.Update(watcher.IsLocationListChanged, watcher.Added, watcher.Removed);
+        this.LocationList.Update(watcher.IsLocationListChanged, watcher.Removed, watcher.Added);
 
-        // remove missing locations
-        foreach (var key in this.GetMissingLocations(watcher))
-            this.LocationsDict.Remove(key);
-
-        // update locations
-        foreach (LocationTracker locationWatcher in watcher.Locations)
+        // remove missing locations ONLY when locations were actually removed/changed
+        if (watcher.IsLocationListChanged && this.LocationsDict.Count > 0)
         {
-            if (!this.LocationsDict.TryGetValue(locationWatcher.Location, out LocationSnapshot? snapshot))
-                this.LocationsDict[locationWatcher.Location] = snapshot = new LocationSnapshot(locationWatcher.Location);
+            foreach (GameLocation key in this.GetMissingLocations(watcher))
+                this.LocationsDict.Remove(key);
+        }
 
-            snapshot.Update(locationWatcher);
+        // clear stale changes from the 0–2 locations that changed on the previous tick
+        for (int i = 0; i < this.ActiveSnapshots.Count; i++)
+            this.ActiveSnapshots[i].ClearChanges();
+        this.ActiveSnapshots.Clear();
+
+        // update ONLY dirty locations (or all locations with chests if chest tracking is active)
+        bool trackChests = watcher.IsChestTrackingEnabled;
+        if (trackChests)
+        {
+            foreach (LocationTracker locationWatcher in watcher.Locations)
+            {
+                if (!locationWatcher.IsChanged && locationWatcher.ChestWatchers.Count == 0)
+                    continue;
+
+                if (!this.LocationsDict.TryGetValue(locationWatcher.Location, out LocationSnapshot? snapshot))
+                    this.LocationsDict[locationWatcher.Location] = snapshot = new LocationSnapshot(locationWatcher.Location);
+
+                snapshot.Update(locationWatcher, trackChests: true);
+                this.ActiveSnapshots.Add(snapshot);
+            }
+        }
+        else if (watcher.DirtyLocationTrackers.Count > 0)
+        {
+            foreach (LocationTracker locationWatcher in watcher.DirtyLocationTrackers)
+            {
+                if (!this.LocationsDict.TryGetValue(locationWatcher.Location, out LocationSnapshot? snapshot))
+                    this.LocationsDict[locationWatcher.Location] = snapshot = new LocationSnapshot(locationWatcher.Location);
+
+                snapshot.Update(locationWatcher, trackChests: false);
+                this.ActiveSnapshots.Add(snapshot);
+            }
         }
     }
 

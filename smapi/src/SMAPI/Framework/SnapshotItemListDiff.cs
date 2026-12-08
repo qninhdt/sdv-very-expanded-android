@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -49,18 +50,52 @@ internal class SnapshotItemListDiff
     /// <returns>Returns whether anything changed.</returns>
     public static bool TryGetChanges(ISet<Item> added, ISet<Item> removed, IDictionary<Item, int> stackSizes, [NotNullWhen(true)] out SnapshotItemListDiff? changes)
     {
-        KeyValuePair<Item, int>[] sizesChanged = stackSizes.Where(p => p.Key.Stack != p.Value).ToArray();
-        if (sizesChanged.Any() || added.Any() || removed.Any())
+        // zero-allocation fast-path check before allocating arrays
+        int sizeChangedCount = 0;
+        if (stackSizes is Dictionary<Item, int> concreteDict)
         {
-            changes = new SnapshotItemListDiff(
-                added: added.ToArray(),
-                removed: removed.ToArray(),
-                sizesChanged: sizesChanged.Select(p => new ItemStackSizeChange(p.Key, p.Value, p.Key.Stack)).ToArray()
-            );
-            return true;
+            foreach (KeyValuePair<Item, int> pair in concreteDict)
+            {
+                if (pair.Key.Stack != pair.Value)
+                    sizeChangedCount++;
+            }
+        }
+        else
+        {
+            foreach (KeyValuePair<Item, int> pair in stackSizes)
+            {
+                if (pair.Key.Stack != pair.Value)
+                    sizeChangedCount++;
+            }
         }
 
-        changes = null;
-        return false;
+        if (sizeChangedCount == 0 && added.Count == 0 && removed.Count == 0)
+        {
+            changes = null;
+            return false;
+        }
+
+        ItemStackSizeChange[] sizesChanged;
+        if (sizeChangedCount == 0)
+        {
+            sizesChanged = Array.Empty<ItemStackSizeChange>();
+        }
+        else
+        {
+            sizesChanged = new ItemStackSizeChange[sizeChangedCount];
+            int idx = 0;
+            foreach (KeyValuePair<Item, int> pair in stackSizes)
+            {
+                if (pair.Key.Stack != pair.Value)
+                    sizesChanged[idx++] = new ItemStackSizeChange(pair.Key, pair.Value, pair.Key.Stack);
+            }
+        }
+
+        changes = new SnapshotItemListDiff(
+            added: added.Count > 0 ? added.ToArray() : Array.Empty<Item>(),
+            removed: removed.Count > 0 ? removed.ToArray() : Array.Empty<Item>(),
+            sizesChanged: sizesChanged
+        );
+        return true;
     }
 }

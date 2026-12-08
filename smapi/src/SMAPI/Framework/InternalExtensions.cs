@@ -157,12 +157,31 @@ internal static class InternalExtensions
     /****
     ** Sprite batch
     ****/
+    private static Func<SpriteBatch, bool>? CachedGetBeginCalled;
+
     /// <summary>Get whether the sprite batch is between a begin and end pair.</summary>
     /// <param name="spriteBatch">The sprite batch to check.</param>
     /// <param name="reflection">The reflection helper with which to access private fields.</param>
     public static bool IsOpen(this SpriteBatch spriteBatch, Reflector reflection)
     {
-        return reflection.GetField<bool>(spriteBatch, "_beginCalled").GetValue();
+        Func<SpriteBatch, bool>? getter = InternalExtensions.CachedGetBeginCalled;
+        if (getter == null)
+        {
+            var field = typeof(SpriteBatch).GetField("_beginCalled", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            if (field != null)
+            {
+                var dm = new System.Reflection.Emit.DynamicMethod("SMAPI_GetSpriteBatchBeginCalled", typeof(bool), [typeof(SpriteBatch)], typeof(SpriteBatch), skipVisibility: true);
+                var il = dm.GetILGenerator();
+                il.Emit(System.Reflection.Emit.OpCodes.Ldarg_0);
+                il.Emit(System.Reflection.Emit.OpCodes.Ldfld, field);
+                il.Emit(System.Reflection.Emit.OpCodes.Ret);
+                getter = dm.CreateDelegate<Func<SpriteBatch, bool>>();
+                InternalExtensions.CachedGetBeginCalled = getter;
+            }
+            else
+                return reflection.GetField<bool>(spriteBatch, "_beginCalled").GetValue();
+        }
+        return getter(spriteBatch);
     }
 
     /****

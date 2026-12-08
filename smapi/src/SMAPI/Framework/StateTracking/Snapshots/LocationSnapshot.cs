@@ -53,7 +53,8 @@ internal class LocationSnapshot
 
     /// <summary>Update the tracked values.</summary>
     /// <param name="watcher">The watcher to snapshot.</param>
-    public void Update(LocationTracker watcher)
+    /// <param name="trackChests">Whether chest inventory tracking is enabled.</param>
+    public void Update(LocationTracker watcher, bool trackChests = false)
     {
         // main lists
         this.Buildings.Update(watcher.BuildingsWatcher);
@@ -65,11 +66,30 @@ internal class LocationSnapshot
         this.Furniture.Update(watcher.FurnitureWatcher);
 
         // chest inventories
-        this.ChestItems.Clear();
-        foreach (ChestTracker tracker in watcher.ChestWatchers.Values)
+        if (this.ChestItems.Count > 0)
+            this.ChestItems.Clear();
+
+        if (trackChests && watcher.ChestWatchers.Count > 0)
         {
-            if (tracker.TryGetInventoryChanges(out SnapshotItemListDiff? changes))
-                this.ChestItems[tracker.Chest] = changes;
+            foreach (ChestTracker tracker in watcher.ChestWatchers.Values)
+            {
+                if (tracker.TryGetInventoryChanges(out SnapshotItemListDiff? changes))
+                    this.ChestItems[tracker.Chest] = changes;
+            }
         }
+    }
+
+    /// <summary>Reset all change diffs back to unchanged.</summary>
+    public void ClearChanges()
+    {
+        this.Buildings.Clear();
+        this.Debris.Clear();
+        this.LargeTerrainFeatures.Clear();
+        this.Npcs.Clear();
+        this.Objects.Clear();
+        this.TerrainFeatures.Clear();
+        this.Furniture.Clear();
+        if (this.ChestItems.Count > 0)
+            this.ChestItems.Clear();
     }
 }

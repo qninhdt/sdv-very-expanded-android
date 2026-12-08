@@ -69,6 +69,8 @@ internal static class AndroidPatcher
         ModQuickSaveOptionPage.Init(modFix);
         BETASFix.Init(modFix);
         Optimizer.ContentPatcherAnimationsOptimizer.Init(modFix);
+        Optimizer.DynamicReflectionsOptimizer.Init(modFix);
+        Optimizer.HotModsOptimizer.Init(modFix);
     }
     internal static void OnBeforeSCoreRun()
     {
@@ -77,6 +79,7 @@ internal static class AndroidPatcher
 
         SetupModFix();
         ApplyHarmonyPatchAll();
+        Optimizer.UpdateLocationsOptimizer.Apply(harmony!);
         VectorTypeConverterFix.ApplyPatch(harmony);
         MobileFarmChooserPatcher.Patch(harmony);
         LetterViewerMenuRewriter.ApplyPatch(harmony);

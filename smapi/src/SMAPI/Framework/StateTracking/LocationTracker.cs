@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using StardewModdingAPI.Framework.StateTracking.FieldWatchers;
 using StardewValley;
@@ -20,6 +19,9 @@ internal class LocationTracker : IWatcher
     /// <summary>The underlying watchers.</summary>
     private readonly List<IWatcher> Watchers = [];
 
+    /// <summary>Whether chest inventory tracking has been initialized for this location.</summary>
+    private bool ChestTrackingInitialized;
+
 
     /*********
     ** Accessors
@@ -28,7 +30,18 @@ internal class LocationTracker : IWatcher
     public string Name { get; }
 
     /// <inheritdoc />
-    public bool IsChanged => this.Watchers.Any(p => p.IsChanged);
+    public bool IsChanged
+    {
+        get
+        {
+            for (int i = 0; i < this.Watchers.Count; i++)
+            {
+                if (this.Watchers[i].IsChanged)
+                    return true;
+            }
+            return false;
+        }
+    }
 
     /// <summary>The tracked location.</summary>
     public GameLocation Location { get; }
@@ -63,19 +76,23 @@ internal class LocationTracker : IWatcher
     *********/
     /// <summary>Construct an instance.</summary>
     /// <param name="location">The location to track.</param>
-    public LocationTracker(GameLocation location)
+    /// <param name="onDirty">Optional callback invoked whenever any watched Netcode collection in this location changes.</param>
+    /// <param name="trackChests">Whether to track chest inventories immediately.</param>
+    public LocationTracker(GameLocation location, Action<LocationTracker>? onDirty = null, bool trackChests = false)
     {
         this.Name = $"Locations.{location.NameOrUniqueName}";
         this.Location = location;
 
-        // init watchers
-        this.BuildingsWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.buildings)}", location.buildings);
-        this.DebrisWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.debris)}", location.debris);
-        this.LargeTerrainFeaturesWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.largeTerrainFeatures)}", location.largeTerrainFeatures);
-        this.NpcsWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.characters)}", location.characters);
-        this.ObjectsWatcher = WatcherFactory.ForNetDictionary($"{this.Name}.{nameof(location.netObjects)}", location.netObjects);
-        this.TerrainFeaturesWatcher = WatcherFactory.ForNetDictionary($"{this.Name}.{nameof(location.terrainFeatures)}", location.terrainFeatures);
-        this.FurnitureWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.furniture)}", location.furniture);
+        Action? markDirty = onDirty != null ? () => onDirty(this) : null;
+
+        // init watchers (all 7 are 100% event-driven via Netcode OnValueAdded/OnValueRemoved)
+        this.BuildingsWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.buildings)}", location.buildings, markDirty);
+        this.DebrisWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.debris)}", location.debris, markDirty);
+        this.LargeTerrainFeaturesWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.largeTerrainFeatures)}", location.largeTerrainFeatures, markDirty);
+        this.NpcsWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.characters)}", location.characters, markDirty);
+        this.ObjectsWatcher = WatcherFactory.ForNetDictionary($"{this.Name}.{nameof(location.netObjects)}", location.netObjects, markDirty);
+        this.TerrainFeaturesWatcher = WatcherFactory.ForNetDictionary($"{this.Name}.{nameof(location.terrainFeatures)}", location.terrainFeatures, markDirty);
+        this.FurnitureWatcher = WatcherFactory.ForNetCollection($"{this.Name}.{nameof(location.furniture)}", location.furniture, markDirty);
 
         this.Watchers.AddRange([
             this.BuildingsWatcher,
@@ -87,27 +104,59 @@ internal class LocationTracker : IWatcher
             this.FurnitureWatcher
         ]);
 
-        this.UpdateChestWatcherList(added: location.Objects.Pairs, removed: Array.Empty<KeyValuePair<Vector2, SObject>>());
+        if (trackChests)
+            this.EnableChestTracking();
+    }
+
+    /// <summary>Lazily initialize chest trackers for existing chests in this location.</summary>
+    public void EnableChestTracking()
+    {
+        if (this.ChestTrackingInitialized)
+            return;
+
+        this.ChestTrackingInitialized = true;
+        this.UpdateChestWatcherList(added: this.Location.Objects.Pairs, removed: Array.Empty<KeyValuePair<Vector2, SObject>>());
     }
 
     /// <inheritdoc />
     public void Update()
     {
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Update();
+        this.Update(trackChests: this.ChestTrackingInitialized);
+    }
 
-        this.UpdateChestWatcherList(added: this.ObjectsWatcher.Added, removed: this.ObjectsWatcher.Removed);
+    /// <summary>Update this location's watchers.</summary>
+    /// <param name="trackChests">Whether chest inventory tracking is active.</param>
+    public void Update(bool trackChests)
+    {
+        if (trackChests)
+        {
+            if (!this.ChestTrackingInitialized)
+                this.EnableChestTracking();
 
-        foreach (var watcher in this.ChestWatchers)
-            watcher.Value.Update();
+            if (this.ObjectsWatcher.IsChanged)
+                this.UpdateChestWatcherList(added: this.ObjectsWatcher.Added, removed: this.ObjectsWatcher.Removed);
+
+            foreach (var watcher in this.ChestWatchers)
+                watcher.Value.Update();
+        }
     }
 
     /// <inheritdoc />
     public void Reset()
     {
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Reset();
+        for (int i = 0; i < this.Watchers.Count; i++)
+            this.Watchers[i].Reset();
 
+        if (this.ChestWatchers.Count > 0)
+        {
+            foreach (var watcher in this.ChestWatchers)
+                watcher.Value.Reset();
+        }
+    }
+
+    /// <summary>Reset only chest trackers when the location itself had no other changes.</summary>
+    public void ResetChestsOnly()
+    {
         foreach (var watcher in this.ChestWatchers)
             watcher.Value.Reset();
     }
@@ -115,11 +164,12 @@ internal class LocationTracker : IWatcher
     /// <inheritdoc />
     public void Dispose()
     {
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Dispose();
+        for (int i = 0; i < this.Watchers.Count; i++)
+            this.Watchers[i].Dispose();
 
         foreach (var watcher in this.ChestWatchers.Values)
             watcher.Dispose();
+        this.ChestWatchers.Clear();
     }
 
 

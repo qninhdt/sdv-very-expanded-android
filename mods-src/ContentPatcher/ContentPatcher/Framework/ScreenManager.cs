@@ -233,7 +233,7 @@ internal class ScreenManager
     /// <param name="updateType">The context update type.</param>
     public void UpdateContext(ContextUpdateType updateType)
     {
-        this.TokenManager.UpdateContext(out IInvariantSet changedGlobalTokens);
+        this.TokenManager.UpdateContext(out IInvariantSet changedGlobalTokens, updateType);
         this.PatchManager.UpdateContext(this.Helper.GameContent, changedGlobalTokens, updateType);
     }
 

@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using StardewModdingAPI.Framework.StateTracking.Comparers;
 using StardewModdingAPI.Framework.StateTracking.FieldWatchers;
 using StardewValley;
@@ -24,8 +24,17 @@ internal class WorldLocationsTracker : IWatcher
     /// <summary>Tracks changes to the list of active volcano locations.</summary>
     private readonly ICollectionWatcher<GameLocation> VolcanoLocationListWatcher;
 
+    /// <summary>Returns whether any mod is subscribed to <c>World.ChestInventoryChanged</c>.</summary>
+    private readonly Func<bool> HasChestListeners;
+
+    /// <summary>Whether chest inventory tracking has been enabled across all locations.</summary>
+    private bool ChestTrackingEnabled;
+
     /// <summary>A lookup of the tracked locations.</summary>
     private Dictionary<GameLocation, LocationTracker> LocationDict { get; } = new(new ObjectReferenceComparer<GameLocation>());
+
+    /// <summary>The locations that received at least one Netcode add/remove callback since the last reset (event-driven dirty set, typically 0–2 per tick instead of 440).</summary>
+    private readonly HashSet<LocationTracker> DirtyLocations = new(new ObjectReferenceComparer<LocationTracker>());
 
     /// <summary>A lookup of registered buildings and their indoor location.</summary>
     private readonly Dictionary<Building, GameLocation?> BuildingIndoors = new(new ObjectReferenceComparer<Building>());
@@ -41,18 +50,24 @@ internal class WorldLocationsTracker : IWatcher
     public string Name => nameof(WorldLocationsTracker);
 
     /// <summary>Whether locations were added or removed since the last reset.</summary>
-    public bool IsLocationListChanged => this.Added.Any() || this.Removed.Any();
+    public bool IsLocationListChanged => this.Added.Count > 0 || this.Removed.Count > 0;
 
     /// <inheritdoc />
-    public bool IsChanged => this.IsLocationListChanged || this.Locations.Any(p => p.IsChanged);
+    public bool IsChanged => this.IsLocationListChanged || this.DirtyLocations.Count > 0;
+
+    /// <summary>Whether chest inventory tracking is currently enabled.</summary>
+    public bool IsChestTrackingEnabled => this.ChestTrackingEnabled;
 
     /// <summary>The tracked locations.</summary>
     public IEnumerable<LocationTracker> Locations => this.LocationDict.Values;
 
-    /// <summary>The locations removed since the last update.</summary>
-    public ICollection<GameLocation> Added { get; } = new HashSet<GameLocation>(new ObjectReferenceComparer<GameLocation>());
+    /// <summary>The locations modified since the last reset.</summary>
+    public IReadOnlyCollection<LocationTracker> DirtyLocationTrackers => this.DirtyLocations;
 
     /// <summary>The locations added since the last update.</summary>
+    public ICollection<GameLocation> Added { get; } = new HashSet<GameLocation>(new ObjectReferenceComparer<GameLocation>());
+
+    /// <summary>The locations removed since the last update.</summary>
     public ICollection<GameLocation> Removed { get; } = new HashSet<GameLocation>(new ObjectReferenceComparer<GameLocation>());
 
 
@@ -63,12 +78,14 @@ internal class WorldLocationsTracker : IWatcher
     /// <param name="locations">The game's list of locations.</param>
     /// <param name="activeMineLocations">The game's list of active mine locations.</param>
     /// <param name="activeVolcanoLocations">The game's list of active volcano locations.</param>
+    /// <param name="hasChestListeners">Optional callback returning whether any mod listens to <c>World.ChestInventoryChanged</c>.</param>
 #if SMAPI_FOR_ANDROID
-    public WorldLocationsTracker(IList<GameLocation> locations, IList<MineShaft> activeMineLocations, IList<VolcanoDungeon> activeVolcanoLocations)
+    public WorldLocationsTracker(IList<GameLocation> locations, IList<MineShaft> activeMineLocations, IList<VolcanoDungeon> activeVolcanoLocations, Func<bool>? hasChestListeners = null)
 #else
-    public WorldLocationsTracker(ObservableCollection<GameLocation> locations, IList<MineShaft> activeMineLocations, IList<VolcanoDungeon> activeVolcanoLocations)
+    public WorldLocationsTracker(ObservableCollection<GameLocation> locations, IList<MineShaft> activeMineLocations, IList<VolcanoDungeon> activeVolcanoLocations, Func<bool>? hasChestListeners = null)
 #endif
     {
+        this.HasChestListeners = hasChestListeners ?? (() => true);
 #if SMAPI_FOR_ANDROID
         this.LocationListWatcher = WatcherFactory.ForReferenceList($"{this.Name}.{nameof(locations)}", locations);
 #else
@@ -81,12 +98,26 @@ internal class WorldLocationsTracker : IWatcher
     /// <inheritdoc />
     public void Update()
     {
-        // update watchers
+        // lazily enable chest tracking if a mod subscribes to ChestInventoryChanged
+        if (!this.ChestTrackingEnabled && this.HasChestListeners())
+        {
+            this.ChestTrackingEnabled = true;
+            foreach (LocationTracker watcher in this.LocationDict.Values)
+                watcher.EnableChestTracking();
+        }
+
+        // update top-level location list watchers (O(N) zero-alloc pointer compare when unchanged)
         this.LocationListWatcher.Update();
         this.MineLocationListWatcher.Update();
         this.VolcanoLocationListWatcher.Update();
-        foreach (LocationTracker watcher in this.Locations)
-            watcher.Update();
+
+        // update per-location trackers: ONLY dirty locations (plus chest trackers if any mod listens)
+        if (this.ChestTrackingEnabled)
+        {
+            foreach (LocationTracker watcher in this.LocationDict.Values)
+                watcher.Update(trackChests: true);
+        }
+        // note: when !ChestTrackingEnabled, all 7 per-location watchers are 100% event-driven Netcode callbacks, so no polling needed!
 
         // detect added/removed locations
         if (this.LocationListWatcher.IsChanged)
@@ -105,32 +136,42 @@ internal class WorldLocationsTracker : IWatcher
             this.Add(this.VolcanoLocationListWatcher.Added);
         }
 
-        // detect building changed
-        foreach (LocationTracker watcher in this.GetLocationsWhoseBuildingsChanged())
+        // detect building changed (check ONLY dirty locations, directly on BuildingsWatcher.IsChanged)
+        if (this.DirtyLocations.Count > 0)
         {
-            this.Remove(watcher.BuildingsWatcher.Removed);
-            this.Add(watcher.BuildingsWatcher.Added);
+            List<LocationTracker> buildingChanges = this.GetLocationsWhoseBuildingsChanged();
+            for (int i = 0; i < buildingChanges.Count; i++)
+            {
+                LocationTracker watcher = buildingChanges[i];
+                this.Remove(watcher.BuildingsWatcher.Removed);
+                this.Add(watcher.BuildingsWatcher.Added);
+            }
         }
 
-        // detect building interiors changed (e.g. construction completed)
-        foreach ((Building building, GameLocation? oldIndoors) in this.BuildingIndoors)
+        // detect building interiors changed (e.g. construction completed; typically ~5-20 buildings total)
+        if (this.BuildingIndoors.Count > 0)
         {
-            GameLocation? newIndoors = building.indoors.Value;
-            if (object.ReferenceEquals(oldIndoors, newIndoors))
-                continue;
+            foreach ((Building building, GameLocation? oldIndoors) in this.BuildingIndoors)
+            {
+                GameLocation? newIndoors = building.indoors.Value;
+                if (object.ReferenceEquals(oldIndoors, newIndoors))
+                    continue;
 
-            this.Remove(oldIndoors);
-            this.Add(newIndoors);
+                this.Remove(oldIndoors);
+                this.Add(newIndoors);
 
-            this.BuildingIndoors[building] = newIndoors;
+                this.BuildingIndoors[building] = newIndoors;
+            }
         }
     }
 
     /// <summary>Set the current location list as the baseline.</summary>
     public void ResetLocationList()
     {
-        this.Removed.Clear();
-        this.Added.Clear();
+        if (this.Removed.Count > 0)
+            this.Removed.Clear();
+        if (this.Added.Count > 0)
+            this.Added.Clear();
         this.LocationListWatcher.Reset();
         this.MineLocationListWatcher.Reset();
         this.VolcanoLocationListWatcher.Reset();
@@ -140,8 +181,22 @@ internal class WorldLocationsTracker : IWatcher
     public void Reset()
     {
         this.ResetLocationList();
-        foreach (IWatcher watcher in this.GetWatchers())
-            watcher.Reset();
+
+        if (this.DirtyLocations.Count > 0)
+        {
+            foreach (LocationTracker watcher in this.DirtyLocations)
+                watcher.Reset();
+            this.DirtyLocations.Clear();
+        }
+
+        if (this.ChestTrackingEnabled)
+        {
+            foreach (LocationTracker watcher in this.LocationDict.Values)
+            {
+                if (watcher.ChestWatchers.Count > 0)
+                    watcher.ResetChestsOnly();
+            }
+        }
     }
 
     /// <summary>Get whether the given location is tracked.</summary>
@@ -154,19 +209,28 @@ internal class WorldLocationsTracker : IWatcher
     /// <inheritdoc />
     public void Dispose()
     {
-        foreach (IWatcher watcher in this.GetWatchers())
+        this.LocationListWatcher.Dispose();
+        this.MineLocationListWatcher.Dispose();
+        this.VolcanoLocationListWatcher.Dispose();
+        foreach (LocationTracker watcher in this.LocationDict.Values)
             watcher.Dispose();
+        this.DirtyLocations.Clear();
     }
 
 
     /*********
     ** Private methods
     *********/
+    /// <summary>Mark a location tracker as having changes this tick.</summary>
+    private void MarkLocationDirty(LocationTracker tracker)
+    {
+        this.DirtyLocations.Add(tracker);
+    }
+
     /****
     ** Enumerable wrappers
     ****/
     /// <summary>Add the given buildings.</summary>
-    /// <param name="buildings">The buildings to add.</param>
     public void Add(IEnumerable<Building> buildings)
     {
         foreach (Building building in buildings)
@@ -174,7 +238,6 @@ internal class WorldLocationsTracker : IWatcher
     }
 
     /// <summary>Add the given locations.</summary>
-    /// <param name="locations">The locations to add.</param>
     public void Add(IEnumerable<GameLocation> locations)
     {
         foreach (GameLocation location in locations)
@@ -182,7 +245,6 @@ internal class WorldLocationsTracker : IWatcher
     }
 
     /// <summary>Remove the given buildings.</summary>
-    /// <param name="buildings">The buildings to remove.</param>
     public void Remove(IEnumerable<Building> buildings)
     {
         foreach (Building building in buildings)
@@ -190,7 +252,6 @@ internal class WorldLocationsTracker : IWatcher
     }
 
     /// <summary>Remove the given locations.</summary>
-    /// <param name="locations">The locations to remove.</param>
     public void Remove(IEnumerable<GameLocation> locations)
     {
         foreach (GameLocation location in locations)
@@ -201,7 +262,6 @@ internal class WorldLocationsTracker : IWatcher
     ** Main add/remove logic
     ****/
     /// <summary>Add the given building.</summary>
-    /// <param name="building">The building to add.</param>
     public void Add(Building? building)
     {
         if (building == null)
@@ -213,7 +273,6 @@ internal class WorldLocationsTracker : IWatcher
     }
 
     /// <summary>Add the given location.</summary>
-    /// <param name="location">The location to add.</param>
     public void Add(GameLocation? location)
     {
         if (location == null)
@@ -224,14 +283,13 @@ internal class WorldLocationsTracker : IWatcher
 
         // add location
         this.Added.Add(location);
-        this.LocationDict[location] = new LocationTracker(location);
+        this.LocationDict[location] = new LocationTracker(location, this.MarkLocationDirty, this.ChestTrackingEnabled);
 
         // add buildings
         this.Add(location.buildings);
     }
 
     /// <summary>Remove the given building.</summary>
-    /// <param name="building">The building to remove.</param>
     public void Remove(Building? building)
     {
         if (building == null)
@@ -242,7 +300,6 @@ internal class WorldLocationsTracker : IWatcher
     }
 
     /// <summary>Remove the given location.</summary>
-    /// <param name="location">The location to remove.</param>
     public void Remove(GameLocation? location)
     {
         if (location == null)
@@ -255,6 +312,7 @@ internal class WorldLocationsTracker : IWatcher
 
             // remove
             this.LocationDict.Remove(location);
+            this.DirtyLocations.Remove(watcher);
             watcher.Dispose();
             this.Remove(location.buildings);
         }
@@ -263,16 +321,6 @@ internal class WorldLocationsTracker : IWatcher
     /****
     ** Helpers
     ****/
-    /// <summary>The underlying watchers.</summary>
-    private IEnumerable<IWatcher> GetWatchers()
-    {
-        yield return this.LocationListWatcher;
-        yield return this.MineLocationListWatcher;
-        yield return this.VolcanoLocationListWatcher;
-        foreach (LocationTracker watcher in this.Locations)
-            yield return watcher;
-    }
-
     /// <summary>Get the locations whose building list changed, if any.</summary>
     private List<LocationTracker> GetLocationsWhoseBuildingsChanged()
     {
@@ -280,9 +328,9 @@ internal class WorldLocationsTracker : IWatcher
         if (list.Count > 0)
             list.Clear();
 
-        foreach (LocationTracker watcher in this.LocationDict.Values)
+        foreach (LocationTracker watcher in this.DirtyLocations)
         {
-            if (watcher.IsChanged)
+            if (watcher.BuildingsWatcher.IsChanged)
                 list.Add(watcher);
         }
 

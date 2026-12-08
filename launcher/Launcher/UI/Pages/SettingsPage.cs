@@ -90,6 +90,24 @@ internal sealed class SettingsPage : LinearLayout
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 
+        string drMarkerPath = System.IO.Path.Combine(FileTool.ExternalFilesDir, "enable-dynamic-reflections");
+        body.AddView(CreateSelectField(context, "Dynamic Reflections",
+            ["Off (Best FPS)", "On (Mobile-Lite)"],
+            System.IO.File.Exists(drMarkerPath) ? 1 : 0,
+            index =>
+            {
+                try
+                {
+                    if (index == 1)
+                        System.IO.File.WriteAllText(drMarkerPath, "1");
+                    else if (System.IO.File.Exists(drMarkerPath))
+                        System.IO.File.Delete(drMarkerPath);
+                }
+                catch { }
+            }),
+            new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
+            { TopMargin = UI.Dp(context, 16) });
+
         body.AddView(CreateActionField(context, L10nTool.T("Play Game Shortcut"),
             L10nTool.T("Add to Home Screen"),
             () => ShortcutTool.RequestPlayGameShortcut(context)),

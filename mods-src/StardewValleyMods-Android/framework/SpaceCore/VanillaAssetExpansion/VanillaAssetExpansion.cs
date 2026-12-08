@@ -198,8 +198,16 @@ namespace SpaceCore.VanillaAssetExpansion
             SetupTextureOverrides();
         }
 
+        private static readonly Dictionary<string, Texture2D> CachedFrameTextures = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, string> WearableSourceIds = new(StringComparer.Ordinal);
+        private static readonly List<Item> PooledToCheck = new(16);
+        private static readonly Queue<Ring> PooledRings = new(8);
+        private static readonly List<string> PooledWorn = new(16);
+
         private static void Content_AssetInvalidated(object sender, AssetsInvalidatedEventArgs e)
         {
+            if (CachedFrameTextures.Count > 0)
+                CachedFrameTextures.Clear();
             //Console.WriteLine("meow:" + string.Concat(e.NamesWithoutLocale.Select(an => an.ToString())));
             if (e.NamesWithoutLocale.Any(an => an.IsEquivalentTo("Data/TriggerActions")))
             {
@@ -362,8 +370,12 @@ namespace SpaceCore.VanillaAssetExpansion
                             texOverride.currFrame = 0;
                         }
 
-                        //Texture2D targetTex = Game1.content.Load<Texture2D>(kvp.Value.TargetTexture);
-                        Texture2D sourceTex = Game1.content.Load<Texture2D>(kvp.Value.animation.Frames[texOverride.currFrame].FilePath);
+                        string framePath = kvp.Value.animation.Frames[texOverride.currFrame].FilePath;
+                        if (!CachedFrameTextures.TryGetValue(framePath, out Texture2D sourceTex) || sourceTex == null || sourceTex.IsDisposed)
+                        {
+                            sourceTex = Game1.content.Load<Texture2D>(framePath);
+                            CachedFrameTextures[framePath] = sourceTex;
+                        }
                         int ind = kvp.Value.animation.Frames[texOverride.currFrame].SpriteIndex;
                         int x = (ind * (kvp.Value.SourceSizeOverride?.X ?? kvp.Value.TargetRect.Width)) % sourceTex.Width;
                         int y = (ind * (kvp.Value.SourceSizeOverride?.X ?? kvp.Value.TargetRect.Width)) / sourceTex.Width * (kvp.Value.SourceSizeOverride?.Y ?? kvp.Value.TargetRect.Height);
@@ -374,40 +386,53 @@ namespace SpaceCore.VanillaAssetExpansion
                 }
             }
 
-            if (Game1.shouldTimePass())
+            if (wearables != null && wearables.Count > 0 && Game1.shouldTimePass())
             {
-                List<Item> toCheck = Game1.player.GetEquippedItems().ToList();
-                if (Game1.player.ActiveItem != null &&
-                    !toCheck.Contains(Game1.player.CurrentItem)) // GetEquippedItems adds CurrentTool, which means it will already be there if it's a tool but not if it's a normal item
-                    toCheck.Add(Game1.player.CurrentItem);
-                foreach (var trinket in Game1.player.trinketItems)
+                List<Item> toCheck = PooledToCheck;
+                Queue<Ring> rings = PooledRings;
+                List<string> worn = PooledWorn;
+                toCheck.Clear();
+                rings.Clear();
+                worn.Clear();
+
+                foreach (Item eq in Game1.player.GetEquippedItems())
                 {
-                    if (trinket != null)
-                        toCheck.Add(trinket);
+                    if (eq != null)
+                        toCheck.Add(eq);
                 }
 
-                foreach (var item in toCheck.ToList())
-                {
-                    if (item is not Tool t)
-                        continue;
+                Item currentItem = Game1.player.CurrentItem;
+                if (Game1.player.ActiveItem != null && currentItem != null && !toCheck.Contains(currentItem))
+                    toCheck.Add(currentItem);
 
-                    foreach (var attached in t.attachments)
+                var trinkets = Game1.player.trinketItems;
+                for (int i = 0; i < trinkets.Count; i++)
+                {
+                    if (trinkets[i] != null)
+                        toCheck.Add(trinkets[i]);
+                }
+
+                int baseCount = toCheck.Count;
+                for (int i = 0; i < baseCount; i++)
+                {
+                    if (toCheck[i] is Tool t && t.attachments != null)
                     {
-                        if (attached != null)
-                            toCheck.Add(attached);
+                        for (int a = 0; a < t.attachments.Count; a++)
+                        {
+                            if (t.attachments[a] != null)
+                                toCheck.Add(t.attachments[a]);
+                        }
                     }
                 }
 
-                Queue<Ring> rings = new();
-                foreach (var ring in toCheck.Where(i => i is Ring ring).Cast<Ring>().ToList())
+                for (int i = 0; i < toCheck.Count; i++)
                 {
-                    toCheck.Remove(ring);
-                    rings.Enqueue(ring);
+                    Item item = toCheck[i];
+                    if (item is Ring ring)
+                        rings.Enqueue(ring);
+                    else if (item != null)
+                        worn.Add(item.QualifiedItemId);
                 }
-
-                List<string> worn = new();
-                foreach (var item in toCheck)
-                    worn.Add(item.QualifiedItemId);
 
                 while (rings.Count > 0)
                 {
@@ -417,7 +442,9 @@ namespace SpaceCore.VanillaAssetExpansion
 
                     if (r is CombinedRing cr)
                     {
-                        cr.combinedRings.ToList().ForEach(r2 => rings.Enqueue(r2));
+                        var combined = cr.combinedRings;
+                        for (int i = 0; i < combined.Count; i++)
+                            rings.Enqueue(combined[i]);
                     }
                     else
                     {
@@ -425,38 +452,39 @@ namespace SpaceCore.VanillaAssetExpansion
                     }
                 }
 
-                Dictionary<string, List<Buff>> buffsBySource = new();
-                foreach (var buff in Game1.player.buffs.AppliedBuffs)
+                var appliedBuffs = Game1.player.buffs.AppliedBuffs;
+                for (int i = 0; i < worn.Count; i++)
                 {
-                    if (buff.Value.source == null)
+                    string wornId = worn[i];
+                    if (!wearables.TryGetValue(wornId, out WearableData wearableData))
                         continue;
 
-                    if (!buffsBySource.ContainsKey(buff.Value.source))
-                        buffsBySource.Add(buff.Value.source, new());
-                    buffsBySource[buff.Value.source].Add(buff.Value);
-                }
-
-                List<Buff> buffsToUpdate = new();
-                foreach (string wornId in worn)
-                {
-                    if (!wearables.ContainsKey(wornId))
-                        continue;
-
-                    string sourceId = $"wearable_{wornId}";
-                    if (!buffsBySource.ContainsKey(sourceId))
+                    if (!WearableSourceIds.TryGetValue(wornId, out string sourceId))
                     {
-                        Buff b = new Buff(wearables[wornId].BuffIdToApply, source: sourceId, displaySource: ItemRegistry.GetDataOrErrorItem(wornId).DisplayName, duration: 100);
-                        Game1.player.applyBuff(b);
-                        buffsBySource.Add(sourceId, [b]);
+                        sourceId = $"wearable_{wornId}";
+                        WearableSourceIds[wornId] = sourceId;
                     }
-                    else
-                        buffsToUpdate.AddRange(buffsBySource[sourceId]);
+
+                    bool found = false;
+                    foreach (Buff applied in appliedBuffs.Values)
+                    {
+                        if (applied.source == sourceId)
+                        {
+                            applied.millisecondsDuration = 100;
+                            found = true;
+                        }
+                    }
+
+                    if (!found)
+                    {
+                        Buff b = new Buff(wearableData.BuffIdToApply, source: sourceId, displaySource: ItemRegistry.GetDataOrErrorItem(wornId).DisplayName, duration: 100);
+                        Game1.player.applyBuff(b);
+                    }
                 }
 
-                foreach (var buff in buffsToUpdate)
-                {
-                    buff.millisecondsDuration = 100;
-                }
+                toCheck.Clear();
+                rings.Clear();
+                worn.Clear();
             }
         }
 

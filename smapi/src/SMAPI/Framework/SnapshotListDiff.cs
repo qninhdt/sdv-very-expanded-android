@@ -39,15 +39,33 @@ internal class SnapshotListDiff<T>
     /// <param name="added">The added values.</param>
     public void Update(bool isChanged, IEnumerable<T>? removed, IEnumerable<T>? added)
     {
+        if (!isChanged && !this.IsChanged)
+            return;
+
         this.IsChanged = isChanged;
 
-        this.RemovedImpl.Clear();
-        if (removed != null)
+        if (this.RemovedImpl.Count > 0)
+            this.RemovedImpl.Clear();
+        if (isChanged && removed != null)
             this.RemovedImpl.AddRange(removed);
 
-        this.AddedImpl.Clear();
-        if (added != null)
+        if (this.AddedImpl.Count > 0)
+            this.AddedImpl.Clear();
+        if (isChanged && added != null)
             this.AddedImpl.AddRange(added);
+    }
+
+    /// <summary>Reset this snapshot diff to unchanged.</summary>
+    public void Clear()
+    {
+        if (!this.IsChanged)
+            return;
+
+        this.IsChanged = false;
+        if (this.RemovedImpl.Count > 0)
+            this.RemovedImpl.Clear();
+        if (this.AddedImpl.Count > 0)
+            this.AddedImpl.Clear();
     }
 
     /// <summary>Update the snapshot.</summary>

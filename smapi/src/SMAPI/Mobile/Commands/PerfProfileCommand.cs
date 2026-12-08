@@ -43,6 +43,16 @@ internal sealed class PerfProfileCommand : IInternalCommand
             return;
         }
 
+        if (args.Length >= 2 && args[0].Equals("load", StringComparison.OrdinalIgnoreCase))
+        {
+            string saveName = args[1];
+            StardewValley.Menus.TitleMenu.subMenu = null;
+            SaveGame.Load(saveName);
+            Game1.exitActiveMenu();
+            monitor.Log($"[PerfProfiler] Loading save '{saveName}'...", LogLevel.Info);
+            return;
+        }
+
         if (args.Length >= 4 && args[0].Equals("warp", StringComparison.OrdinalIgnoreCase))
         {
             string loc = args[1];

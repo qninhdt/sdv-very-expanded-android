@@ -52,7 +52,7 @@ echo "=== Building SocialPageOrderRedux (Android mobile redesign) from mods-src/
 SPOR_SRC="$ROOT/mods-src/SocialPageOrderRedux"
 dotnet build "$SPOR_SRC/SocialPageOrderRedux.csproj" -c Release
 mkdir -p "$OUT_DIR/SocialPageOrderRedux"
-cp "$SPOR_SRC/bin/Release/net9.0/SocialPageOrderRedux.dll" "$OUT_DIR/SocialPageOrderRedux/"
+cp "$SPOR_SRC/bin/Release/net11.0/SocialPageOrderRedux.dll" "$OUT_DIR/SocialPageOrderRedux/"
 cp "$SPOR_SRC/manifest.json" "$OUT_DIR/SocialPageOrderRedux/"
 [ -d "$SPOR_SRC/assets" ] && cp -r "$SPOR_SRC/assets" "$OUT_DIR/SocialPageOrderRedux/"
 [ -d "$SPOR_SRC/i18n" ] && cp -r "$SPOR_SRC/i18n" "$OUT_DIR/SocialPageOrderRedux/"
@@ -62,7 +62,7 @@ echo "=== Building CalendarAnniversary (Android mobile redesign) from mods-src/ 
 CA_SRC="$ROOT/mods-src/CalendarAnniversary"
 dotnet build "$CA_SRC/CalendarAnniversary.csproj" -c Release
 mkdir -p "$OUT_DIR/CalendarAnniversary"
-cp "$CA_SRC/bin/Release/net9.0/CalendarAnniversary.dll" "$OUT_DIR/CalendarAnniversary/"
+cp "$CA_SRC/bin/Release/net11.0/CalendarAnniversary.dll" "$OUT_DIR/CalendarAnniversary/"
 cp "$CA_SRC/manifest.json" "$OUT_DIR/CalendarAnniversary/"
 [ -d "$CA_SRC/assets" ] && cp -r "$CA_SRC/assets" "$OUT_DIR/CalendarAnniversary/"
 [ -d "$CA_SRC/i18n" ] && cp -r "$CA_SRC/i18n" "$OUT_DIR/CalendarAnniversary/"
@@ -72,7 +72,7 @@ echo "=== Building AndroidUIFixes (Mobile UI polish pack) from mods-src/ ==="
 AUIF_SRC="$ROOT/mods-src/AndroidUIFixes"
 dotnet build "$AUIF_SRC/AndroidUIFixes.csproj" -c Release
 mkdir -p "$OUT_DIR/AndroidUIFixes"
-cp "$AUIF_SRC/bin/Release/net9.0/AndroidUIFixes.dll" "$OUT_DIR/AndroidUIFixes/"
+cp "$AUIF_SRC/bin/Release/net11.0/AndroidUIFixes.dll" "$OUT_DIR/AndroidUIFixes/"
 cp "$AUIF_SRC/manifest.json" "$OUT_DIR/AndroidUIFixes/"
 ls -la "$OUT_DIR/AndroidUIFixes/"
 
@@ -105,7 +105,7 @@ dotnet build "$QS_SRC/QuickSave.csproj" \
     -p:MinimumGameVersion=1.6.15 \
     -p:MinimumApiVersion=4.1.10
 mkdir -p "$OUT_DIR/QuickSave"
-cp "$QS_SRC/bin/Release/net9.0/QuickSave.dll" "$OUT_DIR/QuickSave/"
+cp "$QS_SRC/bin/Release/net11.0/QuickSave.dll" "$OUT_DIR/QuickSave/"
 cp "$QS_SRC/manifest.json" "$OUT_DIR/QuickSave/"
 [ -d "$QS_SRC/i18n" ] && cp -r "$QS_SRC/i18n" "$OUT_DIR/QuickSave/"
 ls -la "$OUT_DIR/QuickSave/"

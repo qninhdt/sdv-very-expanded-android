@@ -70,7 +70,7 @@ internal class WatcherCore
         this.WindowSizeWatcher = WatcherFactory.ForEquatable(nameof(Game1.viewport), () => new Point(Game1.viewport.Width, Game1.viewport.Height));
         this.TimeWatcher = WatcherFactory.ForEquatable(nameof(Game1.timeOfDay), () => Game1.timeOfDay);
         this.ActiveMenuWatcher = WatcherFactory.ForReference(nameof(Game1.activeClickableMenu), () => Game1.activeClickableMenu);
-        this.LocationsWatcher = new WorldLocationsTracker(gameLocations, MineShaft.activeMines, VolcanoDungeon.activeLevels);
+        this.LocationsWatcher = new WorldLocationsTracker(gameLocations, MineShaft.activeMines, VolcanoDungeon.activeLevels, () => SCore.Instance?.HasChestInventoryListeners ?? false);
         this.LocaleWatcher = WatcherFactory.ForGenericEquality(nameof(LocalizedContentManager.CurrentLanguageCode), () => LocalizedContentManager.CurrentLanguageCode);
         this.Watchers.AddRange([
             this.CursorWatcher,
@@ -105,11 +105,10 @@ internal class WatcherCore
             }
         }
 
-        // update values
+        // update values (note: LocationsWatcher is already inside this.Watchers)
         foreach (IWatcher watcher in this.Watchers)
             watcher.Update();
         this.CurrentPlayerTracker?.Update();
-        this.LocationsWatcher.Update();
     }
 
     /// <summary>Reset the current values as the baseline.</summary>
@@ -118,6 +117,5 @@ internal class WatcherCore
         foreach (IWatcher watcher in this.Watchers)
             watcher.Reset();
         this.CurrentPlayerTracker?.Reset();
-        this.LocationsWatcher.Reset();
     }
 }

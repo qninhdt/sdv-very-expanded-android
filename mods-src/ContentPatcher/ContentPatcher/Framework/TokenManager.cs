@@ -118,11 +118,27 @@ internal class TokenManager : IContext
             : throw new KeyNotFoundException($"There's no content pack registered for ID '{contentPackId}'.");
     }
 
+    /// <summary>Global built-in tokens that can change on a 10-minute <see cref="ContextUpdateType.OnTimeChange"/> tick.</summary>
+    private static readonly HashSet<string> TimeChangeTokenNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        nameof(ConditionType.Time),
+        nameof(ConditionType.Query),
+        nameof(ConditionType.Random),
+        nameof(ConditionType.HasFlag),
+        nameof(ConditionType.HasReadLetter),
+        nameof(ConditionType.HasSeenEvent),
+        nameof(ConditionType.HasActiveQuest),
+        nameof(ConditionType.HasConversationTopic)
+    };
+
     /// <summary>Update the current context.</summary>
     /// <param name="changedGlobalTokens">The global tokens which changed value.</param>
-    public void UpdateContext(out IInvariantSet changedGlobalTokens)
+    /// <param name="updateType">The type of context update being performed.</param>
+    public void UpdateContext(out IInvariantSet changedGlobalTokens, ContextUpdateType updateType = ContextUpdateType.All)
     {
         this.UpdateTick++;
+
+        bool timeOnly = !this.IsFirstUpdate && updateType == ContextUpdateType.OnTimeChange;
 
         // update tokens
         {
@@ -131,6 +147,9 @@ internal class TokenManager : IContext
             // update global tokens
             foreach (IToken token in this.GlobalContext.Tokens.Values)
             {
+                if (timeOnly && !token.Name.Contains('/') && !TokenManager.TimeChangeTokenNames.Contains(token.Name))
+                    continue;
+
                 bool changed =
                     (token.IsMutable && token.UpdateContext(this)) // token changed state/value
                     || (this.IsFirstUpdate && token.IsReady); // tokens implicitly change to ready on their first update, even if they were ready from creation
@@ -146,8 +165,11 @@ internal class TokenManager : IContext
         }
 
         // update mod contexts
-        foreach (CachedContext cached in this.LocalTokens.Values)
-            cached.Context.UpdateContext(changedGlobalTokens);
+        if (!timeOnly || changedGlobalTokens.Count > 0)
+        {
+            foreach (CachedContext cached in this.LocalTokens.Values)
+                cached.Context.UpdateContext(changedGlobalTokens);
+        }
 
         this.IsFirstUpdate = false;
     }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using StardewModdingAPI.Enums;
 using StardewModdingAPI.Framework.StateTracking.Comparers;
 using StardewModdingAPI.Framework.StateTracking.FieldWatchers;
@@ -16,10 +15,20 @@ internal class PlayerTracker : IDisposable
     ** Fields
     *********/
     /// <summary>The player's inventory as of the last reset.</summary>
-    private IDictionary<Item, int> PreviousInventory;
+    private Dictionary<Item, int> PreviousInventory = new(new ObjectReferenceComparer<Item>());
 
-    /// <summary>The player's inventory change as of the last update.</summary>
-    private IDictionary<Item, int> CurrentInventory;
+    /// <summary>The player's inventory as of the last update.</summary>
+    private Dictionary<Item, int> CurrentInventory = new(new ObjectReferenceComparer<Item>());
+
+    /// <summary>Reusable scratch sets for computing added/removed inventory items.</summary>
+    private readonly HashSet<Item> ScratchAdded = new(new ObjectReferenceComparer<Item>());
+    private readonly HashSet<Item> ScratchRemoved = new(new ObjectReferenceComparer<Item>());
+
+    /// <summary>Zero-allocation slot snapshot for O(36) fast-path change detection.</summary>
+    private Item?[] LastSlots = Array.Empty<Item?>();
+    private int[] LastStacks = Array.Empty<int>();
+    private int LastSlotCount = -1;
+    private bool IsInventoryDirty;
 
     /// <summary>The player's last valid location.</summary>
     private GameLocation? LastValidLocation;
@@ -50,8 +59,9 @@ internal class PlayerTracker : IDisposable
     {
         // init player data
         this.Player = player;
-        this.CurrentInventory = this.GetInventory();
-        this.PreviousInventory = new Dictionary<Item, int>(this.CurrentInventory);
+        this.PopulateInventory(this.CurrentInventory);
+        this.PopulateInventory(this.PreviousInventory);
+        this.SnapshotSlots();
 
         // init trackers
         this.LocationWatcher = WatcherFactory.ForReference($"player.{nameof(player.currentLocation)}", this.GetCurrentLocation);
@@ -77,20 +87,27 @@ internal class PlayerTracker : IDisposable
         this.LastValidLocation = this.GetCurrentLocation();
 
         // update watchers
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Update();
+        for (int i = 0; i < this.Watchers.Count; i++)
+            this.Watchers[i].Update();
 
-        // update inventory
-        this.CurrentInventory = this.GetInventory();
+        // zero-alloc fast check on player inventory slots (36 slots max)
+        this.IsInventoryDirty = this.HasSlotsChanged();
+        if (this.IsInventoryDirty)
+            this.PopulateInventory(this.CurrentInventory);
     }
 
     /// <summary>Reset all trackers so their current values are the baseline.</summary>
     public void Reset()
     {
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Reset();
+        for (int i = 0; i < this.Watchers.Count; i++)
+            this.Watchers[i].Reset();
 
-        this.PreviousInventory = this.CurrentInventory;
+        if (this.IsInventoryDirty)
+        {
+            this.SnapshotSlots();
+            (this.PreviousInventory, this.CurrentInventory) = (this.CurrentInventory, this.PreviousInventory);
+            this.IsInventoryDirty = false;
+        }
     }
 
     /// <summary>Get the player's current location, ignoring temporary null values.</summary>
@@ -105,15 +122,31 @@ internal class PlayerTracker : IDisposable
     /// <returns>Returns whether anything changed.</returns>
     public bool TryGetInventoryChanges([NotNullWhen(true)] out SnapshotItemListDiff? changes)
     {
-        IDictionary<Item, int> current = this.GetInventory();
+        if (!this.IsInventoryDirty && !this.HasSlotsChanged())
+        {
+            changes = null;
+            return false;
+        }
 
-        ISet<Item> added = new HashSet<Item>(new ObjectReferenceComparer<Item>());
-        ISet<Item> removed = new HashSet<Item>(new ObjectReferenceComparer<Item>());
-        foreach (Item item in this.PreviousInventory.Keys.Union(current.Keys))
+        if (!this.IsInventoryDirty)
+        {
+            this.IsInventoryDirty = true;
+            this.PopulateInventory(this.CurrentInventory);
+        }
+
+        HashSet<Item> added = this.ScratchAdded;
+        HashSet<Item> removed = this.ScratchRemoved;
+        added.Clear();
+        removed.Clear();
+
+        foreach (Item item in this.CurrentInventory.Keys)
         {
             if (!this.PreviousInventory.ContainsKey(item))
                 added.Add(item);
-            else if (!current.ContainsKey(item))
+        }
+        foreach (Item item in this.PreviousInventory.Keys)
+        {
+            if (!this.CurrentInventory.ContainsKey(item))
                 removed.Add(item);
         }
 
@@ -125,21 +158,70 @@ internal class PlayerTracker : IDisposable
     {
         this.PreviousInventory.Clear();
         this.CurrentInventory.Clear();
+        this.ScratchAdded.Clear();
+        this.ScratchRemoved.Clear();
 
-        foreach (IWatcher watcher in this.Watchers)
-            watcher.Dispose();
+        for (int i = 0; i < this.Watchers.Count; i++)
+            this.Watchers[i].Dispose();
     }
 
 
     /*********
     ** Private methods
     *********/
-    /// <summary>Get the player's current inventory.</summary>
-    private IDictionary<Item, int> GetInventory()
+    /// <summary>Check whether any inventory slot reference or stack count changed since the last snapshot.</summary>
+    private bool HasSlotsChanged()
     {
-        return this.Player.Items
-            .Where(n => n != null)
-            .Distinct()
-            .ToDictionary(n => n, n => n.Stack);
+        var items = this.Player.Items;
+        int count = items.Count;
+        if (count != this.LastSlotCount)
+            return true;
+
+        Item?[] lastSlots = this.LastSlots;
+        int[] lastStacks = this.LastStacks;
+        for (int i = 0; i < count; i++)
+        {
+            Item? item = items[i];
+            if (!ReferenceEquals(item, lastSlots[i]))
+                return true;
+            if (item != null && item.Stack != lastStacks[i])
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Record the current inventory slot references and stack sizes.</summary>
+    private void SnapshotSlots()
+    {
+        var items = this.Player.Items;
+        int count = items.Count;
+        if (this.LastSlots.Length < count)
+        {
+            this.LastSlots = new Item?[count];
+            this.LastStacks = new int[count];
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            Item? item = items[i];
+            this.LastSlots[i] = item;
+            this.LastStacks[i] = item?.Stack ?? 0;
+        }
+        this.LastSlotCount = count;
+    }
+
+    /// <summary>Populate a dictionary with the player's current non-null inventory items and stack sizes.</summary>
+    private void PopulateInventory(Dictionary<Item, int> target)
+    {
+        target.Clear();
+        var items = this.Player.Items;
+        int count = items.Count;
+        for (int i = 0; i < count; i++)
+        {
+            Item? item = items[i];
+            if (item != null)
+                target.TryAdd(item, item.Stack);
+        }
     }
 }

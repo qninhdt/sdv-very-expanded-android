@@ -121,6 +121,9 @@ internal partial class SCore : IDisposable
     /// <summary>Manages SMAPI events for mods.</summary>
     private readonly EventManager EventManager;
 
+    /// <summary>Whether any mod is subscribed to <see cref="StardewModdingAPI.Events.IWorldEvents.ChestInventoryChanged"/>.</summary>
+    internal bool HasChestInventoryListeners => this.EventManager.ChestInventoryChanged.HasListeners;
+
     /****
     ** State
     ****/
@@ -1154,11 +1157,13 @@ internal partial class SCore : IDisposable
                             events.LocationListChanged.Raise(new LocationListChangedEventArgs(added, removed));
                     }
 
-                    // raise location contents changed
+                    // raise location contents changed (iterate ONLY locations that changed this tick!)
                     if (raiseWorldEvents)
                     {
-                        foreach (LocationSnapshot locState in state.Locations.Locations)
+                        var changedLocations = state.Locations.ChangedLocations;
+                        for (int locIdx = 0; locIdx < changedLocations.Count; locIdx++)
                         {
+                            LocationSnapshot locState = changedLocations[locIdx];
                             GameLocation location = locState.Location;
 
                             // buildings changed

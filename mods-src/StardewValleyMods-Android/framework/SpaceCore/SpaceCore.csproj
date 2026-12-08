@@ -13,7 +13,7 @@
     <Version_AppendConfiguration>false</Version_AppendConfiguration>
     <!-- Otherwise mods get confused about having 1.13.0-Debug, but needing 1.13.0 or newer -->
 
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
 
     <EnableHarmony>true</EnableHarmony>

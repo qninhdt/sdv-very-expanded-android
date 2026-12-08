@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace StardewModdingAPI.Framework.StateTracking.FieldWatchers;
 
@@ -13,8 +12,20 @@ internal class ComparableListWatcher<TValue> : BaseDisposableWatcher, ICollectio
     /// <summary>The collection to watch.</summary>
     private readonly ICollection<TValue> CurrentValues;
 
+    /// <summary>Cached list view when <see cref="CurrentValues"/> implements <see cref="IList{T}"/> for O(N) zero-allocation change detection.</summary>
+    private readonly IList<TValue>? CurrentList;
+
+    /// <summary>The equality comparer used to compare values.</summary>
+    private readonly IEqualityComparer<TValue> Comparer;
+
+    /// <summary>Ordered snapshot of values from the previous update (used for zero-alloc fast-path check).</summary>
+    private readonly List<TValue> LastList = [];
+
     /// <summary>The values during the previous update.</summary>
     private HashSet<TValue> LastValues;
+
+    /// <summary>Reusable scratch set for ping-pong diffing when the collection actually changes.</summary>
+    private HashSet<TValue> ScratchValues;
 
     /// <summary>The pairs added since the last reset.</summary>
     private readonly List<TValue> AddedImpl = [];
@@ -50,7 +61,10 @@ internal class ComparableListWatcher<TValue> : BaseDisposableWatcher, ICollectio
     {
         this.Name = name;
         this.CurrentValues = values;
+        this.CurrentList = values as IList<TValue>;
+        this.Comparer = comparer;
         this.LastValues = new HashSet<TValue>(comparer);
+        this.ScratchValues = new HashSet<TValue>(comparer);
     }
 
     /// <inheritdoc />
@@ -59,21 +73,88 @@ internal class ComparableListWatcher<TValue> : BaseDisposableWatcher, ICollectio
         this.AssertNotDisposed();
 
         // optimize for zero items
-        if (this.CurrentValues.Count == 0)
+        int currentCount = this.CurrentValues.Count;
+        if (currentCount == 0)
         {
             if (this.LastValues.Count > 0)
             {
-                this.RemovedImpl.AddRange(this.LastValues);
+                foreach (TValue value in this.LastValues)
+                    this.RemovedImpl.Add(value);
                 this.LastValues.Clear();
+                this.LastList.Clear();
             }
             return;
         }
 
-        // detect changes
-        HashSet<TValue> curValues = new HashSet<TValue>(this.CurrentValues, this.LastValues.Comparer);
-        this.RemovedImpl.AddRange(from value in this.LastValues where !curValues.Contains(value) select value);
-        this.AddedImpl.AddRange(from value in curValues where !this.LastValues.Contains(value) select value);
-        this.LastValues = curValues;
+        // fast path: zero-allocation linear comparison when watching an IList<T> (e.g. Game1.locations on Android)
+        if (this.CurrentList != null)
+        {
+            if (currentCount == this.LastList.Count)
+            {
+                bool identical = true;
+                for (int i = 0; i < currentCount; i++)
+                {
+                    if (!this.Comparer.Equals(this.CurrentList[i], this.LastList[i]))
+                    {
+                        identical = false;
+                        break;
+                    }
+                }
+
+                if (identical)
+                    return;
+            }
+
+            // collection changed — diff with reusable HashSet (no LINQ, no HashSet realloc)
+            HashSet<TValue> curValues = this.ScratchValues;
+            curValues.Clear();
+            this.LastList.Clear();
+            if (this.LastList.Capacity < currentCount)
+                this.LastList.Capacity = currentCount;
+
+            for (int i = 0; i < currentCount; i++)
+            {
+                TValue item = this.CurrentList[i];
+                this.LastList.Add(item);
+                curValues.Add(item);
+            }
+
+            foreach (TValue value in this.LastValues)
+            {
+                if (!curValues.Contains(value))
+                    this.RemovedImpl.Add(value);
+            }
+            foreach (TValue value in curValues)
+            {
+                if (!this.LastValues.Contains(value))
+                    this.AddedImpl.Add(value);
+            }
+
+            // swap sets
+            this.ScratchValues = this.LastValues;
+            this.LastValues = curValues;
+            return;
+        }
+
+        // general ICollection<T> fallback using reusable scratch set
+        HashSet<TValue> nextValues = this.ScratchValues;
+        nextValues.Clear();
+        foreach (TValue item in this.CurrentValues)
+            nextValues.Add(item);
+
+        foreach (TValue value in this.LastValues)
+        {
+            if (!nextValues.Contains(value))
+                this.RemovedImpl.Add(value);
+        }
+        foreach (TValue value in nextValues)
+        {
+            if (!this.LastValues.Contains(value))
+                this.AddedImpl.Add(value);
+        }
+
+        this.ScratchValues = this.LastValues;
+        this.LastValues = nextValues;
     }
 
     /// <inheritdoc />
