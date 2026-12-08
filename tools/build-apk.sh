@@ -35,10 +35,8 @@ if [ ! -f "$BUNDLE_SRC/smapi.zip" ] || [ ! -f "$BUNDLE_SRC/modpack.zip" ] || [ !
     exit 1
 fi
 
-if [ ! -f "$ROOT/launcher/SharedLibs/native/$ABI/libmonosgen-2.0.so" ]; then
-    echo "ERROR: Missing patched libmonosgen-2.0.so for $ABI."
-    [ "$ARCH" = "x64" ] && echo "Run: python3 tools/native-x64/patch-monosgen-x64.py"
-    [ "$ARCH" = "arm64" ] && echo "Run: python3 tools/native-arm64/patch-monosgen-arm64.py"
+if [ ! -f "$ROOT/launcher/SharedLibs/native/$ABI/libmm_exhelper.so" ]; then
+    echo "ERROR: Missing libmm_exhelper.so for $ABI."
     exit 1
 fi
 
@@ -73,7 +71,7 @@ dotnet build "$ROOT/launcher/Launcher/Launcher.csproj" \
     -p:JavaSdkDirectory="$JAVA_SDK" \
     "${SIGN_ARGS[@]}"
 
-SIGNED_APK="$ROOT/launcher/Launcher/bin/$CONFIG/net9.0-android/abc.smapi.gameloader-Signed.apk"
+SIGNED_APK="$ROOT/launcher/Launcher/bin/$CONFIG/net11.0-android/abc.smapi.gameloader-Signed.apk"
 if [ ! -f "$SIGNED_APK" ]; then
     echo "ERROR: Expected signed APK not found at $SIGNED_APK"
     exit 1
@@ -86,15 +84,18 @@ OUT_APK="$ROOT/dist/SDV-VeryExpanded-${BUNDLE_ID}-${CONFIG}-${ARCH}.apk"
 cp "$SIGNED_APK" "$OUT_APK"
 ln -sf "$(basename "$OUT_APK")" "$ROOT/dist/$LATEST_LINK"
 
-# Verify patched libmonosgen-2.0.so matches byte-for-byte
-python3 - "$OUT_APK" "$ABI" "$ROOT/launcher/SharedLibs/native/$ABI/libmonosgen-2.0.so" <<'PY'
+# Verify CoreCLR runtime (libcoreclr.so, libclrjit.so) and libmm_exhelper.so inside APK
+python3 - "$OUT_APK" "$ABI" "$ROOT/launcher/SharedLibs/native/$ABI/libmm_exhelper.so" <<'PY'
 import hashlib, sys, zipfile
 apk, abi, expected_so = sys.argv[1], sys.argv[2], sys.argv[3]
 exp = hashlib.sha256(open(expected_so, "rb").read()).hexdigest()
 with zipfile.ZipFile(apk) as z:
-    got = hashlib.sha256(z.read(f"lib/{abi}/libmonosgen-2.0.so")).hexdigest()
-assert got == exp, f"libmonosgen-2.0.so mismatch for {abi}: got {got}, expected {exp}"
-print(f"Verified lib/{abi}/libmonosgen-2.0.so SHA256 = {got[:16]}... (EXACT MATCH)")
+    names = set(z.namelist())
+    for req in (f"lib/{abi}/libcoreclr.so", f"lib/{abi}/libclrjit.so", f"lib/{abi}/libassembly-store.so"):
+        assert req in names, f"Missing CoreCLR runtime artifact: {req}"
+    got = hashlib.sha256(z.read(f"lib/{abi}/libmm_exhelper.so")).hexdigest()
+assert got == exp, f"libmm_exhelper.so mismatch for {abi}: got {got}, expected {exp}"
+print(f"Verified .NET 11 CoreCLR (libcoreclr.so + libclrjit.so + libassembly-store.so) & lib/{abi}/libmm_exhelper.so SHA256 = {got[:16]}...")
 PY
 
 ls -lh "$OUT_APK"

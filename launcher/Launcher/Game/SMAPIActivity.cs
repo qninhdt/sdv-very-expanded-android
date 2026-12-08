@@ -68,9 +68,12 @@ public class SMAPIActivity : AndroidGameActivity
         GameSession.HasStarted = true;
         try
         {
+            // Bootstrap MonoMod.Core 1.4+ / Harmony 3 on .NET 11 CoreCLR for Android (Bionic)
+            AndroidCoreClrHarmonyInit.EnsureInitialized();
+
             //ready to use all assemblies & references
             var harmony = new Harmony("Launcher");
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(SMAPIActivity).Assembly);
             Console.WriteLine("harmony.PatchAll()");
 
             //Prepare Assemblies && fix bug

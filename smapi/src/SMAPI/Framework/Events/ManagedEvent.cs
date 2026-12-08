@@ -104,13 +104,15 @@ internal class ManagedEvent<TEventArgs> : IManagedEvent
 
         // raise event
 #if SMAPI_FOR_ANDROID
-        bool profileThis = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled && this.EventName is "GameLoop.GameLaunched" or "GameLoop.SaveLoaded" or "GameLoop.DayStarted" or "Specialized.LoadStageChanged" or "GameLoop.UpdateTicked";
+        bool profileLoad = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled && this.EventName is "GameLoop.GameLaunched" or "GameLoop.SaveLoaded" or "GameLoop.DayStarted" or "Specialized.LoadStageChanged" or "GameLoop.UpdateTicked";
+        bool profilePerf = StardewModdingAPI.Mobile.Optimizer.InGamePerfProfiler.IsActive;
 #endif
         foreach (ManagedEventHandler<TEventArgs> handler in this.GetHandlers())
         {
             Context.HeuristicModsRunningCode.Push(handler.SourceMod);
 #if SMAPI_FOR_ANDROID
-            long t0 = profileThis ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            long t0 = (profileLoad || profilePerf) ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            long a0 = profilePerf ? GC.GetAllocatedBytesForCurrentThread() : 0;
 #endif
             try
             {
@@ -123,8 +125,14 @@ internal class ManagedEvent<TEventArgs> : IManagedEvent
             finally
             {
 #if SMAPI_FOR_ANDROID
-                if (profileThis)
-                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordEventHandler(this.EventName, handler.SourceMod.DisplayName, System.Diagnostics.Stopwatch.GetTimestamp() - t0);
+                if (profileLoad || profilePerf)
+                {
+                    long dt = System.Diagnostics.Stopwatch.GetTimestamp() - t0;
+                    if (profileLoad)
+                        StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordEventHandler(this.EventName, handler.SourceMod.DisplayName, dt);
+                    if (profilePerf)
+                        StardewModdingAPI.Mobile.Optimizer.InGamePerfProfiler.RecordEventHandler(this.EventName, handler.SourceMod.DisplayName, dt, GC.GetAllocatedBytesForCurrentThread() - a0);
+                }
 #endif
                 Context.HeuristicModsRunningCode.TryPop(out _);
             }

@@ -111,6 +111,8 @@ public static class Texture2DRewriter
         switch (method.FullName)
         {
             case "System.Void Microsoft.Xna.Framework.Graphics.Texture2D::GetData<Microsoft.Xna.Framework.Color>(!!0[])":
+                if (instruction.OpCode == OpCodes.Callvirt)
+                    instruction.OpCode = OpCodes.Call;
                 instruction.Operand = module.ImportReference(Fix_GetData_MethodInfo);
                 return true;//mark rewrite
             default:

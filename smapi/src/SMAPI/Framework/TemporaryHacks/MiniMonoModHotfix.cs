@@ -50,6 +50,11 @@ static class MiniMonoModHotfix
 
     public static void Apply()
     {
+        // This workaround is only for legacy .NET Framework + MonoMod < 25; on .NET 8+/CoreCLR
+        // the reflection cache ordering bug is fixed and internal MonoMod closure names changed.
+        if (Environment.Version.Major >= 8)
+            return;
+
         if (t_RuntimeType == null || p_RuntimeType_Cache == null || m_RuntimeTypeCache_GetFieldList == null || m_RuntimeTypeCache_GetPropertyList == null)
             return;
 

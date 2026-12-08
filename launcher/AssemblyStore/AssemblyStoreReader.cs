@@ -12,8 +12,10 @@ namespace Xamarin.Android.AssemblyStore
         const uint ASSEMBLY_STORE_MAGIC = 0x41424158; // 'XABA', little-endian
         const uint ASSEMBLY_STORE_FORMAT_VERSION_V1 = 1;
         const uint ASSEMBLY_STORE_FORMAT_VERSION_V2 = 2; // .NET 9+ uses version 2 (with high bits as flags)
+        const uint ASSEMBLY_STORE_FORMAT_VERSION_V3 = 3; // .NET 11+ uses version 3 (libassembly-store.so + XAZS/zstd)
 
         MemoryStream? storeData;
+        uint indexByteSize;
 
         public uint Version { get; private set; }
         public uint LocalEntryCount { get; private set; }
@@ -186,9 +188,9 @@ namespace Xamarin.Android.AssemblyStore
                 throw new InvalidOperationException("Invalid version number: 0");
             }
 
-            if (Version > ASSEMBLY_STORE_FORMAT_VERSION_V2)
+            if (Version > ASSEMBLY_STORE_FORMAT_VERSION_V3)
             {
-                throw new InvalidOperationException($"Store format version {Version} is higher than the one understood by this reader, {ASSEMBLY_STORE_FORMAT_VERSION_V2}");
+                throw new InvalidOperationException($"Store format version {Version} is higher than the one understood by this reader, {ASSEMBLY_STORE_FORMAT_VERSION_V3}");
             }
 
             LocalEntryCount = reader.ReadUInt32();
@@ -200,9 +202,9 @@ namespace Xamarin.Android.AssemblyStore
             }
             else
             {
-                // V2: 5th field is index byte size, not store ID
-                uint indexByteSize = reader.ReadUInt32();
-                StoreID = 0; // V2 always has a single store with global index
+                // V2/V3: 5th field is index byte size, not store ID
+                indexByteSize = reader.ReadUInt32();
+                StoreID = 0; // V2/V3 always has a single store with global index
             }
         }
 
@@ -239,13 +241,18 @@ namespace Xamarin.Android.AssemblyStore
                 ReadIndex(true, index32);
                 ReadIndex(false, index64);
             }
-            else
+            else if (Version == 2)
             {
                 // V2: single combined index, 12 bytes per entry (hash64 + mapping_index32)
                 for (uint i = 0; i < GlobalEntryCount; i++)
                 {
                     index64.Add(new AssemblyStoreHashEntry(reader, Version));
                 }
+            }
+            else
+            {
+                // V3 (.NET 11+): variable-width hash index; skip directly using header's indexByteSize
+                reader.BaseStream.Seek(indexByteSize, SeekOrigin.Current);
             }
 
             void ReadIndex(bool is32Bit, List<AssemblyStoreHashEntry> index)

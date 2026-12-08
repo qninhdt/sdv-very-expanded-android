@@ -21,7 +21,6 @@ bundle: smapi mods
 
 native-x64:
 	./tools/native-x64/build-native-x64.sh
-	python3 tools/native-x64/patch-monosgen-x64.py
 
 apk: bundle
 	./tools/build-apk.sh Release arm64
@@ -37,7 +36,7 @@ dev-apk-x64: bundle
 
 # Fast inner-dev loop (~3-5s) without rebuilding 457 MB APK:
 push-smapi: smapi
-	$(ADB) -s $(ADB_SERIAL) push "smapi/src/SMAPI/bin/ARM64/Android Release/StardewModdingAPI.dll" "$(SMAPI_REMOTE)/StardewModdingAPI.dll"
+	$(ADB) -s $(ADB_SERIAL) push "smapi/src/SMAPI/bin/Android Release/StardewModdingAPI.dll" "$(SMAPI_REMOTE)/StardewModdingAPI.dll"
 
 push-mods: mods
 	$(ADB) -s $(ADB_SERIAL) push build/mods-built/. "$(MODS_REMOTE)/"

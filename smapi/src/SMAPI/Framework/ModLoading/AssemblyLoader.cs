@@ -121,7 +121,7 @@ internal class AssemblyLoader : IDisposable
             }
         }
         catch { }
-        this.RewriteCacheStamp = $"v1|{Constants.ApiVersionForAndroid}|{smapiTicks}|{smapiSize}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}";
+        this.RewriteCacheStamp = $"v3-coreclr|{Constants.ApiVersionForAndroid}|{smapiTicks}|{smapiSize}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}";
 #else
         this.EnsureCecilInitialized();
 #endif
@@ -241,6 +241,12 @@ internal class AssemblyLoader : IDisposable
                     changed = true;
                 }
             }
+
+            if (EnsureIgnoresAccessChecksTo(assembly.Definition))
+                changed = true;
+
+            if (EnsureMobileMinigameMethods(assembly.Definition))
+                changed = true;
 #endif
 
             // load assembly
@@ -302,6 +308,146 @@ internal class AssemblyLoader : IDisposable
     }
 
 #if SMAPI_FOR_ANDROID
+    private static readonly string[] CoreClrAccessCheckTargets =
+    [
+        "StardewValley",
+        "StardewValley.GameData",
+        "MonoGame.Framework",
+        "xTile",
+        "StardewModdingAPI",
+        "SMAPIGameLoader"
+    ];
+
+    /// <summary>Inject [assembly: IgnoresAccessChecksTo(...)] on CoreCLR so mods accessing non-public game/engine members work without runtime binary patches.</summary>
+    private static bool EnsureIgnoresAccessChecksTo(AssemblyDefinition assembly)
+    {
+        const string attrNs = "System.Runtime.CompilerServices";
+        const string attrName = "IgnoresAccessChecksToAttribute";
+        const string attrFullName = attrNs + "." + attrName;
+
+        var existing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (CustomAttribute ca in assembly.CustomAttributes)
+        {
+            if (ca.AttributeType.FullName == attrFullName && ca.ConstructorArguments.Count == 1 && ca.ConstructorArguments[0].Value is string targetName)
+                existing.Add(targetName);
+        }
+
+        List<string>? missing = null;
+        foreach (string target in CoreClrAccessCheckTargets)
+        {
+            if (!existing.Contains(target))
+                (missing ??= []).Add(target);
+        }
+        if (missing == null)
+            return false;
+
+        ModuleDefinition module = assembly.MainModule;
+        MethodReference? ctorRef = null;
+
+        TypeDefinition? attrType = module.GetType(attrFullName);
+        if (attrType != null)
+        {
+            MethodDefinition? existingCtor = attrType.Methods.FirstOrDefault(m =>
+                m.IsConstructor && !m.IsStatic && m.Parameters.Count == 1 && m.Parameters[0].ParameterType.FullName == "System.String");
+            if (existingCtor != null)
+                ctorRef = existingCtor;
+        }
+
+        if (ctorRef == null)
+        {
+            TypeReference attrBase = module.ImportReference(typeof(Attribute));
+            TypeReference stringType = module.TypeSystem.String;
+            TypeReference voidType = module.TypeSystem.Void;
+
+            attrType = new TypeDefinition(
+                attrNs,
+                attrName,
+                Mono.Cecil.TypeAttributes.NotPublic | Mono.Cecil.TypeAttributes.Sealed | Mono.Cecil.TypeAttributes.BeforeFieldInit,
+                attrBase
+            );
+            var ctor = new MethodDefinition(
+                ".ctor",
+                Mono.Cecil.MethodAttributes.Public | Mono.Cecil.MethodAttributes.HideBySig | Mono.Cecil.MethodAttributes.SpecialName | Mono.Cecil.MethodAttributes.RTSpecialName,
+                voidType
+            );
+            ctor.Parameters.Add(new ParameterDefinition("assemblyName", Mono.Cecil.ParameterAttributes.None, stringType));
+            ILProcessor il = ctor.Body.GetILProcessor();
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, module.ImportReference(typeof(Attribute).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance, null, Type.EmptyTypes, null)!));
+            il.Emit(OpCodes.Ret);
+            attrType.Methods.Add(ctor);
+            module.Types.Add(attrType);
+            ctorRef = ctor;
+        }
+
+        TypeReference strRef = module.TypeSystem.String;
+        foreach (string target in missing)
+        {
+            var ca = new CustomAttribute(ctorRef);
+            ca.ConstructorArguments.Add(new CustomAttributeArgument(strRef, target));
+            assembly.CustomAttributes.Add(ca);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// On Stardew Mobile, StardewValley.Minigames.IMinigame adds float GetForcedScaleFactor().
+    /// Mono silently ignored missing interface methods until invoked, whereas CoreCLR throws TypeLoadException
+    /// on GetDefinedTypes(). Inject public float GetForcedScaleFactor() => -1f into any PC mod type
+    /// implementing IMinigame without it (e.g. Sword &amp; Sorcery's FinalePhase1Minigame / RPGMinigame).
+    /// </summary>
+    private static bool EnsureMobileMinigameMethods(AssemblyDefinition assembly)
+    {
+        const string minigameIface = "StardewValley.Minigames.IMinigame";
+        const string methodName = "GetForcedScaleFactor";
+        bool modified = false;
+
+        ModuleDefinition module = assembly.MainModule;
+        foreach (TypeDefinition type in module.GetTypes())
+        {
+            if (type.IsInterface || type.IsAbstract || !type.HasInterfaces)
+                continue;
+
+            bool implementsMinigame = false;
+            foreach (InterfaceImplementation iface in type.Interfaces)
+            {
+                if (iface.InterfaceType.FullName == minigameIface)
+                {
+                    implementsMinigame = true;
+                    break;
+                }
+            }
+            if (!implementsMinigame)
+                continue;
+
+            bool hasMethod = false;
+            foreach (MethodDefinition m in type.Methods)
+            {
+                if ((m.Name == methodName || m.Name.EndsWith("." + methodName, StringComparison.Ordinal)) && m.Parameters.Count == 0)
+                {
+                    hasMethod = true;
+                    break;
+                }
+            }
+            if (hasMethod)
+                continue;
+
+            var stub = new MethodDefinition(
+                methodName,
+                Mono.Cecil.MethodAttributes.Public | Mono.Cecil.MethodAttributes.Final | Mono.Cecil.MethodAttributes.HideBySig | Mono.Cecil.MethodAttributes.NewSlot | Mono.Cecil.MethodAttributes.Virtual,
+                module.TypeSystem.Single
+            );
+            ILProcessor il = stub.Body.GetILProcessor();
+            il.Emit(OpCodes.Ldc_R4, -1f);
+            il.Emit(OpCodes.Ret);
+            type.Methods.Add(stub);
+            modified = true;
+        }
+
+        return modified;
+    }
+
     private string GetCacheKey(FileInfo file)
     {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(file.FullName));

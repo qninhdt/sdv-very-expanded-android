@@ -936,9 +936,33 @@ internal partial class SCore : IDisposable
             ** Update watchers
             **   (Watchers need to be updated, checked, and reset in one go so we can detect any changes mods make in event handlers.)
             *********/
+#if SMAPI_FOR_ANDROID
+            if (StardewModdingAPI.Mobile.Optimizer.InGamePerfProfiler.IsActive)
+            {
+                long wt0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long wa0 = GC.GetAllocatedBytesForCurrentThread();
+                instance.Watchers.Update();
+                long wt1 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long wa1 = GC.GetAllocatedBytesForCurrentThread();
+                instance.WatcherSnapshot.Update(instance.Watchers);
+                long wt2 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long wa2 = GC.GetAllocatedBytesForCurrentThread();
+                instance.Watchers.Reset();
+                long wt3 = System.Diagnostics.Stopwatch.GetTimestamp();
+                long wa3 = GC.GetAllocatedBytesForCurrentThread();
+                StardewModdingAPI.Mobile.Optimizer.InGamePerfProfiler.RecordWatchers(wt1 - wt0, wa1 - wa0, wt2 - wt1, wa2 - wa1, wt3 - wt2, wa3 - wa2);
+            }
+            else
+            {
+                instance.Watchers.Update();
+                instance.WatcherSnapshot.Update(instance.Watchers);
+                instance.Watchers.Reset();
+            }
+#else
             instance.Watchers.Update();
             instance.WatcherSnapshot.Update(instance.Watchers);
             instance.Watchers.Reset();
+#endif
             WatcherSnapshot state = instance.WatcherSnapshot;
 
             /*********

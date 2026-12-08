@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0-android35.0</TargetFramework>
+    <TargetFramework>net11.0-android</TargetFramework>
     <AssemblyName>StardewModdingAPI</AssemblyName>
     <RootNamespace>StardewModdingAPI</RootNamespace>
     <Description>The modding API for Stardew Valley.</Description>
-    <PlatformTarget>ARM64</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ApplicationIcon>icon.ico</ApplicationIcon>
@@ -50,7 +50,9 @@
 
   <ItemGroup>
     <PackageReference Include="DeepCloner" />
-    <PackageReference Include="Lib.Harmony" />
+    <PackageReference Include="Lib.Harmony.Thin" />
+    <PackageReference Include="MonoMod.Core" />
+    <PackageReference Include="MonoMod.Utils" />
     <PackageReference Include="Mono.Cecil" />
     <PackageReference Include="Newtonsoft.Json" />
     <PackageReference Include="NVorbis" />
@@ -59,7 +61,6 @@
     <PackageReference Include="Platonymous.TMXTile" />
     <PackageReference Include="SkiaSharp" />
     <PackageReference Include="StbImageWriteSharp" />
-    <PackageReference Include="System.Reflection.Emit" />
     <PackageReference Include="TextCopy" />
     <PackageReference Include="ThisAssembly.Constants">
       <PrivateAssets>all</PrivateAssets>
@@ -76,24 +77,6 @@
     </Reference>
     <Reference Include="MonoGame.Framework">
       <HintPath>$(GamePath)\MonoGame.Framework.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.Backports">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.Backports.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.Core">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.Iced">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.Iced.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.ILHelpers">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.ILHelpers.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.RuntimeDetour">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.RuntimeDetour.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoMod.Utils">
-      <HintPath>..\ReferenceAssemblies\MonoMod\MonoMod.Utils.dll</HintPath>
     </Reference>
     <Reference Include="StardewValley">
       <HintPath>$(GamePath)\StardewValley.dll</HintPath>

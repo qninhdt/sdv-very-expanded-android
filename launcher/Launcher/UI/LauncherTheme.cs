@@ -1,6 +1,5 @@
 ﻿using Android.Content;
 using Android.Graphics;
-using Xamarin.Essentials;
 
 namespace Launcher.UI;
 

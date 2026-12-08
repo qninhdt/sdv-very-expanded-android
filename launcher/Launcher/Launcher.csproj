@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<Configurations>Dev;Release</Configurations>
-		<TargetFramework>net9.0-android</TargetFramework>
+		<TargetFramework>net11.0-android</TargetFramework>
 		<OutputType>Exe</OutputType>
 		<!-- ชื่อ assembly ต้องคงเป็น SMAPIGameLoader: เปลี่ยนเป็นชื่ออื่น (เช่น Launcher) แล้วแอป abort ตอน start
 		     ด้วย "Encountered infinite recursion while looking up resource 'IO_FileName_Name' in System.Private.CoreLib" -->
@@ -20,34 +20,31 @@
 		<ApplicationVersion>$([System.DateTimeOffset]::Now.ToUnixTimeSeconds())</ApplicationVersion>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-		<!-- Fix for .NET9 -->
+		<!-- Fix for .NET 11 CoreCLR + Harmony -->
 		<NoWarn>$(NoWarn);CS1705;MSB3277</NoWarn>
-		<GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
-		<UserSecretsId>cf038a8b-f687-4737-9fa2-3fd11f1ceec7</UserSecretsId>
 
 		<StartupHookSupport>true</StartupHookSupport>
+		<!-- Disable TieredCompilation so Harmony native detours are never invalidated by Tier-0 -> Tier-1 re-JIT -->
+		<TieredCompilation>false</TieredCompilation>
 
-		<!-- ต้องเป็น True เท่านั้น (SDK default = True): False ทำให้ launcher dll ไม่ถูก extract ลง
-		     "Stardew Assemblies" แล้ว SMAPI หา BCL ไม่เจอ — mod ขึ้น "Broken code ... (no such method)" -->
 		<!-- Store bundled SMAPI & modpack zips uncompressed inside APK for fast streaming extraction -->
 		<AndroidStoreUncompressedFileExtensions>.zip</AndroidStoreUncompressedFileExtensions>
-		<AndroidUseAssemblyStore>True</AndroidUseAssemblyStore>
 	</PropertyGroup>
+	<ItemGroup>
+		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="false" />
+		<!-- Allow CoreCLR to JIT-compile hot MethodBase.Invoke calls (SMAPI/Harmony/SpaceCore reflection) instead of interpreting -->
+		<RuntimeHostConfigurationOption Include="Switch.System.Reflection.ForceInterpretedInvoke" Value="false" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
 		<AndroidPackageFormat>apk</AndroidPackageFormat>
 		<PublishTrimmed>False</PublishTrimmed>
-		<AndroidEnableSGenConcurrent>True</AndroidEnableSGenConcurrent>
+		<AndroidLinkMode>None</AndroidLinkMode>
 		<AndroidKeyStore>True</AndroidKeyStore>
 		<AndroidSigningStorePass>android</AndroidSigningStorePass>
 		<AndroidSigningKeyAlias>androiddebugkey</AndroidSigningKeyAlias>
 		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
 		<IsAotCompatible>False</IsAotCompatible>
 		<AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
-		<RunAOTCompilation>True</RunAOTCompilation>
-		<_AndroidXA1030>false</_AndroidXA1030>
-		<AndroidStripILAfterAOT>False</AndroidStripILAfterAOT>
-		<EnableLLVM>True</EnableLLVM>
-		<AndroidEnableLLVM>True</AndroidEnableLLVM>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Dev|AnyCPU'">
 		<!-- Dev คือ debug mode หลักของโปรเจกต์ จึงต้องมี DEBUG ให้โค้ด debug-only (เช่น McpDebugReceiver) ถูกคอมไพล์ด้วย -->
@@ -56,12 +53,9 @@
 		<EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
 		<PublishTrimmed>False</PublishTrimmed>
 		<AndroidLinkMode>None</AndroidLinkMode>
-		<RunAOTCompilation>False</RunAOTCompilation>
 		<AndroidEnableProfiledAot>False</AndroidEnableProfiledAot>
-		<AndroidEnableLLVM>False</AndroidEnableLLVM>
 		<AndroidEnableMarshalMethods>False</AndroidEnableMarshalMethods>
 		<IsAotCompatible>False</IsAotCompatible>
-		<AndroidEnableSGenConcurrent>True</AndroidEnableSGenConcurrent>
 		<AndroidCreatePackagePerAbi>False</AndroidCreatePackagePerAbi>
 		<AndroidKeyStore>True</AndroidKeyStore>
 		<AndroidSigningStorePass>android</AndroidSigningStorePass>
@@ -77,40 +71,22 @@
 		<Optimize>True</Optimize>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.1" />
-		<PackageReference Include="Mono.Cecil" Version="0.11.5" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="Octokit" Version="13.0.1" />
+		<PackageReference Include="Lib.Harmony.Thin" Version="2.4.3" />
+		<PackageReference Include="MonoMod.Core" Version="1.4.0-prerelease.4" />
+		<PackageReference Include="MonoMod.Utils" Version="25.1.0-prerelease.4" />
+		<PackageReference Include="Mono.Cecil" Version="0.11.6" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Octokit" Version="14.0.0" />
 		<PackageReference Include="SharpCompress" Version="0.48.0" />
-		<PackageReference Include="SkiaSharp" Version="2.88.9" />
-		<PackageReference Include="System.IO.Compression" Version="4.3.0" />
-		<PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.7.1.4" />
-		<PackageReference Include="Xamarin.Essentials" Version="1.7.7" />
+		<PackageReference Include="SkiaSharp" Version="3.119.4" />
+		<PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.20" />
+		<PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.8.0" />
 		<PackageReference Include="Xamarin.Google.Android.Material" Version="1.14.0.6" />
-
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\AssemblyStore\AssemblyStore.csproj" />
 	</ItemGroup>
 	<ItemGroup>
-		<Reference Include="0Harmony">
-			<HintPath>..\SharedLibs\0Harmony.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoMod.Backports">
-			<HintPath>..\SharedLibs\MonoMod.Backports.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoMod.Core">
-			<HintPath>..\SharedLibs\MonoMod.Core.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoMod.Iced">
-			<HintPath>..\SharedLibs\MonoMod.Iced.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoMod.ILHelpers">
-			<HintPath>..\SharedLibs\MonoMod.ILHelpers.dll</HintPath>
-		</Reference>
-		<Reference Include="MonoMod.Utils">
-			<HintPath>..\SharedLibs\MonoMod.Utils.dll</HintPath>
-		</Reference>
 		<Reference Include="MonoGame.Framework">
 			<HintPath>..\..\game-refs\MonoGame.Framework.dll</HintPath>
 		</Reference>
@@ -123,98 +99,24 @@
 			<Private>False</Private>
 		</Reference>
 	</ItemGroup>
+	<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-arm64'))">
+		<AndroidNativeLibrary Include="..\SharedLibs\native\arm64-v8a\libmm_exhelper.so">
+			<Abi>arm64-v8a</Abi>
+			<Link>lib\arm64-v8a\libmm_exhelper.so</Link>
+		</AndroidNativeLibrary>
+	</ItemGroup>
+	<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-x64'))">
+		<AndroidNativeLibrary Include="..\SharedLibs\native\x86_64\libmm_exhelper.so">
+			<Abi>x86_64</Abi>
+			<Link>lib\x86_64\libmm_exhelper.so</Link>
+		</AndroidNativeLibrary>
+	</ItemGroup>
 	<ItemGroup>
 		<None Update="Resources\Drawable\smapi_icon.png">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
 	</ItemGroup>
-	<!-- Pin Microsoft.NETCore.App Mono runtime pack to 9.0.14 to match custom patched libmonosgen-2.0.so -->
-	<ItemGroup>
-		<FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="9.0.14" />
-	</ItemGroup>
-
-	<!-- Allow selective AOT with PublishTrimmed=False (mods dynamically invoke arbitrary BCL APIs via reflection) -->
-	<Target Name="_AllowSelectiveUntrimmedAot" BeforeTargets="_CheckNonIdealAppConfigurations" Condition="'$(RunAOTCompilation)' == 'True'">
-		<PropertyGroup>
-			<_AndroidXA1030>false</_AndroidXA1030>
-		</PropertyGroup>
-	</Target>
-
-	<!-- Selective LLVM AOT: compile hot, never-Harmony-patched BCL/JSON/XML/Cecil/SkiaSharp assemblies
-	     into native libaot-*.so while keeping MonoGame.Framework, Harmony, MonoMod, and IL metadata intact. -->
-	<Target Name="InvalidateStaleAotOutputs" Inputs="$(MSBuildProjectFullPath)" Outputs="$(IntermediateOutputPath)aot-proj.stamp" AfterTargets="_AndroidAotInputs" BeforeTargets="FilterSafeAotAssemblies" Condition="'$(RunAOTCompilation)' == 'True'">
-		<RemoveDir Directories="$(IntermediateOutputPath)aot" />
-		<Delete Files="$(_AndroidStampDirectory)_AndroidAot.stamp" />
-		<Touch Files="$(IntermediateOutputPath)aot-proj.stamp" AlwaysCreate="true" />
-	</Target>
-
-	<Target Name="FilterSafeAotAssemblies" AfterTargets="_AndroidAotInputs" BeforeTargets="_AndroidAotCompilation" Condition="'$(RunAOTCompilation)' == 'True'">
-		<RemoveDir Directories="$(IntermediateOutputPath)aot" Condition="Exists('$(IntermediateOutputPath)aot/libaot-System.Private.Xml.dll.so')" />
-		<!-- Stage all referenced assemblies into aot-in/ so mono-aot-cross can resolve System.Runtime/netstandard -->
-		<MakeDir Directories="$(IntermediateOutputPath)aot-in" />
-		<Copy SourceFiles="@(_AndroidAotInputs)" DestinationFolder="$(IntermediateOutputPath)aot-in" SkipUnchangedFiles="true" />
-		<ItemGroup>
-			<!-- Exclude System.Private.Xml* because SpaceCore.Patches.SerializationPatcher Harmony-patches XmlSerializer -->
-			<_AllowedAot Include="@(_AndroidAotInputs)" Condition="
-				'%(Filename)' == 'System.Private.CoreLib' Or
-				'%(Filename)' == 'System.Linq' Or
-				'%(Filename)' == 'System.Linq.Expressions' Or
-				'%(Filename)' == 'System.Linq.Parallel' Or
-				'%(Filename)' == 'System.Collections' Or
-				'%(Filename)' == 'System.Collections.Concurrent' Or
-				'%(Filename)' == 'System.Collections.Immutable' Or
-				'%(Filename)' == 'System.Collections.Specialized' Or
-				'%(Filename)' == 'System.Text.RegularExpressions' Or
-				'%(Filename)' == 'System.Text.Json' Or
-				'%(Filename)' == 'System.IO.Compression' Or
-				'%(Filename)' == 'System.IO.MemoryMappedFiles' Or
-				'%(Filename)' == 'System.Reflection.Metadata' Or
-				'%(Filename)' == 'System.Runtime.Intrinsics' Or
-				'%(Filename)' == 'System.Security.Cryptography' Or
-				'%(Filename)' == 'System.ComponentModel.TypeConverter' Or
-				'%(Filename)' == 'System.Threading.Tasks.Parallel' Or
-				'%(Filename)' == 'Newtonsoft.Json' Or
-				'%(Filename)' == 'Mono.Cecil' Or
-				'%(Filename)' == 'Mono.Cecil.Rocks' Or
-				'%(Filename)' == '0Harmony' Or
-				'%(Filename)' == 'MonoMod.Backports' Or
-				'%(Filename)' == 'MonoMod.Core' Or
-				'%(Filename)' == 'MonoMod.Iced' Or
-				'%(Filename)' == 'MonoMod.ILHelpers' Or
-				'%(Filename)' == 'MonoMod.Utils' Or
-				'%(Filename)' == 'SharpCompress' Or
-				'%(Filename)' == 'K4os.Compression.LZ4' Or
-				'%(Filename)' == 'SkiaSharp'
-			" />
-			<_AndroidAotInputs Remove="@(_AndroidAotInputs)" />
-			<_AndroidAotInputs Include="@(_AllowedAot)" />
-		</ItemGroup>
-		<Message Text="Selective LLVM AOT compiling @(_AndroidAotInputs->'%(Filename)%(Extension)', ', ')" Importance="High" />
-	</Target>
-
-	<!-- Use custom patched libmonosgen-2.0.so (unrestricted reflection for Harmony/SMAPI) cleanly without mutating global ~/.dotnet/packs -->
-	<Target Name="UseCustomMonoRuntime" BeforeTargets="_BuildApkEmbed;_BuildApkFastDev;_CreateBaseApk">
-		<ItemGroup>
-			<_StockMono Include="@(FrameworkNativeLibrary)" Condition="'%(Filename)%(Extension)' == 'libmonosgen-2.0.so'" />
-			<FrameworkNativeLibrary Remove="@(_StockMono)" />
-		</ItemGroup>
-		<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-arm64'))">
-			<FrameworkNativeLibrary Include="..\SharedLibs\native\arm64-v8a\libmonosgen-2.0.so">
-				<Abi>arm64-v8a</Abi>
-				<Link>arm64-v8a\libmonosgen-2.0.so</Link>
-				<ArchiveFileName>libmonosgen-2.0.so</ArchiveFileName>
-			</FrameworkNativeLibrary>
-		</ItemGroup>
-		<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-x64'))">
-			<FrameworkNativeLibrary Include="..\SharedLibs\native\x86_64\libmonosgen-2.0.so">
-				<Abi>x86_64</Abi>
-				<Link>x86_64\libmonosgen-2.0.so</Link>
-				<ArchiveFileName>libmonosgen-2.0.so</ArchiveFileName>
-			</FrameworkNativeLibrary>
-		</ItemGroup>
-		<Message Text="Injected custom patched libmonosgen-2.0.so for $(RuntimeIdentifiers)." Importance="High" />
-	</Target>
 
 	<!-- mgcb tools ไม่ได้ใช้ใน build ปกติ: ข้ามใน Dev เพื่อตัดเวลาออก -->
 	<Target Name="RestoreDotnetTools" BeforeTargets="Restore" Condition="'$(Configuration)' != 'Dev' AND Exists('..\.config\dotnet-tools.json')">

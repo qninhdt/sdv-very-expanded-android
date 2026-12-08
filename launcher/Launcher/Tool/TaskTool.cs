@@ -3,7 +3,6 @@ using Launcher.Tool;
 using Launcher.UI;
 using System;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 
 namespace Launcher;
 
@@ -82,24 +81,33 @@ internal static class TaskTool
 
     public static void RunMainThread(Action func)
     {
-        bool doneMainThread = false;
-        if (MainThread.IsMainThread == false)
-        {
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                func();
-                doneMainThread = true;
-            });
-        }
-        else
+        if (MainThread.IsMainThread)
         {
             func();
-            doneMainThread = true;
+            return;
         }
 
-        while (!doneMainThread)
+        using var done = new System.Threading.ManualResetEventSlim(false);
+        Exception captured = null;
+        MainThread.BeginInvokeOnMainThread(() =>
         {
-        }
+            try
+            {
+                func();
+            }
+            catch (Exception ex)
+            {
+                captured = ex;
+            }
+            finally
+            {
+                done.Set();
+            }
+        });
+
+        done.Wait();
+        if (captured != null)
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(captured).Throw();
     }
 
     public static void NewLine(string msg)

@@ -101,16 +101,29 @@ namespace Xamarin.Android.AssemblyStore
         public static void DecompressDll(string path)
         {
             var compressedData = File.ReadAllBytes(path);
-            var header = Encoding.ASCII.GetString(compressedData[0..4]);
-            if (header != "XALZ")
+            if (compressedData.Length < 12)
                 return;
 
-            var unpackLength = BitConverter.ToInt32(compressedData[8..12]);
-            var payload = compressedData[12..];
-            byte[] decompressedData = new byte[unpackLength];
-            LZ4Codec.Decode(payload, decompressedData);
-            File.WriteAllBytes(path, decompressedData);
-            //Console.WriteLine($"Decompressed LZ4: {path}");
+            var header = Encoding.ASCII.GetString(compressedData[0..4]);
+            if (header == "XALZ")
+            {
+                var unpackLength = BitConverter.ToInt32(compressedData[8..12]);
+                var payload = compressedData[12..];
+                byte[] decompressedData = new byte[unpackLength];
+                LZ4Codec.Decode(payload, decompressedData);
+                File.WriteAllBytes(path, decompressedData);
+            }
+            else if (header == "XAZS")
+            {
+                var unpackLength = BitConverter.ToInt32(compressedData[8..12]);
+                var payload = compressedData.AsSpan(12);
+                byte[] decompressedData = new byte[unpackLength];
+                using var decompressor = new ZstdSharp.Decompressor();
+                int written = decompressor.Unwrap(payload, decompressedData);
+                if (written != unpackLength)
+                    Array.Resize(ref decompressedData, written);
+                File.WriteAllBytes(path, decompressedData);
+            }
         }
 
         public void ExtractImage(Stream output)

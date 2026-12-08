@@ -5,7 +5,7 @@
 
     <ItemGroup>
         <!-- SMAPI + toolkit -->
-        <PackageVersion Include="HtmlAgilityPack" Version="1.12.4" />
+        <PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />
         <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="17.10.4" />
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.9.2" />
         <PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
@@ -13,7 +13,7 @@
         <PackageVersion Include="MonoMod.Common" Version="22.3.5.1" />
         <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
         <PackageVersion Include="Pathoschild.Http.FluentClient" Version="4.4.2" />
-        <PackageVersion Include="Pintail" Version="2.9.1" />
+        <PackageVersion Include="Pintail" Version="2.9.2" />
         <PackageVersion Include="Platonymous.TMXTile" Version="1.5.9" />
         <PackageVersion Include="System.Reflection.Emit" Version="4.7.0" />
         <PackageVersion Include="VdfConverter" Version="1.0.3" />
@@ -32,20 +32,21 @@
         <PackageVersion Include="Hangfire.MemoryStorage" Version="1.8.1.2" />
         <PackageVersion Include="Humanizer.Core" Version="3.0.1" />
         <PackageVersion Include="JetBrains.Annotations" Version="2025.2.4" />
-        <PackageVersion Include="Markdig" Version="0.44.0" />
+        <PackageVersion Include="Markdig" Version="1.6.0" />
         <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.1" />
         <PackageVersion Include="Newtonsoft.Json.Schema" Version="4.0.1" />
         <PackageVersion Include="Pathoschild.FluentNexus" Version="1.0.5" />
 
         <!-- Android Only -->
         <PackageVersion Include="DeepCloner" Version="0.10.4" />
-        <PackageVersion Include="SkiaSharp" Version="2.88.9" />
+        <PackageVersion Include="SkiaSharp" Version="3.119.4" />
         <PackageVersion Include="StbImageWriteSharp" Version="1.16.7" />
-        <PackageVersion Include="System.Reflection.Emit" Version="4.7.0" />
         <PackageVersion Include="TextCopy" Version="6.2.1" />
         <PackageVersion Include="ThisAssembly.Constants" Version="2.0.10" />
-        <PackageVersion Include="VdfConverter" Version="1.0.3" />
         <PackageVersion Include="Lib.Harmony" Version="2.3.3" />
+        <PackageVersion Include="Lib.Harmony.Thin" Version="2.4.3" />
+        <PackageVersion Include="MonoMod.Core" Version="1.4.0-prerelease.4" />
+        <PackageVersion Include="MonoMod.Utils" Version="25.1.0-prerelease.4" />
         <PackageVersion Include="NVorbis" Version="0.10.5" />
     </ItemGroup>
 </Project>

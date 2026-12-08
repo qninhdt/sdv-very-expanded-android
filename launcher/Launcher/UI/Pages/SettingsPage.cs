@@ -85,8 +85,8 @@ internal sealed class SettingsPage : LinearLayout
 
         body.AddView(CreateSelectField(context, "Auto-Launch Game",
             ["Off", "On"],
-            Xamarin.Essentials.Preferences.Get(AutoLaunchPrefKey, false) ? 1 : 0,
-            index => Xamarin.Essentials.Preferences.Set(AutoLaunchPrefKey, index == 1)),
+            Preferences.Get(AutoLaunchPrefKey, false) ? 1 : 0,
+            index => Preferences.Set(AutoLaunchPrefKey, index == 1)),
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 

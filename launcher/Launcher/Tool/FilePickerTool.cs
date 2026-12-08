@@ -28,24 +28,24 @@ internal static class FilePickerTool
     /// <summary>picker ถูกเปิดอยู่และยังไม่ได้รับ onActivityResult</summary>
     internal static bool HasPending => _pending is not null;
 
-    static readonly Xamarin.Essentials.FilePickerFileType FileTypeZip = new(
-        new Dictionary<Xamarin.Essentials.DevicePlatform, IEnumerable<string>>
+    static readonly FilePickerFileType FileTypeZip = new(
+        new Dictionary<DevicePlatform, IEnumerable<string>>
         {
-            { Xamarin.Essentials.DevicePlatform.Android, new[] { "application/zip" } },
+            { DevicePlatform.Android, new[] { "application/zip" } },
         });
 
     /// <summary>เลือกไฟล์เดียว (ใช้ Essentials: ไฟล์เดียวไม่ต้องส่ง ALLOW_MULTIPLE)</summary>
-    public static async Task<Xamarin.Essentials.FileResult> PickZipFile(string title = null)
+    public static async Task<FileResult> PickZipFile(string title = null)
     {
         if (CheckStoragePermission() is false)
             return null;
 
-        var options = new Xamarin.Essentials.PickOptions
+        var options = new PickOptions
         {
             PickerTitle = title ?? "Please select zip file",
             FileTypes = FileTypeZip,
         };
-        return await Xamarin.Essentials.FilePicker.PickAsync(options);
+        return await FilePicker.PickAsync(options);
     }
 
     /// <summary>

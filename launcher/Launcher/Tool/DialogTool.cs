@@ -1,6 +1,5 @@
 ﻿using Google.Android.Material.Dialog;
 using System;
-using Xamarin.Essentials;
 
 namespace Launcher.Tool;
 

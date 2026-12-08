@@ -309,7 +309,9 @@ namespace Xamarin.Android.AssemblyStore
                 if (!entry.FullName.StartsWith("lib/", StringComparison.Ordinal))
                     continue;
 
-                if (!entry.FullName.Contains("libassemblies.") || !entry.FullName.EndsWith(".blob.so", StringComparison.Ordinal))
+                bool isNet9Blob = entry.FullName.Contains("libassemblies.") && entry.FullName.EndsWith(".blob.so", StringComparison.Ordinal);
+                bool isNet11Store = entry.FullName.EndsWith("/libassembly-store.so", StringComparison.Ordinal);
+                if (!isNet9Blob && !isNet11Store)
                     continue;
 
                 Logger(AssemblyStoreExplorerLogLevel.Info, $"Found ELF-wrapped assembly blob: {entry.FullName}");

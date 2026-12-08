@@ -12,7 +12,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
-using Xamarin.Essentials;
 using static Launcher.UI.GameCloner;
 
 namespace Launcher.UI;

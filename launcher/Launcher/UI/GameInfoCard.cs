@@ -5,7 +5,6 @@ using Android.Views;
 using Android.Widget;
 using Octokit;
 using System;
-using Xamarin.Essentials;
 
 namespace Launcher.UI;
 

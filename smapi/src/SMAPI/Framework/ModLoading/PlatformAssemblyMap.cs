@@ -60,9 +60,13 @@ internal class PlatformAssemblyMap : IDisposable
             assembly =>
             {
                 string moduleName = Path.GetFileName(assembly.Modules.Single().FullyQualifiedName);
+                if (string.IsNullOrEmpty(moduleName) || moduleName.StartsWith('<'))
+                    moduleName = $"{assembly.GetName().Name}.dll";
                 string assemblyFullPath = Path.Combine(Constants.GamePath, moduleName);
                 if (!File.Exists(assemblyFullPath) && !assemblyFullPath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
                     assemblyFullPath += ".dll";
+                if (!File.Exists(assemblyFullPath))
+                    assemblyFullPath = Path.Combine(Constants.GamePath, $"{assembly.GetName().Name}.dll");
                 var module = ModuleDefinition.ReadModule(assemblyFullPath, new ReaderParameters { InMemory = true });
                 return module;
             });

@@ -7,7 +7,6 @@ using Android.Widget;
 using Octokit;
 using System;
 using System.Text.RegularExpressions;
-using Xamarin.Essentials;
 
 namespace Launcher.UI;
 

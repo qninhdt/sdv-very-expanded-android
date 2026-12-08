@@ -10,7 +10,6 @@ using Launcher.Tool;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Xamarin.Essentials;
 
 namespace Launcher.UI.Pages;
 

@@ -133,6 +133,7 @@ internal class LogManager : IDisposable
             // Android: test commands to stream an .ogg through the custom vorbis pipeline.
             .Add(new StardewModdingAPI.Mobile.Commands.PlayOggCommand(), this.Monitor)
             .Add(new StardewModdingAPI.Mobile.Commands.StopOggCommand(), this.Monitor)
+            .Add(new StardewModdingAPI.Mobile.Commands.PerfProfileCommand(), this.Monitor)
 #endif
             .Add(new ReloadI18nCommand(reloadTranslations), this.Monitor);
 

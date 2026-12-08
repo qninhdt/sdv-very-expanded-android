@@ -157,7 +157,10 @@ internal class MapMethodToStaticMethodRewriter : BaseInstructionHandler
             if (this.MapMethods.ContainsKey(thisMethodFullName))
             {
                 //Console.WriteLine("try replace method case 2: " + thisMethodFullName);
-                instruction.Operand = module.ImportReference(this.MapMethods[thisMethodFullName].newMethod);
+                var targetMethod = this.MapMethods[thisMethodFullName].newMethod;
+                if (instruction.OpCode == OpCodes.Callvirt && targetMethod.IsStatic)
+                    instruction.OpCode = OpCodes.Call;
+                instruction.Operand = module.ImportReference(targetMethod);
                 this.Phrases.Add($"Replace Method: {thisMethodFullName}");
 
                 return this.MarkRewritten();
@@ -166,7 +169,10 @@ internal class MapMethodToStaticMethodRewriter : BaseInstructionHandler
             if (this.MapMethodWithFullName.ContainsKey(thisMethodFullName))
             {
                 //Console.WriteLine("try replace method case 3: " + thisMethodFullName);
-                instruction.Operand = module.ImportReference(this.MapMethodWithFullName[thisMethodFullName]);
+                var targetMethod = this.MapMethodWithFullName[thisMethodFullName];
+                if (instruction.OpCode == OpCodes.Callvirt && targetMethod.IsStatic)
+                    instruction.OpCode = OpCodes.Call;
+                instruction.Operand = module.ImportReference(targetMethod);
                 this.Phrases.Add($"Replace Method: {thisMethodFullName}");
 
                 return this.MarkRewritten();

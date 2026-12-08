@@ -11,7 +11,20 @@ namespace StardewModdingAPI.Mobile.Optimizer;
 
 internal static class DeepLoadProfiler
 {
-    public const bool Enabled = false;
+    public static readonly bool Enabled = InitEnabled();
+
+    private static bool InitEnabled()
+    {
+        try
+        {
+            string marker = System.IO.Path.Combine(StardewModdingAPI.EarlyConstants.ExternalFilesDir, "enable-load-profile");
+            return System.IO.File.Exists(marker);
+        }
+        catch
+        {
+            return false;
+        }
+    }
 
     private static readonly ConcurrentDictionary<string, long> ModEntryTicks = new();
     private static readonly ConcurrentDictionary<string, long> EventHandlerTicks = new();

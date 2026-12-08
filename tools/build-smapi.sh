@@ -7,15 +7,15 @@ export PATH="$DOTNET_ROOT:$PATH"
 ANDROID_SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
 JAVA_SDK="${JAVA_HOME:-$HOME/Android/jdk}"
 
-echo "=== [1/3] Building SMAPI Android 4.5.2.1 (ARM64 Android Release) ==="
+echo "=== [1/3] Building SMAPI Android 4.5.2.1 (AnyCPU Android Release) ==="
 dotnet build "$ROOT/smapi/src/SMAPI/SMAPI.csproj" \
     -c "Android Release" \
-    -p:Platform=ARM64 \
+    -p:Platform=AnyCPU \
     -p:CopyToGameFolder=false \
     -p:AndroidSdkDirectory="$ANDROID_SDK" \
     -p:JavaSdkDirectory="$JAVA_SDK"
 
-SMAPI_BIN="$ROOT/smapi/src/SMAPI/bin/ARM64/Android Release"
+SMAPI_BIN="$ROOT/smapi/src/SMAPI/bin/Android Release"
 if [ ! -f "$SMAPI_BIN/StardewModdingAPI.dll" ]; then
     echo "ERROR: StardewModdingAPI.dll not found at $SMAPI_BIN"
     exit 1
@@ -28,8 +28,8 @@ mkdir -p "$SDK_DIR/smapi-internal"
 cp "$ROOT/game-refs/"*.dll "$SDK_DIR/"
 # Pathoschild.Stardew.ModBuildConfig expects "Stardew Valley.dll" filename
 cp "$ROOT/game-refs/StardewValley.dll" "$SDK_DIR/Stardew Valley.dll"
-cp "$ROOT/launcher/SharedLibs/0Harmony.dll" "$SDK_DIR/smapi-internal/"
-cp "$ROOT/launcher/SharedLibs/MonoMod."*.dll "$SDK_DIR/smapi-internal/"
+cp "$SMAPI_BIN/0Harmony.dll" "$SDK_DIR/smapi-internal/"
+cp "$SMAPI_BIN/MonoMod."*.dll "$SDK_DIR/smapi-internal/"
 cp "$SMAPI_BIN/StardewModdingAPI.dll" "$SDK_DIR/"
 cp "$SMAPI_BIN/StardewModdingAPI.xml" "$SDK_DIR/" 2>/dev/null || true
 cp "$SMAPI_BIN/SMAPI.Toolkit.dll" "$SDK_DIR/smapi-internal/"
@@ -40,7 +40,7 @@ cp "$SMAPI_BIN/TMXTile.dll" "$SDK_DIR/smapi-internal/" 2>/dev/null || true
 cp "$SMAPI_BIN/SMAPI.Toolkit.dll" "$SDK_DIR/"
 cp "$SMAPI_BIN/SMAPI.Toolkit.CoreInterfaces.dll" "$SDK_DIR/"
 cp "$SMAPI_BIN/DeepCloner.dll" "$SDK_DIR/"
-cp "$ROOT/launcher/SharedLibs/0Harmony.dll" "$SDK_DIR/"
+cp "$SMAPI_BIN/0Harmony.dll" "$SDK_DIR/"
 
 echo "=== [3/3] Packaging build/bundle/smapi.zip ==="
 METADATA_CACHE="$ROOT/build/SMAPI.metadata.json"
