@@ -131,6 +131,24 @@ internal class TokenManager : IContext
         nameof(ConditionType.HasConversationTopic)
     };
 
+    /// <summary>Global built-in tokens that can change on a <see cref="ContextUpdateType.OnLocationChange"/> warp.</summary>
+    private static readonly HashSet<string> LocationChangeTokenNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        nameof(ConditionType.LocationName),
+        nameof(ConditionType.LocationUniqueName),
+        nameof(ConditionType.LocationContext),
+        nameof(ConditionType.LocationOwnerId),
+        nameof(ConditionType.IsOutdoors),
+        nameof(ConditionType.HasVisitedLocation),
+        nameof(ConditionType.Query),
+        nameof(ConditionType.Random),
+        nameof(ConditionType.HasFlag),
+        nameof(ConditionType.HasReadLetter),
+        nameof(ConditionType.HasSeenEvent),
+        nameof(ConditionType.HasActiveQuest),
+        nameof(ConditionType.HasConversationTopic)
+    };
+
     /// <summary>Update the current context.</summary>
     /// <param name="changedGlobalTokens">The global tokens which changed value.</param>
     /// <param name="updateType">The type of context update being performed.</param>
@@ -138,7 +156,14 @@ internal class TokenManager : IContext
     {
         this.UpdateTick++;
 
-        bool timeOnly = !this.IsFirstUpdate && updateType == ContextUpdateType.OnTimeChange;
+        HashSet<string>? scopedNames = null;
+        if (!this.IsFirstUpdate)
+        {
+            if (updateType == ContextUpdateType.OnTimeChange)
+                scopedNames = TokenManager.TimeChangeTokenNames;
+            else if (updateType == ContextUpdateType.OnLocationChange)
+                scopedNames = TokenManager.LocationChangeTokenNames;
+        }
 
         // update tokens
         {
@@ -147,7 +172,7 @@ internal class TokenManager : IContext
             // update global tokens
             foreach (IToken token in this.GlobalContext.Tokens.Values)
             {
-                if (timeOnly && !token.Name.Contains('/') && !TokenManager.TimeChangeTokenNames.Contains(token.Name))
+                if (scopedNames != null && !token.Name.Contains('/') && !scopedNames.Contains(token.Name))
                     continue;
 
                 bool changed =
@@ -165,7 +190,7 @@ internal class TokenManager : IContext
         }
 
         // update mod contexts
-        if (!timeOnly || changedGlobalTokens.Count > 0)
+        if (scopedNames == null || changedGlobalTokens.Count > 0)
         {
             foreach (CachedContext cached in this.LocalTokens.Values)
                 cached.Context.UpdateContext(changedGlobalTokens);

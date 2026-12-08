@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using StardewModdingAPI.Framework.Content;
 using StardewModdingAPI.Framework.ContentManagers;
@@ -107,7 +108,17 @@ internal class GameContentHelper : BaseHelper, IGameContentHelper
     public bool InvalidateCache(IAssetName assetName)
     {
         this.Monitor.Log($"Requested cache invalidation for '{assetName}'.");
-        return this.ContentCore.InvalidateCache(asset => asset.Name.IsEquivalentTo(assetName)).Any();
+        return this.ContentCore.InvalidateCache(new HashSet<IAssetName>(1) { assetName }).Any();
+    }
+
+    /// <inheritdoc />
+    public bool InvalidateCache(IReadOnlySet<IAssetName> assetNames)
+    {
+        if (assetNames.Count == 0)
+            return false;
+
+        this.Monitor.Log($"Requested fast key-set cache invalidation for {assetNames.Count} asset name(s).");
+        return this.ContentCore.InvalidateCache(assetNames).Any();
     }
 
     /// <inheritdoc />

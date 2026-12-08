@@ -85,6 +85,11 @@ internal class ContentPack : IContentPack
     {
         path = PathUtilities.NormalizePath(path);
 
+#if SMAPI_FOR_ANDROID
+        if (StardewModdingAPI.Mobile.Optimizer.SaveLoadModsOptimizer.ShouldSkipContentPackWrite(path))
+            return;
+#endif
+
         FileInfo file = this.GetFile(path);
         bool didExist = file.Exists;
 

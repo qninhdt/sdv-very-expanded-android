@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI.Events;
@@ -72,6 +73,11 @@ public interface IGameContentHelper : IModLinked
     /// <param name="predicate">A predicate matching the assets to invalidate.</param>
     /// <returns>Returns whether any cache entries were invalidated.</returns>
     bool InvalidateCache(Func<IAssetInfo, bool> predicate);
+
+    /// <summary>Remove a set of base asset names from the content cache in O(K) without scanning every cached asset.</summary>
+    /// <param name="assetNames">The normalized base asset names to invalidate.</param>
+    /// <returns>Returns whether any cache entries were invalidated.</returns>
+    bool InvalidateCache(IReadOnlySet<IAssetName> assetNames) => this.InvalidateCache(asset => assetNames.Contains(asset.NameWithoutLocale));
 
     /// <summary>Get a patch helper for arbitrary data.</summary>
     /// <typeparam name="T">The data type.</typeparam>

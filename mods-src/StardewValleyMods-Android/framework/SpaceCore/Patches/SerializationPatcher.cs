@@ -21,18 +21,49 @@ namespace SpaceCore.Patches
         /*********
         ** Public methods
         *********/
+        private static FieldInfo? StructModelTypeField;
+        private static PropertyInfo? ModelScopeProp;
+        private static PropertyInfo? TypeScopeProp;
+        private static MethodInfo? GetTypeDescMethod;
+        private static ConstructorInfo? FieldModelCtor;
+
         /// <inheritdoc />
         public override void Apply(Harmony harmony, IMonitor monitor)
         {
-            Type type = AccessTools.TypeByName("System.Xml.Serialization.StructModel");
+            Assembly xmlAsm = typeof(XmlSerializer).Assembly;
+            Type? structModelType = xmlAsm.GetType("System.Xml.Serialization.StructModel") ?? AccessTools.TypeByName("System.Xml.Serialization.StructModel");
+            Type? fieldModelType = xmlAsm.GetType("System.Xml.Serialization.FieldModel") ?? AccessTools.TypeByName("System.Xml.Serialization.FieldModel");
+            Type? typeDescType = xmlAsm.GetType("System.Xml.Serialization.TypeDesc") ?? AccessTools.TypeByName("System.Xml.Serialization.TypeDesc");
+
+            if (structModelType != null)
+            {
+                StructModelTypeField = AccessTools.Field(structModelType, "_type");
+                ModelScopeProp = AccessTools.Property(structModelType, "ModelScope");
+                if (ModelScopeProp != null)
+                {
+                    TypeScopeProp = AccessTools.Property(ModelScopeProp.PropertyType, "TypeScope");
+                    if (TypeScopeProp != null)
+                    {
+                        GetTypeDescMethod = AccessTools.Method(
+                            TypeScopeProp.PropertyType,
+                            "GetTypeDesc",
+                            new[] { typeof(Type), typeof(MemberInfo), typeof(bool), typeof(bool) }
+                        );
+                    }
+                }
+            }
+            if (fieldModelType != null && typeDescType != null)
+            {
+                FieldModelCtor = AccessTools.Constructor(fieldModelType, new[] { typeof(MemberInfo), typeof(Type), typeDescType });
+            }
 
             harmony.Patch(
-                original: AccessTools.Method(type, "GetMemberInfos"),
+                original: AccessTools.Method(structModelType, "GetMemberInfos"),
                 postfix: this.GetHarmonyMethod(nameof(After_GetMemberInfos))
             );
 
             harmony.Patch(
-                original: AccessTools.Method(type, "GetPropertyModel"),
+                original: AccessTools.Method(structModelType, "GetPropertyModel"),
                 postfix: this.GetHarmonyMethod(nameof(After_GetPropertyModel))
             );
         }
@@ -43,36 +74,29 @@ namespace SpaceCore.Patches
         /// <summary>The method to call after <see cref="StructModel.GetMemberInfos"/>.</summary>
         private static void After_GetMemberInfos(object __instance, ref MemberInfo[] __result)
         {
-            var type = (Type)AccessTools.Field(__instance.GetType(), "_type").GetValue(__instance);
-            if (!SpaceCore.CustomProperties.ContainsKey(type))
+            var type = (Type)StructModelTypeField!.GetValue(__instance)!;
+            if (!SpaceCore.CustomProperties.TryGetValue(type, out var customProps))
                 return;
 
-            var ret = new List<MemberInfo>(__result);
-            foreach (var prop in SpaceCore.CustomProperties[type])
-            {
+            var ret = new List<MemberInfo>(__result.Length + customProps.Count);
+            ret.AddRange(__result);
+            foreach (var prop in customProps)
                 ret.Add(prop.Value.GetFakePropertyInfo());
-            }
             __result = ret.ToArray();
         }
 
         /// <summary>The method to call after <see cref="StructModel.GetPropertyModel"/>.</summary>
         private static void After_GetPropertyModel(object __instance, PropertyInfo propertyInfo, ref object __result)
         {
-            // This patch is necessary because it doesn't like static methods for the property getter
-            // TODO: Test transpiling the above check (in CheckPropertyRead) out?
-
-            if (__result == null && SpaceCore.CustomProperties.ContainsKey(propertyInfo.DeclaringType) && SpaceCore.CustomProperties[propertyInfo.DeclaringType].ContainsKey(propertyInfo.Name))
+            if (__result == null
+                && propertyInfo.DeclaringType != null
+                && SpaceCore.CustomProperties.TryGetValue(propertyInfo.DeclaringType, out var customProps)
+                && customProps.TryGetValue(propertyInfo.Name, out var myProp))
             {
-                var myProp = SpaceCore.CustomProperties[propertyInfo.DeclaringType][propertyInfo.Name];
-
-                var type = AccessTools.TypeByName("System.Xml.Serialization.FieldModel");
-                var typeCParam = AccessTools.TypeByName("System.Xml.Serialization.TypeDesc");
-                object modelScope = AccessTools.Property(__instance.GetType(), "ModelScope").GetValue(__instance);
-                object typeScope = AccessTools.Property(modelScope.GetType(), "TypeScope").GetValue(modelScope);
-                object typeDesc = AccessTools.Method(typeScope.GetType(), "GetTypeDesc",
-                                                      new Type[] { typeof(Type), typeof(MemberInfo), typeof(bool), typeof(bool) })
-                                             .Invoke(typeScope, new object[] { propertyInfo.PropertyType, propertyInfo, true, false });
-                __result = AccessTools.Constructor(type, new Type[] { typeof(MemberInfo), typeof(Type), typeCParam }).Invoke(new object[] { propertyInfo, myProp.PropertyType, typeDesc });
+                object modelScope = ModelScopeProp!.GetValue(__instance)!;
+                object typeScope = TypeScopeProp!.GetValue(modelScope)!;
+                object typeDesc = GetTypeDescMethod!.Invoke(typeScope, new object[] { propertyInfo.PropertyType, propertyInfo, true, false })!;
+                __result = FieldModelCtor!.Invoke(new object[] { propertyInfo, myProp.PropertyType, typeDesc });
             }
         }
     }

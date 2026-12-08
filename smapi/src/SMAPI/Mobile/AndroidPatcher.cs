@@ -71,6 +71,7 @@ internal static class AndroidPatcher
         Optimizer.ContentPatcherAnimationsOptimizer.Init(modFix);
         Optimizer.DynamicReflectionsOptimizer.Init(modFix);
         Optimizer.HotModsOptimizer.Init(modFix);
+        Optimizer.SaveLoadModsOptimizer.Init(modFix);
     }
     internal static void OnBeforeSCoreRun()
     {

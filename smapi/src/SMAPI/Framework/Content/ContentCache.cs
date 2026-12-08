@@ -55,6 +55,12 @@ internal class ContentCache
         return this.Cache.ContainsKey(key);
     }
 
+    /// <summary>Try to get a cached asset by key in O(1).</summary>
+    public bool TryGetValue(string key, [NotNullWhen(true)] out object? value)
+    {
+        return this.Cache.TryGetValue(key, out value);
+    }
+
 
     /****
     ** Normalize

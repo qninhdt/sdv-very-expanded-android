@@ -389,14 +389,19 @@ internal class PatchManager
         if (reloadAssetNames.Any())
         {
             if (verbose)
-                this.Monitor.Log($"   reloading {reloadAssetNames.Count} assets: {string.Join(", ", reloadAssetNames.OrderByHuman(p => p.Name))}");
-            contentHelper.InvalidateCache(asset =>
             {
-                bool match = reloadAssetNames.Contains(asset.NameWithoutLocale);
-                if (verbose)
+                this.Monitor.Log($"   reloading {reloadAssetNames.Count} assets: {string.Join(", ", reloadAssetNames.OrderByHuman(p => p.Name))}");
+                contentHelper.InvalidateCache(asset =>
+                {
+                    bool match = reloadAssetNames.Contains(asset.NameWithoutLocale);
                     this.Monitor.Log($"      [{(match ? "X" : " ")}] reload {asset.Name}");
-                return match;
-            });
+                    return match;
+                });
+            }
+            else
+            {
+                contentHelper.InvalidateCache((IReadOnlySet<IAssetName>)reloadAssetNames);
+            }
         }
     }
 

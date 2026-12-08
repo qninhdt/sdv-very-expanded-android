@@ -53,12 +53,16 @@ internal static class HotModsOptimizer
     private static PropertyInfo? SnsConfigAdvBarProp;
     private static PropertyInfo? SnsLltkKeybindProp;
 
+    // --- W3: EastScarp ---
+    private static PropertyInfo? EastScarpAssetDataProp;
+
     public static void Init(AndroidModFixManager modFix)
     {
         modFix.RegisterOnModLoaded("NPCMapLocations.dll", OnNpcMapLocationsLoaded);
         modFix.RegisterOnModLoaded("UIInfoSuite2Alt.dll", OnUiInfoSuite2Loaded);
         modFix.RegisterOnModLoaded("SwordAndSorcerySMAPI.dll", OnSwordAndSorceryLoaded);
         modFix.RegisterOnModLoaded("PartOfTheCommunity.dll", OnPartOfTheCommunityLoaded);
+        modFix.RegisterOnModLoaded("EastScarp.dll", OnEastScarpLoaded);
     }
 
     // =========================================================================
@@ -361,6 +365,51 @@ internal static class HotModsOptimizer
     private static bool Prefix_Potc_OnUpdateTicked(UpdateTickedEventArgs e)
     {
         return e.IsMultipleOf(15u);
+    }
+
+    // =========================================================================
+    // W3: EastScarp (pre-warm Mods/EastScarp/LocationMetadata on SaveLoaded)
+    // =========================================================================
+    private static void OnEastScarpLoaded(Assembly asm)
+    {
+        IMonitor monitor = SCore.Instance.SMAPIMonitor;
+        try
+        {
+            Type? assetMgr = asm.GetType("EastScarp.AssetManager");
+            EastScarpAssetDataProp = assetMgr?.GetProperty("Data", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static);
+            if (EastScarpAssetDataProp == null)
+                return;
+
+            // Pre-warm on SaveLoaded via Harmony postfix on Game1.loadForNewGame? Simpler: patch ModEntry.Entry or subscribe via SMAPI EventManager?
+            // Hook SaveGame.Load / Postfix on Game1.onFadeToBlackComplete? Best: postfix on EastScarp.ModEntry.OnTimeChanged? No, hook SCore.OnLoadStageChanged?
+            // Cleanest: register directly via Game1.onGameReady? No, use Harmony postfix on ModEntry.OnLaunched to hook helper.Events.GameLoop.SaveLoaded!
+            Type? modEntry = asm.GetType("EastScarp.ModEntry");
+            MethodInfo? entry = modEntry?.GetMethod("Entry", BindingFlags.Public | BindingFlags.Instance);
+            if (entry != null)
+            {
+                AndroidPatcher.harmony!.Patch(
+                    original: entry,
+                    postfix: new HarmonyMethod(typeof(HotModsOptimizer), nameof(Postfix_EastScarp_Entry))
+                );
+                monitor.Log("HotModsOptimizer: hooked EastScarp.ModEntry.Entry to pre-warm LocationMetadata on SaveLoaded.");
+            }
+        }
+        catch (Exception ex)
+        {
+            monitor.Log($"HotModsOptimizer (EastScarp) failed: {ex.Message}", LogLevel.Warn);
+        }
+    }
+
+    private static void Postfix_EastScarp_Entry(IModHelper helper)
+    {
+        helper.Events.GameLoop.SaveLoaded += (_, _) =>
+        {
+            try
+            {
+                _ = EastScarpAssetDataProp?.GetValue(null);
+            }
+            catch { }
+        };
     }
 }
 #endif

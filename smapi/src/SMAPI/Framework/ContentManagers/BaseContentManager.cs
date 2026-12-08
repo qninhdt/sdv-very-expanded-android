@@ -239,6 +239,12 @@ internal abstract class BaseContentManager : LocalizedContentManager, IContentMa
     }
 
     /// <inheritdoc />
+    public bool TryGetCachedAsset(string key, out object? asset)
+    {
+        return this.Cache.TryGetValue(key, out asset);
+    }
+
+    /// <inheritdoc />
     public bool InvalidateCache(IAssetName assetName, bool dispose = false)
     {
         if (!this.Cache.ContainsKey(assetName.Name))

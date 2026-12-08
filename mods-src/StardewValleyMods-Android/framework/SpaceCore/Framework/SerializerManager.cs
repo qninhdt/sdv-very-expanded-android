@@ -102,35 +102,22 @@ namespace SpaceCore.Framework
 
                 m_initializedTypeCount = currentCount;
                 Type[] modTypesSnapshot = SpaceCore.ModTypes.ToArray();
-                Log.Trace($"Reinitializing serializers for {modTypesSnapshot.Length} mod types...");
+                Log.Trace($"Reinitializing serializers (SaveGame + Farmer only; others lazy) for {modTypesSnapshot.Length} mod types...");
                 m_taskInitializeSerializers = Task.Run(() =>
                 {
                     var task1 = Task.Run(() =>
                     {
-                        InitializeSerializer(typeof(SaveGame), this.VanillaMainTypes, isLegacy: false, modTypesSnapshot);
-                        Log.Info("done init SaveGame.serializer ");
+                        var ser = InitializeSerializer(typeof(SaveGame), this.VanillaMainTypes, isLegacy: false, modTypesSnapshot);
+                        var reflField = typeof(XmlSerializer).GetField("_isReflectionBasedSerializer", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                        object? isRefl = reflField?.GetValue(ser);
+                        Log.Info($"done init SaveGame.serializer (reflectionBased={isRefl ?? "unknown"})");
                     });
                     var task2 = Task.Run(() =>
                     {
                         InitializeSerializer(typeof(Farmer), this.VanillaFarmerTypes, isLegacy: false, modTypesSnapshot);
                         Log.Info("done init SaveGame.farmerSerializer ");
                     });
-                    var task3 = Task.Run(() =>
-                    {
-                        InitializeSerializer(typeof(GameLocation), this.VanillaGameLocationTypes, isLegacy: false, modTypesSnapshot);
-                        Log.Info("done init SaveGame.locationSerializer ");
-                    });
-                    var task4 = Task.Run(() =>
-                    {
-                        InitializeSerializer(typeof(DescriptionElement), this.VanillaDescriptionElementTypes, isLegacy: false, modTypesSnapshot);
-                        Log.Info("done init SaveGame.descriptionElementSerializer ");
-                    });
-                    var task5 = Task.Run(() =>
-                    {
-                        InitializeSerializer(typeof(DescriptionElement), this.VanillaLegacyDescriptionElementTypes, isLegacy: true, modTypesSnapshot);
-                        Log.Info("done init SaveGame.legacyDescriptionElementSerializer ");
-                    });
-                    Task.WaitAll(task1, task2, task3, task4, task5);
+                    Task.WaitAll(task1, task2);
                 });
             }
         }

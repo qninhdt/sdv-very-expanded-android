@@ -68,6 +68,9 @@ internal interface IContentManager : IDisposable
     /// <summary>Get all assets in the cache.</summary>
     IEnumerable<KeyValuePair<string, object>> GetCachedAssets();
 
+    /// <summary>Try to get a cached asset by raw key in O(1).</summary>
+    bool TryGetCachedAsset(string key, out object? asset);
+
     /// <summary>Purge matched assets from the cache.</summary>
     /// <param name="assetName">The asset name to dispose.</param>
     /// <param name="dispose">Whether to dispose invalidated assets. This should only be <c>true</c> when they're being invalidated as part of a dispose, to avoid crashing the game.</param>

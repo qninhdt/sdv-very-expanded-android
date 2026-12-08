@@ -473,10 +473,16 @@ internal abstract class Patch : IPatch
             string newPath = PathUtilities.NormalizePath(path);
 
             // add .xnb extension if needed (it's stripped from asset names)
-            string fullPath = this.ContentPack.GetFullPath(newPath);
-            if (!File.Exists(fullPath))
+            // Use ContentPack.HasFile (O(1) in-memory HashSet) instead of raw Android FUSE File.Exists syscalls!
+            if (PathUtilities.IsSafeRelativePath(newPath))
             {
-                if (File.Exists($"{fullPath}.xnb"))
+                if (!this.ContentPack.HasFile(newPath) && this.ContentPack.HasFile($"{newPath}.xnb"))
+                    newPath += ".xnb";
+            }
+            else
+            {
+                string fullPath = this.ContentPack.GetFullPath(newPath);
+                if (!File.Exists(fullPath) && File.Exists($"{fullPath}.xnb"))
                     newPath += ".xnb";
             }
 

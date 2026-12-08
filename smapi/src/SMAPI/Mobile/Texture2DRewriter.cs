@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -120,6 +121,79 @@ public static class Texture2DRewriter
         }
     }
 
+    static readonly FieldInfo GlTexture_Field = AccessTools.Field(typeof(Texture), "glTexture");
+    static readonly FieldInfo GlTarget_Field = AccessTools.Field(typeof(Texture), "glTarget");
+    static readonly FieldInfo GlInternalFormat_Field = AccessTools.Field(typeof(Texture), "glInternalFormat");
+    static readonly FieldInfo GlFormat_Field = AccessTools.Field(typeof(Texture), "glFormat");
+    static readonly FieldInfo GlType_Field = AccessTools.Field(typeof(Texture), "glType");
+    static readonly FieldInfo GlLastSamplerState_Field = AccessTools.Field(typeof(Texture), "glLastSamplerState");
+    static readonly FieldInfo Format_Field = AccessTools.Field(typeof(Texture), "_format");
+    static readonly FieldInfo LevelCount_Field = AccessTools.Field(typeof(Texture), "_levelCount");
+    static readonly FieldInfo ArraySize_Field = AccessTools.Field(typeof(Texture2D), "ArraySize");
+
+    /// <summary>
+    /// Transfers the GPU texture handle and dimensions from a temporary <paramref name="src"/> texture into
+    /// <paramref name="dst"/> in O(1) with ZERO <c>glReadPixels</c> GPU pipeline stalls and ZERO pixel buffer copies.
+    /// Swaps <c>dst.glTexture</c> into <paramref name="src"/> so disposing <paramref name="src"/> cleanly frees the old GL texture.
+    /// </summary>
+    internal static bool TrySwapTextureHandle(Texture2D dst, Texture2D src)
+    {
+        if (dst == null || src == null || dst.IsDisposed || src.IsDisposed)
+            return false;
+        if (ReferenceEquals(dst, src) || dst is RenderTarget2D || src is RenderTarget2D)
+            return false;
+        if (!ReferenceEquals(dst.GraphicsDevice, src.GraphicsDevice) || GlTexture_Field == null)
+            return false;
+
+        int srcGlTex = (int)GlTexture_Field.GetValue(src)!;
+        if (srcGlTex < 0)
+            return false;
+
+        // Swap GL texture handles so src.Dispose() frees dst's previous GPU texture
+        int oldGlTex = (int)GlTexture_Field.GetValue(dst)!;
+        GlTexture_Field.SetValue(dst, srcGlTex);
+        GlTexture_Field.SetValue(src, oldGlTex);
+
+        // Copy dimensions & format metadata
+        width_Field.SetValue(dst, src.Width);
+        height_Field.SetValue(dst, src.Height);
+        ActualWidth_Prop.SetValue(dst, src.ActualWidth);
+        ActualHeight_Prop.SetValue(dst, src.ActualHeight);
+        TexelWidth_Prop.SetValue(dst, TexelWidth_Prop.GetValue(src));
+        TexelHeight_Prop.SetValue(dst, TexelHeight_Prop.GetValue(src));
+
+        if (ArraySize_Field != null)
+            ArraySize_Field.SetValue(dst, ArraySize_Field.GetValue(src));
+        if (Format_Field != null)
+            Format_Field.SetValue(dst, Format_Field.GetValue(src));
+        if (LevelCount_Field != null)
+            LevelCount_Field.SetValue(dst, LevelCount_Field.GetValue(src));
+        if (GlTarget_Field != null)
+            GlTarget_Field.SetValue(dst, GlTarget_Field.GetValue(src));
+        if (GlInternalFormat_Field != null)
+            GlInternalFormat_Field.SetValue(dst, GlInternalFormat_Field.GetValue(src));
+        if (GlFormat_Field != null)
+            GlFormat_Field.SetValue(dst, GlFormat_Field.GetValue(src));
+        if (GlType_Field != null)
+            GlType_Field.SetValue(dst, GlType_Field.GetValue(src));
+        if (GlLastSamplerState_Field != null)
+            GlLastSamplerState_Field.SetValue(dst, null);
+
+        // Invalidate any bound texture slot holding dst so MonoGame rebinds the new GL handle
+        var gd = dst.GraphicsDevice;
+        if (gd != null)
+        {
+            var textures = gd.Textures;
+            for (int i = 0; i < 4; i++)
+            {
+                if (ReferenceEquals(textures[i], dst))
+                    textures[i] = null;
+            }
+        }
+
+        return true;
+    }
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Texture2D), nameof(Texture2D.CopyFromTexture))]
     static bool FixCopyFromTexture(Texture2D __instance, Texture2D other)
@@ -127,27 +201,26 @@ public static class Texture2DRewriter
         var srcTexture = other;
         var dstTexture = __instance;
 
-        //get data, android use size power two
-        Color[] dataInActualSize = new Color[other.ActualWidth * other.ActualHeight];
-        other.GetData(dataInActualSize);
+        // get data (pooled buffer to avoid LOH churn on large sheets)
+        int pixelCount = other.ActualWidth * other.ActualHeight;
+        Color[] dataInActualSize = ArrayPool<Color>.Shared.Rent(pixelCount);
+        try
+        {
+            other.GetData(0, null, dataInActualSize, 0, pixelCount);
 
-        //set width, height
-        width_Field.SetValue(dstTexture, srcTexture.Width);
-        height_Field.SetValue(dstTexture, srcTexture.Height);
+            width_Field.SetValue(dstTexture, srcTexture.Width);
+            height_Field.SetValue(dstTexture, srcTexture.Height);
+            ActualWidth_Prop.SetValue(dstTexture, srcTexture.ActualWidth);
+            ActualHeight_Prop.SetValue(dstTexture, srcTexture.ActualHeight);
+            TexelWidth_Prop.SetValue(dstTexture, TexelWidth_Prop.GetValue(other));
+            TexelHeight_Prop.SetValue(dstTexture, TexelHeight_Prop.GetValue(other));
 
-        //set actual width, height
-        ActualWidth_Prop.SetValue(dstTexture, srcTexture.ActualWidth);
-        ActualHeight_Prop.SetValue(dstTexture, srcTexture.ActualHeight);
-
-        //set texel width, height
-        float texelWidth = (float)TexelWidth_Prop.GetValue(other);
-        TexelWidth_Prop.SetValue(dstTexture, texelWidth);
-
-        float texelHeight = (float)TexelHeight_Prop.GetValue(other);
-        TexelHeight_Prop.SetValue(dstTexture, texelHeight);
-
-        dstTexture.SetData(dataInActualSize);
-        //done Fix CopyFromTexture
+            dstTexture.SetData(0, null, dataInActualSize, 0, pixelCount);
+        }
+        finally
+        {
+            ArrayPool<Color>.Shared.Return(dataInActualSize);
+        }
 
         return false;
     }

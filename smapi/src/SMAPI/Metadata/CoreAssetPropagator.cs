@@ -46,6 +46,45 @@ internal class CoreAssetPropagator
     /// <summary>Parse a raw asset name.</summary>
     private readonly Func<string, IAssetName> ParseAssetName;
 
+    /// <summary>When true (during early SaveParsed/SaveLoadedBasicInfo stages), queue texture propagations and flush once at Preloaded to eliminate 2-3x redundant PNG decode + GL upload churn.</summary>
+    internal bool DeferTexturePropagations;
+
+    /// <summary>Texture asset names queued while <see cref="DeferTexturePropagations"/> is active.</summary>
+    private readonly HashSet<IAssetName> DeferredTexturePropagations = new();
+
+    /// <summary>Clear any queued deferred texture propagations (e.g. returning to title).</summary>
+    internal void ClearDeferredTexturePropagations()
+    {
+        this.DeferredTexturePropagations.Clear();
+    }
+
+    /// <summary>Flush all deferred texture propagations once.</summary>
+    internal void FlushDeferredTexturePropagations(IList<IContentManager> contentManagers, bool ignoreWorld)
+    {
+        if (this.DeferredTexturePropagations.Count == 0)
+            return;
+
+        IAssetName[] toFlush = this.DeferredTexturePropagations.ToArray();
+        this.DeferredTexturePropagations.Clear();
+
+        int updated = 0;
+        foreach (IAssetName assetName in toFlush)
+        {
+            try
+            {
+                if (this.PropagateTexture(assetName, contentManagers, ignoreWorld))
+                    updated++;
+            }
+            catch (Exception ex)
+            {
+                this.Monitor.Log($"An error occurred while flushing deferred texture '{assetName.Name}'. Error details:\n{ex.GetLogSummary()}", LogLevel.Error);
+            }
+        }
+
+        if (updated > 0)
+            this.Monitor.Log($"Flushed {updated}/{toFlush.Length} coalesced texture propagations.");
+    }
+
     /// <summary>A cache of world data fetched for the current tick.</summary>
     private readonly TickCacheDictionary<string> WorldCache = new();
 
@@ -95,7 +134,17 @@ internal class CoreAssetPropagator
                 {
                     // image
                     if (imageType.IsAssignableFrom(assetType))
-                        changed = this.PropagateTexture(assetName, contentManagers, ignoreWorld);
+                    {
+                        if (this.DeferTexturePropagations)
+                        {
+                            this.DeferredTexturePropagations.Add(assetName);
+                            changed = false;
+                        }
+                        else
+                        {
+                            changed = this.PropagateTexture(assetName, contentManagers, ignoreWorld);
+                        }
+                    }
 
                     // map
                     else if (assetType == mapType)
@@ -230,21 +279,54 @@ internal class CoreAssetPropagator
                 return null;
             });
 
-            // apply to content managers
+            // collect matching content managers first so we know if we can O(1) swap the GL handle
+            IContentManager? firstMatch = null;
+            List<IContentManager>? extraMatches = null;
             foreach (IContentManager contentManager in contentManagers)
             {
                 if (contentManager.IsLoaded(name))
                 {
-                    if (newTexture.Value is null)
-                        break;
-
-                    Texture2D texture = contentManager.LoadLocalized<Texture2D>(name, currentLanguage, useCache: true);
-                    texture.CopyFromTexture(newTexture.Value);
-                    changed = true;
+                    if (firstMatch == null)
+                        firstMatch = contentManager;
+                    else
+                    {
+                        extraMatches ??= new List<IContentManager>(2);
+                        extraMatches.Add(contentManager);
+                    }
                 }
             }
 
-            // drop temporary texture
+            if (firstMatch != null)
+            {
+                Texture2D? loadedNew = newTexture.Value;
+                if (loadedNew != null)
+                {
+                    if (extraMatches == null)
+                    {
+                        // Fast path (99.9%): single content manager -> O(1) GL texture handle swap (0 glReadPixels, 0 Color[], 0 extra glTexImage2D!)
+                        Texture2D texture = firstMatch.LoadLocalized<Texture2D>(name, currentLanguage, useCache: true);
+                        if (!StardewModdingAPI.Mobile.Facade.Texture2DRewriter.TrySwapTextureHandle(texture, loadedNew))
+                            texture.CopyFromTexture(loadedNew);
+                        changed = true;
+                    }
+                    else
+                    {
+                        // Multiple content managers share this asset name: copy to extras, then handle-swap into firstMatch
+                        foreach (IContentManager cm in extraMatches)
+                        {
+                            Texture2D extraTex = cm.LoadLocalized<Texture2D>(name, currentLanguage, useCache: true);
+                            extraTex.CopyFromTexture(loadedNew);
+                        }
+
+                        Texture2D firstTex = firstMatch.LoadLocalized<Texture2D>(name, currentLanguage, useCache: true);
+                        if (!StardewModdingAPI.Mobile.Facade.Texture2DRewriter.TrySwapTextureHandle(firstTex, loadedNew))
+                            firstTex.CopyFromTexture(loadedNew);
+                        changed = true;
+                    }
+                }
+            }
+
+            // drop temporary texture (disposes the swapped-out old GL texture!)
             if (newTexture.IsValueCreated)
                 newTexture.Value?.Dispose();
         }

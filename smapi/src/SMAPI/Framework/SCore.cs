@@ -1404,10 +1404,23 @@ internal partial class SCore : IDisposable
                 break;
         }
 
+        // L5: Defer texture propagations during early SaveParsed/SaveLoadedBasicInfo stages so textures
+        // invalidated across multiple load stages are PNG-decoded and uploaded ONCE at Preloaded/Loaded.
+        if (newStage is LoadStage.SaveParsed or LoadStage.SaveLoadedBasicInfo or LoadStage.CreatedBasicInfo)
+        {
+            this.ContentCore.SetDeferTexturePropagations(true);
+        }
+        else if (newStage is LoadStage.None or LoadStage.ReturningToTitle)
+        {
+            this.ContentCore.SetDeferTexturePropagations(false);
+        }
+
         // raise events
         EventManager events = this.EventManager;
         if (events.LoadStageChanged.HasListeners)
             events.LoadStageChanged.Raise(new LoadStageChangedEventArgs(oldStage, newStage));
+        if (newStage is LoadStage.Preloaded or LoadStage.Loaded)
+            this.ContentCore.FlushDeferredTexturePropagations();
         if (newStage == LoadStage.None)
             events.ReturnedToTitle.RaiseEmpty();
     }
