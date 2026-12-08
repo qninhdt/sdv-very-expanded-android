@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -761,6 +762,8 @@ def cmd_verify(args):
                     kl = k.lower()
                     if kl in seen:
                         errors.append(f"Duplicate CI key '{k}' in i18n/{loc}/{core}")
+                    if loc == "vi" and v != unicodedata.normalize("NFC", v):
+                        errors.append(f"Non-NFC Unicode string for '{k}' in i18n/{loc}/{core}")
                     seen[kl] = (k, v)
                 locale_data[loc][core] = seen
             except Exception as e:
@@ -800,6 +803,8 @@ def cmd_verify(args):
                         kl = k.lower()
                         if kl in mod_keys:
                             errors.append(f"Duplicate CI key '{k}' in {jf.relative_to(ROOT)}")
+                        if loc == "vi" and v != unicodedata.normalize("NFC", v):
+                            errors.append(f"Non-NFC Unicode string for '{k}' in {jf.relative_to(ROOT)}")
                         mod_keys[kl] = (k, v)
                 except Exception as e:
                     errors.append(f"Strict JSON parse error in {jf.relative_to(ROOT)}: {e}")
