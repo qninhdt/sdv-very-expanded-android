@@ -180,6 +180,13 @@ def inspect_mouth_surgical(path: Path) -> dict | None:
         if len(by_row[top_y]) >= 3 and len(by_row[bot_y]) == 1:
             spikes.append((by_row[bot_y][0], bot_y))
 
+    # Also capture any single-pixel vertical overhangs (top or bottom) on a wider row
+    overhangs = list(spikes)
+    if len(by_row) >= 2:
+        top_y, bot_y = min(by_row), max(by_row)
+        if len(by_row[top_y]) == 1 and len(by_row[bot_y]) >= 3:
+            overhangs.append((by_row[top_y][0], top_y))
+
     if gaps:
         kind = "MISSING_TOOTH_GAP"
         sev = 3
@@ -188,10 +195,10 @@ def inspect_mouth_surgical(path: Path) -> dict | None:
         kind = "BUCK_TOOTH_1_2PX"
         sev = 2
         targets = all_pts
-    elif spikes:
+    elif overhangs:
         kind = "PROTRUDING_FANG"
         sev = 2
-        targets = spikes
+        targets = sorted(set(overhangs))
     elif h_all >= 2 and w_all <= 4:
         kind = "JAGGED_TOOTH"
         sev = 2
@@ -210,6 +217,7 @@ def inspect_mouth_surgical(path: Path) -> dict | None:
         "n_px": len(all_pts),
         "pts": all_pts,
         "targets": targets,
+        "spikes": sorted(set(overhangs)),
         "span": (w_all, h_all),
         "center": (cx, cy),
     }
@@ -221,14 +229,8 @@ def compute_fixed_image(im: Image.Image, info: dict) -> Image.Image:
     pts = set(info["pts"])
     targets = info["targets"]
 
-    if info["kind"] == "MISSING_TOOTH_GAP":
-        nbr_cols = [px[x, y][:3] for (x, y) in pts]
-        avg = tuple(sum(c[i] for c in nbr_cols) // len(nbr_cols) for i in range(3))
-        for gx, gy in targets:
-            px[gx, gy] = avg + (255,)
-    else:
-        # Soften ONLY target buck-tooth / protruding spike pixel(s) using adjacent darker mouth/lip tone
-        for tx, ty in targets:
+    def _soften(pts_to_soften: list[tuple[int, int]]) -> None:
+        for tx, ty in pts_to_soften:
             cand = []
             for dx, dy in ((-1, 0), (1, 0), (0, 1), (0, -1)):
                 nx, ny = tx + dx, ty + dy
@@ -237,9 +239,19 @@ def compute_fixed_image(im: Image.Image, info: dict) -> Image.Image:
                     if is_dark_cavity(r, g, b, a) or is_lip_tone(r, g, b, a):
                         cand.append((r, g, b))
             if cand:
-                # Pick median-dark cavity/lip tone so it blends naturally with mouth interior
                 cand.sort(key=lambda c: sum(c))
                 px[tx, ty] = cand[0] + (255,)
+
+    if info["kind"] == "MISSING_TOOTH_GAP":
+        nbr_cols = [px[x, y][:3] for (x, y) in pts]
+        avg = tuple(sum(c[i] for c in nbr_cols) // len(nbr_cols) for i in range(3))
+        for gx, gy in targets:
+            px[gx, gy] = avg + (255,)
+        if info.get("spikes"):
+            _soften(info["spikes"])
+    else:
+        # Soften ONLY target buck-tooth / protruding spike pixel(s) using adjacent darker mouth/lip tone
+        _soften(targets)
     return out
 
 
