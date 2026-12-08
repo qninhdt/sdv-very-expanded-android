@@ -80,6 +80,8 @@ internal static class AndroidPatcher
         SetupModFix();
         ApplyHarmonyPatchAll();
         Optimizer.UpdateLocationsOptimizer.Apply(harmony!);
+        Optimizer.RenderTargetOptimizer.Apply(harmony!);
+        Optimizer.WorldRenderOptimizer.Apply(harmony!);
         VectorTypeConverterFix.ApplyPatch(harmony);
         MobileFarmChooserPatcher.Patch(harmony);
         LetterViewerMenuRewriter.ApplyPatch(harmony);

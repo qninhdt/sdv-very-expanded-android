@@ -90,18 +90,18 @@ internal sealed class SettingsPage : LinearLayout
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 
-        string drMarkerPath = System.IO.Path.Combine(FileTool.ExternalFilesDir, "enable-dynamic-reflections");
+        string drOptOutPath = System.IO.Path.Combine(FileTool.ExternalFilesDir, "disable-dynamic-reflections");
         body.AddView(CreateSelectField(context, "Dynamic Reflections",
-            ["Off (Best FPS)", "On (Mobile-Lite)"],
-            System.IO.File.Exists(drMarkerPath) ? 1 : 0,
+            ["On (Mobile-Lite)", "Off (Max Battery)"],
+            System.IO.File.Exists(drOptOutPath) ? 1 : 0,
             index =>
             {
                 try
                 {
                     if (index == 1)
-                        System.IO.File.WriteAllText(drMarkerPath, "1");
-                    else if (System.IO.File.Exists(drMarkerPath))
-                        System.IO.File.Delete(drMarkerPath);
+                        System.IO.File.WriteAllText(drOptOutPath, "1");
+                    else if (System.IO.File.Exists(drOptOutPath))
+                        System.IO.File.Delete(drOptOutPath);
                 }
                 catch { }
             }),
