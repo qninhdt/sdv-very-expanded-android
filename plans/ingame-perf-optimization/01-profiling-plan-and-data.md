@@ -177,3 +177,30 @@
 | **Alloc / Frame (`S2 Farm 0.67x`)** | `4,125 KB/f` (`104` Gen0) | **`75.4 KB/f`** (`7` Gen0, `0` Gen1/Gen2) | **-98.2% GC churn** |
 | **SMAPI Watchers / Tick** | `2.59 ms` (`26.2 KB`) | **`0.077 ms`** (`0.23 KB`) | **33.6× faster** |
 | **Post-APK Bundle Provisioning** | Always re-extracts 14k files | Split `smapiSha256` / `modpackSha256` + content-hash `FastMapCache` & `RewriteCache` | **0 misses on SMAPI updates** |
+
+---
+
+## 7. Wave 5 Boot & Save-Load Optimization Results (Real Phone `RWYL8D8LLB7T8LNF`, Release ARM64)
+
+> **Tested Build:** `dist/SDV-VeryExpanded-ve-1.0-433a4716-716c5c13-Release-arm64.apk` (`TieredCompilation` + QuickJIT enabled, Vanilla pre-compiled `SaveGameSerializer` fast-path + `OnUnknownElement` custom properties in `SpaceCore`, lossless `ContentConfigBinaryCache`, flat CP parallel loader, extended `LazyTilesheetOptimizer` for `Load_ReadSave` & `FTM DayStarted`, `ModContentManager` tilesheet cache, unchanged-mods malicious scan skip). `0 ERROR`, `0 WARN`.
+
+### 7A. Boot & Save-Load Real-Phone Comparison (`test_456349352`, Day 2 Spring Y1)
+
+| Phase / Metric (`RWYL8D8LLB7T8LNF`) | Before Wave 5 (`phone_final_smapi.log`) | **Wave 5 (`phone_w5_boot2` + `phone_w5_saveload1`)** | Gain |
+|---|---:|---:|---|
+| **SMAPI Boot to Title** (`Log start → BOOT_TO_TITLE`) | `39 s` (`16:59:24 → 17:00:03`) | **`28 s`** (`19:22:04 → 19:22:32`, `31s` wall-clock) | **-11 s (-28%)** |
+| ↳ `Mod.Entry` (51 mods) | `13,045 ms` | **`9,456 ms`** *(TieredCompilation QuickJIT)* | **-3.59 s (-28%)** |
+| ↳ `Content Patcher` Tick 1 | `11,818 ms` | **`8,260 ms`** *(`1,195/1,195` `.cpbin` hits, 0 misses)* | **-3.56 s (-30%)** |
+| ↳ `GameLaunched` | `3,897 ms` | **`2,864 ms`** | **-1.03 s (-27%)** |
+| **SMAPI Save Load** (`Load_ReadSave → SAVE_LOAD_TO_FARMHOUSE`) | `34 s` (`17:00:03 → 17:00:37`) | **`23 s`** (`19:23:58 → 19:24:21`, `26s` wall-clock) | **-11 s (-32%)** |
+| ↳ `Load_ReadSave` (`DeserializeProxy<SaveGame>`) | `14,830 ms` (`14,757 ms` proxy) | **`7,261 ms`** (`5,823 ms` Vanilla fast-path) | **-7.57 s (2.5× proxy)** |
+| ↳ `DayStarted` (`FTM` + mods) | `4,300 ms` (`FTM 2,330 ms`) | **`2,674 ms`** (`FTM 1,489 ms`, `UB 217 ms`, `UIS2A 264 ms`) | **-1.63 s (-38%)** |
+| ↳ `FixTilesheets` (`527` maps, `0` misses) | `495 ms` | **`195 ms`** | **-61%** |
+| **Total Boot + Save Load (SMAPI Time)** | **`73 s`** (`39s + 34s`) | **`51 s`** (`28s + 23s`, `57s` wall-clock) | **-22 s (-30% E2E!)** |
+
+### 7B. TieredCompilation In-Game Verification (`RWYL8D8LLB7T8LNF`)
+
+- `W5_Phone_Farm10` (`1.0x` + bush behind Shipping Bin): **`59.6 FPS`**, `Draw 4.92 ms`, `Alloc 72.6 KB/f`, `0 ERROR / 0 WARN`, bush Z-fighting fix visually verified solid.
+- `W5_Phone_Farm067` (`0.67x`): **`59.6 FPS`**, `Draw 4.96 ms`, `Alloc 68.2 KB/f`.
+- `W5_Phone_Town10` (`1.0x`): **`60.1 FPS`**, `Draw 3.57 ms`, `Alloc 52.7 KB/f`.
+- Emulator (`RedmiNote13ProPlus_API35_x86_64`) Warm Boot #2: **`18s` wall-clock** (`15s` SMAPI, `1,195` CP cache hits), `W5_Tiered_Town` **`59.6 FPS`** (`Draw 1.41 ms`).

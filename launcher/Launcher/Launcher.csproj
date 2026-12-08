@@ -24,14 +24,21 @@
 		<NoWarn>$(NoWarn);CS1705;MSB3277</NoWarn>
 
 		<StartupHookSupport>true</StartupHookSupport>
-		<!-- Disable TieredCompilation so Harmony native detours are never invalidated by Tier-0 -> Tier-1 re-JIT -->
-		<TieredCompilation>false</TieredCompilation>
+		<!-- Enable CoreCLR TieredCompilation (QuickJIT Tier-0 for 1-shot boot/load methods + automatic Tier-1 optimizing RyuJIT for hot 60fps loops).
+		     MonoMod.Core 1.4.0 Core110Runtime hooks ICorJitCompiler + CORJIT_FLAG_OSR via libmm_exhelper.so; TieredPGO kept false to avoid guarded devirtualization surprises with Harmony detours. -->
+		<TieredCompilation>true</TieredCompilation>
+		<TieredCompilationQuickJit>true</TieredCompilationQuickJit>
+		<TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
+		<TieredPGO>false</TieredPGO>
 
 		<!-- Store bundled SMAPI & modpack zips uncompressed inside APK for fast streaming extraction -->
 		<AndroidStoreUncompressedFileExtensions>.zip</AndroidStoreUncompressedFileExtensions>
 	</PropertyGroup>
 	<ItemGroup>
-		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="false" />
+		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="true" />
+		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation.QuickJit" Value="true" />
+		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation.QuickJitForLoops" Value="true" />
+		<RuntimeHostConfigurationOption Include="System.Runtime.TieredPGO" Value="false" />
 		<!-- Allow CoreCLR to JIT-compile hot MethodBase.Invoke calls (SMAPI/Harmony/SpaceCore reflection) instead of interpreting -->
 		<RuntimeHostConfigurationOption Include="Switch.System.Reflection.ForceInterpretedInvoke" Value="false" />
 	</ItemGroup>

@@ -135,8 +135,8 @@ internal class IncludePatch : Patch
                     }
                 }
 
-                // load raw file directly via JsonHelper (thread-safe across parallel chunks without caching ContentConfig in ModContentManager)
-                var content = this.ContentPack.ReadJsonFile<ContentConfig>(this.FromAsset);
+                // load raw file via lossless binary cache (falls back to JsonHelper on miss/change; thread-safe across parallel chunks)
+                var content = ContentConfigBinaryCache.ReadContentConfig(this.ContentPack, this.FromAsset);
                 if (content == null || !content.Changes.Any())
                 {
                     this.WarnForPatch($"file '{this.FromAsset}' doesn't have anything in the {nameof(content.Changes)} field. Is the file formatted correctly?");

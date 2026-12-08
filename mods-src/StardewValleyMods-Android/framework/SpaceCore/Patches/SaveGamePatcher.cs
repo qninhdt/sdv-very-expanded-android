@@ -50,7 +50,9 @@ namespace SpaceCore.Patches
         /// <inheritdoc />
         public override void Apply(Harmony harmony, IMonitor monitor)
         {
-            SpaceCore.Instance.Helper.Events.GameLoop.UpdateTicked += GameLoop_Ticked;
+            // Warm up SpaceCore's RefEmit serializers lazily AFTER save load completes (idle in-game),
+            // because Load_ReadSave & LoadGameMenu now use vanilla pre-compiled SaveGameSerializer/FarmerSerializer!
+            SpaceCore.Instance.Helper.Events.GameLoop.SaveLoaded += GameLoop_SaveLoaded;
 
             harmony.Patch(
                 original: AccessTools.Method(typeof(SaveSerializer), nameof(SaveSerializer.GetSerializer)),
@@ -91,17 +93,24 @@ namespace SpaceCore.Patches
 
         }
 
-        private int _bootTicks;
+        private static int _warmupScheduled;
 
-        void GameLoop_Ticked(object sender, UpdateTickedEventArgs e)
+        void GameLoop_SaveLoaded(object sender, SaveLoadedEventArgs e)
         {
-            // Defer XmlSerializer background compilation to Tick 2 (after ContentPatcher Tick 1 completes)
-            // so it never contends with CP Tick 1 over the device's 2x Cortex-A715 big cores.
-            if (++_bootTicks < 2)
+            if (System.Threading.Interlocked.Exchange(ref _warmupScheduled, 1) != 0)
                 return;
 
-            SpaceCore.Instance.Helper.Events.GameLoop.UpdateTicked -= GameLoop_Ticked;
-            SerializerManager.RunTaskInitializeSerializers();
+            // Pre-build SpaceCore's RefEmit serializers on a low-priority background thread once in-game
+            // so end-of-day Save / QuickSave is instant without ever slowing down Boot or Save Load.
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await Task.Delay(5000).ConfigureAwait(false);
+                    SerializerManager.RunTaskInitializeSerializers();
+                }
+                catch { }
+            });
         }
 
         /// <summary>Get the <see cref="SaveGame.getLoadEnumerator"/> methods that should be patched.</summary>
@@ -188,7 +197,8 @@ namespace SpaceCore.Patches
         /// <summary>The method to call before <see cref="SaveGame.Load"/>.</summary>
         private static void Before_Load(string filename)
         {
-            SaveGamePatcher.SerializerManager.InitializeSerializers();
+            // Do NOT block waiting on RefEmit serializer initialization here: DeserializeProxy<SaveGame> uses
+            // vanilla pre-compiled SaveGameSerializer for the 99% zero-modNodes fast path (with automatic fallback).
             SaveGamePatcher.SerializerManager.LoadFileContext = filename;
         }
 
@@ -203,19 +213,31 @@ namespace SpaceCore.Patches
         /// <summary>The method to call before <see cref="SaveGame.loadDataToLocations"/>.</summary>
         private static void Before_LoadDataToLocations(List<GameLocation> fromLocations)
         {
+            List<Microsoft.Xna.Framework.Vector2>? toRemove = null;
             foreach (var loc in fromLocations)
             {
-                var objs = loc.netObjects.Pairs.ToArray();
-                foreach (var pair in objs)
+                toRemove?.Clear();
+                foreach (var pair in loc.netObjects.Pairs)
                 {
                     if (pair.Value == null)
-                        loc.netObjects.Remove(pair.Key);
+                        (toRemove ??= new()).Add(pair.Key);
                 }
-                var tfs = loc.terrainFeatures.Pairs.ToArray();
-                foreach (var pair in tfs)
+                if (toRemove != null && toRemove.Count > 0)
+                {
+                    foreach (var key in toRemove)
+                        loc.netObjects.Remove(key);
+                }
+
+                toRemove?.Clear();
+                foreach (var pair in loc.terrainFeatures.Pairs)
                 {
                     if (pair.Value == null)
-                        loc.terrainFeatures.Remove(pair.Key);
+                        (toRemove ??= new()).Add(pair.Key);
+                }
+                if (toRemove != null && toRemove.Count > 0)
+                {
+                    foreach (var key in toRemove)
+                        loc.terrainFeatures.Remove(key);
                 }
             }
         }
@@ -350,10 +372,115 @@ namespace SpaceCore.Patches
                 SaveGamePatcher.RestoreModNodes(doc: doc, node: node.ChildNodes[i], modNodes: modNodes, curPath: $"{curPath}/{i}");
         }
 
+        private static readonly Lazy<XmlSerializer> VanillaSaveGameSerializer = new(() => new Microsoft.Xml.Serialization.GeneratedAssembly.SaveGameSerializer());
+        private static readonly Lazy<XmlSerializer> VanillaFarmerSerializer = new(() => new Microsoft.Xml.Serialization.GeneratedAssembly.FarmerSerializer());
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<(Type PropType, string XmlName), XmlSerializer> CustomPropSerializers = new();
+
+        private static XmlSerializer? TryGetVanillaSerializer(Type type)
+        {
+            if (type == typeof(SaveGame))
+                return VanillaSaveGameSerializer.Value;
+            if (type == typeof(Farmer))
+                return VanillaFarmerSerializer.Value;
+            return null;
+        }
+
+        private static CustomPropertyInfo? FindCustomProperty(Type? declaringType, string elementName)
+        {
+            while (declaringType != null)
+            {
+                if (SpaceCore.CustomProperties.TryGetValue(declaringType, out var props) && props.TryGetValue(elementName, out var cp))
+                    return cp;
+                declaringType = declaringType.BaseType;
+            }
+            return null;
+        }
+
+        private static void HandleVanillaUnknownElement(object? sender, XmlElementEventArgs e)
+        {
+            if (e.ObjectBeingDeserialized == null || e.Element == null || SpaceCore.CustomProperties.Count == 0)
+                return;
+
+            CustomPropertyInfo? cp = FindCustomProperty(e.ObjectBeingDeserialized.GetType(), e.Element.LocalName);
+            if (cp == null)
+                return;
+
+            // 99% of custom properties (ExtraEquippables, PersonalCurrencies, questionsAsked) are empty elements
+            if (!e.Element.HasChildNodes)
+                return;
+
+            try
+            {
+                XmlSerializer propSer = CustomPropSerializers.GetOrAdd((cp.PropertyType, cp.Name), static key =>
+                {
+                    Type[] extra = key.PropType.IsGenericType
+                        ? new[] { typeof(Item), typeof(Character), typeof(StardewValley.TerrainFeatures.TerrainFeature) }.Concat(SpaceCore.ModTypes).ToArray()
+                        : Type.EmptyTypes;
+                    return new XmlSerializer(key.PropType, null, extra, new XmlRootAttribute(key.XmlName), null);
+                });
+
+                using var nodeReader = new XmlNodeReader(e.Element);
+                object? deserialized = propSer.Deserialize(nodeReader);
+                if (deserialized == null)
+                    return;
+
+                ApplyDeserializedCustomProperty(e.ObjectBeingDeserialized, cp, deserialized);
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Failed to deserialize SpaceCore custom property '{cp.DeclaringType.Name}.{cp.Name}' via vanilla fast-path: {ex.Message}");
+            }
+        }
+
+        private static void ApplyDeserializedCustomProperty(object target, CustomPropertyInfo cp, object deserialized)
+        {
+            object? existing = cp.Getter?.Invoke(null, new[] { target });
+            if (existing != null && !ReferenceEquals(existing, deserialized) && existing is Netcode.INetSerializable)
+            {
+                Type existingType = existing.GetType();
+
+                // NetDictionary (e.g. NetStringDictionary<Item, NetRef<Item>>, NetStringDictionary<int, NetIntDelta>):
+                // copy via existing.Set(deserialized.Pairs)
+                PropertyInfo? pairsProp = existingType.GetProperty("Pairs", BindingFlags.Public | BindingFlags.Instance);
+                if (pairsProp != null)
+                {
+                    object? pairs = pairsProp.GetValue(deserialized);
+                    if (pairs != null)
+                    {
+                        MethodInfo? setMethod = existingType.GetMethod("Set", new[] { pairsProp.PropertyType })
+                            ?? existingType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+                                .FirstOrDefault(m => m.Name == "Set" && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType.IsAssignableFrom(pairs.GetType()));
+                        if (setMethod != null)
+                        {
+                            setMethod.Invoke(existing, new[] { pairs });
+                            return;
+                        }
+                    }
+                }
+
+                // NetList / NetCollection (e.g. NetStringList): copy via existing.Set(deserialized)
+                MethodInfo? listSet = existingType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+                    .FirstOrDefault(m => m.Name == "Set" && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType.IsAssignableFrom(deserialized.GetType()));
+                if (listSet != null)
+                {
+                    listSet.Invoke(existing, new[] { deserialized });
+                    return;
+                }
+
+                // NetFieldBase<T, TSelf> (e.g. NetInt, NetString, NetBool): copy Value property
+                PropertyInfo? valProp = existingType.GetProperty("Value", BindingFlags.Public | BindingFlags.Instance);
+                if (valProp != null && valProp.CanRead && valProp.CanWrite)
+                {
+                    valProp.SetValue(existing, valProp.GetValue(deserialized));
+                    return;
+                }
+            }
+
+            cp.Setter?.Invoke(null, new[] { target, deserialized });
+        }
+
         private static object DeserializeProxy<SType>(Stream stream, string farmerPath, bool fromSaveGame)
         {
-            var serializer = SaveSerializer.GetSerializer(typeof(SType));
-
             try
             {
                 // get path to serialized SpaceCore data file FIRST before touching the stream
@@ -374,32 +501,72 @@ namespace SpaceCore.Patches
                 // load SpaceCore mod nodes metadata (typically empty [])
                 OptimizedModNodeList modNodes = OptimizedModNodeList.LoadFromFile(filePath);
 
-                // FAST PATH (99% of saves): zero XmlDocument DOM (~300 MB RAM), zero 40-80 MB OuterXml string, zero double-parse!
+                // ULTRA-FAST PATH (99% of saves): zero RefEmit, zero XmlDocument DOM, zero 80 MB OuterXml!
+                // Uses StardewValley.dll's pre-compiled C# SaveGameSerializer / FarmerSerializer directly
+                // while preserving all SpaceCore.CustomProperties via OnUnknownElement.
                 if (!modNodes.ModNodes.Any())
                 {
-                    var sw = System.Diagnostics.Stopwatch.StartNew();
-                    using var buffered = new BufferedStream(stream, 131072);
-                    using var directReader = new XmlTextReader(buffered);
-                    object result = serializer.Deserialize(directReader);
-                    Log.Trace($"DeserializeProxy<{typeof(SType).Name}> (streaming zero-DOM): {sw.ElapsedMilliseconds}ms");
-                    return result;
+                    XmlSerializer? vanillaSerializer = TryGetVanillaSerializer(typeof(SType));
+                    if (vanillaSerializer != null)
+                    {
+                        long startPos = stream.CanSeek ? stream.Position : 0;
+                        try
+                        {
+                            var sw = System.Diagnostics.Stopwatch.StartNew();
+                            var events = new XmlDeserializationEvents
+                            {
+                                OnUnknownElement = HandleVanillaUnknownElement
+                            };
+                            var readerSettings = new XmlReaderSettings
+                            {
+                                CloseInput = false,
+                                CheckCharacters = false,
+                                DtdProcessing = DtdProcessing.Ignore
+                            };
+                            using var directReader = XmlReader.Create(stream, readerSettings);
+                            object result = vanillaSerializer.Deserialize(directReader, events)!;
+                            Log.Trace($"DeserializeProxy<{typeof(SType).Name}> (vanilla pre-compiled fast-path): {sw.ElapsedMilliseconds}ms");
+                            return result;
+                        }
+                        catch (Exception vanillaEx) when (stream.CanSeek)
+                        {
+                            Log.Trace($"Vanilla fast-path fallback for {typeof(SType).Name} ({vanillaEx.InnerException?.Message ?? vanillaEx.Message}); retrying with SpaceCore serializer.");
+                            stream.Position = startPos;
+                        }
+                    }
+
+                    // Fallback streaming path with SpaceCore's RefEmit serializer
+                    var fallbackSerializer = SaveSerializer.GetSerializer(typeof(SType));
+                    var swFallback = System.Diagnostics.Stopwatch.StartNew();
+                    var fbSettings = new XmlReaderSettings
+                    {
+                        CloseInput = false,
+                        CheckCharacters = false,
+                        DtdProcessing = DtdProcessing.Ignore
+                    };
+                    using var directReaderFb = XmlReader.Create(stream, fbSettings);
+                    object resultFb = fallbackSerializer.Deserialize(directReaderFb)!;
+                    Log.Trace($"DeserializeProxy<{typeof(SType).Name}> (streaming zero-DOM): {swFallback.ElapsedMilliseconds}ms");
+                    return resultFb;
                 }
 
                 // Non-empty SpaceCore mod nodes: inject via DOM, then read directly via XmlNodeReader
                 // (still eliminates the 40-80 MB doc.OuterXml LOH string & 2nd XML text parse!)
+                var serializer = SaveSerializer.GetSerializer(typeof(SType));
                 XmlDocument doc = new();
                 doc.Load(stream);
                 SaveGamePatcher.RestoreModNodes(doc, doc, modNodes, "/1"); // <?xml ... ?> is 1
 
                 using var nodeReader = new XmlNodeReader(doc);
-                return serializer.Deserialize(nodeReader);
+                return serializer.Deserialize(nodeReader)!;
             }
             catch (Exception e)
             {
                 Log.Warn("Failed to put mod data back into save, trying without it: " + e);
                 stream.Position = 0;
+                var serializer = SaveSerializer.GetSerializer(typeof(SType));
                 using var reader = new XmlTextReader(stream);
-                return serializer.Deserialize(reader);
+                return serializer.Deserialize(reader)!;
             }
         }
 

@@ -248,7 +248,8 @@ internal class ScreenManager
     [SuppressMessage("ReSharper", "AccessToModifiedClosure", Justification = "The value is used immediately, so this isn't an issue.")]
     private void LoadPatchesInParallel(LoadedContentPack[] packs, ModTokenContext[] modContexts, IInvariantSet installedMods)
     {
-        int workers = Math.Clamp(Environment.ProcessorCount, 1, 8);
+        // Use flat worker count matched to mobile big+little cores (avoid oversubscription & GC lock contention)
+        int workers = Math.Clamp(Environment.ProcessorCount, 2, 6);
 
         // Step 2: Register each pack's Config, DynamicTokens, AliasTokenNames, and prepare root patches in parallel
         var preparedRootPatches = new PatchConfig[packs.Length][];

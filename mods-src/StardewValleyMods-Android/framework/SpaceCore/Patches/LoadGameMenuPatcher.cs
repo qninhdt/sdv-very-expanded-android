@@ -45,7 +45,8 @@ namespace SpaceCore.Patches
         /// <summary>The method to call before <see cref="LoadGameMenu.FindSaveGames"/>.</summary>
         public static void Before_FindSaveGames()
         {
-            LoadGameMenuPatcher.SerializerManager.InitializeSerializers();
+            // No-op: DeserializeProxy<Farmer> uses vanilla pre-compiled FarmerSerializer when no SpaceCore modNodes exist
+            // (and falls back to SpaceCore's RefEmit serializer lazily if needed), avoiding a 3s UI-thread stall when opening Load Menu.
         }
     }
 }

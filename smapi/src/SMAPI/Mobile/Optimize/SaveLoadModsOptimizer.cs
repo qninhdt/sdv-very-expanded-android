@@ -301,7 +301,23 @@ internal static class SaveLoadModsOptimizer
                 }
             }
 
-            monitor.Log($"SaveLoadModsOptimizer: patched FarmTypeManager ({patched}/3 fixes: negative GetTypeFromName cache, skip LoadFarmData content.json writes, O(1) TileValidator).");
+            // 4. Defer eager monster/sprite PNG decodes & GPU uploads during FTM DayStarted
+            // (monsters spawn on distant maps like Crimson Badlands / Highlands while player is in FarmHouse)
+            MethodInfo? ftmDayStarted = modEntry.GetMethod(
+                "DayStarted",
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
+            );
+            if (ftmDayStarted != null)
+            {
+                AndroidPatcher.harmony!.Patch(
+                    original: ftmDayStarted,
+                    prefix: new HarmonyMethod(typeof(SaveLoadModsOptimizer), nameof(Prefix_Ftm_DayStarted)),
+                    finalizer: new HarmonyMethod(typeof(SaveLoadModsOptimizer), nameof(Finalizer_Ftm_DayStarted))
+                );
+                patched++;
+            }
+
+            monitor.Log($"SaveLoadModsOptimizer: patched FarmTypeManager ({patched}/4 fixes: negative GetTypeFromName cache, skip LoadFarmData content.json writes, O(1) TileValidator, lazy DayStarted sprites).");
         }
         catch (Exception ex)
         {
@@ -330,6 +346,16 @@ internal static class SaveLoadModsOptimizer
     {
         if (!string.IsNullOrEmpty(typeName))
             FtmTypeCache.TryAdd((typeName, baseClass), __result);
+    }
+
+    private static void Prefix_Ftm_DayStarted()
+    {
+        LazyTilesheetOptimizer.EnterDefer();
+    }
+
+    private static void Finalizer_Ftm_DayStarted()
+    {
+        LazyTilesheetOptimizer.ExitDefer();
     }
 
     private static void Prefix_Ftm_LoadFarmData()

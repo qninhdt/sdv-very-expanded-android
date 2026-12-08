@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -49,6 +50,9 @@ internal sealed partial class ModContentManager : BaseContentManager
 
     /// <summary>If a map tilesheet's image source has no file extensions, the file extensions to check for in the local mod folder.</summary>
     private static readonly string[] LocalTilesheetExtensions = [".png", ".xnb"];
+
+    /// <summary>Positive-only cache mapping (modRelativeMapFolder, relativeTilesheetPath) to resolved asset name to avoid repeated FUSE/DoesAssetExist checks across 500+ maps.</summary>
+    private readonly ConcurrentDictionary<(string Folder, string RelativePath), IAssetName> TilesheetAssetCache = new();
 
 
     /*********
@@ -420,12 +424,12 @@ internal sealed partial class ModContentManager : BaseContentManager
         // get exact file
         FileInfo file = this.FileLookup.GetFile(path);
 
-        // try with default image extensions
+        // try with default image extensions via in-memory FileLookup first (zero FUSE stat syscalls)
         if (!file.Exists && typeof(Texture2D).IsAssignableFrom(typeof(T)) && !ModContentManager.LocalTilesheetExtensions.Contains(file.Extension, StringComparer.OrdinalIgnoreCase))
         {
             foreach (string extension in ModContentManager.LocalTilesheetExtensions)
             {
-                FileInfo result = new(file.FullName + extension);
+                FileInfo result = this.FileLookup.GetFile(path + extension);
                 if (result.Exists)
                 {
                     file = result;
@@ -524,6 +528,14 @@ internal sealed partial class ModContentManager : BaseContentManager
             return true;
         }
 
+        // positive cache lookup (avoids repeated DoesAssetExist<Texture2D> across 500+ maps)
+        var cacheKey = (modRelativeMapFolder, relativePath);
+        if (this.TilesheetAssetCache.TryGetValue(cacheKey, out IAssetName? cachedAsset))
+        {
+            assetName = cachedAsset;
+            return true;
+        }
+
         // special case: local filenames starting with a dot should be ignored
         // For example, this lets mod authors have a '.spring_town.png' file in their map folder so it can be
         // opened in Tiled, while still mapping it to the vanilla 'Maps/spring_town' asset at runtime.
@@ -541,6 +553,7 @@ internal sealed partial class ModContentManager : BaseContentManager
             if (this.GetModFile<Texture2D>(localKey).Exists)
             {
                 assetName = this.GetInternalAssetKey(localKey);
+                this.TilesheetAssetCache[cacheKey] = assetName;
                 return true;
             }
         }
@@ -555,6 +568,7 @@ internal sealed partial class ModContentManager : BaseContentManager
             if (this.GameContentManager.DoesAssetExist<Texture2D>(contentKey))
             {
                 assetName = contentKey;
+                this.TilesheetAssetCache[cacheKey] = assetName;
                 return true;
             }
         }

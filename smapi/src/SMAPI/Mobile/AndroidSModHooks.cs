@@ -201,12 +201,18 @@ internal static class AndroidSModHooks
         //setup
         var currentModHookTask = new Task(() =>
         {
+            bool deferReadSave = nameID == "Load_ReadSave";
             try
             {
-                if (nameID == "Load_ReadSave")
+                if (deferReadSave)
+                {
+                    Optimizer.LazyTilesheetOptimizer.EnterDefer();
                     Optimizer.FastMapCache.StartParallelPreload();
+                }
                 else if (nameID == "Load_LoadForNewGame")
+                {
                     Optimizer.FastMapCache.OnLoadForNewGameStarted();
+                }
 
                 var st = Stopwatch.StartNew();
                 Monitor.Log($"Starting Task On Background id: '{nameID}'");
@@ -221,6 +227,8 @@ internal static class AndroidSModHooks
             }
             finally
             {
+                if (deferReadSave)
+                    Optimizer.LazyTilesheetOptimizer.ExitDefer();
                 if (nameID == "Load_LoadForNewGame")
                     Optimizer.FastMapCache.OnLoadForNewGameCompleted();
 

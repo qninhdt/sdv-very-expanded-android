@@ -144,6 +144,17 @@ namespace SpaceCore.Framework
         object NotifyPyTK_Lock = new object();
         public XmlSerializer InitializeSerializer(Type baseType, Type[] extra = null)
         {
+            if (extra == null)
+            {
+                if (baseType == typeof(SaveGame))
+                    extra = this.VanillaMainTypes;
+                else if (baseType == typeof(Farmer))
+                    extra = this.VanillaFarmerTypes;
+                else if (baseType == typeof(GameLocation))
+                    extra = this.VanillaGameLocationTypes;
+                else if (baseType == typeof(DescriptionElement))
+                    extra = this.VanillaDescriptionElementTypes;
+            }
             bool isLegacy = extra != null && extra.Contains(typeof(DescriptionElement));
             return InitializeSerializer(baseType, extra, isLegacy, SpaceCore.ModTypes.ToArray());
         }

@@ -126,6 +126,10 @@ internal class ModEntry : Mod
         helper.Events.GameLoop.UpdateTicked += this.OnUpdateTicked;
         helper.Events.Content.LocaleChanged += this.OnLocaleChanged;
 
+        // Preload persisted binary ContentConfig caches from internal flash in background
+        // during Mod.Entry / GameLaunched (~18s before ContentPatcher Tick 1 runs).
+        ContentConfigBinaryCache.StartBackgroundPreload(helper.ContentPacks.GetOwned());
+
         // enable temporary PyTK legacy mode (unless running in SMAPI strict mode)
         IModInfo? pyTk = helper.ModRegistry.Get("Platonymous.Toolkit");
         EditImagePatch.EnablePyTkLegacyMode =
@@ -246,6 +250,7 @@ internal class ModEntry : Mod
         this.PrepareContentPacksAndTriggerAction();
         this.AttachRuntimeEventHandlers();
         this.InitializeScreenManagerIfNeeded(this.ContentPacks!);
+        ContentConfigBinaryCache.FlushAndReleaseInBackground(this.Monitor);
         this.RegisterCommandsAndGmcm();
     }
 

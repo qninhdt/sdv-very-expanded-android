@@ -76,8 +76,8 @@ internal class RawContentPack
     {
         const string filename = "content.json";
 
-        // load raw file
-        ContentConfig? content = this.ContentPack.ReadJsonFile<ContentConfig>(filename);
+        // load raw file (uses lossless binary cache when unchanged)
+        ContentConfig? content = ContentConfigBinaryCache.ReadContentConfig(this.ContentPack, filename);
         if (content == null)
         {
             error = $"content pack has no {filename} file";

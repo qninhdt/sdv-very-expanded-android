@@ -23,6 +23,19 @@ internal static class LazyTilesheetOptimizer
 
     private static readonly ConditionalWeakTable<AnimatedSprite, StrongBox<int>> PendingDirections = new();
 
+    /// <summary>Enter a deferred texture-loading scope on the current thread (e.g. during Load_ReadSave or FTM DayStarted).</summary>
+    internal static void EnterDefer()
+    {
+        DeferDepth++;
+    }
+
+    /// <summary>Exit a deferred texture-loading scope on the current thread.</summary>
+    internal static void ExitDefer()
+    {
+        if (DeferDepth > 0)
+            DeferDepth--;
+    }
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Game1), nameof(Game1.loadForNewGame), new[] { typeof(bool) })]
     private static void Prefix_LoadForNewGame()

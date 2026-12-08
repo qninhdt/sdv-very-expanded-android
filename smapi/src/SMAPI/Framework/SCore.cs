@@ -484,9 +484,44 @@ internal partial class SCore : IDisposable
             Constants.ApiBlacklistActualPath = Constants.ApiBlacklistPath;
         }
 
-        // check for malicious loose files
-        this.Monitor.Log("Scanning for malicious files...");
+        // check for malicious loose files (skip full 14k-file FUSE walk on Android when Mods folder & blacklist are unchanged)
+#if SMAPI_FOR_ANDROID
+        string? blacklistStampPath = null;
+        string? blacklistFingerprint = null;
+        bool skipMaliciousScan = false;
+        try
         {
+            string? cacheBase = Android.App.Application.Context?.CacheDir?.AbsolutePath;
+            if (!string.IsNullOrEmpty(cacheBase) && Directory.Exists(this.ModsPath))
+            {
+                blacklistStampPath = Path.Combine(cacheBase, "smapi-blacklist-clean-v1.txt");
+                // Fingerprint by sorted top-level mod names + bundle modpackSha256 + blacklist size
+                // (immune to mods writing config.json inside their own folder during Mod.Entry,
+                // while still re-scanning immediately whenever any mod folder/file is added/removed or bundle updates).
+                var topNames = new List<string>(128);
+                foreach (string entry in Directory.EnumerateFileSystemEntries(this.ModsPath))
+                    topNames.Add(Path.GetFileName(entry));
+                topNames.Sort(StringComparer.Ordinal);
+                string bundleStatePath = Path.Combine(EarlyConstants.ExternalFilesDir, ".ve-bundle-state.json");
+                long bundleStateLen = File.Exists(bundleStatePath) ? new FileInfo(bundleStatePath).Length : 0;
+                long bundleStateTicks = File.Exists(bundleStatePath) ? File.GetLastWriteTimeUtc(bundleStatePath).Ticks : 0;
+                long blLen = File.Exists(Constants.ApiBlacklistActualPath) ? new FileInfo(Constants.ApiBlacklistActualPath).Length : 0;
+                byte[] nameHash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join('|', topNames)));
+                blacklistFingerprint = $"{topNames.Count}|{Convert.ToHexString(nameHash, 0, 8)}|{bundleStateLen}|{bundleStateTicks}|{blLen}";
+                if (File.Exists(blacklistStampPath) && string.Equals(File.ReadAllText(blacklistStampPath).Trim(), blacklistFingerprint, StringComparison.Ordinal))
+                    skipMaliciousScan = true;
+            }
+        }
+        catch { }
+
+        if (skipMaliciousScan)
+        {
+            this.Monitor.Log("Skipped malicious file scan (Mods folder unchanged since last clean scan).");
+        }
+        else
+#endif
+        {
+            this.Monitor.Log("Scanning for malicious files...");
             bool foundMaliciousFiles = false;
 
             foreach ((string filePath, LooseFileBlacklistEntryModel match) in modBlacklist.CheckLooseFiles(this.ModsPath))
@@ -501,6 +536,12 @@ internal partial class SCore : IDisposable
 
             if (foundMaliciousFiles)
                 this.LogManager.PressAnyKeyToExit();
+#if SMAPI_FOR_ANDROID
+            else if (blacklistStampPath != null && blacklistFingerprint != null)
+            {
+                try { File.WriteAllText(blacklistStampPath, blacklistFingerprint); } catch { }
+            }
+#endif
         }
 
 #if SMAPI_FOR_ANDROID
@@ -2238,6 +2279,10 @@ internal partial class SCore : IDisposable
         {
             try
             {
+                // Skip raw JSON FUSE pre-read when ContentPatcher's internal-flash binary config cache already exists
+                string cpCacheDir = Path.Combine(Path.GetTempPath(), "smapi-cp-config-cache-v1");
+                bool hasCpBinaryCache = Directory.Exists(cpCacheDir) && Directory.EnumerateFiles(cpCacheDir, "*.cpbin").Any();
+
                 var parallelOpts = new ParallelOptions { MaxDegreeOfParallelism = 4 };
                 Parallel.ForEach(contentPacks, parallelOpts, pack =>
                 {
@@ -2246,6 +2291,9 @@ internal partial class SCore : IDisposable
                         // Populate CaseInsensitiveFileLookup off the UI thread
                         IFileLookup lookup = this.GetFileLookup(pack.DirectoryPath);
                         _ = lookup.GetFile("content.json");
+
+                        if (hasCpBinaryCache)
+                            return;
 
                         // Pre-read non-i18n JSON files (content.json, config.json, Include files) into one-shot byte cache
                         foreach (string filePath in Directory.EnumerateFiles(pack.DirectoryPath, "*.json", SearchOption.AllDirectories))
