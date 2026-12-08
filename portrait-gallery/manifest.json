@@ -5412,7 +5412,7 @@
       "hasOhoRef": false,
       "specPath": "data/east_scarp/vivienne/character.json",
       "doneOutfits": 0,
-      "designedOutfits": 2,
+      "designedOutfits": 5,
       "totalOutfits": 8,
       "outfits": [
         {
@@ -5443,7 +5443,7 @@
         {
           "key": "spring",
           "label": "Spring",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/east_scarp/vivienne/original/spring.png",
           "originalMeta": {
             "width": 128,
@@ -5461,7 +5461,7 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/east_scarp/vivienne/designs/spring.png",
           "output": null,
           "outputMeta": null
         },
@@ -5493,7 +5493,7 @@
         {
           "key": "fall",
           "label": "Fall",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/east_scarp/vivienne/original/fall.png",
           "originalMeta": {
             "width": 128,
@@ -5511,14 +5511,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/east_scarp/vivienne/designs/fall.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "winter",
           "label": "Winter",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/east_scarp/vivienne/original/winter.png",
           "originalMeta": {
             "width": 128,
@@ -5536,7 +5536,7 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/east_scarp/vivienne/designs/winter.png",
           "output": null,
           "outputMeta": null
         },
@@ -17835,7 +17835,7 @@
       "hasOhoRef": true,
       "specPath": "data/vanilla/pam/character.json",
       "doneOutfits": 0,
-      "designedOutfits": 2,
+      "designedOutfits": 11,
       "totalOutfits": 11,
       "outfits": [
         {
@@ -17880,7 +17880,7 @@
         {
           "key": "spring",
           "label": "Spring",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/spring.png",
           "originalMeta": {
             "width": 128,
@@ -17898,14 +17898,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/spring.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "summer",
           "label": "Summer",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/summer.png",
           "originalMeta": {
             "width": 128,
@@ -17923,14 +17923,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/summer.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "fall",
           "label": "Fall",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/fall.png",
           "originalMeta": {
             "width": 128,
@@ -17948,14 +17948,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/fall.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "winter",
           "label": "Winter",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/winter.png",
           "originalMeta": {
             "width": 128,
@@ -17987,14 +17987,14 @@
               4
             ]
           },
-          "design": null,
+          "design": "data/vanilla/pam/designs/winter.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "winter_indoor",
           "label": "Winter Indoor",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/winter_indoor.png",
           "originalMeta": {
             "width": 128,
@@ -18012,14 +18012,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/winter_indoor.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "winter_outdoor",
           "label": "Winter Outdoor",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/winter_outdoor.png",
           "originalMeta": {
             "width": 128,
@@ -18037,7 +18037,7 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/winter_outdoor.png",
           "output": null,
           "outputMeta": null
         },
@@ -18082,7 +18082,7 @@
         {
           "key": "aerobics",
           "label": "Aerobics",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/aerobics.png",
           "originalMeta": {
             "width": 128,
@@ -18100,14 +18100,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/aerobics.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "flowerdance",
           "label": "Flowerdance",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/flowerdance.png",
           "originalMeta": {
             "width": 128,
@@ -18125,14 +18125,14 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/flowerdance.png",
           "output": null,
           "outputMeta": null
         },
         {
           "key": "spiritseve",
           "label": "Spiritseve",
-          "status": "pending",
+          "status": "design_only",
           "original": "data/vanilla/pam/original/spiritseve.png",
           "originalMeta": {
             "width": 128,
@@ -18150,7 +18150,7 @@
           },
           "oho": null,
           "ohoMeta": null,
-          "design": null,
+          "design": "data/vanilla/pam/designs/spiritseve.png",
           "output": null,
           "outputMeta": null
         }
