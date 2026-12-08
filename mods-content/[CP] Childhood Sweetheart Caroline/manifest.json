@@ -1,0 +1,27 @@
+{
+   "Name": "Childhood Sweetheart Caroline (Overhaul)",
+   "Author": "sorkrim AND Solariaze",
+   "Description": "In the past, Caroline was your best childhood friend.",
+   "Version": "2.2.6",
+   "MinimumApiVersion": "4.0.0",
+   "UniqueID": "Solariaze.ChildhoodSweetheartCaroline",
+   "Dependencies": [
+      {
+         "UniqueID": "Hitme.CarolineIsSingle",
+         "IsRequired": false,
+      },
+      {
+         "UniqueID": "FlashShifter.StardewValleyExpandedCP",
+         "IsRequired": false,
+      },
+      {
+         "UniqueID": "Poltergeister.SeasonalCuteCharacters",
+         "IsRequired": false,
+      }
+   ],
+   "ContentPackFor": {
+       "UniqueID": "Pathoschild.ContentPatcher",
+       "MinimumVersion": "2.4.0",
+    },
+   "UpdateKeys": ["Nexus:16220"],
+}

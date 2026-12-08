@@ -1,0 +1,64 @@
+{
+  "id": "cirrus",
+  "name": "Cirrus",
+  "group": "others",
+  "mod": "Sword & Sorcery",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "Cirrus gets overwhelmed in crowds and recovers with music or a book, but is funny in small, quiet company. Her appeal is the moment she stops trying to disappear.",
+    "sexyArchetype": "Quiet Flannel Bookworm — a guarded look softening into a very personal half-smile",
+    "hair": "Messy midnight-blue waves with a long side fringe and small uneven flyaways, shadow kept in muted violet.",
+    "bodyAndFace": "Soft violet eyes, adult jaw and lightly flushed cheeks, medium torso, a natural asymmetry to her smile.",
+    "pose": "Laid-back cool 3/4 angle with one shoulder dropped forward and head tilted slightly in a relaxed inviting smirk — arms relaxed naturally down out of frame.",
+    "expressions": [
+      "Guarded closed-mouth smile as she starts to settle",
+      "Wistful daydream",
+      "Momentary startled blink",
+      "Spontaneous full smile once comfortable"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/cirrus_tile0_128.png"
+    ],
+    "ageBracket": "Early 20s",
+    "bustSize": "Medium-full relaxed natural curves (effortless indie silhouette with soft cleavage in her dark tank under open flannel)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Open red plaid flannel over a dark tank, with one shoulder dropped only by the natural hang of the shirt. Preserve the red-dark contrast and loose collar."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Edgy punk-goth deep-violet ribbed top with sheer black fishnet shoulders and a studded black choker.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Alluring plum-and-black strappy keyhole-cutout top showcasing bare collarbones and indie Medium-full curves.",
+      "pose": "Body angled diagonally to the left with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Embroidered midnight-indigo hooded cloak framing her dark-blue waves with a subtly open neckline.",
+      "pose": "Deep side-turn facing right, glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Daring deep-violet halter bikini top showcasing bare shoulders and sleek athletic curves.",
+      "pose": "Glamorous pin-up posture with one arm curved gracefully behind her neck lifting her hair off her bare shoulders to showcase her neck and curves."
+    },
+    "glamrock": {
+      "label": "Glamrock",
+      "notes": "Glam-Rock Star stage outfit: dramatic violet-and-pink Bowie-style eye makeup, studded purple-and-black sleeveless leather vest worn open over a plunging black top.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    }
+  }
+}

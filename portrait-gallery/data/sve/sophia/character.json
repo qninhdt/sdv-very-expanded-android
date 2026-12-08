@@ -1,0 +1,119 @@
+{
+  "id": "sophia",
+  "name": "Sophia",
+  "group": "sve",
+  "mod": "Stardew Valley Expanded",
+  "age": "YoungAdult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Shy, sweet, anime/cosplay-loving young owner of Blue Moon Vineyard; gentle and bashful at first, warm and playful once close.",
+    "sexyArchetype": "Sweet-Yet-Naughty Cosplay Tease — innocent shy blush paired with daring pin-up curves.",
+    "hair": "Fluffy, silky pastel sakura-pink wavy bob with soft framing bangs and glossy highlights — outlined ONLY in warm deep rose-magenta/berry hues (ZERO black or near-black pixels in hair)",
+    "bodyAndFace": "Proportional young adult anime anatomy (balanced head-to-shoulder ratio, relaxed naturally sloped bare shoulders — NEVER hunched shoulders or oversized head), delicate V-line chin, luminous violet-blue eyes, rosy blush, and balanced Medium-full natural curves filling the lower half of the portrait",
+    "pose": "Natural relaxed 3/4 turn with shoulders relaxed and lowered gracefully (NOT hunched up), head tilted playfully with a sweet coy smile — arms relaxed naturally down out of frame.",
+    "expressions": [
+      "Coy, blushing upward gaze with luminous violet-blue eyes and softly parted rosy lips"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/sve/sophia_tile0_128.png"
+    ],
+    "ageBracket": "Youthful (Early 20s)",
+    "bustSize": "Medium-full natural curvy bust (proportional, soft rounded cleavage framed cleanly by low-slung denim overall straps)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Off-shoulder sheer white ruffled peasant blouse with a flattering low sweetheart neckline, dark-blue denim overalls worn low below the cleavage with straps framing her bust, and a dark heart choker."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Sunny pastel-yellow headband across her fluffy pink waves, pink choker with tiny gold heart, and a low-cut pastel-pink square-neck overall sundress showing bare shoulders and sweet Medium-full cleavage.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Cozy olive-brown chunky ribbed knit sweater worn wide off both shoulders, showcasing bare collarbones and soft rounded cleavage.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Adorable fuzzy gray cat-ear winter beanie perched on her pink waves; sky-blue polka-dot winter coat tied with a big pastel-pink ribbon bow opened slightly at the neck.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "winter_indoor": {
+      "label": "Winter Indoor",
+      "notes": "Cute anime-schoolgirl indoor look: crisp white collared blouse unbuttoned slightly into a flattering V-neck, bright crimson ribbon bow tie, and navy suspenders framing her plush curves.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "winter_outdoor": {
+      "label": "Winter Outdoor",
+      "notes": "Chic navy-blue sailor/newsboy cap tilted on her pink hair, tailored dark-navy blazer worn open over her crisp white shirt and crimson ribbon bow.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Daring crimson-red and white polka-dot tie-strap bikini top with cute bow ties at her bare shoulders, showcasing fair porcelain skin and plush Medium-full cleavage.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall_makeup": {
+      "label": "Fall Makeup",
+      "notes": "Identical alias of fall.",
+      "mirrorOf": "fall",
+      "pose": ""
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Pastel-blue headband adorned with a golden blossom in her pink waves; dreamy off-shoulder white-and-periwinkle Flower Dance gown with a large crimson rose pinned at the shoulder.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "makeup": {
+      "label": "Makeup",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Alluring Cowgirl Halloween costume: wide-brimmed brown cowboy hat perched on her pink waves, crimson bandana knotted loosely at her throat, fitted brown suede vest worn open over a low-cut white peasant blouse.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "spring_makeup": {
+      "label": "Spring Makeup",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer_makeup": {
+      "label": "Summer Makeup",
+      "notes": "Identical alias of summer.",
+      "mirrorOf": "summer",
+      "pose": ""
+    },
+    "winter_indoor_makeup": {
+      "label": "Winter Indoor Makeup",
+      "notes": "Identical alias of winter_indoor.",
+      "mirrorOf": "winter_indoor",
+      "pose": ""
+    },
+    "winter_makeup": {
+      "label": "Winter Makeup",
+      "notes": "Identical alias of winter.",
+      "mirrorOf": "winter",
+      "pose": ""
+    },
+    "winter_outdoor_makeup": {
+      "label": "Winter Outdoor Makeup",
+      "notes": "Identical alias of winter_outdoor.",
+      "mirrorOf": "winter_outdoor",
+      "pose": ""
+    }
+  }
+}

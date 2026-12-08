@@ -1,0 +1,76 @@
+{
+  "id": "kiarra",
+  "name": "Kiarra",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Laid-back, street-smart Italian-American younger sister of Lorenzo and Anton; makes decadent sabayon, loves skateboarding, and rocks effortless cool.",
+    "sexyArchetype": "Cool Leather-Jacket Biker Girl — dark undercut, choker, brazen confident grin.",
+    "hair": "Edgy dark plum-purple swept-side pixie/undercut with messy styled fringe.",
+    "bodyAndFace": "Sharp early-20s Oho anime beauty: luminous violet-magenta eyes, fair rosy skin, confident half-smirk, dainty dark choker.",
+    "pose": "Rebellious rock-chick 3/4 angle, one hand gripping her purple leather jacket lapel with a cocky tilted smirk.",
+    "expressions": [
+      "Cool cheeky smirk",
+      "Big relaxed grin",
+      "Eye-roll tease",
+      "Rare soft blush"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/kiarra_tile0_128.png"
+    ],
+    "ageBracket": "Edgy Cool Rebel (Early-Mid 20s)",
+    "bustSize": "Medium-full firm bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Open deep-violet cropped leather biker jacket worn loosely over a low-cut charcoal scoop bralette/tank and black collar choker."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Dark sunglasses perched on her short violet hair; daring low-cut black racerback tank top and silver chain necklace.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Edgy black leather jacket worn open over a fitted taupe-brown scoop-neck top and black choker.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Shearling-lined black leather biker jacket worn open over a fitted charcoal knit top.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Sleek dark-navy translucent-style rain parka worn unzipped over a fitted deep-violet crop tank showing alluring cleavage.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame.",
+      "creativeNew": true
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Vibrant pink rose tucked behind her ear; crisp tailored white blazer worn open over a plunging lilac camisole and pearl necklace.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Rosie the Riveter Halloween costume: iconic red polka-dot bandana tied around her dark violet hair and a classic blue denim work shirt unbuttoned at the collar.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Revolutionary Girl Utena Halloween costume: long flowing rose-pink hair, dramatic crimson-and-black princely jacket with gold epaulettes worn open at the collar.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

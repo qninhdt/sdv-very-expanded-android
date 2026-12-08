@@ -1,0 +1,54 @@
+{
+  "id": "roslin",
+  "name": "Roslin",
+  "group": "others",
+  "mod": "Sword & Sorcery",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A sharp, devoted sorceress who takes charge when someone she loves is threatened. Her attention feels unusually focused and her brief warmth is easy to miss.",
+    "sexyArchetype": "Arcane Protector — intensity, controlled closeness and a rare hint of softness",
+    "hair": "Pinned warm brown hair with a stark pale streak at the temple and one loose strand; keep pointed ears and original lip piercing.",
+    "bodyAndFace": "Warm brown complexion, focused amber-red eyes, strong mature cheek and jaw taper, natural full silhouette. Keep the lip ring small.",
+    "pose": "Fierce elf-huntress over-the-shoulder turn, one hand gripping the fur edge of her mantle at her shoulder with a piercing confident gaze.",
+    "expressions": [
+      "Intense, still gaze held on the viewer",
+      "A knowing one-corner smile",
+      "Protective anger shown in a hard stare",
+      "Rare relieved softness in the eyes"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/roslin_tile0_128.png"
+    ],
+    "ageBracket": "Late 20s to early 30s",
+    "bustSize": "Full natural silhouette with deliberate shoulder angles"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Dark fur-trimmed mantle with the fitted corset-style panel in the original warm palette, a natural open collar and readable layered material edges."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Rich emerald-green ranger cloak draped off her bare bronze shoulders over a plunging laced brown leather bodice, keeping her elf ears, lip piercings, and white hair streak.",
+      "pose": "Body angled diagonally to the right with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Deep crimson hooded mantle draped loosely across her bare shoulders over her plunging leather tunic, keeping her elf ears and white hair streak.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Frost-blue fur-lined winter cloak worn open over her fitted dark hunting tunic, keeping her elf ears and white hair streak.",
+      "pose": "Deep side-turn facing left, glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    }
+  }
+}

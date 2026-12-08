@@ -1,0 +1,69 @@
+{
+  "id": "rosa",
+  "name": "Rosa",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "An odd-job drifter who trades baklava, talks mysteries and is always ready to go out for fresh air. She thinks best on her feet and invites others to keep up.",
+    "sexyArchetype": "Breezy Cowgirl — a broad smile and the physical ease of someone used to carrying her own bag",
+    "hair": "Dark-blue waves under the straw hat, its purple flower clear on the viewer's left when matching the reference.",
+    "bodyAndFace": "Warm olive skin, deep amber-brown eyes, mature jaw and soft full proportions under a relatively rugged jacket.",
+    "pose": "Free-spirited seductive 3/4 turn, one hand resting lightly on the brim of her straw hat while leaning her open-shirt neckline forward.",
+    "expressions": [
+      "Candid smile as she turns",
+      "Eyes narrow at a mystery",
+      "Broad airy laugh",
+      "Reflective stare from under the brim"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/rosa_tile0_128.png"
+    ],
+    "ageBracket": "Late 20s",
+    "bustSize": "Full natural shape with easy, loose shoulders"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Keep the rust-brown open jacket and blue shirt unbuttoned at the upper chest, with a lifted collar and fabric tension at the turning shoulder."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Wide-brimmed pastel-lavender sun hat decorated with a violet blossom; crisp white linen shirt unbuttoned deep into an alluring V-neck.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Sleeveless deep emerald-green wide-neck summer top with a dainty silver necklace highlighting her Large free-spirited curves.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Cozy golden-amber ribbed knit sweater hugging her full curves warmly against her vivid cobalt-blue hair.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Wide-brimmed pastel-lavender sun hat with violet blossom; daring lilac polka-dot bikini top showcasing bare shoulders and lush cleavage.",
+      "pose": "Body angled diagonally to the left with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Large purple flower tucked into her cobalt waves; romantic off-shoulder white Flower Dance gown.",
+      "pose": "Tender feminine front-angled posture with one hand resting softly over her collarbone and heart with warm affectionate eyes."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Chic French Mime Halloween costume: classic black bowler hat, glamorous pale mime makeup with painted tear accent, off-shoulder black-and-white striped shirt and red suspenders.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    }
+  }
+}

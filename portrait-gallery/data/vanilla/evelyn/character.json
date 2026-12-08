@@ -1,0 +1,81 @@
+{
+  "id": "evelyn",
+  "name": "Evelyn",
+  "group": "vanilla",
+  "mod": "Stardew Valley (Oho Ref)",
+  "age": "Elder",
+  "romanceable": false,
+  "hasOhoRef": true,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Kind, aristocratic elder matriarch of Pelican Town who loves baking cookies and tending town flowers.",
+    "sexyArchetype": "Wholesome Dignified Grandmother — warm, affectionate elder matriarch (NO sexualization).",
+    "hair": "Silvery-white hair styled in a regal high bun with a neat side braid and soft sweeping bang.",
+    "bodyAndFace": "Genuinely elderly 70s grandmother in authentic Oho Davi style: gentle soft wrinkles and crow's feet around warm squinting affectionate eyes, soft elder cheeks, kind serene smile — KEEP HER ELDERLY, NOT young!",
+    "pose": "Gentle upright grandmotherly posture looking forward warmly with hands relaxed out of frame.",
+    "expressions": [
+      "Serene warm smile",
+      "Gentle eyes-closed chuckle",
+      "Soft sympathetic look",
+      "Affectionate gaze"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/oho/haley_tile0_128.png",
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/oho/abigail_tile0_128.png"
+    ],
+    "ageBracket": "Elderly Grandmother (70s — NO SEXY)",
+    "bustSize": "Modest elderly grandmother (dignified high-necked knitwear, zero cleavage)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Cozy high-necked burgundy-plum knitted turtleneck shawl/sweater with warm pink scalloped trim, modest, warm, and dignified (zero cleavage or sexy attire)."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Cozy magenta-rose knitted cardigan with traditional floral embroidery buttoned modestly to the collar.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Warm golden-yellow modest button-up blouse with a small floral brooch and classic white pearl necklace.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Soft plum-lavender knitted shawl draped warmly over her shoulders atop a pale floral blouse.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Traditional cozy beige knitted headscarf (babushka) tied warmly under her chin with a classic mustard-brown winter coat.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "winter_indoor": {
+      "label": "Winter Indoor",
+      "notes": "Classic navy-blue wool cardigan with a soft cream collar trimmed with a tiny red rose over a cozy teal knit.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "winter_outdoor": {
+      "label": "Winter Outdoor",
+      "notes": "Identical alias of winter_indoor.",
+      "mirrorOf": "winter_indoor",
+      "pose": ""
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Modest sleeveless pastel-aqua summer beach top with a classic white pearl necklace.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Elegant wide-brimmed lilac sun hat decorated with crimson and gold flowers, paired with a high-collared lacy lavender dress.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Adorable rosy-pink fairy-godmother witch hat and cozy matching pink capelet over her modest dress.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    }
+  }
+}

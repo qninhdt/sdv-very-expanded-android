@@ -1,0 +1,66 @@
+{
+   "Changes": 
+   [
+    {
+        "Action": "EditData",
+        "Target": "Data/Quests",
+        "Entries": {
+            "TigerseyeCure": "Basic/{{i18n: Caroline.TigerseyeCure.title}}/{{i18n: Caroline.TigerseyeCure}}/{{i18n: Caroline.TigerseyeCure.hint}}/-1/-1/0/-1/false"
+        }
+    },
+    {
+        "Action": "EditData",
+        "Target": "Data/TriggerActions",
+        "Entries": {
+            "AbigailMissing.Mail": {
+                "Id": "AbigailMissing.Mail",
+                "Trigger": "DayEnding",
+                "Condition": "PLAYER_HAS_SEEN_EVENT Current AbigailMissing, !PLAYER_HAS_SEEN_EVENT Current WizardCure",
+                "Actions": [
+                    "AddMail Current Caroline.AbigailMissing tomorrow",
+                ]
+            },
+            "WizardCure.Quest": {
+                "Id": "WizardCure.Quest",
+                "Trigger": "DayEnding",
+                "Condition": "PLAYER_HAS_SEEN_EVENT Current WizardTalk, !PLAYER_HAS_SEEN_EVENT Current WizardCure",
+                "Actions": [
+                    "AddQuest TigerseyeCure",
+                ]
+            },
+            "WizardCure.QuestCleanup": {
+                "Id": "WizardCure.QuestCleanup",
+                "Trigger": "DayStarted",
+                "Condition": "PLAYER_HAS_SEEN_EVENT Current WizardCure",
+                "Actions": [
+                    "RemoveQuest TigerseyeCure",
+                ]
+            },
+            "TheDisclosure.TopicCleanup": {
+                "Id": "TheDisclosure.TopicCleanup",
+                "Trigger": "DayStarted",
+                "Condition": "PLAYER_HAS_SEEN_EVENT Current TheDisclosure",
+                "MarkActionApplied": false,
+                "Actions": [
+                    "RemoveConversationTopic AbigailMissing",
+                ]
+            }
+        }
+    },
+    // Load Mail
+    {
+        "Action": "EditData",
+        "Target": "Data/Mail",
+        "Entries": {
+            "Caroline.BookRequest": "{{i18n: Caroline.BookRequest}}%item object Book_PriceCatalogue 1 %%[#]{{i18n: Caroline.BookRequest.title}}",
+            "Caroline.WizardStalk": "{{i18n: Caroline.WizardStalk}}[letterbg 2][#]{{i18n: Caroline.WizardStalk.title}}",
+            "Caroline.ComfortLove": "{{i18n: Caroline.ComfortLove}}[#]{{i18n: Caroline.ComfortLove.title}}",
+            "Caroline.PierreBribe": "{{i18n: Caroline.PierreBribe}}%item money 1000 %%[#]{{i18n: Caroline.PierreBribe.title}}",
+            // "Caroline.WizardCure": "{{i18n: Caroline.WizardCure}}[letterbg 2]%item quest TigerseyeCure %%[#]{{i18n: Caroline.WizardCure.title}}",
+            "Caroline.AbigailMissing": "{{i18n: Caroline.AbigailMissing}}%item conversationTopic AbigailMissing 7 %%[#]{{i18n: Caroline.AbigailMissing.title}}",
+            "Caroline.AbigailSettle": "{{i18n: Caroline.AbigailSettle}}[#]{{i18n: Caroline.AbigailSettle.title}}",
+            "Caroline.AbigailStayed": "{{i18n: Caroline.AbigailStayed}}[#]{{i18n: Caroline.AbigailStayed.title}}",
+        }
+    },
+    ]
+}

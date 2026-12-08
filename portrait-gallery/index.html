@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stardew Portrait Studio — 128×128</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <button type="button" id="brand-home" class="brand" title="Về lưới tổng quan">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">Portrait Studio <strong>128×128</strong></span>
+      </button>
+
+      <div class="topbar-actions">
+        <span id="global-stats" class="stats-pill" aria-live="polite">Đang tải...</span>
+        <button type="button" id="theme-btn" class="icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" id="reload-btn" class="icon-btn" title="Tải lại dữ liệu mới nhất" aria-label="Tải lại dữ liệu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: GALLERY GRID (DEFAULT) -->
+  <main id="view-gallery" class="shell gallery-view">
+    <div class="toolbar">
+      <nav id="group-tabs" class="group-tabs" aria-label="Nhóm mod"></nav>
+      <div class="filter-row">
+        <label class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search-input" placeholder="Tìm NPC hoặc mod..." aria-label="Tìm NPC hoặc mod">
+        </label>
+        <select id="status-filter" class="select-ctrl" aria-label="Lọc theo Layer">
+          <option value="all">Tất cả NPC</option>
+          <option value="has_l2">Đã có Layer 2 (nhiều mùa)</option>
+          <option value="l1_only">Mới có Layer 1</option>
+          <option value="has_l3">Đã xong Sheet L3</option>
+        </select>
+        <div class="seg" role="group" aria-label="Nền kiểm tra tách nền">
+          <button type="button" data-bg="checker" aria-pressed="false">Caro</button>
+          <button type="button" data-bg="dark" aria-pressed="true">Tối</button>
+          <button type="button" data-bg="light" aria-pressed="false">Sáng</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gallery-grid" class="gallery-grid" role="list"></div>
+    <p id="gallery-empty" class="empty-state" hidden>Không tìm thấy NPC phù hợp với bộ lọc hiện tại.</p>
+  </main>
+
+  <!-- VIEW 2: NPC DETAIL STUDIO -->
+  <main id="view-detail" class="shell detail-view" hidden>
+    <div class="detail-bar">
+      <div class="detail-nav-left">
+        <button type="button" id="back-to-grid" class="btn-subtle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <span>Thư viện</span>
+        </button>
+        <div class="detail-title-group">
+          <div class="char-title-row">
+            <h1 id="char-name">—</h1>
+            <span id="char-badges" class="badges"></span>
+          </div>
+          <p id="char-meta" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="detail-controls">
+        <div class="desktop-npc-nav">
+          <button type="button" id="desk-prev-npc" class="icon-btn" title="NPC trước (↑)" aria-label="NPC trước">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span id="npc-index-pill" class="index-pill">1 / 69</span>
+          <button type="button" id="desk-next-npc" class="icon-btn" title="NPC tiếp (↓)" aria-label="NPC tiếp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="seg" role="group" aria-label="Nền kiểm tra tách nền">
+          <button type="button" data-bg="checker" aria-pressed="false">Caro</button>
+          <button type="button" data-bg="dark" aria-pressed="true">Tối</button>
+          <button type="button" data-bg="light" aria-pressed="false">Sáng</button>
+        </div>
+        <div class="seg seg-zoom" role="group" aria-label="Phóng đại">
+          <button type="button" data-zoom="128" aria-pressed="false">1×</button>
+          <button type="button" data-zoom="256" aria-pressed="true">2×</button>
+          <button type="button" data-zoom="320" aria-pressed="false">2.5×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE COMPARE MODE SWITCH -->
+    <div id="mobile-compare-tabs" class="mobile-compare-tabs" role="group" aria-label="Chế độ xem ảnh trên điện thoại">
+      <button type="button" data-mob-mode="after" aria-pressed="true">Master 128</button>
+      <button type="button" data-mob-mode="before" aria-pressed="false">Gốc 64</button>
+      <button type="button" data-mob-mode="split" aria-pressed="false">So sánh 2 cột</button>
+    </div>
+
+    <!-- SMART 2-COLUMN COMPARE STAGE -->
+    <section id="compare-stage" class="compare-stage" data-mob-mode="after" aria-label="So sánh Trước và Sau">
+      <figure class="stage-panel">
+        <figcaption class="panel-head">
+          <div class="panel-title-wrap">
+            <span id="left-label">Gốc 64×64</span>
+            <span id="orig-dim" class="dim-tag"></span>
+          </div>
+          <div id="left-toggle" class="mini-seg" hidden>
+            <button type="button" data-left="orig" aria-pressed="true">Gốc</button>
+            <button type="button" data-left="oho" aria-pressed="false">Oho Ref</button>
+          </div>
+        </figcaption>
+        <div id="stage-left" class="stage bg-dark"></div>
+      </figure>
+
+      <figure class="stage-panel stage-primary">
+        <figcaption class="panel-head">
+          <div class="panel-title-wrap">
+            <span id="right-label">Master 128×128</span>
+            <span id="right-dim" class="dim-tag"></span>
+          </div>
+          <div id="right-toggle" class="mini-seg" hidden>
+            <button type="button" data-right="design" aria-pressed="true">Master</button>
+            <button type="button" data-right="output" aria-pressed="false">Sheet L3</button>
+          </div>
+        </figcaption>
+        <div id="stage-right" class="stage bg-dark"></div>
+      </figure>
+    </section>
+
+    <!-- VISUAL OUTFIT GRID (ALL SEASONS/FESTIVALS AT A GLANCE) -->
+    <section class="panel-section">
+      <div class="section-head">
+        <h2>Trang phục &amp; Mùa <span id="outfit-count" class="count-inline"></span></h2>
+        <div class="sheet-actions">
+          <a id="dl-orig" download class="link-btn">Tải gốc</a>
+          <a id="dl-design" download class="link-btn" hidden>Tải Master</a>
+          <a id="dl-out" download class="link-btn" hidden>Tải Sheet 128×128</a>
+        </div>
+      </div>
+      <div id="outfit-grid" class="outfit-grid" role="list"></div>
+    </section>
+
+    <!-- EXPRESSION STRIP -->
+    <section class="panel-section">
+      <div class="section-head">
+        <h2>Biểu cảm <span id="expr-pos" class="count-inline"></span></h2>
+        <div class="stepper">
+          <button type="button" id="prev-expr" class="btn-subtle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Trước</span>
+          </button>
+          <button type="button" id="next-expr" class="btn-subtle">
+            <span>Sau</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="expr-grid" class="expr-strip"></div>
+    </section>
+
+    <!-- COLLAPSIBLE DESIGN SPEC -->
+    <details class="panel-section spec-details" id="spec-details">
+      <summary class="spec-summary">
+        <h2>Hồ sơ thiết kế &amp; Ghi chú trang phục</h2>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div id="spec-body" class="spec-body"></div>
+    </details>
+  </main>
+
+  <!-- MOBILE ONE-HANDED BOTTOM DOCK -->
+  <nav id="mobile-dock" class="mobile-dock" aria-label="Điều hướng nhanh 1 tay" hidden>
+    <button type="button" id="mob-prev" class="dock-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Trước</span>
+    </button>
+    <button type="button" id="mob-grid" class="dock-btn dock-center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      <span id="mob-pos">Thư viện</span>
+    </button>
+    <button type="button" id="mob-next" class="dock-btn">
+      <span>Sau</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </nav>
+</body>
+</html>

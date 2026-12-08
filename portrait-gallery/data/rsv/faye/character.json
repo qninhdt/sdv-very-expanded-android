@@ -1,0 +1,75 @@
+{
+  "id": "faye",
+  "name": "Faye",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Bold, imaginative fashion designer launching her studio in Ridgeside (secret soft spot for grumpy Bryle); adores pastel silhouettes, butterflies, and flair.",
+    "sexyArchetype": "Glamorous Boutique Designer — stylish glasses, bare shoulders in ruffled couture, playful sophistication.",
+    "hair": "Silky long chestnut-brown hair parted softly and pinned with a sparkling sky-blue butterfly clip.",
+    "bodyAndFace": "Chic mid-20s Oho anime beauty: warm rosy skin, large golden-hazel eyes behind sleek rimless oval glasses, confident glossy pink smile.",
+    "pose": "Flirty fashionista 3/4 turn, one hand lightly adjusting the corner of her glasses frame, bare shoulder angled forward with a playful smirk.",
+    "expressions": [
+      "Confident stylish smile",
+      "Daydreaming blush",
+      "Excited inspiration",
+      "Teasing smirk"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/faye_tile0_128.png"
+    ],
+    "ageBracket": "Chic Fashionista (Mid 20s)",
+    "bustSize": "Medium-full shapely bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Airy pastel powder-blue ruffled off-shoulder peasant couture blouse resting low across her bare collarbones and shapely chest."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Auburn hair styled in a chic high updo with gold hoop earrings; vibrant golden-yellow plunging spaghetti-strap summer dress.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Half-up auburn hair tied with a cute white bow; forest-green off-shoulder knit sweater trimmed in delicate white lace.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Fitted deep-plum quilted winter puffer jacket with a flattering open collar.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "High updo; pastel-lavender plaid zip hoodie worn open over a white scoop-neck top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Pearl-and-flower hair clip; romantic off-shoulder white-and-lilac ruffled Flower Dance gown.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Daphne (Scooby-Doo) Halloween costume: bright ginger-orange waves with a purple headband, lime-green silk neckerchief, and fitted violet dress.",
+      "pose": "Deep side-turn facing LEFT (~50 degrees), glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Celestial Lotus Goddess Halloween costume: ornate golden Asian hairpins in her high updo, glowing pink lotus-petal collar, and a plunging golden-silk brocade robe.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

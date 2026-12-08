@@ -1,0 +1,75 @@
+{
+  "id": "blair",
+  "name": "Blair",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "YoungAdult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Upbeat, bold, playful beach-loving fisherwoman (Carmen's daughter); loves ocean air, pranks, and shamelessly teasing the farmer ('your future wife!').",
+    "sexyArchetype": "Cheeky Sun-Kissed Tomboy — winking grin, light freckles, sporty denim-and-skin tease.",
+    "hair": "Warm auburn-red hair pulled into a bouncy ponytail tied with a coral-pink knotted bandana ribbon.",
+    "bodyAndFace": "Spirited early-20s Oho anime beauty: sun-kissed warm peach skin with cute nose freckles, bright chestnut-amber eyes, cheeky teasing grin.",
+    "pose": "Energetic lean forward with one shoulder dipped and a playful wink, thumbs hooked casually near her overall straps.",
+    "expressions": [
+      "Cheeky winking grin",
+      "Bright infectious laugh",
+      "Playful teasing pout",
+      "Flustered blush"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/blair_tile0_128.png"
+    ],
+    "ageBracket": "Youthful (Early 20s)",
+    "bustSize": "Medium perky athletic bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Faded indigo denim fishing overalls worn open with one strap slipped loose over a cropped tan-gold ribbed tank revealing sun-kissed shoulders and cleavage."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Bright green ribbon bow headband in her auburn waves; off-shoulder white floral-embroidered peasant blouse showing bare shoulders and perky Medium-full cleavage.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Turquoise bow headband; daring plunging crimson-and-pink sweetheart spaghetti-strap summer top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Fluffy white-and-forest-green fur earmuffs over her auburn hair; brown shearling-lined winter jacket worn open over a fitted cream top.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Deep teal rain jacket worn open over a low-cut rust-orange scoop-neck top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Small violet floral clip in her auburn hair; romantic white-and-pink Flower Dance gown with sheer mesh yoke over a sweetheart bustier.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Sexy Medusa Halloween costume: artistic emerald-and-gold serpentine curls framing her alluring face, gold circlet, and a plunging white draped Greek toga.",
+      "pose": "Deep side-turn facing LEFT (~50 degrees), glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Jessie (Team Rocket) Halloween costume: dramatic sweeping magenta hair, green stud earrings, and a fitted white high-collar crop top with a bold red 'R' and daring cutout.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

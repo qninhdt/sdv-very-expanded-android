@@ -1,0 +1,75 @@
+{
+  "id": "lenny",
+  "name": "Lenny",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Elder",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Mayor Lewis's energetic, wise-cracking older sister and Ridgeside Village's civic caretaker; loves cherry berry shakes, poems, and guiding new farmers.",
+    "sexyArchetype": "Dignified Elderly Caretaker (Strictly non-sexualized, genuinely aged warmth)",
+    "hair": "Clean silver-white hair tied up neatly into a practical high ponytail with soft loose temple wisps.",
+    "bodyAndFace": "Genuinely elderly 60s-70s anime grandmotherly face: warm crinkly laugh lines around kind blue-grey eyes, gentle crow's feet, weathered warm smile.",
+    "pose": "Friendly straight-on 3/4 elder posture with warm welcoming gaze.",
+    "expressions": [
+      "Warm cheerful smile",
+      "Hearty laugh",
+      "Wise thoughtful look",
+      "Gentle nostalgia"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/lenny_tile0_128.png"
+    ],
+    "ageBracket": "Spirited Elderly Mayor (60s-70s)",
+    "bustSize": "Modest dignified elderly proportions (NO sexualization)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Modest high-collared olive-brown explorer utility jacket buttoned comfortably over a warm cream inner collar with brass town badge."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Small green hair clip; modest white floral-print summer blouse with neat collar.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Warm camel-tan tailored jacket over a modest crisp white collared shirt.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Cozy charcoal-and-plum wool winter coat over her signature olive-green blouse.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Practical brown waterproof vest over a neat white shirt.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Silver hair worn gracefully down with a tiny purple blossom; modest pastel floral spring blouse.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Playful comedic sci-fi/villain gray tunic costume keeping Lenny's witty grandmotherly charm.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Hilarious iconic orange-and-white plush Shrimp Halloween costume framing Lenny's amused elderly face.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    }
+  }
+}

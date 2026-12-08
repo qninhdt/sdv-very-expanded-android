@@ -1,0 +1,80 @@
+{
+  "id": "irene",
+  "name": "Irene",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "World-renowned culinary artist for the Amethynes at Purple Mansion (warm Filipino-accented 'Langga' endearments); passionate about floral gastronomy and hospitality.",
+    "sexyArchetype": "Sultry Gourmet Goddess — radiant tan skin, elegant off-shoulder pearls, warm sensual charm.",
+    "hair": "Sleek glossy midnight-navy chin-to-shoulder bob parted with graceful curved volume.",
+    "bodyAndFace": "Stunning late-20s/30s anime beauty: glowing warm tan complexion, bright sky-cyan eyes, radiant warm smile, sleek silver-pearl jewelry.",
+    "pose": "Dreamy alluring 3/4 tilt, one bare shoulder raised softly toward her cheek, fingers lightly touching her delicate pearl pendant.",
+    "expressions": [
+      "Warm inviting smile",
+      "Playful teasing wink",
+      "Passionate chef sparkle",
+      "Tender romantic blush"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/irene_tile0_128.png"
+    ],
+    "ageBracket": "Glamorous World-Chef (Late 20s-Early 30s)",
+    "bustSize": "Full sensual hourglass bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Crisp creamy-white off-shoulder silk blouse/tunic with soft pleated sleeves falling below bare tanned shoulders and a luminous pearl necklace."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Sleeveless royal-blue wide-neck top paired with a classic white pearl necklace showcasing her warm bronze skin and Large curves.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Tailored tan-khaki safari button-up shirt opened deep at the collar with long drop earrings.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Soft lavender-blue denim jacket worn open over a fitted white knit sweater.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Cozy ribbed slate-blue wide-neck sweater hugging her full hourglass figure.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Tiny white blossoms tucked on both sides of her dark-blue bob; plunging white-and-blue halter Flower Dance gown with pearl choker.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Candy Queen Halloween costume: voluminous cotton-candy pink curls topped with a colorful candy crown and a glossy crimson-red strapless candy-wrapper bustier.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Glamorous Blonde Barbie Halloween costume: long cascading platinum-blonde waves, white pearl necklace, and a plunging hot-pink sweetheart dress.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "chef": {
+      "label": "Chef",
+      "notes": "Alluring Chef uniform: yellow-and-blue striped head bandana, crisp white double-breasted chef coat unbuttoned subtly at the collar.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    }
+  }
+}

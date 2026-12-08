@@ -1,0 +1,69 @@
+{
+  "id": "kataryna",
+  "name": "Kataryna",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "An irrepressible cryptid reporter, skeptical of the easy story and amused when someone gives an evasive answer. Her energy gets quieter when she is truly interested.",
+    "sexyArchetype": "Cryptid Reporter — an investigative stare that holds the viewer just a little too long",
+    "hair": "Long chestnut waves with auburn accents, one forelock along the cheek beside her rectangular glasses.",
+    "bodyAndFace": "Amber eyes behind softly tinted rectangular frames, expressive dark brows and a slim adult neck balanced by a full silhouette.",
+    "pose": "Angle her chin down while looking straight over the top third of her lenses. Keep one shoulder back and the other firm, as if the next question is already prepared.",
+    "expressions": [
+      "One eyebrow lifts as if asking a loaded question",
+      "Tight focus while reading evidence",
+      "Amused tight-lipped smile when someone finally admits it",
+      "Brief blush before she recovers"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/kataryna_tile0_128.png"
+    ],
+    "ageBracket": "Late 20s to early 30s",
+    "bustSize": "Full, with narrow shoulders and a structured knit silhouette"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Wine-red knit following the figure, broad rounded neckline with realistic fabric pull and the two narrow black chokers as the original identity detail."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Fitted charcoal-black floral cardigan embroidered with crimson blossoms, worn open deep at the neckline to reveal Large curves.",
+      "pose": "Sharp alluring glance with one hand delicately adjusting the corner of her glasses frame or touching the edge of her mask."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Glamorous royal-blue one-shoulder evening summer dress paired with a delicate white pearl necklace showcasing her bare shoulder.",
+      "pose": "Body angled diagonally to the right with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Tailored brown plaid journalist's wool blazer worn open over a flattering sky-blue V-neck blouse.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "WITHOUT glasses; daring emerald-green halter bikini top showcasing her fair skin and voluptuous Large cleavage.",
+      "pose": "Slight sun-kissed head-back arch with elongated neck, bare collarbones gleaming, and heavy-lidded dreamy eyes — arms relaxed naturally out of frame."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "WITHOUT glasses; vivid blue wildflowers woven throughout her cascading auburn curls and a dreamy off-shoulder white Flower Dance gown.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Mysterious Masked Spy Halloween costume: sleek black domino eye mask over her keen eyes and a fitted midnight-black stealth jacket unzipped slightly at the chest.",
+      "pose": "Sharp alluring glance with one hand delicately adjusting the corner of her glasses frame or touching the edge of her mask."
+    }
+  }
+}

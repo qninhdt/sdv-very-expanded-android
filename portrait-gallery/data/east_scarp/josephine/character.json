@@ -1,0 +1,66 @@
+{
+  "id": "josephine",
+  "name": "Josephine",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A gracious guest used to directing conversation at a formal table. She listens without looking away, then signals a joke with a fleeting smile. She knows when to be charming and when to let her composure do the talking.",
+    "sexyArchetype": "Elegant Silver Muse — cultured, warm, effortlessly alluring artistic sophistication",
+    "hair": "Silky layered silver-white waves swept gracefully back into a loose low chignon with soft strands framing her cheeks",
+    "bodyAndFace": "Refined mature adult face (proportional head size, NOT oversized chibi head), warm half-lidded sapphire eyes, soft knowing smile, bare collarbones and shoulders, and full sculpted bust filling the lower half",
+    "pose": "Warm, cultured 3/4 turn facing slightly LEFT (NOT chin-up right), head tilted softly sideways with gentle inviting sapphire eyes, one graceful hand lightly holding the edge of her cobalt silk shawl near her collarbone.",
+    "expressions": [
+      "Warm, cultured knowing half-smile with soft alluring sapphire eyes"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/josephine_tile0_128.png"
+    ],
+    "ageBracket": "Gorgeous 50s silver-haired artistic MILF (refined, graceful mature beauty with warm seductive eyes and proportional adult anatomy)",
+    "bustSize": "Medium-full lush mature curves (clearly defined rounded cleavage in a deep V-neck silk blouse)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Regal aristocratic lavender satin-and-lace evening blouse with a flattering low sweetheart neckline, delicate gold filigree trim and a sapphire teardrop pendant necklace, paired with a rich deep-cobalt velvet shawl draped gracefully off her shoulders."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Soft lavender knit cardigan worn open over a delicate white pearl necklace and subtle graceful cleavage.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Turquoise drop earrings and beaded turquoise necklace paired with a vibrant crimson-and-teal floral sweetheart summer blouse.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Refined midnight-indigo turtleneck sweater layered with a gleaming gold pendant necklace beneath a plum velvet jacket.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Chic terracotta-orange white polka-dot plunging swimsuit top paired with a slender gold chain necklace.",
+      "pose": "Body angled diagonally to the left with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Timeless off-shoulder white silk Flower Dance gown paired with a classic white pearl necklace.",
+      "pose": "Tender feminine front-angled posture with one hand resting softly over her collarbone and heart with warm affectionate eyes."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Charming crimson knit cap perched on her silver waves, off-shoulder white peasant blouse laced under an emerald-green dirndl bodice.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    }
+  }
+}

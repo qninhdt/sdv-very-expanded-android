@@ -1,0 +1,111 @@
+{
+  "id": "haley",
+  "name": "Haley",
+  "group": "vanilla",
+  "mod": "Stardew Valley (Oho Ref)",
+  "age": "YoungAdult",
+  "romanceable": true,
+  "hasOhoRef": true,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Fashion-obsessed photography lover who starts vain and grows into a warm, affectionate, fiercely loyal beauty.",
+    "sexyArchetype": "Youthful Bombshell Pin-Up — sunny golden waves, confident flirty glamour.",
+    "hair": "Voluminous golden-blonde soft waves framing her face and cascading past bare shoulders.",
+    "bodyAndFace": "Youthful early-20s anime beauty: big luminous sky-blue eyes with crisp lashes, 1px white cheek sparkle dots, dainty peach-pink parted lips, pert hourglass bust and slender waist.",
+    "pose": "Glamorous 3/4 model pose resting her chin lightly on curled fingers with a teasing half-lidded smile.",
+    "expressions": [
+      "Radiant confident smile",
+      "Sparkling laugh",
+      "Sassy raised-brow pout",
+      "Shy sweet blush",
+      "Playful wink"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/oho/haley_tile0_128.png",
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/oho/abigail_tile0_128.png"
+    ],
+    "ageBracket": "Youthful (Early 20s)",
+    "bustSize": "Full shapely pin-up bust (bombshell hourglass)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Sky-blue off-shoulder ruffled sundress top fitted tightly to show cleavage, silver-blue teardrop necklace."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default"
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Golden wavy hair swept dramatically over one shoulder with a vibrant pink hibiscus flower tucked by her ear; mint-turquoise ruffled one-shoulder summer top showing bare shoulders and lush cleavage, plus her sapphire pendant necklace.",
+      "pose": "Playful sun-kissed 3/4 turn with bare shoulder angled forward and flirty sidelong smile, hair swept over her other shoulder."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Loose off-shoulder dark-purple and white horizontal striped knit top draped low across her collarbones to reveal bare shoulders, dark inner cami strap, and generous cleavage, plus her sapphire pendant necklace.",
+      "pose": "Cozy alluring 3/4 turn with one hand lightly tugging her slipping striped off-shoulder neckline, warm teasing gaze."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Fluffy brown fur-lined earmuffs over her golden waves; open camel-brown suede winter jacket worn over a fitted cream ribbed-knit sweater with a daring keyhole chest cutout revealing alluring cleavage.",
+      "pose": "Confident winter-chic 3/4 turn with hands tucked out of frame, chin tilted playfully with sparkling sapphire eyes."
+    },
+    "winter_indoor": {
+      "label": "Winter Indoor",
+      "notes": "No jacket and no earmuffs; cozy fitted cream knitted sweater worn off-shoulder with a flattering keyhole/sweetheart neckline revealing bare collarbones and lush rounded cleavage.",
+      "pose": "Warm inviting indoor 3/4 lean-in with relaxed bare shoulders and soft seductive smile."
+    },
+    "winter_outdoor": {
+      "label": "Winter Outdoor",
+      "notes": "Identical alias of winter.",
+      "mirrorOf": "winter"
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Daring sky-blue string triangle bikini top tied at the neck, showcasing bare sun-kissed shoulders, collarbones, and voluptuous bombshell cleavage, accented with her sapphire pendant necklace.",
+      "pose": "Glamorous pin-up beach 3/4 turn with one hand lightly sweeping her golden waves back, radiant confident smirk."
+    },
+    "eggf": {
+      "label": "Eggf",
+      "notes": "Bright sky-blue bow headband tied prettily in her golden hair; sky-blue white-daisy-print blouse with a deep V-neck tie-front collar revealing alluring rounded cleavage.",
+      "pose": "Sweet flirty spring 3/4 tilt, fingers lightly touching her blue blouse tie near her collarbone."
+    },
+    "luau": {
+      "label": "Luau",
+      "notes": "Golden waves swept over one shoulder with a vivid blue hibiscus flower tucked by her ear; tropical pink-purple-blue floral print sweetheart-neck top showing bare shoulders and lush cleavage, plus her sapphire pendant necklace.",
+      "pose": "Sultry island-party 3/4 turn with bare shoulder angled forward and playful parted-lip smile."
+    },
+    "jellies": {
+      "label": "Jellies",
+      "notes": "Elegant off-shoulder deep lavender-violet evening gown with a plunging sweetheart neckline showing bare shoulders and voluptuous cleavage, paired with a thin black cord choker holding her sapphire pendant.",
+      "pose": "Dreamy glamorous 3/4 turn, chin lifted slightly with luminous romantic eyes gazing at the viewer."
+    },
+    "fair": {
+      "label": "Fair",
+      "notes": "Tailored charcoal-gray double-breasted autumn wool coat with two gold buttons worn partially open at the top to reveal a low-cut silk V-neck camisole and alluring cleavage underneath.",
+      "pose": "Chic poised 3/4 turn, one hand resting lightly near her gold-buttoned gray lapel with a confident smirk."
+    },
+    "winter_icef": {
+      "label": "Winter Icef",
+      "notes": "Plush burgundy-red knit earmuffs over her golden waves and a chunky burgundy knit scarf draped loosely around her neck over a fitted cream-knit sweater with a subtle chest cutout showing cleavage.",
+      "pose": "Playful chilly-day 3/4 tilt leaning gently forward with rosy cheeks and bright inviting smile."
+    },
+    "winter_winterstar": {
+      "label": "Winter Winterstar",
+      "notes": "Stylish burgundy-red wool beret with a matching fabric flower tilted jauntily on her golden waves, white-and-black choker, and an open black wool coat revealing a low-cut black sweetheart corset bustier underneath.",
+      "pose": "High-fashion Parisian-chic 3/4 turn, one hand lightly touching the edge of her red beret with a dazzling smirk."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Delicate leafy green flower crown dotted with tiny pink blossoms resting on her golden waves; dreamy white Flower Dance halter/sweetheart gown with soft lilac-pink ribbon trim showing bare shoulders and rounded cleavage.",
+      "pose": "Romantic graceful 3/4 turn with head tilted softly and sweet alluring smile, arms relaxed naturally."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Regal blonde hair styled in an aristocratic high updo with one lush golden curl cascading down her shoulder, ruby earrings, black choker with ruby gem; dramatic Gothic Queen dark navy-and-gold gown with a tall crisp white standing collar in back and a plunging crimson-and-black corset bodice revealing voluptuous cleavage.",
+      "pose": "Commanding bewitching Gothic-queen 3/4 turn with chin raised haughtily and intoxicating sidelong smirk."
+    }
+  }
+}

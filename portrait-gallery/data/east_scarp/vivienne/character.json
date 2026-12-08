@@ -1,0 +1,69 @@
+{
+  "id": "vivienne",
+  "name": "Vivienne",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Elder",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A fantasy author and affectionate grandmother who enjoys making a room laugh. She treats age as excellent material for a story, with a fond, dry sense of humor.",
+    "sexyArchetype": "Mischievous Novelist — a colorful, quick-witted storyteller with a theatrical sense of timing",
+    "hair": "Original bright turquoise swept-back hair with richer teal shadow, distinct short sides and large gold drop earrings.",
+    "bodyAndFace": "Visible smile lines and fine crow's feet, clear blue eyes, mature jaw and the original red lipstick as her signature style.",
+    "pose": "Tilt head to one side with a raised brow, square shoulders relaxed, as if withholding the punchline. Keep the prominent colorful silhouette and age cues.",
+    "expressions": [
+      "Storyteller's mischievous grin",
+      "Hearty laugh with creased eyes",
+      "Fond softness when mentioning her grandchild",
+      "Exaggerated mock offense"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/vivienne_tile0_128.png"
+    ],
+    "ageBracket": "Late 60s to 70s",
+    "bustSize": "Natural elder proportions in a covered blouse"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Buttoned magenta floral blouse, covered neckline and large gold earrings. Keep the pattern legible as a few bold flowers rather than scattered dots."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Vibrant magenta-pink dyed hair; modest sky-blue floral blouse and classic white pearl necklace.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Natural silver-white hair; dignified navy-blue patterned autumn blouse with a layered gold necklace.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Rich auburn-red dyed hair tucked with a purple flower; cozy olive-green jacket over a warm crimson blouse.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Electric royal-blue dyed hair; modest teal sleeveless beach top with a sunny yellow shawl draped around her shoulders.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Magenta-pink dyed hair adorned with a violet blossom; modest crisp white-and-lavender festival blouse.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Adorable Ladybug Halloween costume: silver hair topped with a playful red-pom-pom antennae headband and a modest red-and-black spotted ladybug tunic.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    }
+  }
+}

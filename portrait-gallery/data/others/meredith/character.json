@@ -1,0 +1,54 @@
+{
+  "id": "meredith",
+  "name": "Meredith O'Brien",
+  "group": "others",
+  "mod": "Rodney O'Brien",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A graduating theatre student who reads a room well, takes her work seriously and knows when a reassuring smile will land. She becomes especially animated when the topic is performance.",
+    "sexyArchetype": "Stage-Trained Charmer — intentional eye contact, timing and an assured smile",
+    "hair": "Dark box braids with compact gold beads and a clean diagonal sweep framing the eyes.",
+    "bodyAndFace": "Deep brown skin, bright green eyes, warm cheek planes and medium-full natural proportions with confident upright carriage.",
+    "pose": "Glamorous stage-singer 3/4 turn with head tilted back slightly in radiant poise, bare shoulders angled gracefully — arms relaxed naturally down out of frame.",
+    "expressions": [
+      "An assured smile with clear active eye contact",
+      "A stage-perfect eyebrow lift to tease",
+      "An intent look while entering a role",
+      "Unexpected tenderness when moved"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/meredith_tile0_128.png"
+    ],
+    "ageBracket": "Early to mid 20s, a graduating theatre student",
+    "bustSize": "Medium-full with poised shoulders and a soft natural waist-to-shoulder balance"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Forest-green top with an open neckline across the collarbones, original gold coin necklace and hair beads. Shape the cloth lightly across the turning shoulder."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Small golden flower clipped into her beaded dark braids; radiant off-shoulder sky-blue ruffled summer blouse and turquoise pendant.",
+      "pose": "Slight sun-kissed head-back arch with elongated neck, bare collarbones gleaming, and heavy-lidded dreamy eyes — arms relaxed naturally out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Red-and-black plaid flannel shirt worn wide open over a low-cut sky-blue scoop-neck tank top, keeping her gold-beaded braids.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Cozy camel-tan knit beanie over her dark beaded braids, plush royal-blue knit scarf draped loosely over a brown winter coat.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    }
+  }
+}

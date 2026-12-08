@@ -1,0 +1,72 @@
+{
+  "id": "maive",
+  "name": "Maive",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Commanding, wealthy Madame Maive Amethyne — matriarch of the Purple Mansion empire, grandmother to Ariah, Louie, and Zayne; strict yet fiercely devoted to family legacy.",
+    "sexyArchetype": "Regal Aristocratic Silver-Fox Madam — commanding wealth, haughty poise, and timeless mature elegance",
+    "hair": "Luxurious voluminous silver-champagne waves styled in an aristocratic half-updo with soft curls cascading over her bare shoulders",
+    "bodyAndFace": "Sharp alluring aristocratic face with half-lidded violet eyes, knowing confident smirk (closed/parted seductive lips — NOT surprised or blank), slender neck, bare shoulders, and a voluptuous hourglass bust filling the lower half of the portrait",
+    "pose": "Commanding 3/4 turn with chin raised slightly and sultry sidelong eyes, slender fingers lightly touching her pearl necklace.",
+    "expressions": [
+      "Haughty, knowing aristocratic smirk with half-lidded alluring violet eyes"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/maive_tile0_128.png"
+    ],
+    "ageBracket": "Glamorous 50s silver-blonde aristocratic MILF matriarch (stunning mature beauty, refined sharp features, subtle graceful poise)",
+    "bustSize": "Large voluptuous statuesque curves (generous, clearly defined cleavage framed by a deep low-cut evening neckline)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Deep low-cut off-shoulder plum-purple velvet evening gown (NO high cowl neck, NO covered chest) revealing bare shoulders, collarbones, and generous cleavage, accented with a pearl necklace and amethyst brooch."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Luxurious deep emerald-green velvet gown with gold lace trim along a plunging square neckline and layered pearl necklace.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Refined ivory-cream silk blouse with delicate gold lace embroidery opened into an alluring V-neck, amethyst drop earrings.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Opulent plush ivory-cream fur stole wrapped over bare shoulders with a gleaming turquoise-and-diamond necklace.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Chic aristocratic lavender raincoat worn open at the collar to showcase her pearl necklace.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Glamorous wide-brimmed white sun hat adorned with crimson roses; off-shoulder ivory silk gown and pearl necklace.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Elizabethan Queen Halloween costume: gleaming golden crown, towering lacy royal collar behind her neck, and a plunging crimson-and-gold velvet court gown.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Marie Antoinette Halloween costume: towering aristocratic powdered-champagne updo, ruby-and-gold jeweled necklace, and a plunging deep-plum court gown.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

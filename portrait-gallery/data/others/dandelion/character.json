@@ -1,0 +1,64 @@
+{
+  "id": "dandelion",
+  "name": "Dandelion",
+  "group": "others",
+  "mod": "Sword & Sorcery",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A calm, proud adventurer with a silver mechanical arm, tender toward Roslin and self-assured enough to let an awkward pause sit a little. The attraction is in tailoring, ease and intent.",
+    "sexyArchetype": "Dapper Adventurer — practiced, capable hands and understated androgynous elegance",
+    "hair": "Short swept-back ivory-blonde hair with a sharp sweep and one longer loose piece falling by the brow.",
+    "bodyAndFace": "Bright blue eyes, a hint of freckles, a neat adult jaw, level shoulders and a lean, medium torso beneath the waistcoat.",
+    "pose": "Lift the left mechanical hand just far enough to straighten the green bow tie. Hold a warm look with a straight neck and level shoulders.",
+    "expressions": [
+      "Small quietly confident smile while setting the bow tie",
+      "Playful narrowed eyes",
+      "Tender softened gaze at Roslin",
+      "Still, direct determination"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/dandelion_tile0_128.png"
+    ],
+    "ageBracket": "Late 20s",
+    "bustSize": "Medium sleek silhouette under a tailored waistcoat"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Crisp white shirt, brown tailored waistcoat and green bow tie. Keep the shirt collar fastened in the dapper style and the silver prosthetic readable with one clean highlight."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Crisp white sleeveless waistcoat over an unbuttoned white shirt and bright royal-blue bow tie trimmed in red, keeping her gleaming silver mechanical left arm visible.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Warm camel-brown tailored jacket worn open over a white shirt and crimson polka-dot bow tie, keeping her silver mechanical left arm visible.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Rich espresso-brown wool winter coat worn open over a burnt-orange bow tie and white shirt, keeping her silver mechanical left arm visible.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Sunny yellow-and-white horizontal striped athletic tank top showing bare shoulders and her sleek silver mechanical left arm.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "armored": {
+      "label": "Armored",
+      "notes": "Gleaming Silver & Gold Paladin Armor: ornate gold-trimmed silver pauldrons over a fitted dark-and-gold tunic seamlessly paired with her silver mechanical left arm.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    }
+  }
+}

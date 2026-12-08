@@ -1,0 +1,90 @@
+{
+  "id": "daia",
+  "name": "Daia",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Flirtatious, cunning ninja assassin of the Followers who patrols Ridgeside while openly hunting for fun, gossip, and a thrilling fling under Jio's watch.",
+    "sexyArchetype": "Playful Kunoichi Tease — sultry hooded glance, bare athletic shoulders, dangerous allure.",
+    "hair": "Choppy layered dark plum-black short hair tucked effortlessly behind one ear with dark metal hoop earrings.",
+    "bodyAndFace": "Sleek mid-20s Oho anime beauty: sharp violet-magenta eyes with subtle kunoichi allure, glowing light-olive skin, sly cat-like smirk.",
+    "pose": "Dangerous assassin over-the-shoulder side glance, fingers gripping and pulling down the edge of her red scarf near her chin, intense half-lidded eyes.",
+    "expressions": [
+      "Sly flirty smirk",
+      "Teasing wink",
+      "Sharp battle glare",
+      "Playful pout"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/daia_tile0_128.png"
+    ],
+    "ageBracket": "Dangerous Ninja Beauty (Mid 20s)",
+    "bustSize": "Medium-full toned athletic bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Sleeveless dark charcoal-indigo fitted kunoichi halter top showing toned bare shoulders and cleavage, wrapped loosely with a deep crimson ninja scarf."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Light lime-green button-up shirt worn wide open at the collar over a low-cut black camisole and dainty silver choker.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Daring off-shoulder deep-burgundy strapless bustier with a sleek black choker showcasing toned bare shoulders and alluring cleavage.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Fitted deep-plum halter top worn beneath a loosely draped olive-camo utility jacket.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Sleek black leather biker jacket worn open over a fitted black knit top hugging her athletic curves.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Dark plum-black leather jacket worn open over a crisp white unbuttoned V-neck shirt and silver pendant.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Deep crimson rose tucked into her dark violet hair; stunning off-shoulder white sweetheart Flower Dance gown and crimson choker.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Catwoman Halloween costume: glossy black leather cat-eared cowl with crimson goggles pushed onto her forehead, fitted black leather catsuit unzipped deeply at the chest.",
+      "pose": "Sharp alluring glance with one hand delicately adjusting the corner of her glasses frame (or touching the edge of her mask)."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Playboy Bunny Girl Halloween costume: tall glossy black bunny ears, crisp white collar with black bow tie, and a daring strapless black leather bunny corset.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "mask": {
+      "label": "Mask",
+      "notes": "Stealth assassin outfit with her crimson ninja scarf pulled up neatly across her nose and mouth as a lower-face mask, leaving only her intense alluring eyes visible above her dark fitted ninja bodice.",
+      "pose": "Deep side-turn facing left, glancing sharply back at the viewer from the corners of her eyes with mysterious lethal allure — arms relaxed down out of frame."
+    },
+    "ninja": {
+      "label": "Ninja",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "party": {
+      "label": "Party",
+      "notes": "Deep violet rose tucked in her hair; glamorous plunging metallic-purple spaghetti-strap evening gown and pearl necklace.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    }
+  }
+}

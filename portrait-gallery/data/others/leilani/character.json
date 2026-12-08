@@ -1,0 +1,53 @@
+{
+  "id": "leilani",
+  "name": "Leilani",
+  "group": "others",
+  "mod": "NPC Leilani",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "Leilani listens closely to family and tends to greet newcomers with an easy smile. She is most animated telling a story about Pika, Keahi or a trip home.",
+    "sexyArchetype": "Sunlit Island Elegance — a radiant woman who takes up space comfortably",
+    "hair": "Long dark loose waves with warm brown glints, the turn bringing a heavy section over one shoulder.",
+    "bodyAndFace": "Warm bronze complexion, dark eyes, adult cheek shape and naturally full proportions held with relaxed posture.",
+    "pose": "Sun-kissed island-beauty 3/4 turn, one hand sweeping her long dark waves behind her ear, bare bronze shoulder angled toward the viewer.",
+    "expressions": [
+      "Sun-bright smile as she turns",
+      "Full laugh with shoulders loosening",
+      "Tender affectionate gaze",
+      "Momentarily homesick and still"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/leilani_tile0_128.png"
+    ],
+    "ageBracket": "Late 30s",
+    "bustSize": "Softly full, with a relaxed open chest and shoulders"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Blue top with a low but relaxed collar and the narrow drop pendant. Preserve the original blue and gold and let the cloth naturally drape along one shoulder."
+    },
+    "luau": {
+      "label": "Luau",
+      "notes": "Large golden-yellow tropical plumeria flower tucked into her long dark waves; plunging ocean-blue tropical halter top and golden seashell pendant showcasing her bronze Large curves.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "moonlightjellies": {
+      "label": "Moonlightjellies",
+      "notes": "Romantic off-shoulder cream silk evening gown with a glowing sapphire teardrop pendant under the moonlight.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    },
+    "rain_indoor": {
+      "label": "Rain Indoor",
+      "notes": "Deep emerald-green waterproof rain jacket (hood lowered) worn unzipped slightly at the collar.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "rain_outdoor": {
+      "label": "Rain Outdoor",
+      "notes": "Deep emerald-green hooded rain jacket with the hood pulled up to frame her warm bronze island beauty.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    }
+  }
+}

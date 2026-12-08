@@ -1,0 +1,85 @@
+{
+  "id": "ysabelle",
+  "name": "Ysabelle",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Fashion-savvy former dancer working at Log Cabin Hotel (Richard's granddaughter, Corine's stylish best friend); confident, expressive, adores silky dresses and high style.",
+    "sexyArchetype": "Posh Runway Ex-Dancer — pink-tipped platinum hair, bare shoulders, glamorous idol allure.",
+    "hair": "Sleek straight platinum-blonde hair fading smoothly into soft pastel rose-pink tips, clipped neatly at the temple.",
+    "bodyAndFace": "Glamorous early-20s Oho anime beauty: dreamy rose-violet eyes, glossy pink lips, pale glowing skin, dazzling blue drop earring.",
+    "pose": "Graceful dancer's swan-neck 3/4 arch with one bare shoulder turned forward, head tilted elegantly and luminous gaze — arms relaxed naturally down out of frame.",
+    "expressions": [
+      "Glamorous confident smile",
+      "Playful cheeky wink",
+      "Shy romantic blush",
+      "Dramatic pout"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/ysabelle_tile0_128.png"
+    ],
+    "ageBracket": "Glamorous Ex-Ballerina (Early-Mid 20s)",
+    "bustSize": "Full dancer-hourglass bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Chic goldenrod-mustard asymmetrical one-shoulder cocktail halter dress showing graceful bare shoulders and lush curves."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Blonde-and-pink hair swept up into a high sporty ponytail; plunging teal-blue square-neck dancer top showcasing bare collarbones and Large hourglass curves.",
+      "pose": "Graceful head tilt facing slightly right with one hand softly tucking a loose strand of hair behind her ear or caressing her braid over her collarbone."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Sleek black choker; deep burgundy-wine open cardigan worn over a plunging charcoal-black V-neck top.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Chic beige wool winter coat worn open over a fitted white-and-lavender knit sweater.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "High neat dancer bun; soft lilac-gray rain jacket worn open over a fitted black scoop-neck top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Elegant blonde updo adorned with pink roses; dreamy off-shoulder pastel-pink sweetheart gown and pearl necklace.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "spring13": {
+      "label": "Spring13",
+      "notes": "Pastel mint-green headband; breezy mint-green spaghetti-strap top and pearl necklace.",
+      "pose": "Deep side-turn facing RIGHT (~50 degrees), glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Playful high twin blonde pigtails, sleek black choker, and an alluring off-shoulder bright sky-blue top.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Crystal Fairy Princess Halloween costume: sparkling pink-and-aqua jeweled tiara, pink pearl choker, and a plunging iridescent blue-and-pink princess gown.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "ball": {
+      "label": "Ball",
+      "notes": "Glamorous Champagne Ballgown: pink-and-gold choker and a shimmering off-shoulder champagne-gold evening ballgown showcasing her dancer curves.",
+      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone."
+    }
+  }
+}

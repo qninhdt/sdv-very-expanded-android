@@ -1,0 +1,97 @@
+{
+  "id": "claire",
+  "name": "Claire",
+  "group": "sve",
+  "mod": "Stardew Valley Expanded",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Hardworking, earnest Joja/Theater employee who loves hot green tea and classic cinema; tired on shift, deeply sweet and warm off-duty.",
+    "sexyArchetype": "Alluring Working-Girl Beauty — slightly tousled end-of-shift charm, soft eyes, effortless elegance.",
+    "hair": "Warm copper-auburn hair loosely gathered in a low bun with two long silky tendrils framing her face and neck.",
+    "bodyAndFace": "Mid-to-late 20s Oho Davi anime beauty: soft oval V-line jaw, gentle lavender-violet eyes with slightly sleepy warmth, soft peach skin, slender graceful neck and shapely natural curves.",
+    "pose": "Relaxed 3/4 posture (NOT stiff straight-on), one hand raised tucking a loose auburn curl behind her ear, inviting gentle smile.",
+    "expressions": [
+      "Gentle tired-but-sweet smile",
+      "Bright genuine laugh",
+      "Sharp frustrated glare",
+      "Warm rose-cheeked blush",
+      "Calm eyes-closed rest"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/sve/claire_tile0_128.png"
+    ],
+    "ageBracket": "Young Woman (Mid-Late 20s)",
+    "bustSize": "Medium-full slender bust (lean elegant silhouette with visible cleavage)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Bare exposed slender neck and bare collarbones; dainty gold chain resting on bare skin; tailored warm-beige blazer worn open and slipping off one bare shoulder over a low-cut plunging navy silk lace-trimmed V-neck camisole showing soft cleavage."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Sleek tailored midnight-navy blazer worn open over a crisp white button-up shirt opened deep into a flattering V-neck.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Bohemian teal-and-plum patterned scoop-neck summer blouse paired with a slender black cord choker showing bare collarbones and soft cleavage.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Tailored deep burgundy-wine wool winter coat with wide lapels worn slightly open at the collar over a fitted cream knit.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "winter_indoor": {
+      "label": "Winter Indoor",
+      "notes": "Plush deep-plum knit cardigan worn open over a fitted white sweetheart top hugging her elegant figure indoors.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "winter_outdoor": {
+      "label": "Winter Outdoor",
+      "notes": "Identical alias of winter.",
+      "mirrorOf": "winter",
+      "pose": ""
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Glamorous wide-brimmed white sun hat wrapped with a navy-striped ribbon; plunging lavender-blue string bikini top showcasing bare shoulders and elegant cleavage.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "aerobics": {
+      "label": "Aerobics",
+      "notes": "Sleek fitted deep-violet sleeveless athletic top with a subtle keyhole cutout accenting her toned elegant shoulders and curves.",
+      "pose": "Coquettish front-facing posture with both shoulders drawn gently inward to frame soft natural cleavage and a sweet blushing upward glance — arms relaxed down out of frame."
+    },
+    "joja": {
+      "label": "Joja",
+      "notes": "Green JojaMart visor cap perched over her ginger updo; crisp white Joja uniform shirt unbuttoned generously at the collar for an unexpectedly alluring look.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "theater": {
+      "label": "Theater",
+      "notes": "Cute emerald-green ribbon bow headband in her ginger hair; bright sunny-yellow theater-usher button-up blouse opened nicely at the collar.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Pearl drop earrings and a lavender floral choker; dreamy off-shoulder white-and-lilac sweetheart Flower Dance gown.",
+      "pose": "Tender feminine front-angled posture with one hand resting softly over her collarbone/heart and warm affectionate eyes."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Seductive Masked Phantom Halloween costume: sleek black domino eye mask framing her vivid blue eyes, plunging black velvet evening bustier revealing bare shoulders and cleavage.",
+      "pose": "Sharp alluring glance with one hand delicately adjusting the corner of her glasses frame (or touching the edge of her mask)."
+    }
+  }
+}

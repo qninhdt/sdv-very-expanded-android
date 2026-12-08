@@ -1,0 +1,80 @@
+{
+  "id": "flor",
+  "name": "Flor",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Thoughtful, anxious-but-tender clinical psychology graduate living at Log Cabin Hotel; bookish, deeply empathetic, flusters easily when complimented.",
+    "sexyArchetype": "Soft Shy Bookworm Beauty — innocent emerald eyes, off-shoulder knit tease, tender vulnerability.",
+    "hair": "Long silky deep burgundy-crimson straight hair parting naturally around her soft cheeks.",
+    "bodyAndFace": "Gentle mid-20s Oho anime beauty: luminous emerald-green eyes framed by soft lashes, warm blush freckles, shy parted coral lips.",
+    "pose": "Shy bookish 3/4 tilt, fingers delicately pulling up the slipping off-shoulder sleeve of her cardigan while glancing sideways with a blush.",
+    "expressions": [
+      "Shy soft smile",
+      "Deep flustered blush",
+      "Worried downcast eyes",
+      "Warm tender relief"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/flor_tile0_128.png"
+    ],
+    "ageBracket": "Gentle Academic (Mid 20s)",
+    "bustSize": "Medium-full soft bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Cozy plum-violet ribbed knit sweater with an oversized neckline sliding effortlessly off one bare shoulder to reveal creamy skin and soft cleavage."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Soft off-shoulder white puff-sleeve blouse worn beneath a fitted forest-green lace-up bodice hugging her Medium-full curves.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Breezy white ruffled off-shoulder peasant blouse over a teal sweetheart inner top showing bare shoulders.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Midnight-blue winter coat paired with a plush warm-brown knit scarf draped loosely around her neck.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Warm honey-yellow rain hoodie worn unzipped slightly at the collar.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Sunny yellow blossom tucked into her red waves; off-shoulder white-and-gold Flower Dance gown.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Scarlet Witch Halloween costume: iconic crimson horned tiara over her flowing red hair and a daring plunging crimson-and-black superhero corset.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Ms. Frizzle Halloween costume: voluminous curly red updo with playful planet earrings and a royal-blue starry-space collared blouse.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "dress": {
+      "label": "Dress",
+      "notes": "Romantic high updo with loose framing curls; glamorous off-shoulder deep-burgundy evening gown and pearl necklace.",
+      "pose": "Coquettish front-facing posture with both shoulders drawn gently inward to frame soft natural cleavage and a sweet blushing upward glance — arms relaxed down out of frame."
+    }
+  }
+}

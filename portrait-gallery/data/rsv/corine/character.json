@@ -1,0 +1,85 @@
+{
+  "id": "corine",
+  "name": "Corine",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "YoungAdult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Sunny, earnest waitress at Pika's outdoor restaurant, Ezekiel's sweet daughter (and secretly General Helen's child), Ysabelle's best friend who loves pretty dresses.",
+    "sexyArchetype": "Bubbly Diner Sweetheart — glossy amethyst eyes, warm caramel glow, inviting open-collar charm.",
+    "hair": "Fluffy chocolate-brown curls gathered into a lively high curly ponytail with soft temple ringlets.",
+    "bodyAndFace": "Early-20s radiant Oho anime beauty: smooth warm caramel-brown complexion, sparkling violet-amethyst eyes, sweet cheerful parted lips.",
+    "pose": "Energetic lively 3/4 turn leaning playfully forward with one shoulder angled closer and a bright teasing smile — arms relaxed naturally down out of frame.",
+    "expressions": [
+      "Sweet beaming smile",
+      "Bashful flustered blush",
+      "Happy closed-eye laugh",
+      "Surprised gasp"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/corine_tile0_128.png"
+    ],
+    "ageBracket": "Youthful (Early 20s)",
+    "bustSize": "Medium-full sweet curvy bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Fresh kelly-green polka-dot summer waitress blouse with buttons undone into an open sweetheart neckline showing smooth caramel chest and bare shoulders."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Breezy white-and-teal wide-neck spaghetti-strap summer top with a dainty teal choker showing bare shoulders and lush curves.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Forest-green headband; deep crimson button-up shirt worn wide open over a low-cut white scoop-neck camisole.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Burgundy headband; cozy cream-and-blue Nordic patterned winter knit sweater hugging her full curves.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Muted violet-gray rain jacket worn open over a fitted inner top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Purple-and-green floral hair clip; off-shoulder white-and-sky-blue Flower Dance gown revealing bare shoulders and rounded cleavage.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "spring13": {
+      "label": "Spring13",
+      "notes": "Sky-blue polka-dot bow hair clip; off-shoulder mint-teal blouse with a classic pearl necklace.",
+      "pose": "Deep side-turn facing RIGHT (~50 degrees), glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Sleek black bob wig cosplay with emerald earrings and a fitted bright-green scoop-neck top.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Assassin's Creed Halloween costume: iconic crisp white-and-crimson peaked assassin hood worn over a plunging white-and-crimson armored tunic.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "ninja": {
+      "label": "Ninja",
+      "notes": "Stealth olive-and-brown ninja attire with a dark wrap lowered off her collarbone to show fierce warrior allure.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    }
+  }
+}

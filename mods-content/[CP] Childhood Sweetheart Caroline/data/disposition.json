@@ -1,0 +1,283 @@
+{
+	"Changes":[
+		// LOAD ASSETS
+		{
+			"LogName": "Resource Sprite Load",
+			"Action": "Load",
+			"Priority": "High",
+			"Target": "Characters/Caroline_Aerobics, Characters/Caroline_Spring, Characters/Caroline_Summer, Characters/Caroline_Fall, Characters/Caroline_Winter_Indoor, Characters/Caroline_Winter_Outdoor, Characters/Caroline_Beach, Characters/Caroline_SpiritsEve, Characters/Caroline_FlowerDance",
+			"FromFile": "assets/Sprites/{{TargetWithoutPath}}.png",
+			"When":
+			{
+				"SorkrimArt": "true"
+			},
+		},
+		{
+			"LogName": "Resource Portrait Load",
+			"Action": "Load",
+			"Priority": "High",
+			"Target": "Portraits/Caroline_Aerobics, Portraits/Caroline_Spring, Portraits/Caroline_Summer, Portraits/Caroline_Fall, Portraits/Caroline_Winter_Indoor, Portraits/Caroline_Winter_Outdoor, Portraits/Caroline_Beach, Portraits/Caroline_SpiritsEve, Portraits/Caroline_FlowerDance",
+			"FromFile": "assets/Portraits/{{TargetWithoutPath}}.png",
+			"When":
+			{
+				"SorkrimArt": "true"
+			},
+		},
+		// APPEARANCE CHANGES
+		{
+			"Action": "EditData",
+			"Target": "Data/Characters",
+			"When": 
+			{
+				"SorkrimArt": "true"
+			},
+			"Fields": 
+			{
+				"Caroline": 
+				{
+					"Appearance": [
+						{
+							"Id": "{{ModId}}.CarolineSpring",
+							"Condition": "SEASON Spring",
+							"Portrait": "Portraits/Caroline_Spring",
+							"Sprite": "Characters/Caroline_Spring",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}.CarolineSummer",
+							"Condition": "SEASON Summer",
+							"Portrait": "Portraits/Caroline_Summer",
+							"Sprite": "Characters/Caroline_Summer",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Spring",
+							"Condition": "SEASON Spring",
+							"Portrait": "Portraits/Caroline_Spring",
+							"Sprite": "Characters/Caroline_Spring",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Summer",
+							"Condition": "SEASON Summer",
+							"Portrait": "Portraits/Caroline_Summer",
+							"Sprite": "Characters/Caroline_Summer",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Fall",
+							"Condition": "SEASON Fall",
+							"Portrait": "Portraits/Caroline_Fall",
+							"Sprite": "Characters/Caroline_Fall",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Winter_Indoors",
+							"Condition": "SEASON Winter",
+							"Indoors": true,
+							"Outdoors": false,
+							"Portrait": "Portraits/Caroline_Winter_Indoor",
+							"Sprite": "Characters/Caroline_Winter_Indoor",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Winter_Outdoors",
+							"Condition": "SEASON Winter",
+							"Indoors": false,
+							"Outdoors": true,
+							"Portrait": "Portraits/Caroline_Winter_Outdoor",
+							"Sprite": "Characters/Caroline_Winter_Outdoor",
+							"Precedence": -130,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.White",
+							"Condition": "LOCATION_NAME Target Beach, !SEASON Winter",
+							"Portrait": "Portraits/Caroline_Beach",
+							"Sprite": "Characters/Caroline_Beach",
+							"Precedence": -1100,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.White_BathHouse",
+							"Condition": "LOCATION_NAME Target BathHouse_Entry BathHouse_WomensLocker BathHouse_Pool",
+							"Portrait": "Portraits/Caroline_Beach",
+							"Sprite": "Characters/Caroline_Beach",
+							"Precedence": -1100,
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Beach",
+							"Condition": "IS_VISITING_ISLAND Caroline",
+							"Portrait": "Portraits/Caroline_Beach",
+							"Sprite": "Characters/Caroline_Beach",
+							"IsIslandAttire": true,
+							"Precedence": -1100, //Apply over
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.SpiritsEve",
+							"Condition": "EVENT_ID festival_fall27",
+							"Portrait": "Portraits/Caroline_SpiritsEve",
+							"Sprite": "Characters/Caroline_SpiritsEve",
+							"Precedence": -1100, //Apply over
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.FlowerDance",
+							"Condition": "EVENT_ID festival_spring24",
+							"Portrait": "Portraits/Caroline_FlowerDance",
+							"Sprite": "Characters/Caroline_FlowerDance",
+							"Precedence": -1100, //Apply over
+							"Weight": 0
+						},
+						{
+							"Id": "{{ModId}}_CSC.Aerobics",
+							"Condition": "ANY \"LOCATION_NAME Target SeedShop, DAY_OF_WEEK Tuesday, WEATHER Target Sun Wind Snow\"",
+							"Portrait": "Portraits/Caroline_Aerobics",
+							"Sprite": "Characters/Caroline_Aerobics",
+							"Precedence": -1100, //Apply over
+							"Weight": 0
+						}
+					],
+				},
+			},
+		},
+		// GIFT LOG FIX
+		{
+            "Action": "EditImage",
+            "Target": "Characters/Caroline",
+            "FromFile": "assets/Sprites/{{Variant}}.png",
+        },	
+		// SPOUSE STUFF
+		{
+			"Action": "EditData",
+			"Target": "Data/Characters",
+			"When": 
+			{
+				"HasMod|contains=Hitme.CarolineIsSingle": "false",
+			},
+			"Fields": 
+			{
+				"Caroline": 
+				{
+					"SpouseRoom": 
+					{
+						"MapAsset": "{{ModId}}_CSCSpouseRoom"
+					},
+					"SpousePatio": {
+						"MapAsset": "{{ModId}}_CSCSpouseArea",
+						"MapSourceRect": {
+						  "X": 0,
+						  "Y": 0,
+						  "Width": 4,
+						  "Height": 4
+						},
+						"SpriteAnimationFrames": [
+							[16, 500],
+							[17, 500],
+							[18, 500],
+						]
+					},
+				},
+			},
+		},
+		// MAKE SINGLE
+		{
+			"Action": "EditData",
+			"Target": "Data/Characters",
+			"When": 
+			{
+				"Query: '{{HasDialogueAnswer:anyPlayer|contains=CSC.AbigailSettle}}' = 'true' OR '{{HasFlag:anyPlayer|contains=Caroline.AbigailSettle}}' = 'true' OR '{{HasDialogueAnswer:hostPlayer|contains=CSC.AutoSingle}}' = 'true'": "true",
+				"HasMod|contains=Hitme.CarolineIsSingle": "false",
+			},
+			"Fields": 
+			{
+				"Caroline": 
+				{
+					"CanBeRomanced": "true",
+					"FriendsAndFamily": {},
+				},
+				"Pierre":
+				{
+					"FriendsAndFamily": {
+						"Abigail": "[LocalizedText Strings\\Characters:Relative_Daughter]",
+					},
+				}
+			},
+		},
+		// AUTOSINGLE SYNC
+		{
+			"Action": "EditData",
+			"Target": "Data/TriggerActions",
+			"Entries": {
+				"{{ModId}}_AutoSingleSync": {
+					"Id": "{{ModId}}_AutoSingleSync",
+					"Trigger": "DayStarted",
+					"Condition": "IS_HOST",
+					"MarkActionApplied": false,
+					"Actions": [ "MarkQuestionAnswered Current CSC.AutoSingle {{AutoSingle}}" ]
+				}
+			}
+		},
+		// LOAD ASSETS
+		{
+            "Action": "Load",
+            "Target": "Maps/{{ModId}}_CSCSpouseArea",
+            "FromFile": "Assets/Maps/spouseArea.tmx"
+        },
+		{
+			"Action": "Load",
+			"Target": "Maps/{{ModId}}_CSCSpouseRoom",
+			"When": { "HasSeenEvent:currentPlayer|contains=BeachBuddy": false, },
+			"FromFile": "assets/maps/spouseRoom.tmx"
+		},
+		{
+			"Action": "Load",
+			"Target": "Maps/{{ModId}}_CSCSpouseRoom",
+			"When": { "HasSeenEvent:currentPlayer|contains=BeachBuddy": true, },
+			"FromFile": "assets/maps/spouseRoom_Post12.tmx"
+		},
+		// MISC
+		// BUGGY FOR NEW SAVES, CAUSES ABIGAIL TO BUG, MAKE A WORKAROUND
+		// {
+		// 	"LogName": "Abigail Coma Location",
+		// 	"Action": "EditData",
+		// 	"Target": "Data/Characters",
+		// 	"Fields": 
+		// 	{
+		// 		"Abigail": 
+		// 		{
+		// 			"Home": [
+		// 				{
+		// 					"Id": "Coma",
+		// 					"Condition": "PLAYER_HAS_MAIL Any Caroline.AbigailMissing Any, !PLAYER_HAS_SEEN_EVENT Any TheDisclosure",
+		// 					"Location": "Woods",
+		// 					"Tile": {
+		// 					"X": 47,
+		// 					"Y": 1
+		// 					},
+		// 					"Direction": "down"
+		// 				},
+		// 				{
+		// 					"Id": "Revived",
+		// 					"Condition": "PLAYER_HAS_SEEN_EVENT Any TheDisclosure",
+		// 					"Location": "SeedShop",
+		// 					"Tile": {
+		// 					"X": 1,
+		// 					"Y": 9
+		// 					},
+		// 					"Direction": "left"
+		// 				}
+		// 			],
+		// 	  	}
+		// 	}
+		// },
+	],
+}

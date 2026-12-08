@@ -1,0 +1,62 @@
+{
+  "id": "alesia",
+  "name": "Alesia",
+  "group": "sve",
+  "mod": "Stardew Valley Expanded",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Disciplined, cool-headed Castle Village Guild ranger and monster hunter; formal and observant, quietly kind to fellow warriors.",
+    "sexyArchetype": "Lethal Elegant Anime Ranger — cool composure, sleek lines, understated sharp sensuality.",
+    "hair": "Deep indigo-violet hair tied in a sleek wavy high ponytail with twin loose tendrils framing her cheeks.",
+    "bodyAndFace": "Late-20s lethal anime ranger beauty (Stardew Valley Expanded Alesia): sharp V-line chin, seductive plum-amber eyes, fair-tan skin, slender bare shoulders and shapely bust.",
+    "pose": "Keep her exact current dynamic 3/4 shoulder turn and quiver-at-back posture from Image 1; ONLY upgrade her bust silhouette to Medium-full.",
+    "expressions": [
+      "Cool poised glance",
+      "Rare soft approving smile",
+      "Concerned furrow",
+      "Fierce combat glare",
+      "Subtle flustered blush",
+      "Startled alert gaze"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/sve/alesia_tile0_128.png"
+    ],
+    "ageBracket": "Poised Adult Woman (Late 20s)",
+    "bustSize": "Medium-full athletic toned curves (sleek strong ranger build with defined sculpted bustline under her tunic)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Crimson silk scarf draped loosely around her neck leaving bare collarbones and shoulders exposed above a fitted, plunging deep-V plum velvet-and-leather archer corset bodice with gold trim and cleavage; leather quiver with feathered arrows neatly behind her shoulder."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Fitted silver-gray ranger tunic with subtle plunging neckline hugging her Medium-full athletic curves, crimson scarf draped over her shoulders, quiver of arrows at her back.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Breezy sleeveless white ranger tunic with a deep V-neckline and diagonal leather chest strap, crimson cloak draped low off her bare shoulders, quiver at her back.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Embroidered crimson-and-white Nordic woven headband across her violet hair; fitted forest-green winter tunic, heavy crimson scarf, and quiver at her back.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "NO armor and NO quiver; lush crimson-and-white floral hair clip tucked into her loose violet waves, delicate gemstone necklace, and a breezy mint-green spaghetti-strap Flower Dance dress revealing bare shoulders and cleavage.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    }
+  }
+}

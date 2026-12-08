@@ -1,0 +1,75 @@
+{
+  "id": "paula",
+  "name": "Paula",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Adult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Dedicated Ferngill Armed Forces combat medic stationed at Ridgeside Clinic; compassionate, steady under pressure, secretly tenderhearted when caring for the farmer.",
+    "sexyArchetype": "Hot Combat-Medic Doctor — bronzed skin, open olive uniform collar, reassuring alluring confidence.",
+    "hair": "Voluminous flowing mahogany-chestnut wavy hair falling over her shoulders.",
+    "bodyAndFace": "Striking early-30s anime beauty: glowing sun-bronzed caramel skin, bright sky-blue eyes, confident reassuring smile, curvy athletic build.",
+    "pose": "Capable alluring medic 3/4 turn, one hand casually hooking her thumb into her open olive jacket collar, confident inviting gaze.",
+    "expressions": [
+      "Confident warm smile",
+      "Focused medic look",
+      "Teasing smirk",
+      "Flustered off-duty blush"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/paula_tile0_128.png"
+    ],
+    "ageBracket": "Confident Army Medic (Early 30s)",
+    "bustSize": "Full athletic bust"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Fitted olive-drab Ferngill military medic jacket worn unbuttoned at the chest over a dark fitted scoop undershirt showing tanned cleavage and brass medic lapel badge."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Breezy mint-and-white polka-dot sleeveless top with a silver pendant showcasing her sun-kissed shoulders and athletic curves.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Auburn hair swept into a high bun tied with a green ribbon; crisp white button-up blouse unbuttoned generously into a flattering V-neck.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Sleek black headband; dark midnight-blue winter coat with a plush deep-violet scarf draped loosely at her neck.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "High bun; sleek charcoal rain jacket worn open over a patterned shirt.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Pink-and-white floral hair clip; romantic off-shoulder white Flower Dance gown accented with pink blossoms and a pearl necklace.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Cleopatra Queen Halloween costume: gleaming golden cobra headdress over beaded jet-black Egyptian braids and a plunging jeweled gold collar bodice.",
+      "pose": "Deep side-turn facing LEFT (~50 degrees), glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Megara (Hercules) Halloween costume: voluminous high curly ponytail wrapped in a golden band and a plunging lilac-purple Grecian goddess gown.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

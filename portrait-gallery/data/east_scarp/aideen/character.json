@@ -1,0 +1,69 @@
+{
+  "id": "aideen",
+  "name": "Aideen",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A careful florist with formal manners, quick to fluster when a compliment lands and quietly bold once the conversation feels safe. She treats arranging flowers as a form of hospitality.",
+    "sexyArchetype": "Old-Fashioned Florist — a polished greeting that turns into a private, warmly teasing look",
+    "hair": "Pale-gold waves in a loose side braid, a small wispy curl by the cheek, burgundy wide-brim hat and the original pink rose cluster.",
+    "bodyAndFace": "Oval adult face, green eyes, fair peach complexion, a balanced small rib cage and softly weighted curves. Her chin stays delicate without a childlike round face.",
+    "pose": "Alluring 3/4 tilt, one hand lightly holding the wide brim of her red hat while peeking up flirtatiously from underneath.",
+    "expressions": [
+      "Polite smile that warms mainly at the eyes",
+      "Eyes drop with a quick blush after a compliment",
+      "Uneven laugh that exposes her real enthusiasm",
+      "Brows draw together over a wilted flower"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/aideen_tile0_128.png"
+    ],
+    "ageBracket": "Early to mid 20s",
+    "bustSize": "Medium-full with a slight frame and delicate shoulder slope"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Cream lace blouse with a restrained open collar under a fitted burgundy jacket; repeat the pink roses at the hat, with small dark buttons and lively folds where the shoulder rises."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Teal-green wool beret decorated with tiny white daisies perched on her golden curls, tailored teal spring jacket worn open over a crisp white V-neck blouse and dainty black bow tie.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Warm brown suede summer jacket worn open with a breezy green-and-white patterned silk scarf draped loosely over her collarbone and bare décolletage.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Glamorous wide-brimmed plum-gray wool hat adorned with a crimson rose and feathers, tailored charcoal winter coat worn open over a lacy white collar.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Daring black-and-white horizontal striped string bikini top showcasing bare sun-kissed shoulders and alluring Medium-full cleavage.",
+      "pose": "Body angled diagonally to the left with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Sky-blue satin ribbon tied into her golden side braid; dreamy off-shoulder white-and-periwinkle Flower Dance gown revealing bare shoulders and collarbones.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Alluring Steampunk Adventurer Halloween costume: tall brown leather top hat fitted with brass steampunk goggles, plunging dark-brown leather corset bodice over a crisp white ruffled blouse.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "jolyne",
+  "name": "Jolyne",
+  "group": "sve",
+  "mod": "Stardew Valley Expanded",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Commanding, fiercely loyal Guild leader & island protector; authoritative, protective, warm behind her battle-hardened exterior.",
+    "sexyArchetype": "Charismatic Warrior Queen — commanding aura, sun-kissed athletic curves, fearless allure.",
+    "hair": "Warm chestnut-auburn layered chin-length bob with a dark teal woven patterned headband across her forehead (Stardew Valley Expanded warrior Jolyne — NOT JoJo!).",
+    "bodyAndFace": "30s charismatic warrior queen anime beauty: warm sun-tanned skin, fierce crimson-amber eyes, tiny delicate X-scar on cheek, bare sculpted shoulder and voluptuous warrior bust.",
+    "pose": "Fierce warrior 3/4 turn, one hand firmly gripping her blue cloak clasp at her collarbone, chin tilted up with a bold confident smirk.",
+    "expressions": [
+      "Commanding half-smirk",
+      "Hearty carefree laugh",
+      "Wary protective frown",
+      "Fierce battle glare with anger mark",
+      "Soft rare warmth"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/sve/jolyne_tile0_128.png"
+    ],
+    "ageBracket": "Mature Warrior Woman (30s)",
+    "bustSize": "Full strong warrior bust (commanding curvy build)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Royal blue gold-trimmed cloak slipped carelessly off ONE bare shoulder and fastened low with its gold ring clasp, exposing a fitted plunging dark-teal corset bodice with gold edging and generous cleavage."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Silver-white warrior headband across her chestnut hair; fitted slate-gray open-neck tunic highlighting her Large strong curves beneath a dark navy cloak with gold clasp.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Charcoal warrior headband; plunging burgundy lace-up tunic showcasing her voluptuous curves beneath a royal-blue cloak with gold clasp.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "WITHOUT headband so soft chestnut waves frame her scarred cheek; pale ice-blue fur-lined winter cloak draped open over a fitted deep-blue knit top.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+    "Changes": [
+        // 2 HEARTS
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/ArchaeologyHouse",
+            "Entries": {
+                "MuseumBook/f Caroline 500/p Caroline": 
+                    "none/8 5/farmer 8 8 0 Caroline 14 4 0/skippable/showFrame Caroline 19/message \"{{i18n: Caroline.MuseumBook.0}}\" pause 100/playMusic jaunty/move farmer 0 -3 1/move farmer 4 0 1/speak Caroline \"{{i18n: Caroline.MuseumBook.1}}\" /
+                    move Caroline 0 1 3/pause 200/emote farmer 60/speak Caroline \"{{i18n: Caroline.MuseumBook.2}}\"/
+                    quickQuestion {{i18n: Caroline.MuseumBook.Question.1}}(break)friendship Caroline 30\\playMusic none\\faceDirection Caroline 1\\emote Caroline 60\\speak Caroline \"??! $10\" \\pause 1000\\faceDirection Caroline 3\\speak Caroline \"{{i18n: Caroline.MuseumBook.Flirt}}\" (break)friendship Caroline -30\\emote farmer 32\\speak Caroline \"{{i18n: Caroline.MuseumBook.3}}\" /
+                    pause 1200/playMusic jaunty/emote farmer 8/message \"{{i18n: Caroline.MuseumBook.4}}\" /speak Caroline \"{{i18n: Caroline.MuseumBook.5}}\" /
+                    emote farmer 20/speak Caroline \"{{i18n: Caroline.MuseumBook.6}}\"/faceDirection Caroline 0/
+                    question fork0 \"{{i18n: Caroline.MuseumBook.Question.2}}\"/fork MuseumBook.Flirt/
+                    move Caroline 0 -1 0/showFrame Caroline 19/emote farmer 28/message \"{{i18n: Caroline.MuseumBook.7}}\" /move farmer 4 0 2/move farmer 0 1 2/pause 1000/
+                    advancedMove farmer false 3 0 2 1000 0 -1 4 1000 1 0 4 1000/pause 1000/message \"{{i18n: Caroline.MuseumBook.8}}\" /fade/playMusic none/pause 3000/
+                    message \"{{i18n: Caroline.MuseumBook.9}}\" /speak Caroline \"{{i18n: Caroline.MuseumBook.10}}\" /pause 1000/faceDirection farmer 3/emote Caroline 28/move Caroline 0 1 2/
+                    pause 1300/faceDirection Caroline 1/speak Caroline \"{{i18n: Caroline.MuseumBook.11}}\" /advancedMove Caroline false -6 0 2 900 0 10 2 900/
+                    pause 1300/message \"{{i18n: Caroline.MuseumBook.12}}\"/faceDirection farmer 0/message \"{{i18n: Caroline.MuseumBook.13}}\"/pause 1000/playSound reward/message \"{{i18n: Caroline.MuseumBook.14}}\"/
+                    addConversationTopic ShyBook 2/questionAnswered CSC.BookRequest false/end",
+                "MuseumBook.Flirt": 
+                    "playMusic none/emote Caroline 8/friendship Caroline 30/move Caroline -1 0 3/speak Caroline \"{{i18n:Caroline.MuseumBook.Flirt.2}}\"/
+                    emote farmer 60/message \"{{i18n:Caroline.MuseumBook.Flirt.3}}\"/
+                    playMusic sweet/emote Caroline 20/speak Caroline \"{{i18n: Caroline.MuseumBook.Flirt.4}}\"/
+                    playSound reward/pause 500/message \"{{i18n: Caroline.MuseumBook.Flirt.5}}\"/
+                    speed farmer 4/move farmer -4 0 2/move farmer 0 15 2 true/speak Caroline \"{{i18n: Caroline.MuseumBook.Flirt.6}}\"/mail Caroline.BookRequest/questionAnswered CSC.BookRequest/
+                    end warpOut",
+                "MuseumBeauty/e MuseumBook/f Caroline 500/p Caroline": 
+                    "grandpas_theme/8 5/farmer 8 8 0 Caroline 14 4 0/skippable/showFrame Caroline 19/pause 100/move farmer 0 -3 1/emote farmer 16/speed farmer 5/move farmer 0 2 0/speed farmer 3/move farmer 0 -1 1/pause 600/message \"{{i18n: Caroline.MuseumBeauty.1}}\"/
+                    emote farmer 40/message \"{{i18n: Caroline.MuseumBeauty.2}}\"/
+                    globalFade/changeToTemporaryMap CarolineCG/viewport 22 10/pause 1000/message \"{{i18n: Caroline.MuseumBeauty.3}}\"/
+                    pause 100/message \"{{i18n: Caroline.MuseumBeauty.4}}\"/
+                    pause 100/message \"{{i18n: Caroline.MuseumBeauty.5}}\"/
+                    pause 100/message \"{{i18n: Caroline.MuseumBeauty.6}}\"/
+                    pause 300/faceDirection farmer 3/message \"{{i18n: Caroline.MuseumBeauty.7}}\"/
+                    pause 300/message \"{{i18n: Caroline.MuseumBeauty.8}}\"/
+                    pause 300/message \"{{i18n: Caroline.MuseumBeauty.9}}\"/
+                    changeLocation ArchaeologyHouse/viewport 8 5/pause 1000/speak Caroline \"{{i18n: Caroline.MuseumBeauty.10}}\"/
+                    showFrame Caroline 12/emote Caroline 8/move Caroline 0 1 2/move Caroline -6 0 2/speak Caroline \"{{i18n: Caroline.MuseumBeauty.11}}\"/
+                    faceDirection farmer 2/pause 100/message \"{{i18n: Caroline.MuseumBeauty.12}}\"/
+                    speak Caroline \"{{i18n: Caroline.MuseumBeauty.13}}\"/
+                    speed farmer 4/move farmer 0 10 0 true/emote Caroline 40/addConversationTopic CryBook 2/end warpOut",
+            }
+        },
+        //4 HEARTS - A
+        //8 HEARTS - C
+        //10 HEARTS - PART 1
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/SeedShop",
+            "Entries": {
+                "PictureMemory/e MuseumBeauty/f Caroline 1000/p Caroline/!q CSC.BookRequest":
+                    "breezy/39 6/farmer 31 13 0 Caroline 37 5 0/skippable/advancedMove Caroline false 2 0 4 1000 -1 0 4 1000 -1 0 4 1000/pause 2000/move farmer 0 -2 0/speak Caroline \"{{i18n: Caroline.PictureBook.1}}\"/
+                    emote farmer 8/faceDirection Caroline 2/emote Caroline 32/speak Caroline \"{{i18n: Caroline.PictureBook.2}}\"/
+                    emote farmer 60/pause 1000/move farmer 0 -2 0/move farmer 1 0 0/move farmer 0 -4 1/faceDirection Caroline 3/move farmer 4 0 0/faceDirection Caroline 0/pause 1000/speak Caroline \"{{i18n: Caroline.PictureBook.3}}\"/
+                    faceDirection farmer 1/pause 500/emote farmer 40/pause 1000/faceDirection Caroline 3/speak Caroline \"{{i18n: Caroline.PictureBook.4}}\"/
+                    quickQuestion {{i18n: Caroline.PictureBook.Question}}(break)friendship Caroline 30\\emote Caroline 32\\pause 1000\\speak Caroline \"{{i18n: Caroline.PictureBook.Response.1}}\" (break)playMusic none\\friendship Caroline -100\\emote Caroline 28\\pause 1000\\speak Caroline \"{{i18n: Caroline.PictureBook.Response.2}}\"\\playsound Hospital_Ambient\\globalFade\\viewport -1000 -1000\\message \"{{i18n: Caroline.PictureBook.Fail}}\"\\end warpOut (break)friendship Caroline -30\\emote Caroline 56\\pause 1000\\speak Caroline \"{{i18n: Caroline.PictureBook.Response.3}}\"/
+                    pause 1000/faceDirection farmer 0/faceDirection Caroline 0/speak Caroline \"{{i18n: Caroline.PictureBook.5}}\"/fade/
+                    playMusic Hospital_Ambient/viewport 20 5/warp farmer 20 12/doAction 20 11/move farmer 0 -7 1/move farmer -1 0 0/move farmer 0 -1 0/pause 600/faceDirection farmer 1/pause 1000/showFrame 35/emote farmer 8/pause 1000/playSound secret1/stopAnimation farmer/message \"{{i18n: Caroline.PictureMemory.1}}\"/
+                    pause 1000/fade/warp Caroline 20 12/pause 800/speak Caroline \"{{i18n: Caroline.PictureMemory.2}}\"/
+                    playMusic grandpas_theme/move Caroline 0 -4 0 true/faceDirection farmer 2 true/showFrame 94/jump farmer/pause 1000/stopAnimation farmer/pause 1000/emote Caroline 16/speed Caroline 4/move Caroline 0 -3 1 false/move Caroline -1 0 0/faceDirection farmer 2/speak Caroline \"{{i18n: Caroline.PictureMemory.3}}\"/
+                    pause 200/faceDirection Caroline 0/speak Caroline \"{{i18n: Caroline.PictureMemory.4}}\"/
+                    quickQuestion {{i18n: Caroline.PictureMemory.Question.1}}(break)friendship Caroline 30\\emote Caroline 16\\speak Caroline \"{{i18n: Caroline.PictureMemory.Response.1}}\"\\emote farmer 28\\showFrame 95\\pause 300\\playSound coin\\pause 600\\showFrame 0\\pause 500\\switchEvent PictureMemory.End(break)friendship Caroline -50\\emote Caroline 12\\speak Caroline \"{{i18n: Caroline.PictureMemory.Response.2}}\"\\emote farmer 28\\showFrame 95\\pause 300\\playSound coin\\pause 600\\showFrame 0\\pause 500\\switchEvent PictureMemory.Good/end",
+                "PictureMemory.Good": "viewport 20 5/quickQuestion {{i18n: Caroline.PictureMemory.Question.2}}(break)friendship Caroline -50\\speak Caroline \"{{i18n: Caroline.PictureMemory.Response.Lie}}\"\\switchEvent PictureMemory.End(break)friendship Caroline 30\\emote Caroline 60\\speak Caroline \"{{i18n: Caroline.PictureMemory.Response.Truth.2}}\"\\fork Caroline.BookRequest PictureMemory.Good.2\\speak Caroline \"{{i18n: Caroline.PictureMemory.Response.Truth.3_2}}\"/pause 500/emote Caroline 40/speak Caroline \"{{i18n: Caroline.PictureMemory.5}}\"/globalFade/viewport -1000 -1000/speak Caroline \"{{i18n: Caroline.PictureMemory.8}}\"/end",
+                "PictureMemory.Good.2": "viewport 20 5/speak Caroline \"{{i18n: Caroline.PictureMemory.Response.Truth.3_1}}\"/pause 800/emote Caroline 40/speak Caroline \"{{i18n: Caroline.PictureMemory.5}}\"/globalFade/viewport -1000 -1000/speak Caroline \"{{i18n: Caroline.PictureMemory.8}}\"/end",
+                "PictureMemory.End": "viewport 20 5/speak Caroline \"{{i18n: Caroline.PictureMemory.6}}\"/emote Caroline 40/speak Caroline \"{{i18n: Caroline.PictureMemory.7}}\"/globalFade/viewport -1000 -1000/speak Caroline \"{{i18n: Caroline.PictureMemory.8}}\"/end",
+                
+                "BrokenFrame/e WoodsGather/f Caroline 2000/f Pierre 1000/f Abigail 1000/!q CSC.ComfortLove/!q CSC.WizardStalk/t 800 1200": 
+                    "none/22 14/farmer 14 17 0 Pierre 15 20 0 Abigail 18 12 1 Caroline 37 5 0/skippable/doAction 14 16/advancedMove farmer false 0 -5 5 0 0 2/advancedMove Abigail false 2 0 0 2 2 0/pause 3500/warp Abigail 22 14/faceDirection Abigail 0/jump Abigail 4/emote Abigail 16/playMusic echos/speak Abigail \"{{i18n: Caroline.BrokenFrame.1}}\"/stopAdvancedMoves/faceDirection farmer 1 true/faceDirection Caroline 2/emote farmer 8 true/emote Caroline 8/
+                    advancedMove Caroline false -5 0 0 5 -1 0 0 3 -1 0 0 1 -1 0/
+                    speak Abigail \"{{i18n: Caroline.BrokenFrame.2}}\"/move farmer 2 0 1/faceDirection Abigail 3/speak Abigail \"{{i18n: Caroline.BrokenFrame.3}}\"/stopAdvancedMoves/pause 500/warp Caroline 29 14/faceDirection Caroline 3/emote farmer 40 true/move Caroline -5 0 3/emote Caroline 8/speak Caroline \"{{i18n: Caroline.BrokenFrame.4}}\"/faceDirection Abigail 1 true/speak Abigail \"{{i18n:Caroline.BrokenFrame.5}}\"/
+                    speak Caroline \"{{i18n: Caroline.BrokenFrame.6}}\"/emote Pierre 8/advancedMove Pierre false 1 0 0 -2 -2 0 0 -6 5 0 0 3/speak Caroline \"{{i18n: Caroline.BrokenFrame.7}}\"/stopMusic/
+                    emote Abigail 12/speak Abigail \"{{i18n: Caroline.BrokenFrame.8}}\"/stopAdvancedMoves/pause 500/warp Pierre 19 15/faceDirection Pierre 1/playSound woodWhack/jump Abigail 4/jump farmer 4/jump Caroline 4/faceDirection Abigail 3 true/faceDirection farmer 3 true/faceDirection Caroline 3 true/emote Abigail 16 true/emote farmer 16 true/emote Caroline 16/speak Pierre \"{{i18n: Caroline.BrokenFrame.9}}\"/advancedMove Pierre false 5 0/pause 3000/stopAdvancedMoves/warp Pierre 24 15/move Pierre 0 0 0/
+                    faceDirection Abigail 1 true/faceDirection farmer 1 true/faceDirection Caroline 2/speak Pierre \"{{i18n: Caroline.BrokenFrame.10}}\"/shake Caroline 1000/emote Caroline 12/speak Caroline \"{{i18n: Caroline.BrokenFrame.11}}\"/speak Pierre \"{{i18n: Caroline.BrokenFrame.12}}\"/shake Abigail 1000/emote Abigail 12/speak Abigail \"{{i18n: Caroline.BrokenFrame.13}}\"/
+                    move farmer 0 1 1/move farmer 1 0 1/quickQuestion {{i18n: Caroline.BrokenFrame.Question}}(break)friendship Pierre -1000 Caroline 200(break)friendship Caroline -200 Abigail -200 Pierre 200\\switchEvent BrokenPromise/playMusic desolate/
+                    faceDirection Pierre 3 true/faceDirection Caroline 3/shake Pierre 2000/emote Pierre 12/speak Pierre \"{{i18n: Caroline.BrokenFrame.A.1}}\"/emote Caroline 28/speak Caroline \"{{i18n: Caroline.BrokenFrame.A.2}}\"/faceDirection Pierre 0/playSound woodWhack/jump Caroline 4/jump Abigail 4/emote Caroline 16 true/emote Abigail 16/speak Pierre \"{{i18n: Caroline.BrokenFrame.A.3}}\"/shake Pierre 1500/faceDirection Pierre 3/speak Pierre \"{{i18n: Caroline.BrokenFrame.A.4}}\"/
+                    shake Abigail 1500/speak Abigail \"{{i18n: Caroline.BrokenFrame.A.5}}\"/faceDirection Caroline 3 true/faceDirection Pierre 3 true/jump Pierre 4/emote Pierre 16/speak Caroline \"{{i18n: Caroline.BrokenFrame.A.6}}\"/speak Abigail \"{{i18n: Caroline.BrokenFrame.A.7}}\"/shake Abigail 1000/faceDirection Abigail 2/speak Abigail \"{{i18n: Caroline.BrokenFrame.A.8}}\"/advancedMove Abigail false -3 0 0 -2 -5 0 0 5/emote Caroline 28/speak Caroline \"{{i18n: Caroline.BrokenFrame.A.9}}\"/
+                    globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.BrokenFrame.A.10}}\"/addConversationTopic BrokenFrame/end",
+                "BrokenPromise": 
+                    "playMusic desolate/faceDirection Pierre 3 true/faceDirection Caroline 3/speak Pierre \"{{i18n: Caroline.BrokenFrame.B.1}}\"/shake Caroline 1500/emote Caroline 36/speak Caroline \"{{i18n: Caroline.BrokenFrame.B.2}}\"/shake Abigail 1500/speak Abigail \"{{i18n: Caroline.BrokenFrame.B.3}}\"/faceDirection Caroline 1/speak Caroline \"{{i18n: Caroline.BrokenFrame.B.4}}\"/faceDirection Pierre 0/move Caroline 4 0 1/move Pierre 0 -1 1/speak Pierre \"{{i18n: Caroline.BrokenFrame.B.5}}\"/faceDirection Caroline 3/shake Caroline 1500/pause 1500/speak Caroline \"{{i18n: Caroline.BrokenFrame.B.6}}\"/move Caroline 2 0 0/advancedMove Caroline false 0 -1 1 0 0 -3 1 0 0 -6/
+                    faceDirection Abigail 2/speak Abigail \"{{i18n: Caroline.BrokenFrame.B.7}}\"/emote Pierre 28/faceDirection Pierre 3/speak Pierre \"{{i18n: Caroline.BrokenFrame.B.8}}\"/faceDirection Abigail 1/emote Abigail 12/speak Abigail \"{{i18n: Caroline.BrokenFrame.B.9}}\"/globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.BrokenFrame.B.10}}\"/addConversationTopic BrokenFrame/end",
+                
+                "AbigailMissing/f Caroline 2500/e SunKiss SaloonHuH BrokenFrame/t 2000 2100":
+                    "nightTime/6 23/farmer -1000 -1000 0 Caroline 7 20 3 Pierre 5 20 1/skippable/speak Pierre \"{{i18n: CSC.AbigailMissing.1}}\"/shake Caroline 1500/pause 750/speak Caroline \"{{i18n: CSC.AbigailMissing.2}}\"/speak Pierre \"{{i18n: CSC.AbigailMissing.3}}\"/emote Caroline 12/playMusic none/speak Caroline \"{{i18n: CSC.AbigailMissing.4}}\"/
+                    playSound barrelBreak/speed Pierre 10/move Pierre 1 0 1/speed Pierre 3/pause 500/speak Pierre \"{{i18n: CSC.AbigailMissing.5}}\"/shake Caroline 1000/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 1000/emote Caroline 12/emote Pierre 28/playMusic desolate/faceDirection Pierre 3/speak Pierre \"{{i18n: CSC.AbigailMissing.6}}\"/
+                    positionOffset Caroline -8 0/move Caroline 0 2 2/pause 1000/shake Caroline 1000/pause 1500/speak Caroline \"{{i18n: CSC.AbigailMissing.7}}\"/faceDirection Caroline 0/speak Caroline \"{{i18n: CSC.AbigailMissing.8}}\"/playMusic none/warp farmer 6 28/playSound doorClose/faceDirection Caroline 2 true/faceDirection Pierre 2 true/jump Caroline 4/jump Pierre 4/emote Caroline 16 true/emote Pierre 16/
+                    move farmer 0 -4 0/speed Caroline 3/speed Pierre 3/move Caroline 0 2 3 Pierre 0 2 2/faceDirection farmer 1/speak Caroline \"{{i18n: CSC.AbigailMissing.9}}\" /emote farmer 40 true/faceDirection farmer 0/pause 400/faceDirection farmer 1/pause 1000/
+                    quickQuestion {{i18n: CSC.AbigailMissing.Q}}#{{i18n: CSC.AbigailMissing.A}}#{{i18n: CSC.AbigailMissing.B}}(break)friendship Caroline 250\\friendship Pierre 50\\speak Caroline \"{{i18n: CSC.AbigailMissing.A.1}}\"\\speak Pierre \"{{i18n: CSC.AbigailMissing.A.2}}\"\\faceDirection farmer 0 true\\faceDirection Caroline 0\\speak Caroline \"{{i18n:CSC.AbigailMissing.A.3}}\"\\shake Caroline 1000\\pause 2000\\emote Caroline 28\\pause 500\\faceDirection Caroline 3\\speak Caroline \"{{i18n: CSC.AbigailMissing.A.4}}\"\\speak Pierre \"{{i18n: CSC.AbigailMissing.A.5}}\"\\faceDirection farmer 1\\emote farmer 32\\speak Caroline \"{{i18n: CSC.AbigailMissing.A.6}}\"(break)friendship Pierre -250\\friendship Caroline 50\\emote Pierre 12\\speak Pierre \"{{i18n: CSC.AbigailMissing.B.1}}\"\\faceDirection farmer 0 true\\faceDirection Caroline 0\\speak Caroline \"{{i18n: CSC.AbigailMissing.B.2}}\"\\faceDirection Caroline 3\\speak Caroline \"{{i18n: CSC.AbigailMissing.B.3}}\"\\shake Caroline 1000\\pause 2000\\emote Caroline 28\\pause 500\\faceDirection farmer 1\\speak Caroline \"{{i18n: CSC.AbigailMissing.B.4}}\"\\faceDirection Pierre 0\\shake Pierre 1000\\emote Pierre 12\\pause 1500\\speak Pierre \"{{i18n: CSC.AbigailMissing.B.5}}\"\\faceDirection farmer 0\\emote farmer 32/
+                    move farmer 0 4 2/faceDirection Caroline 2 true/faceDirection Pierre 2/emote farmer 28/playSound doorClose/warp farmer 1000 1000/pause 500/faceDirection Caroline 0/shake Pierre 1500/shake Caroline 1500/pause 2000/emote Caroline 40 true/emote Pierre 40/pause 1000/move Pierre 0 -3 0 true/move Caroline 3 0 2 true/pause 2000/playMusic nightTime/globalFade 0.007/viewport -1000 -1000/message \"{{i18n:CSC.AbigailMissing.10}}\"/end",
+            }
+        },
+        // 4 HEARTS - B
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Town",
+            "Entries": {
+                "PastPlay/e MuseumBeauty/f Caroline 1000/p Caroline/q CSC.BookRequest": 
+                    "sweet/19 19/farmer 17 23 0 Caroline 16 15 0/skippable/move farmer 0 -4 0/emote farmer 8/pause 500/viewport move 0 -2 1000/pause 1500/move farmer 0 -4 0/pause 500/
+                    speak Caroline \"{{i18n: Caroline.PastPlay.1}}\"/emote farmer 40/speak Caroline \"{{i18n: Caroline.PastPlay.2}}\"/
+                    quickQuestion {{i18n: Caroline.PastPlay.Question.0}}#{{i18n: Caroline.PastPlay.A.0.0}}#{{i18n: Caroline.PastPlay.B.0.0}}#{{i18n: Caroline.PastPlay.C.0.0}}(break)emote Caroline 20\\speak Caroline \"{{i18n: Caroline.PastPlay.A.0.1}}\"\\friendship Caroline 50(break)emote Caroline 28\\speak Caroline \"{{i18n: Caroline.PastPlay.B.0.1}}\"\\friendship Caroline 20(break)emote Caroline 12\\speak Caroline \"{{i18n: Caroline.PastPlay.C.0.1}}\"\\friendship Caroline -100/
+                    speak Caroline \"{{i18n: Caroline.PastPlay.3}}\"/
+                    stopMusic/quickQuestion {{i18n: Caroline.PastPlay.Question.1}}#{{i18n: Caroline.PastPlay.A.1.0}}#{{i18n: Caroline.PastPlay.B.1.0}}#{{i18n: Caroline.PastPlay.C.1.0}}(break)jump Caroline 4\\emote Caroline 16 true\\faceDirection Caroline 1\\speak Caroline \"{{i18n: Caroline.PastPlay.A.1.1}}\"\\friendship Caroline 20(break)faceDirection Caroline 3 true\\emote Caroline 60\\pause 1000\\faceDirection Caroline 0\\speak Caroline \"{{i18n: Caroline.PastPlay.B.1.1}}\"\\friendship Caroline 30(break)emote Caroline 12\\speak Caroline \"{{i18n: Caroline.PastPlay.C.1.1}}\"\\friendship Caroline -50/
+                    faceDirection Caroline 1/faceDirection farmer 3/playMusic sadpiano/pause 1000/speak Caroline \"{{i18n: Caroline.PastPlay.4}}\"/emote farmer 60/faceDirection Caroline 0/pause 500/faceDirection farmer 0/pause 500/speak Caroline \"{{i18n: Caroline.PastPlay.5}}\"/faceDirection Caroline 1/speak Caroline \"{{i18n: Caroline.PastPlay.6}}\"/
+                    faceDirection farmer 3/quickQuestion {{i18n: Caroline.PastPlay.Question.2}}#{{i18n: Caroline.PastPlay.A.2.0}}#{{i18n: Caroline.PastPlay.B.2.0}}(break)switchEvent PastWoods(break)switchEvent PastMuseum/end",
+                "PastWoods": "emote farmer 8/speak Caroline \"{{i18n: Caroline.PastPlay.A.2.1}}\"/addMailReceived PastWoods/switchEvent PastEnd",
+                "PastMuseum": "emote Caroline 60/speak Caroline \"{{i18n: Caroline.PastPlay.B.2.1}}\"/addMailReceived PastMuseum/switchEvent PastEnd",
+                "PastEnd": "emote Caroline 40/speak Caroline \"{{i18n: Caroline.PastPlay.7}}\"/move Caroline 0 7 2 true/pause 500/faceDirection farmer 2/viewport move 1 -1 5000/pause 2000/globalFade .005/end",
+            }
+        },
+        // 6 HEARTS
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Forest",
+            // "When": {
+            //     "HasMod|contains=FlashShifter.StardewValleyExpandedCP": "false",
+            // },
+            "Entries": {
+                "WoodsGather/f Caroline 1500/t 2000 2100/z Winter/d Fri/w sunny": 
+                    "nightTime/-1000 -1000/farmer -1000 -1000 0 Caroline -1000 -1000 0 Wizard -1000 -1000 0/skippable/changeToTemporaryMap eventForest/addLantern 23 6 18 10/viewport 17 12 clamp/warp Caroline 13 13/warp Wizard 5 19/
+                    move Caroline -6 0 3 true/emote Caroline 56/move Caroline 0 -6 3/advancedMove Caroline false -7 0 3 1000/move Wizard 0 -4 0 true/warp farmer 39 13/move farmer -12 0 3 true/emote Wizard 40/pause 2000/warp Caroline -1000 -1000/pause 1000/faceDirection Wizard 1/jump Wizard 4/emote Wizard 16/pause 100/showFrame Wizard 19/playSound wand/screenFlash .8/warp Wizard -1000 -1000/pause 1000/emote farmer 8/move farmer -5 0 3/
+                    stopAdvancedMoves/stopRunning/globalFade/changeToTemporaryMap eventWoods/addLantern 23 12 22 8/warp farmer -1000 -1000/viewport 15 22 clamp/faceDirection Caroline 2/warp Caroline 10 18/warp farmer 24 18/move farmer -2 0 3/faceDirection Caroline 1/
+                    stopAdvancedMoves/jump Caroline 4/emote Caroline 16/pause 500/speak Caroline \"{{i18n: Caroline.WoodsGather.1}}\"/move farmer -5 0 3/jump Caroline 4/emote Caroline 16/speak Caroline \"{{i18n: Caroline.WoodsGather.2}}\"/
+                    quickQuestion {{i18n: Caroline.WoodsGather.Question.1}}(break)friendship Caroline -50\\emote Caroline 12\\pause 500\\speak Caroline \"{{i18n: Caroline.WoodsGather.A}}\"(break)friendship Caroline 30\\emote Caroline 60\\pause 500\\speak Caroline \"{{i18n: Caroline.WoodsGather.B}}\"(break)friendship Caroline -30\\emote Caroline 8\\pause 500\\speak Caroline \"{{i18n: Caroline.WoodsGather.C}}\"/
+                    speak Caroline \"{{i18n: Caroline.WoodsGather.3}}\"/quickQuestion {{i18n: Caroline.WoodsGather.Question.2}}(break)friendship Caroline 30\\emote Caroline 32(break)playMusic none\\friendship Caroline -150\\speak Caroline \"{{i18n: Caroline.WoodsGather.Fail}}\"\\faceDirection Caroline 2\\showFrame Caroline 48\\advancedMove farmer false 8 0 0 -2 8 0\\pause 1500\\emote Caroline 28\\playMusic Hospital_Ambient\\pause 500\\shake Caroline 500\\pause 500\\animate Caroline false true 500 49 50\\pause 5000\\globalFade\\warp Wizard 0 0\\viewport -1000 -1000\\pause 500\\message \"{{i18n: Caroline.WoodsGather.Doubt}}\"\\mail Caroline.WizardStalk\\questionAnswered CSC.WizardStalk false\\questionAnswered CSC.ComfortLove false\\end/
+                    emote farmer 60/move farmer -6 0 2/positionOffset farmer 0 20/faceDirection Caroline 2/playMusic desolate/
+                    emote Caroline 28/pause 1000/speak Caroline \"{{i18n: Caroline.WoodsGather.4}}\"/shake Caroline 500/pause 500/emote Caroline 28/pause 500/animate Caroline false true 500 49 50/pause 3000/speak Caroline \"{{i18n: Caroline.WoodsGather.5}}\"/
+                    emote farmer 28/showFrame 95/quickQuestion {{i18n:Caroline.WoodsGather.Question.3}}(break)friendship Caroline 50\\switchEvent WoodsComfort(break)friendship Caroline -150\\switchEvent WoodsAnger/questionAnswered CSC.WizardStalk false/questionAnswered CSC.ComfortLove false/end",
+            },
+        },
+        // 8 HEARTS - A
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/SunRoom",
+            "Entries": {
+                "SunKiss/e WoodsGather/f Caroline 2000/q CSC.ComfortLove/!q CSC.WizardStalk/t 1000 1200/d Sunday Tuesday Saturday": 
+                    "communityCenter/5 7/farmer -1000 -1000 0 Caroline 6 5 0 Abigail -1000 -1000 0/skippable/pause 1000/playSound doorClose/warp farmer 5 13/pause 200/speak Caroline \"{{i18n: Caroline.SunKiss.1}}\"/
+                    faceDirection Caroline 2/jump Caroline 4/emote Caroline 16/playMusic playful/pause 1000/speak Caroline \"{{i18n: Caroline.SunKiss.2}}\"/
+                    move farmer 0 -8 0/faceDirection Caroline 3/emote Caroline 20/pause 500/speak Caroline \"{{i18n: Caroline.SunKiss.3}}\"/playMusic none/
+                    faceDirection Caroline 0/pause 500/speak Caroline \"{{i18n: Caroline.SunKiss.4}}\"/playMusic desolate/pause 500/shake Caroline 1000/pause 1200/speak Caroline \"{{i18n: Caroline.SunKiss.5}}\"/
+                    emote farmer 28/shake Caroline 1000/positionOffset Caroline -4 0/pause 200/positionOffset Caroline -4 0/pause 200/positionOffset Caroline -4 0/pause 200/positionOffset Caroline -4 0/pause 200/speak Caroline \"{{i18n: Caroline.SunKiss.6}}\"/
+                    positionOffset farmer 4 0/pause 200/positionOffset farmer 4 0/pause 200/speak Caroline \"{{i18n: Caroline.SunKiss.7}}\"/shake Caroline 1000/pause 1200/emote Caroline 28/speak Caroline \"{{i18n: Caroline.SunKiss.8}}\"/
+                    quickQuestion {{i18n: Caroline.SunKiss.Question}}(break)friendship Caroline 50\\switchEvent SunKiss.Escape(break)friendship Caroline -150\\switchEvent SunKiss.Reality/
+                    end",
+                "SunKiss.Escape": 
+                    "playMusic AbigailFlute/emote Caroline 60/speak Caroline \"{{i18n: Caroline.SunKiss.A.1}}\"/emote farmer 40/faceDirection Caroline 3/pause 500/faceDirection farmer 1/speak Caroline \"{{i18n: Caroline.SunKiss.A.2}}\"/
+                    pause 500/playSound doorClose/warp Abigail 5 13/pause 1000/speak Caroline \"{{i18n: Caroline.SunKiss.A.3}}\"/jump Abigail 4/emote Abigail 16/
+                    positionOffset Caroline 16 0/positionOffset farmer -8 0/pause 200/faceDirection farmer 2 true/faceDirection Caroline 2 true/emote Caroline 16/faceDirection Abigail 2 true/emote Abigail 28/speed Caroline 4/advancedMove Caroline false 0 1 -1 0 0 3 2 1000/pause 1000/speak Caroline \"{{i18n: Caroline.SunKiss.A.4}}\"/warp Abigail -1000 -1000/playSound doorClose/pause 700/speak Caroline \"{{i18n: Caroline.SunKiss.A.5}}\"/
+                    animate Caroline false true 500 49 50/pause 2000/move farmer 0 3 2/pause 1500/stopAnimation Caroline 0/faceDirection Caroline 0/shake Caroline 1200/pause 700/playMusic Hospital_Ambient/globalFade/viewport -1000 -1000/warp Abigail 0 0/message \"{{i18n: Caroline.SunKiss.A.6}}\"/addConversationTopic SunKiss 3/
+                    end",
+                "SunKiss.Reality": 
+                    "playMusic Cyclops/emote Caroline 12/shake Caroline 1000/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/emote farmer 28/positionOffset farmer -4 0/pause 200/positionOffset farmer -4 0/pause 200/
+                    faceDirection Caroline 3/speak Caroline \"{{i18n: Caroline.SunKiss.B.1}}\"/pause 500/playSound doorClose/warp Abigail 5 13/pause 200/speak Abigail \"{{i18n: Caroline.SunKiss.B.2}}\"/
+                    advancedMove Caroline false 0 1 -1 0 0 3 2 1000/pause 500/speak Caroline \"{{i18n: Caroline.SunKiss.B.3}}\"/speak Abigail \"{{i18n: Caroline.SunKiss.B.4}}\"/pause 200/emote Abigail 8/speak Abigail \"{{i18n: Caroline.SunKiss.B.5}}\"/
+                    jump Caroline 4/emote Caroline 16/pause 200/speak Caroline \"{{i18n: Caroline.SunKiss.B.6}}\"/emote Abigail 12/speak Abigail \"{{i18n: Caroline.SunKiss.B.7}}\"/pause 200/faceDirection Abigail 2/pause 200/warp Abigail -1000 -1000/playSound doorClose/pause 400/faceDirection Caroline 0/pause 500/faceDirection farmer 2/emote Caroline 60/
+                    playMusic Hospital_Ambient/globalFade/viewport -1000 -1000/warp Abigail 0 0/message \"{{i18n: Caroline.SunKiss.B.8}}\"/
+                    end warpOut"
+            }
+        },
+        // 8 HEARTS - B
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Saloon",
+            "Entries": {
+                "SaloonHuH/e WoodsGather/f Caroline 2000/f Pierre 1000/f Abigail 1000/q CSC.WizardStalk/!q CSC.ComfortLove/t 2030 2250": 
+                    "playful/13 19/farmer -1000 -1000 0 Pierre -1000 -1000 0 Abigail -1000 -1000 0 Caroline -1000 -1000 0 Clint 19 23 3 Willy 17 22 2 Marnie 8 22 3 Lewis 9 22 1 Pam 7 18 1 Demetrius 25 22 3 Robin 24 22 1 Gus 10 18 2 Emily 15 17 0/skippable/showFrame Lewis 19/showFrame Marnie 20/showFrame Robin 20/showFrame Demetrius 24/advancedMove Emily true 3 0 4 5000 -3 0 4 5000/animate Gus false true 500 18 19 20/animate Robin false true 1000 20 21 22/animate Demetrius false true 1000 24 25 26/
+                    pause 2000/playSound doorClose/warp Pierre 14 24/pause 750/speak Pierre \"{{i18n: Caroline.SaloonHuh.1}}\"/move Pierre 0 -3 0/speak Pierre \"{{i18n: Caroline.SaloonHuh.2}}\"/stopAnimation Gus 0/jump Gus 4/emote Gus 16 true/speak Gus \"{{i18n: Caroline.SaloonHuh.3}}\"/advancedMove Pierre false 2 0 0 -1 4 1000/pause 2000/move Gus 5 0 2/showFrame Pierre 8/pause 500/addObject 16 18 346 1/playSound woodyStep/pause 2000/emote Pierre 40/pause 200/shake Pierre 700/emote Pierre 12/playMusic shaneTheme/
+                    speak Pierre \"{{i18n: Caroline.SaloonHuh.4}}\"/shake Pierre 1000/pause 1000/speak Gus \"{{i18n: Caroline.SaloonHuh.5}}\"/jump Pierre 4/emote Pierre 36/shake Pierre 1000/pause 1000/speak Pierre \"{{i18n: Caroline.SaloonHuh.6}}\"/emote Pierre 12/speak Pierre \"{{i18n: Caroline.SaloonHuh.7}}\"/emote Gus 28/speak Gus \"{{i18n: Caroline.SaloonHuh.8}}\"/emote Pierre 36/shake Pierre 1000/pause 1000/speak Pierre \"{{i18n: Caroline.SaloonHuh.9}}\"/emote Gus 12/speak Pierre \"{{i18n: Caroline.SaloonHuh.10}}\"/
+                    pause 2000/playSound doorClose/warp Abigail 14 24/pause 750/
+                    jump Abigail 4/emote Abigail 16/pause 1500/advancedMove Abigail false 0 -4 4 1000/pause 3000/emote Abigail 40/speak Abigail \"{{i18n: Caroline.SaloonHuh.11}}\"/
+                    jump Gus 4/emote Gus 16/move Gus -5 0 2/animate Gus false true 500 18 19 20/pause 750/speak Pierre \"{{i18n: Caroline.SaloonHuh.12}}\"/speak Abigail \"{{i18n: Caroline.SaloonHuh.13}}\"/shake Pierre 1000/pause 1000/speak Pierre \"{{i18n: Caroline.SaloonHuh.14}}\"/emote Abigail 12/speak Abigail \"{{i18n: Caroline.SaloonHuh.15}}\"/jump Pierre 4/emote Pierre 12/shake Pierre 1000/pause 1000/speak Pierre \"{{i18n: Caroline.SaloonHuh.16}}\"/
+                    jump Abigail 4/faceDirection Abigail 1 true/emote Abigail 16/shake Abigail 1000/pause 1200/speak Abigail \"{{i18n: Caroline.SaloonHuh.17}}\"/
+                    emote Gus 28 true/shake Pierre 1000/pause 1000/playSound barrelBreak/faceDirection Pierre 3 true/emote Pierre 12 true/speak Pierre \"{{i18n: Caroline.SaloonHuh.18}}\"/
+                    stopAdvancedMoves/jump Emily 5 true/faceDirection Emily 2 true/emote Emily 16 true/pause 1500/speak Abigail \"{{i18n: Caroline.SaloonHuh.19}}\"/
+                    jump Willy 5 true/faceDirection Willy 0 true/emote Willy 16 true/jump Clint 5 true/faceDirection Clint 0 true/emote Clint 16 true/pause 1500/
+                    playSound barrelBreak/emote Pierre 36/speak Pierre \"{{i18n: Caroline.SaloonHuh.20}}\"/
+                    jump Marnie 5/faceDirection Marnie 1 true/emote Marnie 16 true/jump Lewis 5/faceDirection Lewis 1 true/emote Lewis 16 true/pause 1500/
+                    playSound doorClose/warp Caroline 14 24/shake Abigail 1000/pause 1200/showFrame Abigail 27/speak Abigail \"{{i18n: Caroline.SaloonHuh.21}}\"/jump Caroline 4/emote Caroline 16/
+                    stopAnimation Robin 0/jump Robin 5/faceDirection Robin 3 true/emote Robin 16 true/stopAnimation Demetrius 0/jump Demetrius 5/faceDirection Demetrius 3 true/emote Demetrius 16 true/pause 1500/
+                    emote Caroline 12/speak Caroline \"{{i18n: Caroline.SaloonHuh.22}}\"/
+                    jump Pierre 5/faceDirection Pierre 2 true/emote Pierre 16 true/pause 1000/shake Pierre 1000/pause 1500/speak Pierre \"{{i18n: Caroline.SaloonHuh.23}}\"/
+                    emote Caroline 12 true/move Caroline 0 -3 1/faceDirection Pierre 3/speak Caroline \"{{i18n: Caroline.SaloonHuh.24}}\"/shake Caroline 1000/pause 1200/emote Caroline 28/speak Caroline \"{{i18n: Caroline.SaloonHuh.25}}\"/
+                    playSound barrelBreak/emote Pierre 36/speak Pierre \"{{i18n: Caroline.SaloonHuh.26}}\"/emote Caroline 12/speak Caroline \"{{i18n: Caroline.SaloonHuh.27}}\"/shake Caroline 1000/pause 1000/
+                    playSound doorClose/warp farmer 14 24/pause 1000/speak Caroline \"{{i18n: Caroline.SaloonHuh.28}}\"/jump farmer 4/emote farmer 16 true/
+                    pause 1000/playSound barrelBreak/emote Pierre 36/speak Pierre \"{{i18n: Caroline.SaloonHuh.29}}\"/playMusic none/
+                    advancedMove Pierre false 0 2 -2 0 3 1000/faceDirection Caroline 2/pause 3000/faceDirection Pierre 1/faceDirection Willy 3 true/faceDirection Clint 3 true/pause 3000/faceDirection Pierre 0/pause 3000/emote Pierre 28/move farmer 0 -1 0/move farmer -1 0 0/pause 1000/advancedMove Pierre false 0 2/pause 1000/warp Pierre -1000 -1000/playSound doorClose/pause 1000/emote Caroline 28/faceDirection Caroline 0/speak Caroline \"{{i18n: Caroline.SaloonHuh.30}}\"/
+                    pause 1000/showFrame Lewis 19/showFrame Marnie 20/showFrame Robin 20/showFrame Demetrius 24/faceDirection Emily 0/animate Gus false true 500 18 19 20/faceDirection Willy 2 true/faceDirection Clint 3 true/
+                    quickQuestion {{i18n:Caroline.SaloonHuh.Question}}(break)friendship Caroline -150\\switchEvent SaloonHuH.Caroline(break)friendship Caroline 30\\switchEvent SaloonHuH.Pierre/addConversationTopic HuH/end",
+                "SaloonHuH.Caroline": 
+                    "playMusic desolate/emote Caroline 40/shake Caroline 1000/pause 1200/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.1}}\"/
+                    emote Abigail 40/showFrame Abigail 0/pause 500/advancedMove Caroline false 10 0/advancedMove Abigail false 0 1 9 0/pause 1000/emote farmer 40/advancedMove farmer false 0 -2 7 0/pause 1000/globalFade 0.01/viewport -1000 -1000/warp Pierre 0 0/
+                    stopAdvancedMoves/globalFadeToClear 0.007 true/viewport 39 19/warp Pierre -1000 -1000/warp Caroline 41 18/warp Abigail 42 18/showFrame Abigail 27/showFrame Caroline 4/warp farmer 37 18/move farmer 1 0 1/
+                    emote farmer 40/emote Caroline 8/faceDirection Caroline 3/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.2}}\"/
+                    emote farmer 8/pause 500/emote Caroline 12/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.3}}\"/
+                    pause 500/move farmer 1 0 1/emote farmer 28/message \"{{i18n: Caroline.SaloonHuH.C.4}}\"/
+                    shake Caroline 1000/pause 1000/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.5}}\"/
+                    faceDirection farmer 3/pause 500/emote farmer 60/pause 500/faceDirection farmer 1/message \"{{i18n: Caroline.SaloonHuH.C.6}}\"/
+                    shake Caroline 1000/pause 1000/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.7}}\"/
+                    emote farmer 28/faceDirection farmer 1/message \"{{i18n: Caroline.SaloonHuH.C.8}}\"/
+                    shake Caroline 1000/pause 1000/emote Caroline 12/playMusic none/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.9}}\"/
+                    move farmer 1 0 1 true/message \"{{i18n: Caroline.SaloonHuH.C.10}}\"/
+                    jump Caroline 5/emote Caroline 36 true/speak Caroline \"{{i18n: Caroline.SaloonHuH.C.11}}\"/
+                    faceDirection farmer 3/emote farmer 28/move farmer -10 0 0 true/pause 750/globalFade 0.009/playMusic Hospital_Ambient/warp Pierre 0 0/viewport -1000 -1000/pause 1000/message \"{{i18n: Caroline.SaloonHuH.C.12}}\"/addConversationTopic HuH/end warpOut",
+                "SaloonHuH.Pierre":
+                    "emote farmer 40/move farmer 1 0 2/move farmer 0 1 2/pause 1000/playSound doorClose/changeLocation Town/addLantern 23 43 68 5/playMusic spring_night_ambient/
+                    viewport 44 73/warp Pierre 45 73/advancedMove Pierre false -3 0 1 1000/pause 500/playSound doorClose/warp farmer 45 71/pause 500/move farmer 0 2 3/message \"{{i18n: Caroline.SaloonHuH.P.1}}\"/showFrame Pierre 4/pause 1000/playMusic bigDrums/
+                    shake Pierre 1000/pause 1200/faceDirection Pierre 1 true/speak Pierre \"{{i18n: Caroline.SaloonHuH.P.2}}\"/emote farmer 28/message \"{{i18n: Caroline.SaloonHuH.P.3}}\"/
+                    pause 1000/emote Pierre 12/advancedMove Pierre false 1 0 1 1000/speak Pierre \"{{i18n: Caroline.SaloonHuH.P.4}}\"/startJittering/
+                    positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/
+                    positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/
+                    positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/
+                    positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/positionOffset farmer 4 0/stopJittering/pause 500/
+                    emote farmer 16 true/message \"{{i18n: Caroline.SaloonHuH.P.5}}\"/
+                    emote Pierre 36/speak Pierre \"{{i18n: Caroline.SaloonHuH.P.6}}\"/pause 500/emote farmer 28/message \"{{i18n: Caroline.SaloonHuH.P.7}}\"/jump Pierre 5/playSound hammer/shake Pierre 1000/pause 1200/playMusic none/speak Pierre \"{{i18n: Caroline.SaloonHuH.P.8}}\"/
+                    emote farmer 28/advancedMove farmer false -1 0 3 1000/message \"{{i18n: Caroline.SaloonHuH.P.9}}\"/playSound hammer/shake Pierre 1000/pause 1200/speak Pierre \"{{i18n: Caroline.SaloonHuH.P.10}}\"/playMusic Hospital_Ambient/
+                    message \"{{i18n: Caroline.SaloonHuH.P.11}}\"/shake Pierre 1000/pause 1200/warp Pierre 44 73/playSound throw/animate Pierre false false 100 17 18 19/pause 200/faceDirection farmer 2/showFrame farmer 5/pause 300/globalFade 0.07/viewport -1000 -1000/message \"{{i18n: Caroline.SaloonHuH.P.13}}\"/
+                    warp Caroline 45 72/faceDirection Caroline 2/globalFadeToClear 0.07 true/viewport 44 73/speak Caroline \"{{i18n: Caroline.SaloonHuH.P.14}}\"/shake Caroline 1000/pause 1000/jump Caroline 5/emote Caroline 16 true/speak Caroline \"{{i18n: Caroline.SaloonHuH.P.15}}\"/
+                    speak Pierre \"{{i18n: Caroline.SaloonHuH.P.16}}\"/speed Pierre 6/advancedMove Pierre false -10 0 0 -10/globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.SaloonHuH.P.17}}\"/mail Caroline.PierreBribe/addConversationTopic HuH/end newDay",
+            }
+        },
+        // 10 HEARTS - PART 2
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/WizardHouse",
+            "Entries": {
+                "WizardTalk/f Wizard 250/e AbigailMissing":
+                    "WizardSong/-1000 -1000/farmer 8 24 0 Wizard 10 15 2 Abigail -950 -950 2 Caroline -1000 -1000 1 Pierre -1000 -1000 2/skippable/addQuest TigerseyeCure/showFrame Wizard 20/viewport 8 18 true/move farmer 0 -3 0/pause 2000/speak Wizard \"{{i18n: CSC.WizardTalk.1}}\"/pause 800/animate Wizard false false 100 20 21 22 0/playSound dwop/pause 1000/stopAnimation Wizard/move Wizard -2 0 3 false/move Wizard 0 2 2/pause 1500/speak Wizard \"{{i18n: CSC.WizardTalk.2}}\"/move Wizard 0 1 2/speak Wizard \"{{i18n: CSC.WizardTalk.3}}\"/emote farmer 8/pause 1500/
+                    playMusic none/faceDirection Wizard 0/speak Wizard \"{{i18n: CSC.WizardTalk.4}}\"/move Wizard 0 -3 0/pause 1000/shake Wizard 1000/pause 1500/faceDirection Wizard 2/pause 1000/playSound dwop/showFrame Wizard 20/animate Wizard false false 200 22 21 20/viewport move -1 -1 5000/pause 1000/globalFade .004/changeLocation Forest/addLantern 23 6 37 1000/viewport 1000 1000/showFrame Wizard 0/playMusic desolate/warp Abigail 5 34/warp Wizard 6 34/pause 500/viewport 5 38 clamp/pause 1000/emote Abigail 40/pause 500/emote Wizard 32/speak Wizard \"{{i18n: CSC.WizardTalk.5}}\"/shake Abigail 1000/pause 1500/shake Abigail 1000/pause 1500/animate Abigail false true 1000 24 25 26 27/speak Wizard \"{{i18n: CSC.WizardTalk.6}}\"/playSound dwop/stopAnimation Abigail 53/pause 2000/
+                    move Wizard 0 5 0/pause 500/emote Wizard 28/pause 500/speak Wizard \"{{i18n: CSC.WizardTalk.7}}\"/speed Wizard 1/move Wizard 4 0 2 true/viewport move 1 1 5000/pause 1000/globalFade .004/changeLocation Town/addLantern 23 43 58 1000/viewport 1000 1000/showFrame Abigail 0/faceDirection Abigail 0 true/warp Abigail 43 59/warp Wizard 41 44/warp Caroline 20 59/advancedmove Caroline false 21 0/faceDirection Wizard 2/showFrame Wizard 20/viewport 43 59/pause 1000/pause 1000/playSound doorClose/warp Pierre 43 57/emote Pierre 8/speak Wizard \"{{i18n: CSC.WizardTalk.8}}\"/pause 1000/stopAdvancedMoves/warp Caroline 41 59/showFrame Caroline 4/playSound wand/screenFlash .8/emote Abigail 8/pause 500/emote Caroline 20/pause 500/emote Pierre 32/pause 500/speak Wizard \"{{i18n: CSC.WizardTalk.9}}\"/
+                    move Pierre 1 0 2/move Abigail 0 -2 0/move Caroline 2 0 0/move Caroline 0 -2 1 true/playSound doorClose/warp Abigail -1000 -1000/pause 1000/faceDirection Pierre 3/pause 1000/faceDirection Caroline 0 true/faceDirection Pierre 0/playSound doorClose/warp Caroline -1000 -1000/warp Pierre -1000 -1000/pause 500/speak Wizard \"{{i18n: CSC.WizardTalk.10}}\"/viewport move 0 -2 5000/pause 2000/globalFade .004/changeLocation SeedShop/warp farmer -1000 -1000/viewport 1000 1000/
+                    warp Abigail 14 6/warp Caroline 22 6/warp Pierre 20 6/showFrame Abigail 39/faceDirection Caroline 3 true/faceDirection Pierre 1 true/viewport 17 8/pause 1000/emote Pierre 12/jump Pierre 4/playSound barrelBreak/pause 500/shake Caroline 1000/pause 1500/emote Caroline 28/speak Wizard \"{{i18n: CSC.WizardTalk.11}}\"/showFrame Abigail 24/shake Abigail 5000/speak Wizard \"{{i18n: CSC.WizardTalk.12}}\"/
+                    viewport move -1 -1 5000/pause 1000/globalFade .004/changeLocation WizardHouse/viewport 1000 1000/warp Caroline -1000 -1000/warp Pierre -1000 -1000/warp Abigail -1000 -1000/warp farmer 8 21/warp Wizard 8 15/pause 500/viewport 8 18/pause 1000/shake Wizard 1000/pause 1500/speak Wizard \"{{i18n: CSC.WizardTalk.13}}\"/pause 800/animate Wizard false false 100 20 21 22 0/playSound dwop/pause 1000/stopAnimation Wizard/showFrame Wizard 0/pause 500/speak Wizard \"{{i18n: CSC.WizardTalk.14}}\"/emote farmer 40/
+                    quickQuestion {{i18n: CSC.WizardTalk.Q}}#{{i18n: CSC.WizardTalk.A}}#{{i18n: CSC.WizardTalk.B}}(break)emote Wizard 28\\speak Wizard \"{{i18n: CSC.WizardTalk.A.1}}\"\\pause 500\\move Wizard 0 4 2\\speak Wizard \"{{i18n: CSC.WizardTalk.A.2}}\"(break)emote Wizard 12\\speak Wizard \"{{i18n: CSC.WizardTalk.B.1}}\"\\pause 500\\faceDirection Wizard 0\\shake Wizard 1000\\pause 1500\\speak Wizard \"{{i18n: CSC.WizardTalk.B.2}}\"/
+                    pause 500/move farmer 0 3 2/pause 500/playSound doorClose/warp farmer -1000 -1000/pause 1000/end warpOut",
+                "WizardCure/f Wizard 250/e WizardTalk/i 562/w sunny":
+                    "WizardSong/-1000 -1000/farmer 8 24 0 Wizard 10 15 2/skippable/removeQuest TigerseyeCure/removeItem (O)562/showFrame Wizard 20/viewport 8 18 true/
+                    move farmer 0 -9 1/showFrame 35/addObject 9 15 562/playSound hammer/pause 800/stopAnimation farmer/speak Wizard \"{{i18n: CSC.WizardCure.1}}\"/pause 800/
+                    animate Wizard false false 100 20 21 22 0/playSound dwop/pause 800/stopAnimation Wizard/faceDirection Wizard 3/pause 1000/speak Wizard \"{{i18n: CSC.WizardCure.2}}\"/
+                    move farmer 0 9 2/faceDirection Wizard 2/speak Wizard \"{{i18n: CSC.WizardCure.3}}\"/pause 500/playSound doorClose/warp farmer -1000 -1000/globalFade .004/end warpOut"
+            }
+        },
+        // 10 HEARTS - PART 3
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Woods",
+            "Entries": {
+                "TheDisclosure/f Caroline 2500/e WizardCure/w sunny":
+                    "winter_day_ambient/15 20/Abigail 12 18 0 farmer 26 17 3 Caroline 27 18 3 Pierre 27 16 3 Wizard 1000 1000 2/skippable/changeToTemporaryMap eventWoods/warp Abigail 12 18/warp farmer 26 17/warp Caroline 27 18/warp Pierre 27 16/showFrame Abigail 53/advancedMove farmer false -5 0 3 1000/advancedMove Pierre false -5 0 3 1000/move Caroline -5 0 3/jump Caroline 4/emote Caroline 16/speak Caroline \"{{i18n: Caroline.TheDisclosure.1}}\"/
+                    pause 500/speed farmer 3/speed Pierre 3/speed Caroline 3/advancedMove farmer false -8 0 0 1 3 1000/advancedMove Pierre false -7 0 0 1 3 1000/move Caroline -7 0 3/message \"{{i18n: Caroline.TheDisclosure.2}}\"/emote Caroline 28/speak Caroline \"{{i18n: Caroline.TheDisclosure.3}}\"/
+                    emote Pierre 28/speak Pierre \"{{i18n: Caroline.TheDisclosure.4}}\"/pause 200/
+                    playSound thunder/speak Wizard \"No!\"/
+                    playSound wand/screenflash 0.8/warp Wizard 14 15/pause 500/faceDirection farmer 0 true/faceDirection Caroline 0 true/faceDirection Pierre 0 true/emote farmer 16 true/emote Pierre 16 true/emote Caroline 16 true/jump farmer 4/jump Caroline 4/jump Pierre 4/
+                    animate Wizard false false 200 20 21 22 1 0/pause 500/stopAnimation Wizard/showFrame Wizard 16/speak Wizard \"{{i18n: Caroline.TheDisclosure.5}}\"/
+                    playSound wand/screenflash 0.8/message \"{{i18n: Caroline.TheDisclosure.6}}\"/playMusic WizardSong/
+                    emote Wizard 40/showFrame Wizard 20/pause 500/speak Wizard \"{{i18n: Caroline.TheDisclosure.7}}\"/showFrame Wizard 0/
+                    pause 200/emote Pierre 8 true/pause 500/speak Pierre \"{{i18n: Caroline.TheDisclosure.8}}\"/
+                    pause 500/speak Wizard \"{{i18n: Caroline.TheDisclosure.9}}\"/
+                    speed Pierre 4/advancedMove Pierre false -1 0 0 -1 4 1000/speak Pierre \"{{i18n: Caroline.TheDisclosure.10}}\"/
+                    emote Caroline 12 true/speak Caroline \"{{i18n: Caroline.TheDisclosure.11}}\"/playMusic none/
+                    emote Pierre 12/faceDirection Pierre 2/speak Pierre \"{{i18n: Caroline.TheDisclosure.12}}\"/
+                    emote Caroline 12/speak Wizard \"{{i18n: Caroline.TheDisclosure.13}}\"/
+                    pause 300/animate Abigail false true 500 24 24 25 25 25 25/pause 1000/emote Caroline 16 true/faceDirection Caroline 3/jump Caroline 4/pause 1250/speak Abigail \"{{i18n: Caroline.TheDisclosure.13}}\"/
+                    animate Wizard false false 200 20 21 22 1 0/pause 500/stopAnimation Wizard/showFrame Wizard 16/playSound wand/screenflash 0.8/showFrame Wizard 0/warp Wizard 17 17/faceDirection Wizard 3/emote farmer 16 true/emote Pierre 16 true/faceDirection farmer 1 true/faceDirection Pierre 1/
+                    speak Caroline \"{{i18n: Caroline.TheDisclosure.14}}\"/playMusic desolate/
+                    advancedMove Caroline false -2 0 3 1000/move farmer 0 -1 1/
+                    speak Abigail \"{{i18n: Caroline.TheDisclosure.15}}\"/
+                    speak Pierre \"{{i18n: Caroline.TheDisclosure.16}}\"/
+                    emote Wizard 40/speak Wizard \"{{i18n: Caroline.TheDisclosure.17}}\"/
+                    jump Caroline 4/jump Pierre 4/faceDirection Caroline 1 true/emote Caroline 16 true/emote Pierre 16/move Caroline 1 0 1/
+                    pause 500/speak Pierre \"{{i18n: Caroline.TheDisclosure.18}}\"/
+                    emote Wizard 28/speak Wizard \"{{i18n: Caroline.TheDisclosure.19}}\"/playMusic none/
+                    emote Caroline 24 true/speak Caroline \"{{i18n: Caroline.TheDisclosure.20}}\"/speak Pierre \"{{i18n: Caroline.TheDisclosure.21}}\"/
+                    emote Wizard 40/playMusic sadpiano/speak Wizard \"{{i18n: Caroline.TheDisclosure.22}}\"/
+                    emote Caroline 8 true/emote Pierre 8 true/speak Wizard \"{{i18n: Caroline.TheDisclosure.23}}\"/
+                    emote Caroline 12 true/speak Caroline \"{{i18n: Caroline.TheDisclosure.24}}\"/
+                    playSound thunder/emote Wizard 12/speak Wizard \"{{i18n: Caroline.TheDisclosure.25}}\"/
+                    emote Caroline 28 true/emote Pierre 28/pause 1000/faceDirection Pierre 2/speak Pierre \"{{i18n: Caroline.TheDisclosure.26}}\"/faceDirection Caroline 0/
+                    emote Wizard 40/speak Wizard \"{{i18n: Caroline.TheDisclosure.27}}\"/
+                    faceDirection Caroline 1/emote Caroline 12/speak Caroline \"{{i18n: Caroline.TheDisclosure.28}}\"/
+                    emote Abigail 36/faceDirection farmer 2 true/faceDirection Caroline 3 true/faceDirection Pierre 3 true/jump Caroline 4/jump Pierre 4/emote Caroline 16 true/emote Pierre 16/
+                    advancedmove Pierre false -3 0 0 2 2 1000/pause 1500/playMusic sappypiano/speak Abigail \"{{i18n: Caroline.TheDisclosure.29}}\"/faceDirection Pierre 1 true/emote Pierre 8/speak Caroline \"{{i18n: Caroline.TheDisclosure.30}}\"/speak Abigail \"{{i18n: Caroline.TheDisclosure.31}}\"/
+                    quickQuestion {{i18n: Caroline.TheDisclosure.Question}}(break)friendship Caroline 50\\friendship Pierre -150\\friendship Abigail 30\\switchEvent TheDisclosure.Confession(break)friendship Caroline -500\\friendship Pierre 50\\friendship Abigail -250\\switchEvent TheDisclosure.Lie/
+                    mail Caroline.AbigailStayed/end",
+            }
+        },
+        // TEMPS
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Temp",
+            "Entries": {
+                "WoodsComfort": "emote Caroline 20/warp Wizard 0 0/speak Caroline \"{{i18n: Caroline.WoodsComfort.1}}\"/faceDirection farmer 3/emote farmer 40/pause 1000/speak Caroline \"{{i18n: Caroline.WoodsComfort.2}}\"/playMusic none/faceDirection farmer 2/showFrame 96/pause 1000/message \"{{i18n: Caroline.WoodsComfort.3}}\"/stopAnimation Caroline 48/jump Caroline 4/faceDirection Caroline 1/emote Caroline 16/pause 500/speak Caroline \"{{i18n: Caroline.WoodsComfort.4}}\"/playMusic sadpiano/emote farmer 40/pause 1000/faceDirection farmer 3/pause 500/message \"{{i18n: Caroline.WoodsComfort.5}}\"/speak Caroline \"{{i18n: Caroline.WoodsComfort.6}}\"/emote farmer 40 true/emote Caroline 40/pause 1000/jump farmer 4/jump Caroline 4/faceDirection farmer 2 true/faceDirection Caroline 2 true/pause 500/emote farmer 60 true/emote Caroline 60/pause 1000/speak Caroline \"{{i18n: Caroline.WoodsComfort.7}}\"/pause 500/emote farmer 20/pause 200/globalFade/viewport -1000 -1000/pause 1000/message \"{{i18n: Caroline.WoodsComfort.8}}\"/mail Caroline.ComfortLove/questionAnswered CSC.WizardStalk false/questionAnswered CSC.ComfortLove/end newDay",
+                "WoodsAnger": "playMusic echos/emote Caroline 12/pause 1000/speak Caroline \"{{i18n: Caroline.WoodsAnger.1}}\"/emote farmer 28/pause 500/speak Caroline \"{{i18n: Caroline.WoodsAnger.2}}\"/jump Caroline 4/emote Caroline 36/shake Caroline 500/pause 1000/jump Caroline 4/emote Caroline 36/shake Caroline 500/speak Caroline \"{{i18n: Caroline.WoodsAnger.3}}\"/faceDirection farmer 3/jump farmer 2/emote farmer 16/pause 500/speak Caroline \"{{i18n: Caroline.WoodsAnger.4}}\"/jump farmer 2/emote farmer 16/pause 1000/faceDirection farmer 1/emote farmer 28/pause 500/speak Caroline \"{{i18n: Caroline.WoodsAnger.5}}\"/positionOffset farmer 0 -20/pause 1000/jump Caroline 4/emote Caroline 36/shake Caroline 500/move farmer 2 0 1 true/speak Caroline \"{{i18n: Caroline.WoodsAnger.6}}\"/pause 1000/advancedMove farmer false 6 0 0 -2 15 0/pause 1500/emote Caroline 28/pause 5000/playMusic Hospital_Ambient/globalFade/warp Wizard 0 0/viewport -1000 -1000/pause 500/message \"{{i18n: Caroline.WoodsAnger.7}}\"/mail Caroline.WizardStalk/questionAnswered CSC.WizardStalk/questionAnswered CSC.ComfortLove false/end",
+                "TheDisclosure.Confession": 
+                    "playMusic none/speed farmer 1/speed Caroline 2/speed Pierre 2/advancedMove farmer false 1 0 2 1000/pause 500/faceDirection Caroline 0/pause 300/message \"{{i18n: Caroline.TheDisclosure.A.1}}\"/
+                    emote Caroline 60 true/faceDirection Caroline 2/pause 1500/faceDirection Caroline 0 true/speak Caroline \"{{i18n: Caroline.TheDisclosure.A.2}}\"/emote Pierre 40/
+                    faceDirection Pierre 2/shake Pierre 1000/pause 1200/message \"{{i18n: Caroline.TheDisclosure.A.3}}\"/emote Pierre 12/
+                    emote Caroline 60/faceDirection Caroline 3/playMusic grandpas_theme/speak Caroline \"{{i18n: Caroline.TheDisclosure.A.4}}\"/
+                    stopAnimation Abigail 26/pause 300/faceDirection Abigail 1/speak Abigail \"{{i18n: Caroline.TheDisclosure.A.5}}\"/
+                    emote Caroline 20/speak Caroline \"{{i18n: Caroline.TheDisclosure.A.6}}\"/pause 350/advancedMove Pierre false 0 -2 1 0 2 1000/pause 2000/shake Pierre 1000/pause 1200/emote Pierre 36/faceDirection Abigail 0 true/faceDirection farmer 3 true/emote Abigail 8 true/emote farmer 8 true/emote Caroline 8/
+                    speak Pierre \"{{i18n: Caroline.TheDisclosure.A.7}}\"/
+                    emote Abigail 40/speak Abigail \"{{i18n: Caroline.TheDisclosure.A.8}}\"/
+                    speak Pierre \"{{i18n: Caroline.TheDisclosure.A.9}}\"/faceDirection Pierre 0/shake Pierre 1000/pause 1200/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.10}}\"/
+                    speak Abigail \"{{i18n: Caroline.TheDisclosure.A.11}}\"/
+                    speak Caroline \"{{i18n: Caroline.TheDisclosure.A.12}}\"/
+                    faceDirection Abigail 1/speak Abigail \"{{i18n: Caroline.TheDisclosure.A.13}}\"/
+                    speak Caroline \"{{i18n: Caroline.TheDisclosure.A.14}}\"/advancedMove Caroline false -1 0 3 1000/pause 1000/animate Caroline true true 1000 28 28/animate Abigail true true 1000 33 33/positionOffset Caroline -32 0/
+                    advancedMove Wizard false 0 -1 -3 0 2 1000/faceDirection farmer 0/pause 2000/playMusic sadpiano/speak Wizard \"{{i18n: Caroline.TheDisclosure.A.15}}\"/
+                    faceDirection Pierre 2/emote Pierre 28/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.16}}\"/stopAnimation Caroline 8/stopAnimation Abigail 8/positionOffset Caroline 32 0/
+                    faceDirection Pierre 1/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.17}}\"/faceDirection Wizard 3/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.18}}\"/emote Wizard 36/emote Pierre 28/
+                    speak Pierre \"{{i18n: Caroline.TheDisclosure.A.19}}\"/faceDirection farmer 3 true/emote farmer 8/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.20}}\"/faceDirection Pierre 2/speak Pierre \"{{i18n: Caroline.TheDisclosure.A.21}}\"/emote Caroline 28/
+                    globalFade 0.007/viewport -1000 -1000/message \"{{i18n: Caroline.TheDisclosure.A.22}}\"/questionAnswered CSC.AbigailSettle/mail Caroline.AbigailSettle/end",
+                "TheDisclosure.Lie":
+                    "playMusic none/speed farmer 1/speed Caroline 2/speed Pierre 2/emote farmer 36/message \"{{i18n: Caroline.TheDisclosure.B.1}}\"/stopAnimation Abigail 26/shake Caroline 1000/pause 1200/emote Caroline 28/
+                    speak Pierre \"{{i18n: Caroline.TheDisclosure.B.2}}\"/faceDirection Abigail 3 true/emote Abigail 12/
+                    advancedMove Caroline false -1 0 3 1000/speak Caroline \"{{i18n: Caroline.TheDisclosure.B.3}}\"/
+                    faceDirection Caroline 0/emote Caroline 60/speak Caroline \"{{i18n: Caroline.TheDisclosure.B.4}}\"/
+                    playMusic Hospital_Ambient/globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.TheDisclosure.B.5}}\"/mail Caroline.AbigailStayed/end",
+
+            }
+        },
+        // 12 HEARTS - A
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Beach",
+            "Entries": {
+                "BeachFuss/f Caroline 3000/t 1200 1500":
+                    "ocean/86 40/farmer 87 33 2 Caroline 86 40 2/skippable/
+                    move farmer 0 4 2/faceDirection Caroline 0/emote Caroline 32/pause 500/speak Caroline \"{{i18n: Caroline.BeachFuss.1}}\"/
+                    move farmer 0 3 2/faceDirection Caroline 2/emote Caroline 40/pause 500/speak Caroline \"{{i18n: Caroline.BeachFuss.2}}\"/
+                    emote farmer 60/speak Caroline \"{{i18n: Caroline.BeachFuss.3}}\"/emote farmer 60/pause 750/playMusic starshoot/emote Caroline 40/speak Caroline \"{{i18n: Caroline.BeachFuss.4}}\"/
+                    quickQuestion {{i18n: Caroline.BeachFuss.Question}}(break)friendship Caroline 50\\switchEvent BeachFuss.Dress(break)friendship Caroline -50/
+                    emote Caroline 12/playMusic playful/speak Caroline \"{{i18n: Caroline.BeachFuss.B.1}}\"/
+                    emote farmer 60/speak Caroline \"{{i18n: Caroline.BeachFuss.B.2}}\"/
+                    emote farmer 28/speak Caroline \"{{i18n: Caroline.BeachFuss.B.3}}\"/
+                    globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.BeachFuss.B.4}}\"/addConversationTopic BeachFuss.Ocean 3/end",
+                "BeachFuss.Dress": 
+                    "playMusic musicboxsong/faceDirection Caroline 1/emote Caroline 60/pause 500/speak Caroline \"{{i18n: Caroline.BeachFuss.A.1}}\"/
+                    faceDirection farmer 3/pause 500/message \"{{i18n: Caroline.BeachFuss.A.2}}\"/emote Caroline 20/speak Caroline \"{{i18n: Caroline.BeachFuss.A.3}}\"/emote farmer 40/emote Caroline 40/pause 2000/
+                    jump Caroline 4/jump farmer 4/faceDirection farmer 2 true/faceDirection Caroline 2/pause 500/emote farmer 60 true/emote Caroline 60/speak Caroline \"{{i18n: Caroline.BeachFuss.A.4}}\"/
+                    pause 500/message \"{{i18n: Caroline.BeachFuss.A.5}}\"/emote Caroline 20/speak Caroline \"{{i18n: Caroline.BeachFuss.A.6}}\"/
+                    globalFade/viewport -1000 -1000/message \"{{i18n: Caroline.BeachFuss.A.7}}\"/addConversationTopic BeachFuss.Dress 1/end",  
+            }
+        },
+        // 12 HEARTS - B
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Beach",
+            "Entries": {
+                "BeachBuddy/e BeachFuss/f Caroline 3000/t 2000 2400":
+                    "ocean/0 45/farmer -1000 -1000 2 Caroline 11 39 2/skippable/addLantern 23 12 39 5/
+                    pause 500/faceDirection Caroline 1/pause 500/faceDirection Caroline 3/pause 500/faceDirection Caroline 2/emote Caroline 60/pause 500/speak Caroline \"{{i18n: Caroline.BeachBuddy.1}}\"/shake Caroline 2000/pause 2100/emote Caroline 20/speak Caroline \"{{i18n: Caroline.BeachBuddy.2}}\"/
+                    fade/warp farmer 13 36/pause 500/emote farmer 8/move farmer 0 3 2/faceDirection Caroline 1/jump Caroline 4/emote Caroline 16/speak Caroline \"{{i18n: Caroline.BeachBuddy.3}}\"/emote Caroline 60/
+                    pause 500/faceDirection farmer 3/quickQuestion {{i18n: Caroline.BeachBuddy.Question.0}}(break)friendship Caroline 50\\emote Caroline 60\\speak Caroline \"{{i18n: Caroline.BeachBuddy.A.0}}\"(break)friendship Caroline -20\\emote Caroline 12\\speak Caroline \"{{i18n: Caroline.BeachBuddy.B.0}}\"/
+                    shake Caroline 2000/pause 2000/playMusic spaceMusic/speak Caroline \"{{i18n: Caroline.BeachBuddy.4}}\"/shake Caroline 1500/faceDirection Caroline 2/pause 1500/emote farmer 8/pause 500/speak Caroline \"{{i18n: Caroline.BeachBuddy.5}}\"/move Caroline 1 0 1/speak Caroline \"{{i18n: Caroline.BeachBuddy.6}}\"/
+                    emote farmer 8/pause 500/faceDirection Caroline 2/speak Caroline \"{{i18n: Caroline.BeachBuddy.8}}\"/faceDirection farmer 2/
+                    quickQuestion {{i18n: Caroline.BeachBuddy.Question.1}}(break)friendship Caroline 50\\speak Caroline \"{{i18n: Caroline.BeachBuddy.A.1}}\"(break)playMusic playful\\friendship Caroline -50\\emote Caroline 12\\speak Caroline \"{{i18n: Caroline.BeachBuddy.B.1}}\"\\end/
+                    pause 500/shake Caroline 1000/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/speak Caroline \"{{i18n: Caroline.BeachBuddy.9}}\"/
+                    shake Caroline 1000/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/positionOffset Caroline 4 0/pause 200/speak Caroline \"{{i18n: Caroline.BeachBuddy.10}}\"/
+                    quickQuestion {{i18n: Caroline.BeachBuddy.Question.2}}(break)friendship Caroline 20(break)switchEvent BeachBuddy.Refuse/
+                    message \"{{i18n: Caroline.BeachBuddy.A.2.0}}\"/emote Caroline 40/speak Caroline \"{{i18n: Caroline.BeachBuddy.A.2.1}} [(W)Solariaze.ChildhoodSweetheartCaroline.CSC.Teddy]$4\"/globalFade/viewport -1000 -1000/pause 500/message \"{{i18n: Caroline.BeachBuddy.A.2.2}}\"/end",
+                "BeachBuddy.Refuse": 
+                    "stopMusic/message \"{{i18n: Caroline.BeachBuddy.B.2.0}}\"/emote Caroline 32/speak Caroline \"{{i18n: Caroline.BeachBuddy.B.2.1}}\"/globalFade/viewport -1000 -1000/pause 500/message \"{{i18n: Caroline.BeachBuddy.B.2.2}}\"/end"
+            }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Forest",
+            "Entries": {
+                "DancePractice/f Caroline 3000/t 1300 1500/season spring/u 23":
+                    "jaunty/-1000 -1000/farmer 38 87 2 Caroline 39 96 2/skippable/changePortrait Caroline FlowerDance/changeSprite Caroline FlowerDance/animate Caroline false true 200 0 1 2 3/viewport 39 97/move farmer 0 3 2 true/pause 500/speak Caroline \"{{i18n: CSC.DancePractice.1}}\"/
+                    move farmer 4 0 2 true/pause 750/doAction 38 91/stopAnimation Caroline/faceDirection Caroline 0 true/jump Caroline 4/emote Caroline 16/speak Caroline \"{{i18n: CSC.DancePractice.2}}\"/
+                    move farmer 0 6 3/faceDirection Caroline 1/pause 500/emote farmer 40/speak Caroline \"{{i18n: CSC.DancePractice.3}}\"/faceDirection farmer 0/pause 500/faceDirection farmer 2/pause 500/faceDirection farmer 3/emote farmer 8/speak Caroline \"{{i18n: CSC.DancePractice.4}}\"/
+                    quickQuestion {{i18n: CSC.DancePractice.Q}}#{{i18n: CSC.DancePractice.A}}#{{i18n: CSC.DancePractice.C}}(break)friendship Caroline 50\\speak Caroline \"{{i18n: CSC.DancePractice.A.1}}\"\\move farmer -2 0 3(break)friendship Caroline 150\\move farmer -2 0 3\\pause 500\\playSound dwop\\showFrame farmer 35 true\\pause 500\\speak Caroline \"{{i18n: CSC.DancePractice.C.1}}\"\\stopAnimation farmer\\faceDirection farmer 2\\pause 500\\emote farmer 60/
+                    faceDirection Caroline 2/playMusic none/speak Caroline \"{{i18n:CSC.DancePractice.AC.1}}\"/faceDirection farmer 2/move Caroline 0 1 2/playMusic sadpiano/speak Caroline \"{{i18n: CSC.DancePractice.AC.2}}\"/speed Caroline 1/advancedMove farmer false 0 1 3 1000/move Caroline -5 0 1 true/viewport move -1 0 5000/speak Caroline \"{{i18n: CSC.DancePractice.AC.3}}\"/pause 1000/stopAdvancedMoves/move farmer -4 0 3/speak Caroline \"{{i18n: CSC.DancePractice.AC.4}}\"/faceDirection Caroline 0/pause 1000/
+                    stopAdvancedMoves/speak Caroline \"{{i18n: CSC.DancePractice.AC.5}}\"/pause 500/move farmer -1 0 3/pause 1000/faceDirection farmer 0/emote farmer 40/speak Caroline \"{{i18n: CSC.DancePractice.AC.6}}\"/faceDirection Caroline 1/pause 1000/faceDirection farmer 3/pause 1000/speak Caroline \"{{i18n: CSC.DancePractice.AC.7}}\"/
+                    quickQuestion {{i18n: CSC.DancePractice.AC.Q}}#{{i18n: CSC.DancePractice.AC.A}}#{{i18n: CSC.DancePractice.AC.B}}(break)friendship Caroline -150\\emote Caroline 12\\speak Caroline \"{{i18n: CSC.DancePractice.AC.A.1}}\"(break)friendship Caroline 50\\emote Caroline 20\\speak Caroline \"{{i18n: CSC.DancePractice.AC.B.1}}\"/pause 1000/faceDirection Caroline 2/pause 1000/faceDirection farmer 2/viewport move 0 1 5000/pause 2000/globalFade .004/pause 3000/speak Caroline \"{{i18n: CSC.DancePractice.AC.8}}\"/end",
+                // Unused
+                // "DancePractice.Waa":
+                //     "speak Caroline \"Hello\"/end",
+            }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/Events/Forest",
+            "When": {
+                "SorkrimArt": "false"
+            },
+            "TextOperations": [
+                {
+                    "Operation": "RemoveDelimited",
+                    "Target": ["Entries", "DancePractice/f Caroline 3000/t 1300 1500/season spring/u 23"],
+                    "Search": "changePortrait Caroline FlowerDance",
+                    "Delimiter": "/"
+                },
+                {
+                    "Operation": "RemoveDelimited",
+                    "Target": ["Entries", "DancePractice/f Caroline 3000/t 1300 1500/season spring/u 23"],
+                    "Search": "changeSprite Caroline FlowerDance",
+                    "Delimiter": "/"
+                }
+            ]
+        },
+        {
+            "LogName": "14 Hearts",
+            "Action": "EditData",
+            "Target": "Data/Events/Railroad",
+            "Entries": {
+                "BathLove/f Caroline 3500/e BeachFuss/t 2400 2600": 
+                    "Hospital_Ambient/-1000 -1000/farmer 0 0 0 Caroline 5 6 0/skippable/viewport -1000 -1000/changeLocation BathHouse_Entry/warp farmer -1000 -1000/viewport 5 15/move Caroline 0 -1 2/playSound doorClose/warp farmer 5 9/pause 200/faceDirection Caroline 2 true/jump Caroline 4/emote Caroline 16/pause 500/speak Caroline \"{{i18n: Caroline.BathFuss.1}}\"/
+                    quickQuestion {{i18n: Caroline.BathFuss.Question.A}}(break)friendship Caroline 30\\speak Caroline \"{{i18n: Caroline.BathFuss.A.1}}\"(break)friendship Caroline 50\\speak Caroline \"{{i18n: Caroline.BathFuss.A.2}}\"/emote farmer 60/speak Caroline \"{{i18n: Caroline.BathFuss.2}}\"/
+                    move Caroline 0 3 2/pause 500/advancedMove Caroline false 0 -4 -3 0 4 1000/advancedMove farmer false 0 -5 -3 0 4 1000/pause 3700/warp Caroline -1000 -1000/playSound doorClose/pause 500/playSound doorClose/changeLocation BathHouse_Pool/playMusic none/viewport 18 32/
+                    playSound slosh/swimming farmer/swimming Caroline/warp Caroline 20 29/warp farmer 16 29/faceDirection farmer 1 true/faceDirection Caroline 3/speed farmer 1/move farmer 3 0 1/pause 500/speak Caroline \"{{i18n: Caroline.BathLove.3}}\"/playSound slosh/emote farmer 60/faceDirection farmer 2/showFrame farmer 16/move Caroline 0 -1 3/move Caroline -1 0 2/speak Caroline \"{{i18n: Caroline.BathLove.4}}\"/
+                    emote Caroline 20/speak Caroline \"{{i18n: Caroline.BathLove.5}}\"/
+                    quickQuestion {{i18n: Caroline.BathLove.Question.A}}(break)playMusic SunRoom\\friendship Caroline 50\\pause 300\\message \"{{i18n: Caroline.BathLove.A.1}}\"\\pause 300\\speak Caroline \"{{i18n: Caroline.BathLove.A.2}}\" (break)playMusic SunRoom\\friendship Caroline 30\\message \"{{i18n: Caroline.BathLove.B.1}}\"\\pause 300\\speak Caroline \"{{i18n: Caroline.BathLove.B.2}}\"/
+                    playSound slosh/pause 200/shake Caroline 1000/positionOffset Caroline 0 4/pause 200/positionOffset Caroline 0 4/pause 200/positionOffset Caroline 0 4/pause 200/positionOffset Caroline 0 4/pause 200/speak Caroline \"{{i18n: Caroline.BathLove.6}}\"/playSound slosh/
+                    emote farmer 16 true/faceDirection farmer 0/pause 500/speak Caroline \"{{i18n: Caroline.BathLove.7}}\"/emote Caroline 60/speak Caroline \"{{i18n: Caroline.BathLove.8}}\"/emote farmer 20/speak Caroline \"{{i18n: Caroline.BathLove.9}}\"/positionOffset farmer 0 -4/pause 200/positionOffset farmer 0 -4/pause 200/speak Caroline \"{{i18n: Caroline.BathLove.10}}\"/
+                    quickQuestion {{i18n: Caroline.BathLove.Question.B}}(break)addConversationTopic BathLove.Pancake 1(break)addConversationTopic BathLove.FishTaco 1(break)addConversationTopic BathLove.VegetableMedley 1/
+                    speak Caroline \"{{i18n: Caroline.BathLove.11}}\"/globalFade/viewport -1000 -1000/pause 500/message \"{{i18n: Caroline.BathLove.12}}\"/
+                    end newDay",
+            }
+        },
+    ]
+}

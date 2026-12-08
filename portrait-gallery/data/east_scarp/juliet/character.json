@@ -1,0 +1,116 @@
+{
+  "id": "juliet",
+  "name": "Juliet",
+  "group": "east_scarp",
+  "mod": "East Scarp",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A Joja clerk with dry delivery and a soft spot for strays. She wears her irritation easily and tends to flirt by daring the other person to call her bluff.",
+    "sexyArchetype": "Deadpan Retail Rebel — an apparent eye roll that gives way to a crooked smile",
+    "hair": "Chestnut bob with side sweep, a loose lock near one eye and a distinct uneven silhouette.",
+    "bodyAndFace": "Fair adult complexion, subtle freckles, gray-violet eyes and one higher cheek on a medium natural frame.",
+    "pose": "Keep her exact gorgeous face, auburn wavy bob, cheeky sidelong smile, cross pendant, and lavender scoop-neck top from Image 1; ONLY widen her shoulders slightly and upgrade her bust to full, plush, prominent rounded cleavage filling the lower half of the portrait.",
+    "expressions": [
+      "Dry lopsided smile while looking sideways",
+      "Eye roll with a barely suppressed grin",
+      "Unplanned open laugh",
+      "Embarrassment followed by a defensive smirk"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/east_scarp/juliet_tile0_128.png"
+    ],
+    "ageBracket": "Mid to late 20s",
+    "bustSize": "Full lush curvy bust (generous, clearly defined rounded cleavage and fuller feminine shoulders — NOT thin or narrow torso)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Fitted lavender-purple short-sleeve top with a deeper plunging scoop neckline revealing prominent lush rounded cleavage and her dainty cross pendant."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Breezy white-and-yellow low-cut spaghetti-strap summer top with a dainty gold cross necklace.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Sleek black leather biker jacket worn open over her collarbone and gold cross necklace.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Plum-burgundy winter jacket paired with a soft mauve-purple knit scarf draped loosely around her neck.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "beach": {
+      "label": "Beach",
+      "notes": "Daring hot-pink and violet string bikini top showcasing bare shoulders and sassy Medium-full cleavage.",
+      "pose": "Glamorous pin-up posture with one arm curved gracefully behind her neck lifting her hair off her bare shoulders to showcase her neck and curves."
+    },
+    "jellies": {
+      "label": "Jellies",
+      "notes": "Playful glowing blue jellyfish-tentacle novelty hat perched on her auburn bob with an off-shoulder sky-blue top.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "svfair": {
+      "label": "Svfair",
+      "notes": "Two vibrant orange autumn maple-leaf clips in her auburn bob, lush green scarf draped over a warm orange knit.",
+      "pose": "Graceful head tilt facing slightly right with one hand softly tucking a loose strand of hair behind her ear or caressing her braid over her collarbone."
+    },
+    "joja": {
+      "label": "Joja",
+      "notes": "Green JojaMart visor cap over her auburn hair; white Joja shirt unbuttoned at the collar beneath purple overalls.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "theater": {
+      "label": "Theater",
+      "notes": "Cute green ribbon bow headband; sunny-yellow theater-usher button-up blouse opened nicely at the collar.",
+      "pose": "Lively front-angled stance with one shoulder lifted in a playful asymmetrical shrug and a bright teasing smirk — arms relaxed down out of frame."
+    },
+    "eggfest": {
+      "label": "Eggfest",
+      "notes": "Tall glossy purple bunny ears perched on her auburn bob, playful painted whisker lines on her cheeks, and an off-shoulder purple top.",
+      "pose": "Coquettish front-facing posture with both shoulders drawn gently inward to frame soft natural cleavage and a sweet blushing upward glance — arms relaxed down out of frame."
+    },
+    "flowerdance": {
+      "label": "Flowerdance",
+      "notes": "Bright violet blossom tucked behind her ear; off-shoulder white-and-lavender Flower Dance gown.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fortuneteller": {
+      "label": "Fortuneteller",
+      "notes": "Rich burgundy Fortune-Teller headscarf draped over her auburn hair, gold hoop earrings, and a plunging bohemian top.",
+      "pose": "Deep side-turn facing left, glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "natural": {
+      "label": "Natural",
+      "notes": "Natural warm chestnut-brown bob (undyed natural hair color) paired with a flattering wide-neck lavender top.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "pirate": {
+      "label": "Pirate",
+      "notes": "Sexy Pirate Captain Halloween costume: gold-trimmed black pirate tricorn hat, dark eyepatch over one eye, striped off-shoulder pirate shirt with a tiny red parrot perched on her shoulder.",
+      "pose": "Front-facing regal stance with chin lifted subtly and shoulders open, looking down at the viewer with commanding seductive poise — arms relaxed down out of frame."
+    },
+    "spiritseve": {
+      "label": "Spiritseve",
+      "notes": "Punk-Gothic Witch Halloween costume — tilted miniature black-and-purple witch hat on her auburn bob, spiked black choker, and a plunging black-and-violet laced Gothic corset.",
+      "creativeNew": true,
+      "pose": "Deep side-turn facing right, glancing sharply back at the viewer from the corners of her eyes with mysterious allure — arms relaxed down out of frame."
+    },
+    "swimsuit": {
+      "label": "Swimsuit",
+      "notes": "Identical alias of beach.",
+      "mirrorOf": "beach",
+      "pose": ""
+    }
+  }
+}

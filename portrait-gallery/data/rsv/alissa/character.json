@@ -1,0 +1,76 @@
+{
+  "id": "alissa",
+  "name": "Alissa",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "YoungAdult",
+  "romanceable": true,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Gentle, hardworking farm & berry-orchard girl living with her Aunt Olga and Uncle Bert; secretly sings softly while tending crops and loves blueberry dishes.",
+    "sexyArchetype": "Sweet Orchard Country Girl — sun-warmed bare collarbones, innocent shy glance, wholesome farm charm.",
+    "hair": "Lush golden-blonde hair in a thick side braid over one shoulder, tied with a crisp white cloth bow headband.",
+    "bodyAndFace": "Early-20s Oho Davi anime beauty: warm rosy cheeks with 1px sparkles, bright sapphire-blue eyes, sweet bashful smile, soft peaches-and-cream complexion.",
+    "pose": "Looking warmly back over her shoulder toward the viewer, one hand softly gathering her golden side braid against her collarbone.",
+    "expressions": [
+      "Warm shy smile",
+      "Radiant blush",
+      "Cheerful laugh",
+      "Surprised blink",
+      "Singing soft hum"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/alissa_tile0_128.png"
+    ],
+    "ageBracket": "Youthful (Early 20s)",
+    "bustSize": "Medium perky natural bust (wholesome country-girl curve)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Deep emerald-green canvas farm overalls with one strap loosened/slipping over a fitted low-scoop peach-blush cotton crop tee showing collarbones and natural cleavage."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "White kerchief tied with a mint bow in her golden hair; off-shoulder white strawberry-floral peasant blouse revealing bare shoulders and sweet Medium-full cleavage.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Wide-brimmed woven straw farm hat over her golden hair; open-neck white peasant blouse under fitted forest-green overalls.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Plaid brown-and-cream winter coat worn open with a chunky brown knit scarf draped loosely over a sky-blue sweater.",
+      "pose": "Cozy alluring posture with one hand lightly gripping the edge of her scarf, fur stole, or cloak clasp across her collarbone."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Hooded forest-green rain jacket zipped halfway down over a light inner top.",
+      "pose": "Confident diagonal lean as if resting casually against a doorframe, one eyebrow playfully raised in a teasing inviting smirk — arms relaxed down out of frame."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Pink-and-yellow floral wreath woven into her golden side braid; off-shoulder white Flower Dance gown trimmed with tiny blossoms.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Fairy Princess Halloween costume: tall sparkly pink princess crown, pearl necklace, and a plunging pastel-pink sweetheart princess gown (no wand prop).",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Mermaid Princess Halloween costume: iridescent seashell hair clip in her golden curls, pearl necklace, and a plunging emerald-green seashell bustier.",
+      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    }
+  }
+}

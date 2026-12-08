@@ -1,0 +1,75 @@
+{
+  "id": "lola",
+  "name": "Lola",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "Elder",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Warm, knitting-loving grandmother married to Freddie with a mysterious retired-operative past and quiet love for her late son Rex.",
+    "sexyArchetype": "Dignified Elderly Grandmother (Strictly non-sexualized, serene aged grace)",
+    "hair": "Soft salt-and-pepper charcoal-silver wavy shoulder bob framing her face gently.",
+    "bodyAndFace": "Genuinely elderly 60s-70s anime face: serene hazel-brown eyes, soft forehead and smile lines, loving grandmotherly warmth.",
+    "pose": "Gentle poised posture tilted slightly forward with a calm, reassuring smile.",
+    "expressions": [
+      "Serene loving smile",
+      "Gentle wistful look",
+      "Amused chuckle",
+      "Concerned warmth"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/lola_tile0_128.png"
+    ],
+    "ageBracket": "Gentle Elderly Veteran (60s-70s)",
+    "bustSize": "Modest dignified elderly proportions (NO sexualization)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Modest cozy cream knitted floral-trim cardigan worn over a classic high-neck dark blouse."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Modest cream embroidered traditional summer blouse with warm folk pattern.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Cozy dark-green polka-dot headscarf paired with a modest plum floral cardigan.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Warm forest-green knit scarf wrapped neatly around her neck over a patterned brown winter coat.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Warm brown rain headscarf paired with a modest sage-green raincoat.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Tiny purple flower tucked in her hair; dignified off-white and lavender floral festival blouse.",
+      "pose": "Graceful cheerful grandmotherly stance with a warm chuckle and modest covered shoulders."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Classic vintage auburn updo with a white draped Grecian shoulder wrap and bold pearl necklace.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Regal Gothic Grandmother Halloween costume: dramatic black rose crown over her silver-gray hair and an ornate black-and-gold modest gown.",
+      "pose": "Affectionate slight head tilt with kind crinkling eyes and cozy modest posture."
+    }
+  }
+}

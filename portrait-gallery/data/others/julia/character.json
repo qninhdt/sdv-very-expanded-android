@@ -1,0 +1,38 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "group": "others",
+  "mod": "Downhill Project",
+  "age": "Elder",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "persona": "A quiet neighbor who remembers the farmer's grandfather, likes familiar routines and welcomes company sincerely. Give her vulnerable moments the same dignity as her cheerful ones.",
+    "sexyArchetype": "Kind Downhill Neighbor — warmth, gentle humor and the gravity of long memory",
+    "hair": "Silver bun high on the crown, distinct grey brows, round dark glasses and a little curl at the temples.",
+    "bodyAndFace": "Soft older cheeks, warm skin, visible age lines, broad nose and a generous smile. Keep the recognizable rounded glasses and easy posture.",
+    "pose": "Nearly straight-on with a very slight tilt as if she has asked the farmer inside. Relaxed shoulders and hands out of view.",
+    "expressions": [
+      "Warm smile with crinkling eyes",
+      "Small delighted chuckle",
+      "Thoughtful pause while searching a memory",
+      "Quiet confusion with an uncertain brow"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/others/julia_tile0_128.png"
+    ],
+    "ageBracket": "70s or older",
+    "bustSize": "Natural elder proportions with cozy layers"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Cream knit cardigan over a brick-red turtleneck, with a soft, dense fold at the collar and enough red to carry the silhouette."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Cozy modest turquoise-blue winter coat with a soft lilac knit scarf wrapped warmly around her neck, keeping her round glasses, silver bun, and warm grandmotherly smile.",
+      "pose": "Warm front-facing grandmotherly portrait with gentle smiling eyes and relaxed modest shoulders."
+    }
+  }
+}

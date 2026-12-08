@@ -1,0 +1,75 @@
+{
+  "id": "ariah",
+  "name": "Ariah",
+  "group": "rsv",
+  "mod": "Ridgeside Village",
+  "age": "YoungAdult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "designSpec": {
+    "style": "Oho Davi Korean bishoujo anime pixel art (128x128), 18+ allure, harmonized colored linework, clean 0/255 alpha",
+    "persona": "Studious, proper Amethyne granddaughter (Althea's daughter) training in law, history, and art; dutiful yet longs for freedom beyond mansion lectures.",
+    "sexyArchetype": "Refined Heiress Scholar — poised collar, soft delicate neckline, quiet graceful allure.",
+    "hair": "Wavy golden-ash blonde shoulder-length bob styled with a wide dark-plum velvet headband.",
+    "bodyAndFace": "Early-20s delicate Oho anime beauty: bright jade-green eyes, soft porcelain complexion, composed gentle lips, slender swan neck.",
+    "pose": "Thoughtful alluring 3/4 lean forward, one hand gently tucking a wavy blonde lock behind her ear with a soft inviting upward gaze.",
+    "expressions": [
+      "Polite gentle smile",
+      "Thoughtful gaze",
+      "Shy blush",
+      "Mild fatigue sigh"
+    ],
+    "styleRefs": [
+      "/home/qninh/projects/sdv-very-expanded-android/portrait-gallery/data/_style_refs/rsv/ariah_tile0_128.png"
+    ],
+    "ageBracket": "Young Pre-Law Student (Early 20s)",
+    "bustSize": "Medium-full refined graceful curves (poised scholarly hourglass silhouette with softly contoured bust)"
+  },
+  "outfits": {
+    "default": {
+      "label": "Default",
+      "notes": "Tailored dusty-mauve high-society blouse with open V-collar and silky dark-plum neck ribbon loosely tied, revealing dainty collarbone."
+    },
+    "spring": {
+      "label": "Spring",
+      "notes": "Crisp white collared shirt unbuttoned at the neck underneath a fitted lilac argyle knit vest hugging her Medium-full curves.",
+      "pose": "Front-facing slight forward lean toward the viewer, naturally accentuating bare collarbones and cleavage with an inviting close gaze — arms relaxed down out of frame."
+    },
+    "summer": {
+      "label": "Summer",
+      "notes": "Identical alias of default.",
+      "mirrorOf": "default",
+      "pose": ""
+    },
+    "fall": {
+      "label": "Fall",
+      "notes": "Large plum ribbon bow tied at the back of her blonde waves; deep burgundy sweater over an open white shirt collar.",
+      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame."
+    },
+    "winter": {
+      "label": "Winter",
+      "notes": "Fluffy deep-violet earmuffs over her blonde hair; white-and-lavender patterned winter coat worn open at the collar.",
+      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+    },
+    "rain": {
+      "label": "Rain",
+      "notes": "Tailored royal-blue rain jacket worn open over a crisp white V-neck shirt.",
+      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+    },
+    "spring24": {
+      "label": "Spring24",
+      "notes": "Plum satin ribbon bow in her blonde hair; dreamy lavender pleated halter Flower Dance gown revealing bare shoulders.",
+      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame."
+    },
+    "fall27_1": {
+      "label": "Fall27 1",
+      "notes": "Steampunk Aviator Halloween costume: brown leather aviator cap with brass goggles pushed up on her forehead, fur-lined flight jacket open over a slate-blue scarf.",
+      "pose": "Sharp alluring glance with one hand delicately adjusting the corner of her glasses frame (or touching the edge of her mask)."
+    },
+    "fall27_2": {
+      "label": "Fall27 2",
+      "notes": "Cute Blue-Hooded Mage Halloween costume: sky-blue hooded capelet tied at the throat with a big glossy purple bow.",
+      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece."
+    }
+  }
+}
