@@ -1,19 +1,17 @@
 {
-"Changes": [
-	{
-   
-   "Action": "EditData",
-   "Target": "Characters/Dialogue/Lorraine",
-   "Entries": {
-
-	"Mon": "null",
-	"Tue": "null",
-	"Wed": "null",
-	"Thu": "null",
-	"Fri": "null",
-	"Sat": "null",
-	"Sun": "null",
-		},
-	},
-]
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lorraine",
+      "Entries": {
+        "Mon": "{{i18n:ext.dialogue.lorraine.mon.e14ff2}}",
+        "Tue": "{{i18n:ext.dialogue.lorraine.tue.a8a106}}",
+        "Wed": "{{i18n:ext.dialogue.lorraine.wed.798c90}}",
+        "Thu": "{{i18n:ext.dialogue.lorraine.thu.f36e7a}}",
+        "Fri": "{{i18n:ext.dialogue.lorraine.fri.4ce87c}}",
+        "Sat": "{{i18n:ext.dialogue.lorraine.sat.6a46d6}}",
+        "Sun": "{{i18n:ext.dialogue.lorraine.sun.15477f}}"
+      }
+    }
+  ]
 }

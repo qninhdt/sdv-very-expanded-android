@@ -44,6 +44,14 @@
     <SMAPIDependency Include="Pathoschild.ContentPatcher" Required="false" />
   </ItemGroup>
 
+  <Target Name="StageCentralI18nForSourceGen" BeforeTargets="AssignTargetPaths">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/../../../../i18n/en/mods/spacechase0.SpaceCore.json" DestinationFiles="$(IntermediateOutputPath)i18n/default.json" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <AdditionalFiles Remove="@(AdditionalFiles)" Condition="'%(Filename)%(Extension)' == 'default.json'" />
+      <AdditionalFiles Include="$(IntermediateOutputPath)i18n/default.json" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <None Update="docs\README.md">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

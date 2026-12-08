@@ -1,7 +1,6 @@
 {
   "Changes": [
-    //albinoRabbit
-    { //albino rabbit temp actor
+    {
       "LogName": "adds rabbit",
       "Action": "Load",
       "Target": "Characters/albinoRabbit",
@@ -13,7 +12,7 @@
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_albinoRabbit": {
-          "DisplayName": "albinoRabbit",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-a.displayname.fd5575}}",
           "House": "Coop",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -102,14 +101,13 @@
         }
       }
     },
-    //alpaca
     {
       "LogName": "Alpaca Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_Alpaca": {
-          "DisplayName": "Alpaca",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-a.displayname.56850f}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -267,7 +265,6 @@
         }
       }
     },
-    //babychick
     {
       "LogName": "BabyChick Sprites",
       "Action": "Load",
@@ -280,7 +277,7 @@
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_BabyChickBrown": {
-          "DisplayName": "BabyChick",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-b.displayname.0efe90}}",
           "House": "Coop",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -432,7 +429,7 @@
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_BabyChickWhite": {
-          "DisplayName": "BabyChick",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-b.displayname.ce7ca8}}",
           "House": "Coop",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -578,7 +575,6 @@
         }
       }
     },
-    //reginald
     {
       "LogName": "Reginald Entry",
       "Action": "EditData",
@@ -704,14 +700,13 @@
         }
       }
     },
-    //brownchicken
     {
       "LogName": "Brown Chicken Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_BrownChicken": {
-          "DisplayName": "BrownChicken",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-b.displayname.5fe2c4}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -830,7 +825,6 @@
         }
       }
     },
-    //emperor duckling
     {
       "LogName": "Emperor Duckling Sprites",
       "Action": "Load",
@@ -954,7 +948,6 @@
         }
       }
     },
-    //emperor duckling swimming
     {
       "LogName": "Emperor Duckling Swim Sprites",
       "Action": "Load",
@@ -1078,7 +1071,6 @@
         }
       }
     },
-    //Fairy Penguin
     {
       "LogName": "Fairy Penguin Entry",
       "Action": "EditData",
@@ -1188,7 +1180,6 @@
         }
       }
     },
-    //Fairy Penguin Chick
     {
       "LogName": "Fairy Penguin Chick Sprites",
       "Action": "Load",
@@ -1293,14 +1284,13 @@
         }
       }
     },
-    //friend gull
     {
       "LogName": "FriendGull Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_FriendGull": {
-          "DisplayName": "FriendGull",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-f.displayname.4c1d92}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -1390,211 +1380,6 @@
         }
       }
     },
-    //happy slime
-    /*{
-      "LogName": "Happy Entry",
-      "Action": "EditData",
-      "Target": "Data/FarmAnimals",
-      "Entries": {
-        "LemurKat.EastScarp_HappySlime": {
-          "DisplayName": "HappySlime",
-          "House": "Barn",
-          "Gender": "Female",
-          "PurchasePrice": -1,
-          "SellPrice": -1,
-          "ShopTexture": null,
-          "ShopSourceRect": {
-            "X": 32,
-            "Y": 448,
-            "Width": 32,
-            "Height": 16
-          },
-          "ShopDisplayName": null,
-          "ShopDescription": null,
-          "ShopMissingBuildingDescription": null,
-          "RequiredBuilding": null,
-          "UnlockCondition": null,
-          "AlternatePurchaseTypes": null,
-          "EggItemIds": null,
-          "IncubationTime": -1,
-          "IncubatorParentSheetOffset": 1,
-          "BirthText": null,
-          "DaysToMature": 1,
-          "CanGetPregnant": false,
-          "DaysToProduce": 1,
-          "HarvestType": "DropOvernight",
-          "HarvestTool": null,
-          "ProduceItemIds": null,
-          "DeluxeProduceItemIds": null,
-          "ProduceOnMature": false,
-          "FriendshipForFasterProduce": -1,
-          "DeluxeProduceMinimumFriendship": 200,
-          "DeluxeProduceCareDivisor": 1200,
-          "DeluxeProduceLuckMultiplier": 0,
-          "ProfessionForHappinessBoost": -1,
-          "ProfessionForQualityBoost": -1,
-          "ProfessionForFasterProduce": -1,
-          "Sound": "slime",
-          "BabySound": null,
-          "Texture": "Characters\\HappySlime",
-          "HarvestedTexture": null,
-          "BabyTexture": null,
-          "UseFlippedRightForLeft": false,
-          "SpriteWidth": 16,
-          "SpriteHeight": 32,
-          "EmoteOffset": {
-            "X": 0,
-            "Y": 0
-          },
-          "SwimOffset": {
-            "X": 0,
-            "Y": 112
-          },
-          "Skins": null,
-          "ShadowWhenBabySwims": null,
-          "ShadowWhenBaby": null,
-          "ShadowWhenAdultSwims": null,
-          "ShadowWhenAdult": null,
-          "CanSwim": false,
-          "BabiesFollowAdults": false,
-          "GrassEatAmount": 0,
-          "HappinessDrain": 0,
-          "UpDownPetHitboxTileSize": "1, 1.75",
-          "LeftRightPetHitboxTileSize": "1.75, 1.25",
-          "BabyUpDownPetHitboxTileSize": "1, 1.75",
-          "BabyLeftRightPetHitboxTileSize": "1.75, 1",
-          "StatToIncrementOnProduce": null,
-          "ShowInSummitCredits": false,
-          "CustomFields": null
-        }
-      }
-    },
-    {
-      "Action": "EditData",
-      "Target": "MEEP/FarmAnimals/SpawnData",
-      "Update": "OnTimeChange",
-      "When": {
-        "HasSeenEvent |contains=57871103": false
-      },
-      "Entries": {
-        "LemurKat.EastScarp_Basement_HappySlime": {
-          "AnimalId": "LemurKat.EastScarp_HappySlime",
-          "LocationId": "EastScarp_ToriSlimeBasement",
-          "DisplayName": "HappySlime",
-          "PortraitTexture": "Portraits/HappySlime",
-          "PetMessage": [
-            "This is a pretty golden slime. He seems friendly."
-          ],
-          "HomeTileX": 5,
-          "HomeTileY": 16,
-          "Condition": "!PLAYER_HAS_SEEN_EVENT Host 57871103" 
-        }
-      }
-    },*/
-    //little gruff
-    /*{
-      "LogName": "Little Gruff Entry",
-      "Action": "EditData",
-      "Target": "Data/FarmAnimals",
-      "Entries": {
-        "LemurKat.EastScarp_LittleGruff": {
-          "DisplayName": "LittleGruff",
-          "House": "Barn",
-          "Gender": "Female",
-          "PurchasePrice": -1,
-          "SellPrice": -1,
-          "ShopTexture": null,
-          "ShopSourceRect": {
-            "X": 32,
-            "Y": 448,
-            "Width": 32,
-            "Height": 16
-          },
-          "ShopDisplayName": null,
-          "ShopDescription": null,
-          "ShopMissingBuildingDescription": null,
-          "RequiredBuilding": null,
-          "UnlockCondition": null,
-          "AlternatePurchaseTypes": null,
-          "EggItemIds": null,
-          "IncubationTime": -1,
-          "IncubatorParentSheetOffset": 1,
-          "BirthText": null,
-          "DaysToMature": 1,
-          "CanGetPregnant": false,
-          "DaysToProduce": 1,
-          "HarvestType": "DropOvernight",
-          "HarvestTool": null,
-          "ProduceItemIds": null,
-          "DeluxeProduceItemIds": null,
-          "ProduceOnMature": false,
-          "FriendshipForFasterProduce": -1,
-          "DeluxeProduceMinimumFriendship": 200,
-          "DeluxeProduceCareDivisor": 1200,
-          "DeluxeProduceLuckMultiplier": 0,
-          "ProfessionForHappinessBoost": -1,
-          "ProfessionForQualityBoost": -1,
-          "ProfessionForFasterProduce": -1,
-          "Sound": "goat",
-          "BabySound": null,
-          "Texture": "Characters\\LittleGruff",
-          "HarvestedTexture": null,
-          "BabyTexture": null,
-          "UseFlippedRightForLeft": false,
-          "SpriteWidth": 16,
-          "SpriteHeight": 32,
-          "EmoteOffset": {
-            "X": 0,
-            "Y": 0
-          },
-          "SwimOffset": {
-            "X": 0,
-            "Y": 112
-          },
-          "Skins": null,
-          "ShadowWhenBabySwims": null,
-          "ShadowWhenBaby": null,
-          "ShadowWhenAdultSwims": null,
-          "ShadowWhenAdult": null,
-          "CanSwim": false,
-          "BabiesFollowAdults": false,
-          "GrassEatAmount": 0,
-          "HappinessDrain": 0,
-          "UpDownPetHitboxTileSize": "1, 1.75",
-          "LeftRightPetHitboxTileSize": "1.75, 1.25",
-          "BabyUpDownPetHitboxTileSize": "1, 1.75",
-          "BabyLeftRightPetHitboxTileSize": "1.75, 1",
-          "StatToIncrementOnProduce": null,
-          "ShowInSummitCredits": false,
-          "CustomFields": null
-        }
-      }
-    },*/
-    /*{
-      "Action": "EditData",
-      "Target": "MEEP/FarmAnimals/SpawnData",
-      "Entries": {
-        "LemurKat.EastScarp_Spawn_LittleGruff": {
-          "AnimalId": "LemurKat.EastScarp_LittleGruff",
-          "LocationId": "",
-          "DisplayName": "LittleGruff",
-          "PortraitTexture": "Portraits/LittleGruff",
-          "PetMessage": [
-            "{{i18n:LittleGruff.Inspection.1}}"
-          ],
-          "HomeTileX": 5,
-          "HomeTileY": 16,
-          "Condition": null
-        }
-      }
-    }*/
-    //munch
-    /*{
-      "LogName": "Munchington Portrait",
-      "Action": "Load",
-      "Target": "Portraits/Munchboi",
-      "FromFile": "assets/Portraits/Menagerie/Munchboi.png"
-    },*/
     {
       "LogName": "Munchington Entry",
       "Action": "EditData",
@@ -1748,8 +1533,7 @@
           ],
           "HomeTileX": "63",
           "HomeTileY": "17",
-          "Condition": "PLAYER_NPC_RELATIONSHIP Any Aideen Married",
-          //PLAYER_NPC_RELATIONSHIP Host Aideen Married, 
+          "Condition": "PLAYER_NPC_RELATIONSHIP Any Aideen Married"
         }
       }
     },
@@ -1772,12 +1556,10 @@
           ],
           "HomeTileX": "118",
           "HomeTileY": "28",
-          "Condition": "PLAYER_NPC_RELATIONSHIP Any Aideen Married",
-          //PLAYER_NPC_RELATIONSHIP Host Aideen Married, 
+          "Condition": "PLAYER_NPC_RELATIONSHIP Any Aideen Married"
         }
       }
     },
-    //ValkyrieDog
     {
       "LogName": "Valkyrie Entry",
       "Action": "EditData",
@@ -1899,7 +1681,7 @@
           ],
           "HomeTileX": "50",
           "HomeTileY": "25",
-          "Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married",
+          "Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married"
         }
       }
     },
@@ -1909,7 +1691,7 @@
       "Update": "OnLocationChange",
       "When": {
         "DayOfWeek |contains=Wed": true,
-        "Query: {{Time}} <= 1000 OR {{Time}} >= 2100": true,
+        "Query: {{Time}} <= 1000 OR {{Time}} >= 2100": true
       },
       "Entries": {
         "LemurKat.EastScarp_Spawn_ValkyrieDog_Indoor_Marriage_Wed": {
@@ -1922,11 +1704,10 @@
           ],
           "HomeTileX": "50",
           "HomeTileY": "25",
-          "Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married",
+          "Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married"
         }
       }
     },
-    //VoidBilly
     {
       "LogName": "VoidBilly Entry",
       "Action": "EditData",
@@ -2035,14 +1816,13 @@
         }
       }
     },
-    //VoidChick
     {
       "LogName": "VoidChick Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_VoidChick": {
-          "DisplayName": "VoidChick",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-v.displayname.134416}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -2118,7 +1898,7 @@
       "Action": "EditData",
       "Target": "MEEP/FarmAnimals/SpawnData",
       "When": {
-        "HasConversationTopic": "AbyssRoosterGrow",
+        "HasConversationTopic": "AbyssRoosterGrow"
       },
       "Entries": {
         "LemurKat.EastScarp_Spawn_VoidChick": {
@@ -2134,7 +1914,6 @@
         }
       }
     },
-    //VoidNanny
     {
       "LogName": "VoidGoat Entry",
       "Action": "EditData",
@@ -2277,14 +2056,13 @@
         }
       }
     },
-    //VoidKid
     {
       "LogName": "VoidKid Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_VoidKid": {
-          "DisplayName": "VoidKid",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-v.displayname.1f8db9}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -2384,14 +2162,13 @@
         }
       }
     },
-    //white chicken
     {
       "LogName": "White Chicken Entry",
       "Action": "EditData",
       "Target": "Data/FarmAnimals",
       "Entries": {
         "LemurKat.EastScarp_WhiteChicken": {
-          "DisplayName": "WhiteChicken",
+          "DisplayName": "{{i18n:ext.field.farmanimals.lemurkat-eastscarp-w.displayname.57d4f9}}",
           "House": "Barn",
           "Gender": "Female",
           "PurchasePrice": -1,
@@ -2538,45 +2315,6 @@
         }
       }
     },
-    /* {
-      "Action": "EditData",
-      "Target": "MEEP/FarmAnimals/SpawnData",
-      "Entries": {
-        /* "LemurKat.EastScarp_ValkyrieDog_Salon": {
-          "AnimalId": "LemurKat.EastScarp_ValkyrieDog",
-          "LocationId": "EastScarp_DaleHouse",
-          "DisplayName": "{{i18n:Name.Valkyrie}}",
-          "PetMessage": [
-            "{{i18n:ValkyrieDog.01}}" //{{Random:01,02,03,04,05}} 
-          ],
-          "HomeTileX": "16",
-          "HomeTileY": "7",
-          "Condition": "!PLAYER_NPC_RELATIONSHIP Host DaleWaede Married"
-        },*/
-    /* "LemurKat.EastScarp_ValkyrieDog_Marriage": {
-          "AnimalId": "LemurKat.EastScarp_ValkyrieDog",
-          "LocationId": "FarmHouse",
-          "DisplayName": "{{i18n:Name.Valkyrie}}",
-          "PetMessage": [
-            "{{i18n:ValkyrieDog.01}}" //{{Random:01,02,03,04,05}} 
-          ],
-          "HomeTileX": "50",
-          "HomeTileY": "25",
-          "Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married"
-        },*/
-    /* "LemurKat.EastScarp_ValkyrieDog_Marriage_Farmhand": { // This doesn't work, alas
-          "AnimalId": "LemurKat.EastScarp_ValkyrieDog",
-          "LocationId": "Cabin",
-          "DisplayName": "{{i18n:Name.Valkyrie}}",
-          "PetMessage": [
-            "{{i18n:ValkyrieDog.01}}" //{{Random:01,02,03,04,05}} 
-          ],
-          "HomeTileX": "50",
-          "HomeTileY": "25",
-          //"Condition": "PLAYER_NPC_RELATIONSHIP Host DaleWaede Married"
-        }
-  
-},}*/
     {
       "LogName": "Pheasant Entry",
       "Action": "EditData",
@@ -2695,7 +2433,7 @@
           "AnimalId": "LemurKat.EastScarp_GoldenPheasantCock",
           "Age": 10,
           "LocationId": "EastScarp_MtEvermore",
-          "DisplayName": "Cock Pheasant",
+          "DisplayName": "{{i18n:ext.field.spawndata.lemurkat-eastscarp-m.displayname.0d5413}}",
           "PetMessage": [
             "{{i18n:PheasantMale.Inspection.1}}"
           ],
@@ -2707,7 +2445,7 @@
           "AnimalId": "LemurKat.EastScarp_GoldenPheasantHen",
           "Age": 10,
           "LocationId": "EastScarp_MtEvermore",
-          "DisplayName": "Hen Pheasant",
+          "DisplayName": "{{i18n:ext.field.spawndata.lemurkat-eastscarp-f.displayname.41690c}}",
           "PetMessage": [
             "{{i18n:PheasantFemale.Inspection.1}}"
           ],
@@ -2718,7 +2456,6 @@
       }
     },
     {
-      // Eloise's bird book
       "Action": "EditMap",
       "Target": "Maps/EastScarp_BirdHide",
       "Update": "OnTimeChange",
@@ -2739,21 +2476,5 @@
         }
       ]
     }
-    /* {
-            "LogName": "ID change for updates",
-            "Action": "EditData",
-            "Target": "Data/TriggerActions",
-            "Entries": {
-            "EastScarp_TriggerActions.FarmAnimalMirgration.1": {
-                "Id": "EastScarp_TriggerActions.FarmAnimalMirgration.1",
-                "Trigger": "DayStarted",
-                "HostOnly": true,
-                "Actions": [                
-                    "Pathoschild.ContentPatcher_MigrateIds Items (F)LitD_SenPortrait (F){{ModID}}_Furniture.SenPortrait",
-                    "Pathoschild.ContentPatcher_MigrateIds Items (F)LitD_SenBabyPhoto (F){{ModID}}_Furniture.SenBabyPhoto"
-                    ]
-                }
-            }
-        },*/
   ]
 }

@@ -110,4 +110,14 @@ cp "$QS_SRC/manifest.json" "$OUT_DIR/QuickSave/"
 [ -d "$QS_SRC/i18n" ] && cp -r "$QS_SRC/i18n" "$OUT_DIR/QuickSave/"
 ls -la "$OUT_DIR/QuickSave/"
 
+echo "=== Building PartOfTheCommunity (localized Android build) from mods-src/ ==="
+POTC_SRC="$ROOT/mods-src/PartOfTheCommunity"
+dotnet build "$POTC_SRC/PartOfTheCommunity.csproj" -c Release
+mkdir -p "$OUT_DIR/PartOfTheCommunity"
+cp "$POTC_SRC/bin/Release/net11.0/PartOfTheCommunity.dll" "$OUT_DIR/PartOfTheCommunity/"
+cp "$POTC_SRC/manifest.json" "$OUT_DIR/PartOfTheCommunity/"
+cp "$POTC_SRC/LICENSE" "$OUT_DIR/PartOfTheCommunity/"
+cp -r "$POTC_SRC/Data" "$OUT_DIR/PartOfTheCommunity/"
+ls -la "$OUT_DIR/PartOfTheCommunity/"
+
 echo "=== mods-src build complete ==="

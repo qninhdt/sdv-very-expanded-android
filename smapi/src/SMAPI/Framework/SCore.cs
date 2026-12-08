@@ -2654,9 +2654,14 @@ internal partial class SCore : IDisposable
 #else
         HashSet<string>? allowedLocales = null;
 #endif
+        // build O(1) central i18n index once per reload (files/i18n/<locale>/mods/<UniqueID>[.json|/*.json])
+        var centralIndex = this.BuildCentralTranslationIndex(allowedLocales);
+
         // core SMAPI translations
         {
-            var translations = this.ReadTranslationFiles(Path.Combine(Constants.InternalFilesPath, "i18n"), out IList<string> errors, allowedLocales);
+            var translations = this.ReadCentralTranslationFiles(centralIndex, "_smapi", isSmapiCore: true, out IList<string> errors);
+            if (!translations.Any())
+                translations = this.ReadTranslationFiles(Path.Combine(Constants.InternalFilesPath, "i18n"), out errors, allowedLocales);
             if (errors.Any() || !translations.Any())
             {
                 this.Monitor.Log("SMAPI couldn't load some core translations. You may need to reinstall SMAPI.", LogLevel.Warn);
@@ -2671,7 +2676,9 @@ internal partial class SCore : IDisposable
         {
             // top-level mod
             {
-                var translations = this.ReadTranslationFiles(Path.Combine(metadata.DirectoryPath, "i18n"), out IList<string> errors, allowedLocales);
+                var translations = this.ReadCentralTranslationFiles(centralIndex, metadata.Manifest.UniqueID, isSmapiCore: false, out IList<string> errors);
+                if (!translations.Any())
+                    translations = this.ReadTranslationFiles(Path.Combine(metadata.DirectoryPath, "i18n"), out errors, allowedLocales);
                 if (errors.Any())
                 {
                     metadata.LogAsMod("Mod couldn't load some translation files:", LogLevel.Warn);
@@ -2686,6 +2693,125 @@ internal partial class SCore : IDisposable
             foreach (ContentPack pack in metadata.GetFakeContentPacks())
                 this.ReloadTranslationsForTemporaryContentPack(metadata, pack, allowedLocales);
         }
+    }
+
+    /// <summary>Build a case-insensitive lookup index of centralized translation files under <c>&lt;DataPath&gt;/i18n/&lt;locale&gt;/</c>.</summary>
+    /// <param name="allowedLocales">Optional set of active locales to include (always includes <c>en</c> as default fallback), or null to include all.</param>
+    private Dictionary<string, (FileInfo? SmapiFile, Dictionary<string, List<FileInfo>> ModFiles)> BuildCentralTranslationIndex(HashSet<string>? allowedLocales)
+    {
+        var index = new Dictionary<string, (FileInfo? SmapiFile, Dictionary<string, List<FileInfo>> ModFiles)>(StringComparer.OrdinalIgnoreCase);
+
+        string centralRoot = Path.Combine(Constants.DataPath, "i18n");
+        if (!Directory.Exists(centralRoot))
+            return index;
+
+        foreach (DirectoryInfo localeDir in new DirectoryInfo(centralRoot).EnumerateDirectories())
+        {
+            string locale = localeDir.Name.ToLowerInvariant().Trim();
+            if (string.IsNullOrEmpty(locale))
+                continue;
+
+            // Always allow "en" because it serves as the canonical "default" fallback locale.
+            if (allowedLocales != null && locale != "en" && !allowedLocales.Contains(locale))
+                continue;
+
+            FileInfo smapiCandidate = new(Path.Combine(localeDir.FullName, "_smapi.json"));
+            FileInfo? smapiFile = smapiCandidate.Exists ? smapiCandidate : null;
+
+            var modFiles = new Dictionary<string, List<FileInfo>>(StringComparer.OrdinalIgnoreCase);
+            DirectoryInfo modsDir = new(Path.Combine(localeDir.FullName, "mods"));
+            if (modsDir.Exists)
+            {
+                foreach (FileInfo file in modsDir.EnumerateFiles("*.json"))
+                {
+                    string uid = Path.GetFileNameWithoutExtension(file.Name);
+                    if (!string.IsNullOrEmpty(uid))
+                        modFiles[uid] = new List<FileInfo> { file };
+                }
+
+                foreach (DirectoryInfo modSubDir in modsDir.EnumerateDirectories())
+                {
+                    string uid = modSubDir.Name;
+                    if (string.IsNullOrEmpty(uid) || modFiles.ContainsKey(uid))
+                        continue;
+
+                    var files = modSubDir.EnumerateFiles("*.json").OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToList();
+                    if (files.Count > 0)
+                        modFiles[uid] = files;
+                }
+            }
+
+            index[locale] = (smapiFile, modFiles);
+        }
+
+        return index;
+    }
+
+    /// <summary>Read translations for SMAPI core or a mod UniqueID from the centralized <c>&lt;DataPath&gt;/i18n/</c> index.</summary>
+    private IDictionary<string, IDictionary<string, string>> ReadCentralTranslationFiles(
+        Dictionary<string, (FileInfo? SmapiFile, Dictionary<string, List<FileInfo>> ModFiles)> centralIndex,
+        string targetId,
+        bool isSmapiCore,
+        out IList<string> errors
+    )
+    {
+        var translations = new Dictionary<string, IDictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+        errors = new List<string>();
+
+        if (centralIndex.Count == 0 || string.IsNullOrWhiteSpace(targetId))
+            return translations;
+
+        JsonHelper jsonHelper = this.Toolkit.JsonHelper;
+
+        foreach ((string locale, var entry) in centralIndex)
+        {
+            List<FileInfo>? files = null;
+            if (isSmapiCore)
+            {
+                if (entry.SmapiFile != null)
+                    files = new List<FileInfo> { entry.SmapiFile };
+            }
+            else
+            {
+                entry.ModFiles.TryGetValue(targetId, out files);
+            }
+
+            if (files == null || files.Count == 0)
+                continue;
+
+            // Map canonical "en" to SMAPI's "default" locale so both English and fallback lookups work seamlessly.
+            string smapiLocale = locale == "en" ? "default" : locale;
+            var combined = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (FileInfo file in files)
+            {
+                Dictionary<string, string>? data;
+                try
+                {
+                    if (!jsonHelper.ReadJsonFileIfExists(file.FullName, out data) || data == null)
+                    {
+                        errors.Add($"i18n/{locale}/{file.Name} couldn't be read.");
+                        continue;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    errors.Add($"i18n/{locale}/{file.Name} couldn't be parsed: {ex.GetLogSummary()}");
+                    continue;
+                }
+
+                foreach ((string key, string value) in data)
+                {
+                    if (!combined.TryAdd(key, value))
+                        errors.Add($"Ignored duplicate translation key '{key}' in i18n/{locale}/{file.Name}.");
+                }
+            }
+
+            if (combined.Count > 0)
+                translations[smapiLocale] = combined;
+        }
+
+        return translations;
     }
 
     /// <summary>Load or reload translations for a temporary content pack created by a mod.</summary>

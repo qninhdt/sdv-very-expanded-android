@@ -1,43 +1,40 @@
 {
-   // "$schema": "https://smapi.io/schemas/content-patcher.json",
-    "Changes": [
+  "Changes": [
+    {
+      "Action": "EditMap",
+      "Target": "Maps/EastScarp_DaleHouse",
+      "MapTiles": [
         {
-            "Action": "EditMap",
-            "Target": "Maps/EastScarp_DaleHouse",
-            "MapTiles": [
-                {
-                    "Position": {
-                        "X": 17,
-                        "Y": 4
-                    },
-                    "Layer": "Buildings",
-                    "SetProperties": {
-                        "Action": "ES.BarberShop DaleWaede 500 4"
-                    }
-                },
-            ]
-        },
-        {
-            "Action": "Load",
-            "Target": "ES.BarberShop/BarberBG",
-            "FromFile": "assets/images/barber-bg.png",
-            "Priority": "Medium"
-        },
-        {
-            "Action": "EditData",
-            "Target": "Characters/Dialogue/DaleWaede",
-            "Entries": {
-                // These are UI strings and don't accept dialogue syntax
-                "ES.BarberShop_Title": "Barber Shop",
-                "ES.BarberShop_Message": "What style would you like today?",
-                "ES.BarberShop_Confirm": "Are you satisfied with this style?",
-                "ES.BarberShop_NotHere": "The barber is not here right now.",
-                // These are dialogue and use normal dialogue syntax
-                "ES.BarberShop_NotEnoughMoney": "Looks like you're short on cash, sorry.",
-                "ES.BarberShop_Start": "Here for a haircut? Certainly!$1",
-                "ES.BarberShop_Finished": "Glad you liked it, please do come see me again!$1",
-                "ES.BarberShop_Canceled": "Sorry to hear that, hope we can see you again soon.",
-            }
+          "Position": {
+            "X": 17,
+            "Y": 4
+          },
+          "Layer": "Buildings",
+          "SetProperties": {
+            "Action": "ES.BarberShop DaleWaede 500 4"
+          }
         }
-    ]
+      ]
+    },
+    {
+      "Action": "Load",
+      "Target": "ES.BarberShop/BarberBG",
+      "FromFile": "assets/images/barber-bg.png",
+      "Priority": "Medium"
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/DaleWaede",
+      "Entries": {
+        "ES.BarberShop_Title": "{{i18n:ext.dialogue.dalewaede.es-barbershop-title.98608c}}",
+        "ES.BarberShop_Message": "{{i18n:ext.dialogue.dalewaede.es-barbershop-message.be0e3d}}",
+        "ES.BarberShop_Confirm": "{{i18n:ext.dialogue.dalewaede.es-barbershop-confirm.720250}}",
+        "ES.BarberShop_NotHere": "{{i18n:ext.dialogue.dalewaede.es-barbershop-nothere.7d0d8b}}",
+        "ES.BarberShop_NotEnoughMoney": "{{i18n:ext.dialogue.dalewaede.es-barbershop-notenoughm.7658fd}}",
+        "ES.BarberShop_Start": "{{i18n:ext.dialogue.dalewaede.es-barbershop-start.4f9eb9}}",
+        "ES.BarberShop_Finished": "{{i18n:ext.dialogue.dalewaede.es-barbershop-finished.ab6cf6}}",
+        "ES.BarberShop_Canceled": "{{i18n:ext.dialogue.dalewaede.es-barbershop-canceled.6c4efd}}"
+      }
+    }
+  ]
 }

@@ -445,14 +445,14 @@ internal sealed class JsonTreeEditor : LinearLayout
             ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
 
         new MaterialAlertDialogBuilder(_context)
-            .SetTitle("Rename key")
+            .SetTitle(L10nTool.T("Rename key"))
             .SetView(box)
-            .SetPositiveButton("Rename", (s, e) =>
+            .SetPositiveButton(L10nTool.T("Rename"), (s, e) =>
             {
                 string newKey = (input.Text ?? "").Trim();
                 if (newKey.Length == 0)
                 {
-                    Toast.MakeText(_context, "Key cannot be empty", ToastLength.Short).Show();
+                    Toast.MakeText(_context, L10nTool.T("Key cannot be empty"), ToastLength.Short).Show();
                     return;
                 }
 
@@ -534,7 +534,7 @@ internal sealed class JsonTreeEditor : LinearLayout
         EditText keyInput = null;
         if (!isArray)
         {
-            keyInput = new EditText(_context) { Hint = "Key" };
+            keyInput = new EditText(_context) { Hint = L10nTool.T("Key") };
             keyInput.SetSingleLine(true);
             keyInput.SetTextSize(ComplexUnitType.Sp, 14);
             keyInput.SetTextColor(LauncherTheme.Parse(LauncherTheme.TextPrimaryHex));
@@ -552,9 +552,9 @@ internal sealed class JsonTreeEditor : LinearLayout
         { TopMargin = UI.Dp(_context, 8) });
 
         new MaterialAlertDialogBuilder(_context)
-            .SetTitle(isArray ? "Add item" : "Add key")
+            .SetTitle(isArray ? L10nTool.T("Add item") : L10nTool.T("Add key"))
             .SetView(box)
-            .SetPositiveButton("Add", (s, e) =>
+            .SetPositiveButton(L10nTool.T("Add"), (s, e) =>
             {
                 var kind = (ValueKind)spinner.SelectedItemPosition;
 

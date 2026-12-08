@@ -738,8 +738,8 @@ internal sealed class ModManagerPage : LinearLayout
     private void OnClickDeleteMod(ModInfo mod)
     {
         new MaterialAlertDialogBuilder(_context)
-            .SetTitle("Delete Mod!")
-            .SetMessage(string.Format("Do you want delete \"{0}\"?", mod.NameUIText))
+            .SetTitle(L10nTool.T("Delete Mod!"))
+            .SetMessage(string.Format(L10nTool.T("Do you want delete \"{0}\"?"), mod.NameUIText))
             .SetPositiveButton(L10nTool.T("Delete"), (s, e) =>
             {
                 if (ModInstaller.TryDeleteMod(mod.ModFolderPath))

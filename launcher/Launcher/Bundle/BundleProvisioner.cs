@@ -22,9 +22,11 @@ internal static class BundleProvisioner
     const string ManifestAssetPath = "bundle/bundle-manifest.json";
     const string SmapiAssetPath = "bundle/smapi.zip";
     const string ModpackAssetPath = "bundle/modpack.zip";
+    const string I18nAssetPath = "bundle/i18n.zip";
     const string StateFileName = ".ve-bundle-state.json";
 
     static string StateFilePath => IOPath.Combine(FileTool.ExternalFilesDir, StateFileName);
+    static string I18nDirPath => IOPath.Combine(FileTool.ExternalFilesDir, "i18n");
 
     internal static JObject? TryReadBundledManifest(Context context)
     {
@@ -77,6 +79,10 @@ internal static class BundleProvisioner
         if (!Directory.Exists(ModInstaller.ModsDirPath))
             return true;
 
+        string? expectedI18nSha = manifest["i18n"]?["sha256"]?.ToString();
+        if (!string.IsNullOrEmpty(expectedI18nSha) && !Directory.Exists(I18nDirPath))
+            return true;
+
         var state = ReadInstalledState();
         if (state is null)
             return true;
@@ -85,13 +91,17 @@ internal static class BundleProvisioner
         string? expectedModpackSha = manifest["modpack"]?["sha256"]?.ToString();
         string? installedSmapiSha = state["smapiSha256"]?.ToString();
         string? installedModpackSha = state["modpackSha256"]?.ToString();
+        string? installedI18nSha = state["i18nSha256"]?.ToString();
 
         // If split SHAs are tracked, check each independently; otherwise fall back to combined bundleId
         if (!string.IsNullOrEmpty(expectedSmapiSha) && !string.IsNullOrEmpty(expectedModpackSha)
             && !string.IsNullOrEmpty(installedSmapiSha) && !string.IsNullOrEmpty(installedModpackSha))
         {
+            bool i18nChanged = !string.IsNullOrEmpty(expectedI18nSha)
+                && !string.Equals(installedI18nSha, expectedI18nSha, StringComparison.Ordinal);
             return !string.Equals(installedSmapiSha, expectedSmapiSha, StringComparison.Ordinal)
-                || !string.Equals(installedModpackSha, expectedModpackSha, StringComparison.Ordinal);
+                || !string.Equals(installedModpackSha, expectedModpackSha, StringComparison.Ordinal)
+                || i18nChanged;
         }
 
         string? installedId = state["bundleId"]?.ToString();
@@ -128,12 +138,15 @@ internal static class BundleProvisioner
         string smapiVer = manifest["smapi"]?["version"]?.ToString() ?? "4.5.2.1";
         string smapiSha = manifest["smapi"]?["sha256"]?.ToString() ?? "";
         string modpackSha = manifest["modpack"]?["sha256"]?.ToString() ?? "";
+        string i18nSha = manifest["i18n"]?["sha256"]?.ToString() ?? "";
         int totalFiles = manifest["modpack"]?["fileCount"]?.Value<int>() ?? 14000;
         int modCount = manifest["modpack"]?["modCount"]?.Value<int>() ?? 0;
+        int i18nFiles = manifest["i18n"]?["fileCount"]?.Value<int>() ?? 0;
 
         var prevState = ReadInstalledState();
         string? prevSmapiSha = prevState?["smapiSha256"]?.ToString();
         string? prevModpackSha = prevState?["modpackSha256"]?.ToString();
+        string? prevI18nSha = prevState?["i18nSha256"]?.ToString();
 
         bool needSmapi = !SMAPIInstaller.IsInstalled
             || string.IsNullOrEmpty(smapiSha)
@@ -141,38 +154,52 @@ internal static class BundleProvisioner
         bool needModpack = !Directory.Exists(ModInstaller.ModsDirPath)
             || string.IsNullOrEmpty(modpackSha)
             || !string.Equals(prevModpackSha, modpackSha, StringComparison.Ordinal);
+        bool needI18n = !string.IsNullOrEmpty(i18nSha)
+            && (!Directory.Exists(I18nDirPath) || !string.Equals(prevI18nSha, i18nSha, StringComparison.Ordinal));
 
-        TaskTool.SetTitle("Installing Very Expanded Bundle");
+        TaskTool.SetTitle(L10nTool.T("Installing Very Expanded Bundle"));
         TaskTool.SetProgress(1);
         TaskTool.NewLine($"Bundle: {bundleId}");
 
         if (needSmapi)
         {
-            TaskTool.NewLine($"[1/2] Installing SMAPI {smapiVer}...");
+            TaskTool.NewLine(string.Format(L10nTool.T("[1/3] Installing SMAPI {0}..."), smapiVer));
             ExtractSmapiFromAsset(context);
         }
         else
         {
-            TaskTool.NewLine($"[1/2] SMAPI {smapiVer} up-to-date (skipped).");
+            TaskTool.NewLine(string.Format(L10nTool.T("[1/3] SMAPI {0} up-to-date (skipped)."), smapiVer));
         }
         TaskTool.SetProgress(5);
 
         if (needModpack)
         {
-            TaskTool.NewLine($"[2/2] Extracting {modCount} mods ({totalFiles} files)...");
+            TaskTool.NewLine(string.Format(L10nTool.T("[2/3] Extracting {0} mods ({1} files)..."), modCount, totalFiles));
             ExtractModpackFromAssetAtomic(context, totalFiles);
         }
         else
         {
-            TaskTool.NewLine($"[2/2] Modpack ({modCount} mods) up-to-date — skipped 14k-file re-extract!");
-            TaskTool.SetProgress(95);
+            TaskTool.NewLine(string.Format(L10nTool.T("[2/3] Modpack ({0} mods) up-to-date (skipped)."), modCount));
+            TaskTool.SetProgress(92);
         }
+
+        if (needI18n)
+        {
+            TaskTool.NewLine(string.Format(L10nTool.T("[3/3] Extracting translations ({0} files)..."), i18nFiles));
+            ExtractDirectoryFromAssetAtomic(context, I18nAssetPath, I18nDirPath);
+        }
+        else if (!string.IsNullOrEmpty(i18nSha))
+        {
+            TaskTool.NewLine(L10nTool.T("[3/3] Translations up-to-date (skipped)."));
+        }
+        TaskTool.SetProgress(99);
 
         var state = new JObject
         {
             ["bundleId"] = bundleId,
             ["smapiSha256"] = smapiSha,
             ["modpackSha256"] = modpackSha,
+            ["i18nSha256"] = i18nSha,
             ["smapiVersion"] = smapiVer,
             ["modCount"] = modCount,
             ["installedAtUtc"] = DateTime.UtcNow.ToString("O"),
@@ -181,7 +208,7 @@ internal static class BundleProvisioner
         File.WriteAllText(StateFilePath, state.ToString());
 
         TaskTool.SetProgress(100);
-        TaskTool.NewLine("Bundle installation complete! Saves preserved.");
+        TaskTool.NewLine(L10nTool.T("Bundle installation complete! Saves preserved."));
     }
 
     static void ExtractSmapiFromAsset(Context context)
@@ -296,6 +323,58 @@ internal static class BundleProvisioner
             {
                 Console.WriteLine("Non-fatal: failed to clean Mods.old: " + ex.Message);
             }
+        }
+    }
+
+    static void ExtractDirectoryFromAssetAtomic(Context context, string assetPath, string targetDir)
+    {
+        string stagingDir = targetDir + ".new";
+        string backupDir = targetDir + ".old";
+
+        if (Directory.Exists(stagingDir))
+            Directory.Delete(stagingDir, recursive: true);
+        if (Directory.Exists(backupDir))
+            Directory.Delete(backupDir, recursive: true);
+        Directory.CreateDirectory(stagingDir);
+
+        using (var rawStream = context.Assets!.Open(assetPath))
+        using (var buffered = new BufferedStream(rawStream, 64 * 1024))
+        using (var zis = new ZipInputStream(buffered))
+        {
+            byte[] buffer = new byte[64 * 1024];
+            ZipEntry? entry;
+            while ((entry = zis.NextEntry) != null)
+            {
+                if (entry.IsDirectory)
+                    continue;
+
+                string relPath = entry.Name.Replace('\\', '/');
+                if (string.IsNullOrEmpty(relPath))
+                    continue;
+
+                string destPath = FileTool.SafeJoin(stagingDir, relPath);
+                FileTool.MakeSureFilePath(destPath);
+                using (var fs = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None, 64 * 1024))
+                {
+                    int read;
+                    while ((read = zis.Read(buffer, 0, buffer.Length)) > 0)
+                        fs.Write(buffer, 0, read);
+                }
+                if (entry.Time > 0)
+                {
+                    try { File.SetLastWriteTimeUtc(destPath, DateTimeOffset.FromUnixTimeMilliseconds(entry.Time).UtcDateTime); } catch { }
+                }
+                zis.CloseEntry();
+            }
+        }
+
+        if (Directory.Exists(targetDir))
+            Directory.Move(targetDir, backupDir);
+        Directory.Move(stagingDir, targetDir);
+
+        if (Directory.Exists(backupDir))
+        {
+            try { Directory.Delete(backupDir, recursive: true); } catch { }
         }
     }
 }

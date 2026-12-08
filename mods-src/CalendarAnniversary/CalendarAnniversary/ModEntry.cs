@@ -131,17 +131,27 @@ public class ModEntry : Mod
 
 	private void OnGameLoad(object sender, SaveLoadedEventArgs e)
 	{
-		string key = "Anniversary_" + LocalizedContentManager.CurrentLanguageCode;
-		string key2 = "Roommate_" + LocalizedContentManager.CurrentLanguageCode;
-		try
+		var trAnni = base.Helper.Translation.Get("anniversary.wedding");
+		var trRoomie = base.Helper.Translation.Get("anniversary.roommate");
+		if (trAnni.HasValue() && trRoomie.HasValue())
 		{
-			anniText_ = data[key];
-			RoomieText = data[key2];
+			anniText_ = trAnni.ToString();
+			RoomieText = trRoomie.ToString();
 		}
-		catch
+		else
 		{
-			anniText_ = "Wedding Anniversary";
-			RoomieText = "Wedding Anniversary";
+			string key = "Anniversary_" + LocalizedContentManager.CurrentLanguageCode;
+			string key2 = "Roommate_" + LocalizedContentManager.CurrentLanguageCode;
+			try
+			{
+				anniText_ = data[key];
+				RoomieText = data[key2];
+			}
+			catch
+			{
+				anniText_ = "Wedding Anniversary";
+				RoomieText = "Roommate Anniversary";
+			}
 		}
 		if (!config_.LogDatesToConsole)
 		{

@@ -1,57 +1,47 @@
 {
   "Format": "2.0.0",
-  "ConfigSchema":
-  {
-    "Clean Room":
-    {
+  "ConfigSchema": {
+    "Clean Room": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Cleans Shane's room in the ranch after his 6-heart event and his spouse room."
     },
-    "Palette":
-    {
+    "Palette": {
       "AllowValues": "Vanilla, Starblue, VibrantPastoral",
       "Default": "Vanilla",
       "Description": "For recolors: If you want to clean Shane's room, select your palette."
     },
-    "Events":
-    {
+    "Events": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Changes Shane's behavior in heart events."
     },
-    "Gift Tastes":
-    {
+    "Gift Tastes": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Changes Shane's gift tastes if you've seen his 6-heart event."
     },
-    "Daily Dialogue":
-    {
+    "Daily Dialogue": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Changes Shane's daily dialogue if you've seen his 6-heart event."
     },
-    "Festival Dialogue":
-    {
+    "Festival Dialogue": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Changes Shane's festival dialogue if you've seen his 6-heart event."
     },
-    "Marriage Dialogue":
-    {
+    "Marriage Dialogue": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Changes Shane's marriage dialogue to be consistent with his sobriety."
     },
-    "Additional Dialogue":
-    {
+    "Additional Dialogue": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Tweaks some of Shane's dialogue to make him *slightly* less gross."
     },
-    "Missing Marriage Dialogue":
-    {
+    "Missing Marriage Dialogue": {
       "AllowValues": "true, false",
       "Default": true,
       "Description": "Adds marriage dialogue for Shane for Festivals so he has as many lines as other romanceable NPCs."
@@ -127,14 +117,12 @@
         "Missing Marriage Dialogue": true
       }
     },
-    // MISC UNIVERSAL CHANGES
-    // this should be universal regardless of his current sobriety just so the taste is consistent.
     {
       "LogName": "Stardrop Tea Dialogue",
       "Action": "EditData",
       "Target": "Characters/Dialogue/Shane",
       "Entries": {
-        "AcceptGift_(O)StardropTea": "Heh... thanks. Tastes like pizza from Zuzu City.",
+        "AcceptGift_(O)StardropTea": "{{i18n:ext.dialogue.shane.acceptgift-o-stardroptea.a509ef}}"
       }
     }
   ]

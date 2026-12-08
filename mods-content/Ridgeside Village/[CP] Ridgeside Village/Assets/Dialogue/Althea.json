@@ -1,19 +1,17 @@
 {
-"Changes": [
-	{
-   
-   "Action": "EditData",
-   "Target": "Characters/Dialogue/Althea",
-   "Entries": {
-
-	"Mon": "null",
-	"Tue": "null",
-	"Wed": "null",
-	"Thu": "null",
-	"Fri": "null",
-	"Sat": "null",
-	"Sun": "null",
-		},
-	},
-]
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Althea",
+      "Entries": {
+        "Mon": "{{i18n:ext.dialogue.althea.mon.f83a57}}",
+        "Tue": "{{i18n:ext.dialogue.althea.tue.de813b}}",
+        "Wed": "{{i18n:ext.dialogue.althea.wed.7cea71}}",
+        "Thu": "{{i18n:ext.dialogue.althea.thu.b99ec6}}",
+        "Fri": "{{i18n:ext.dialogue.althea.fri.e743c6}}",
+        "Sat": "{{i18n:ext.dialogue.althea.sat.57776e}}",
+        "Sun": "{{i18n:ext.dialogue.althea.sun.e71330}}"
+      }
+    }
+  ]
 }

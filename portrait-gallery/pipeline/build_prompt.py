@@ -62,6 +62,13 @@ def build_master_prompt(
         if with_style_ref:
             references += "\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects."
 
+    outfit_summary = out.get("outfit") or out.get("notes", "")
+    acc_line = f"\n- Accessories: {out['accessories']}" if out.get("accessories") else ""
+    hair_line = out.get("hairStyle") or ds["hair"]
+    body_pose_line = out.get("bodyPose") or ds["pose"]
+    hand_pose_line = f"\n- Arms & Hands: {out['handPose']}" if out.get("handPose") else ""
+    expr_line = out.get("expression") or expression
+
     return f"""Create ONE single 1:1 square dialogue portrait of {d['name']} ({d['mod']}) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.
 
 {references}
@@ -71,18 +78,16 @@ def build_master_prompt(
 {framing}
 
 CHARACTER DESIGN: {d['name']} ({d['mod']})
-- MANDATORY POSE & GESTURE (follow this exact body angle, head tilt, and posture; zero held objects/props): {ds['pose']}
+- Body Pose: {body_pose_line}{hand_pose_line}
 - Age and framing: {age_bracket}. {composition}
 - Personality feel: {ds['persona']}
 - Archetype: {mood}
-- Hair: {ds['hair']}
-- Default expression: {expression}
+- Hairstyle: {hair_line}
+- Expression: {expr_line}
 - Face & Body: {ds['bodyAndFace']}
-- Outfit ({out['label']} — spritesheet-faithful colors): {out['notes']}
+- Outfit ({out['label']} — spritesheet-faithful colors): {outfit_summary}{acc_line}
 
-Background:
-- Pure transparent alpha=0 empty background (zero borders, zero frame boxes, zero text, zero scenery, zero background pattern).
-- One single character and one expression."""
+Canvas: isolated single portrait on a completely empty transparent alpha=0 background."""
 
 
 def build_repose_prompt(group: str, npc_id: str, outfit: str = "default") -> str:
@@ -94,20 +99,20 @@ def build_repose_prompt(group: str, npc_id: str, outfit: str = "default") -> str
     bust_size = ds.get("bustSize", "Medium-full natural curves")
     expression = next(iter(ds.get("expressions", [])), "A natural alluring expression fitting her personality")
 
-    return f"""Edit Image 1 (the existing approved 128x128 Oho Davi Korean anime pixel-art portrait of {d['name']}) to update ONLY her pose/posture and bust silhouette while preserving her exact character identity and art style 100%.
+    outfit_summary = out.get("outfit") or out.get("notes", "")
+    body_pose_line = out.get("bodyPose") or ds["pose"]
+    hand_pose_line = f"\n- Arms & Hands: {out['handPose']}" if out.get("handPose") else ""
+    bust_line = out.get("bust") or bust_size
+    expr_line = out.get("expression") or expression
 
-CRITICAL PRESERVATION MANDATE (DO NOT REDESIGN OR CHANGE ART STYLE):
-- Keep the EXACT SAME character from Image 1: identical face structure, eye color/shape, hair color/style, complexion, outfit design/colors, accessories, and the exact same soft colored-linework pixel-art rendering style (harmonized colored outlines, clean 3-4 tone cel shading, 1px white catchlights/sparkles, ZERO black ink borders).
-- Keep the exact same 1:1 under-bust dialogue portrait crop cut cleanly right below the bust line along the bottom edge.
+    return f"""Edit Image 1 (the existing approved 128x128 Oho Davi Korean anime pixel-art portrait of {d['name']}) to update her pose and bust silhouette while preserving her exact character identity and art style.
 
-REQUESTED EDITS TO APPLY TO IMAGE 1:
-- NEW POSE & POSTURE (zero held props/objects): {ds['pose']}
-- BUST SILHOUETTE ({age_bracket}): {bust_size} — render this exact natural alluring proportion accurately with confident 18+ pin-up appeal and spritesheet-faithful neckline ({out['notes']}).
-- EXPRESSION: {expression}
+- Preserve her exact face structure, eye color, hair, complexion, outfit, and soft colored-linework pixel-art style on the same 1:1 under-bust dialogue crop.
+- Body Pose: {body_pose_line}{hand_pose_line}
+- Bust & Silhouette ({age_bracket}): {bust_line} ({outfit_summary})
+- Expression: {expr_line}
 
-Background:
-- Pure transparent alpha=0 empty background (zero borders, zero frame boxes, zero text, zero scenery, zero background pattern).
-- One single character."""
+Canvas: isolated single portrait on a completely empty transparent alpha=0 background."""
 
 
 if __name__ == "__main__":

@@ -1,65 +1,72 @@
 {
   "Changes": [
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/CrimsonBadlands",
       "FromFile": "assets/Maps/WorldMaps/CrimsonBadlands.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/FableReef",
       "FromFile": "assets/Maps/WorldMaps/FableReef.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/spring_GrampletonSuburbs",
       "FromFile": "assets/Maps/WorldMaps/GrampletonSuburbs/spring_GrampletonSuburbs_Worldmap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/summer_GrampletonSuburbs",
       "FromFile": "assets/Maps/WorldMaps/GrampletonSuburbs/summer_GrampletonSuburbs_Worldmap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/fall_GrampletonSuburbs",
       "FromFile": "assets/Maps/WorldMaps/GrampletonSuburbs/fall_GrampletonSuburbs_Worldmap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/winter_GrampletonSuburbs",
       "FromFile": "assets/Maps/WorldMaps/GrampletonSuburbs/winter_GrampletonSuburbs_Worldmap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/spring_Highlands",
       "FromFile": "assets/Maps/WorldMaps/Highlands/spring_Highlands_WorldMap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/summer_Highlands",
       "FromFile": "assets/Maps/WorldMaps/Highlands/summer_Highlands_WorldMap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/fall_Highlands",
       "FromFile": "assets/Maps/WorldMaps/Highlands/fall_Highlands_WorldMap.png"
     },
     {
-      "Action": "Load", "Priority": "Low",
+      "Action": "Load",
+      "Priority": "Low",
       "Target": "Mods/FlashShifter.StardewValleyExpandedCP/winter_Highlands",
       "FromFile": "assets/Maps/WorldMaps/Highlands/winter_Highlands_WorldMap.png"
     },
-	
-	//Edits Adventurer Guild open time on the world map
-	{
+    {
       "Action": "EditData",
       "Target": "Strings/StringsFromCSFiles",
       "Entries": {
-	    "MapPage.cs.11100": "{{i18n:AdventureGuild.Hours}}",
+        "MapPage.cs.11100": "{{i18n:AdventureGuild.Hours}}"
       }
     },
-	
     {
       "Action": "EditData",
       "Target": "Data/WorldMap",
@@ -68,7 +75,7 @@
         "MapAreas",
         "Railroad",
         "ToolTips",
-        "Railroad",
+        "Railroad"
       ],
       "Entries": {
         "PixelArea": {
@@ -77,7 +84,7 @@
           "Width": 30,
           "Height": 6
         }
-      },
+      }
     },
     {
       "Action": "EditData",
@@ -87,8 +94,8 @@
         "MapAreas",
         "Mountain",
         "ToolTips",
-        "Mines",
-      ], //220 14
+        "Mines"
+      ],
       "Entries": {
         "PixelArea": {
           "X": 213,
@@ -96,7 +103,7 @@
           "Width": 7,
           "Height": 8
         }
-      },
+      }
     },
     {
       "Action": "EditData",
@@ -114,8 +121,8 @@
           "Y": 18,
           "Width": 1,
           "Height": 1
-        },
-      },
+        }
+      }
     },
     {
       "Action": "EditData",
@@ -133,8 +140,8 @@
           "Y": 17,
           "Width": 3,
           "Height": 2
-        },
-      },
+        }
+      }
     },
     {
       "Action": "EditData",
@@ -144,8 +151,8 @@
         "MapAreas",
         "Mountain",
         "ToolTips",
-        "AdventureGuild",
-      ], //220 14
+        "AdventureGuild"
+      ],
       "Entries": {
         "PixelArea": {
           "X": 220,
@@ -153,16 +160,17 @@
           "Width": 9,
           "Height": 9
         }
-      },
+      }
     },
-	
-	{
+    {
       "Action": "EditData",
       "Target": "Data/WorldMap",
-	  "When": { "FarmType |contains=FrontierFarm": false },
+      "When": {
+        "FarmType |contains=FrontierFarm": false
+      },
       "TargetField": [
         "Valley",
-        "MapAreas",
+        "MapAreas"
       ],
       "Entries": {
         "FlashShifter.StardewValleyExpanded_IndoorTownMap_GrandpasShedRuins": {
@@ -173,7 +181,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
+          "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
           "WorldPositions": [
             {
               "Id": "Custom_GrandpasShedRuins",
@@ -183,7 +191,7 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -195,7 +203,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
+          "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
           "WorldPositions": [
             {
               "Id": "Custom_GrandpasShed",
@@ -205,7 +213,7 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -217,7 +225,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
+          "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
           "WorldPositions": [
             {
               "Id": "Custom_GrandpasShedGreenhouse",
@@ -227,19 +235,18 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
-        },
-      },
+        }
+      }
     },
-	
     {
       "Action": "EditData",
       "Target": "Data/WorldMap",
       "TargetField": [
         "Valley",
-        "MapAreas",
+        "MapAreas"
       ],
       "Entries": {
         "FlashShifter.StardewValleyExpanded_TownMap_GrandpasShedOutside": {
@@ -250,7 +257,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
+          "ScrollText": "{{i18n:NPCMapLocation.GrandpaShed}}",
           "WorldPositions": [
             {
               "Id": "Custom_GrandpasShedOutside",
@@ -260,7 +267,7 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -272,7 +279,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.EnchantedGrove}}",
+          "ScrollText": "{{i18n:DisplayName.EnchantedGrove}}",
           "WorldPositions": [
             {
               "Id": "Custom_EnchantedGrove",
@@ -282,7 +289,7 @@
                 "Y": 32,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -294,7 +301,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.WillyHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.WillyHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_WillyRoom",
@@ -304,7 +311,7 @@
                 "Y": 155,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -316,7 +323,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.SusanHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.SusanHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_SusanHouse",
@@ -326,7 +333,7 @@
                 "Y": 18,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -338,7 +345,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.Garden}}",
+          "ScrollText": "{{i18n:DisplayName.Garden}}",
           "WorldPositions": [
             {
               "Id": "Custom_Garden",
@@ -348,7 +355,7 @@
                 "Y": 113,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -360,7 +367,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.JenkinsResidence}}",
+          "ScrollText": "{{i18n:NPCMapLocation.JenkinsResidence}}",
           "WorldPositions": [
             {
               "Id": "Custom_JenkinsHouse",
@@ -370,7 +377,7 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -382,7 +389,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.JenkinsResidence}}",
+          "ScrollText": "{{i18n:NPCMapLocation.JenkinsResidence}}",
           "WorldPositions": [
             {
               "Id": "Custom_OliviaCellar",
@@ -392,7 +399,7 @@
                 "Y": 81,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -404,7 +411,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.SophiaHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.SophiaHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_SophiaHouse",
@@ -414,7 +421,7 @@
                 "Y": 130,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -426,7 +433,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.SophiaHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.SophiaHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_SophiaCellar",
@@ -436,7 +443,7 @@
                 "Y": 130,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -448,7 +455,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.GuntherHome}}",
+          "ScrollText": "{{i18n:DisplayName.GuntherHome}}",
           "WorldPositions": [
             {
               "Id": "Custom_GuntherRoom",
@@ -458,7 +465,7 @@
                 "Y": 122,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -470,7 +477,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.JojaEmporium}}",
+          "ScrollText": "{{i18n:NPCMapLocation.JojaEmporium}}",
           "WorldPositions": [
             {
               "Id": "Custom_JojaEmporium",
@@ -480,7 +487,7 @@
                 "Y": 94,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -492,7 +499,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.Townhouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.Townhouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_MorrisHouse",
@@ -502,7 +509,7 @@
                 "Y": 84,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -514,7 +521,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.MorrisProperty}}",
+          "ScrollText": "{{i18n:NPCMapLocation.MorrisProperty}}",
           "WorldPositions": [
             {
               "Id": "Custom_MorrisProperty",
@@ -524,7 +531,7 @@
                 "Y": 84,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -536,7 +543,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
+          "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
           "WorldPositions": [
             {
               "Id": "Custom_AuroraVineyard",
@@ -546,7 +553,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -558,7 +565,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
+          "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
           "WorldPositions": [
             {
               "Id": "Custom_AuroraVineyardRefurbished",
@@ -568,7 +575,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -580,7 +587,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
+          "ScrollText": "{{i18n:DisplayName.AuroraVineyard}}",
           "WorldPositions": [
             {
               "Id": "Custom_AuroraVineyardCellarRefurbished",
@@ -590,7 +597,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -602,7 +609,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:LocationData.Sprite_Spring}}",
+          "ScrollText": "{{i18n:LocationData.Sprite_Spring}}",
           "WorldPositions": [
             {
               "Id": "Custom_SpriteSpringCave",
@@ -612,7 +619,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -624,7 +631,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:LocationData.Forest_West}}",
+          "ScrollText": "{{i18n:LocationData.Forest_West}}",
           "WorldPositions": [
             {
               "Id": "Custom_ForestWest",
@@ -634,7 +641,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -646,7 +653,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.AppleRoom}}",
+          "ScrollText": "{{i18n:DisplayName.AppleRoom}}",
           "WorldPositions": [
             {
               "Id": "Custom_ApplesRoom",
@@ -656,7 +663,7 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -668,7 +675,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.SpriteSpring}}",
+          "ScrollText": "{{i18n:DisplayName.SpriteSpring}}",
           "WorldPositions": [
             {
               "Id": "Custom_SpriteSpring2",
@@ -678,11 +685,11 @@
                 "Y": 157,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
-		"FlashShifter.StardewValleyExpanded_TownMap_ForbiddenMaze": {
+        "FlashShifter.StardewValleyExpanded_TownMap_ForbiddenMaze": {
           "Id": "Custom_ForbiddenMaze",
           "PixelArea": {
             "X": 0,
@@ -690,7 +697,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:LocationData.ForbiddenMaze}}",
+          "ScrollText": "{{i18n:LocationData.ForbiddenMaze}}",
           "WorldPositions": [
             {
               "Id": "Custom_ForbiddenMaze",
@@ -700,9 +707,9 @@
                 "Y": 6,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             },
-			{
+            {
               "Id": "Custom_HenchmanHouse",
               "LocationName": "Custom_HenchmanHouse",
               "MapPixelArea": {
@@ -710,9 +717,9 @@
                 "Y": 6,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             },
-			{
+            {
               "Id": "Custom_HenchmanBackyard",
               "LocationName": "Custom_HenchmanBackyard",
               "MapPixelArea": {
@@ -720,7 +727,7 @@
                 "Y": 6,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -732,7 +739,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:LocationData.Adventurer_Summit}}",
+          "ScrollText": "{{i18n:LocationData.Adventurer_Summit}}",
           "WorldPositions": [
             {
               "Id": "Custom_AdventurerSummit",
@@ -742,7 +749,7 @@
                 "Y": 24,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -754,7 +761,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.ShearwaterBridge}}",
+          "ScrollText": "{{i18n:DisplayName.ShearwaterBridge}}",
           "WorldPositions": [
             {
               "Id": "Custom_ShearwaterBridge",
@@ -764,7 +771,7 @@
                 "Y": 90,
                 "Width": 43,
                 "Height": 10
-              },
+              }
             }
           ]
         },
@@ -776,7 +783,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.MarnieShed}}",
+          "ScrollText": "{{i18n:DisplayName.MarnieShed}}",
           "WorldPositions": [
             {
               "Id": "Custom_MarnieShed",
@@ -786,7 +793,7 @@
                 "Y": 102,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -798,7 +805,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.AndysHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.AndysHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_AndyHouse",
@@ -808,7 +815,7 @@
                 "Y": 132,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -820,7 +827,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:NPCMapLocation.AndysHouse}}",
+          "ScrollText": "{{i18n:NPCMapLocation.AndysHouse}}",
           "WorldPositions": [
             {
               "Id": "Custom_AndyCellar",
@@ -830,7 +837,7 @@
                 "Y": 132,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -842,7 +849,7 @@
             "Width": 300,
             "Height": 180
           },
-		  "ScrollText": "{{i18n:DisplayName.WizardsBasement}}",
+          "ScrollText": "{{i18n:DisplayName.WizardsBasement}}",
           "WorldPositions": [
             {
               "Id": "Custom_WizardBasement",
@@ -852,7 +859,7 @@
                 "Y": 104,
                 "Width": 0,
                 "Height": 0
-              },
+              }
             }
           ]
         },
@@ -867,10 +874,10 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_Bluemoon",
-              "Text": "{{i18n:NPCMapLocation.BlueMoonVineyard}}",
+              "Text": "{{i18n:NPCMapLocation.BlueMoonVineyard}}"
             }
           ],
-		  "ScrollText": "{{i18n:LocationData.Blue_Moon_Vineyard}}",
+          "ScrollText": "{{i18n:LocationData.Blue_Moon_Vineyard}}",
           "WorldPositions": [
             {
               "Id": "Custom_BlueMoonVineyard",
@@ -880,7 +887,7 @@
                 "Y": 133,
                 "Width": 30,
                 "Height": 12
-              },
+              }
             }
           ]
         },
@@ -895,7 +902,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_SophiasHouse",
-              "Text": "{{i18n:Location.SophiasHouse}}",
+              "Text": "{{i18n:Location.SophiasHouse}}"
             }
           ]
         },
@@ -910,7 +917,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_OldCommunityGarden",
-              "Text": "{{i18n:NPCMapLocation.OldCommunityGarden}}",
+              "Text": "{{i18n:NPCMapLocation.OldCommunityGarden}}"
             }
           ],
           "WorldPositions": [
@@ -922,7 +929,7 @@
                 "Y": 110,
                 "Width": 10,
                 "Height": 10
-              },
+              }
             }
           ]
         },
@@ -937,7 +944,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_ShearwaterBridge",
-              "Text": "{{i18n:NPCMapLocation.ShearwaterBridge}}",
+              "Text": "{{i18n:NPCMapLocation.ShearwaterBridge}}"
             }
           ]
         },
@@ -953,7 +960,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_EmeraldFarm",
-              "Text": "{{i18n:NPCMapLocation.EmeraldFarm}}",
+              "Text": "{{i18n:NPCMapLocation.EmeraldFarm}}"
             }
           ]
         },
@@ -969,7 +976,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_EnchantedGrove",
-              "Text": "{{i18n:NPCMapLocation.EnchantedGrove}}",
+              "Text": "{{i18n:NPCMapLocation.EnchantedGrove}}"
             }
           ]
         },
@@ -984,7 +991,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_JenkinsResidence",
-              "Text": "{{i18n:NPCMapLocation.JenkinsResidence}}",
+              "Text": "{{i18n:NPCMapLocation.JenkinsResidence}}"
             }
           ]
         },
@@ -999,7 +1006,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_Andys",
-              "Text": "{{i18n:NPCMapLocation.AndysHouse}}",
+              "Text": "{{i18n:NPCMapLocation.AndysHouse}}"
             }
           ]
         },
@@ -1014,7 +1021,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_Fairhaven",
-              "Text": "{{i18n:NPCMapLocation.FairhavenFarm}}",
+              "Text": "{{i18n:NPCMapLocation.FairhavenFarm}}"
             }
           ]
         },
@@ -1030,7 +1037,7 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_JojaEmporium",
-              "Text": "{{i18n:NPCMapLocation.JojaEmporium}}",
+              "Text": "{{i18n:NPCMapLocation.JojaEmporium}}"
             }
           ]
         },
@@ -1046,11 +1053,11 @@
           "Tooltips": [
             {
               "Id": "FlashShifter.StardewValleyExpandedCP_Town_GrandpasShed",
-              "Text": "{{i18n:NPCMapLocation.GrandpaShed}}",
+              "Text": "{{i18n:NPCMapLocation.GrandpaShed}}"
             }
           ]
-        },
-      },
+        }
+      }
     },
     {
       "Action": "EditData",
@@ -1066,7 +1073,7 @@
                 "Y": 0,
                 "Width": 300,
                 "Height": 180
-              },
+              }
             }
           ],
           "MapAreas": [
@@ -1088,7 +1095,7 @@
                     "Y": 0,
                     "Width": 240,
                     "Height": 155
-                  },
+                  }
                 }
               ]
             },
@@ -1103,7 +1110,7 @@
               "Tooltips": [
                 {
                   "Id": "Custom_CastleVillageEntrance",
-                  "Text": "Castle Village Entrance",
+                  "Text": "{{i18n:ext.field.worldmap.custom-crimsonbadlan.text.07e65c}}"
                 }
               ]
             },
@@ -1119,7 +1126,7 @@
               "Tooltips": [
                 {
                   "Id": "Custom_IridiumQuarry",
-                  "Text": "Iridium Quarry",
+                  "Text": "{{i18n:ext.field.worldmap.custom-crimsonbadlan.text.40c5da}}"
                 }
               ],
               "WorldPositions": [
@@ -1131,7 +1138,7 @@
                     "Y": 65,
                     "Width": 60,
                     "Height": 35
-                  },
+                  }
                 }
               ]
             },
@@ -1147,8 +1154,8 @@
               "Tooltips": [
                 {
                   "Id": "Custom_TreasureCave",
-                  "Text": "Treasure Cave",
-                },
+                  "Text": "{{i18n:ext.field.worldmap.custom-crimsonbadlan.text.d7de6a}}"
+                }
               ],
               "WorldPositions": [
                 {
@@ -1159,7 +1166,7 @@
                     "Y": 140,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
@@ -1175,8 +1182,8 @@
               "Tooltips": [
                 {
                   "Id": "Custom_DesertRailway",
-                  "Text": "Railway",
-                },
+                  "Text": "{{i18n:ext.field.worldmap.custom-crimsonbadlan.text.d0e54b}}"
+                }
               ],
               "WorldPositions": [
                 {
@@ -1187,7 +1194,7 @@
                     "Y": 85,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
@@ -1209,8 +1216,8 @@
                     "Width": 40,
                     "Height": 33
                   },
-                  "Text": "{{i18n:DisplayName.CastleVillageOutpost}}",
-                },
+                  "Text": "{{i18n:DisplayName.CastleVillageOutpost}}"
+                }
               ],
               "WorldPositions": [
                 {
@@ -1221,23 +1228,23 @@
                     "Y": 155,
                     "Width": 40,
                     "Height": 33
-                  },
+                  }
                 }
               ]
-            },
-          ],
+            }
+          ]
         },
         "Custom_FableReef": {
           "BaseTexture": [
             {
               "Id": "Custom_FableReef",
-              "Texture":  "Mods\\FlashShifter.StardewValleyExpandedCP\\FableReef",
+              "Texture": "Mods\\FlashShifter.StardewValleyExpandedCP\\FableReef",
               "SourceRect": {
                 "X": 0,
                 "Y": 0,
                 "Width": 300,
                 "Height": 180
-              },
+              }
             }
           ],
           "MapAreas": [
@@ -1252,8 +1259,8 @@
               "ScrollText": "{{i18n:DisplayName.FableReef}}",
               "Tooltips": [
                 {
-                  "Text": "Fable Reef"
-                },
+                  "Text": "{{i18n:ext.field.worldmap.custom-fablereef.text.cefb68}}"
+                }
               ],
               "WorldPositions": [
                 {
@@ -1264,7 +1271,7 @@
                     "Y": 50,
                     "Width": 80,
                     "Height": 70
-                  },
+                  }
                 }
               ]
             },
@@ -1280,8 +1287,8 @@
               "Tooltips": [
                 {
                   "Id": "Custom_FirstSlashGuild",
-                  "Text": "First Slash Guild"
-                },
+                  "Text": "{{i18n:ext.field.worldmap.custom-fablereef.text.083060}}"
+                }
               ],
               "WorldPositions": [
                 {
@@ -1292,7 +1299,7 @@
                     "Y": 90,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
@@ -1314,17 +1321,17 @@
                     "Y": 90,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
-            },
-          ],
+            }
+          ]
         },
         "Custom_GrampletonSuburbs": {
           "BaseTexture": [
             {
               "Id": "Custom_GrampletonSuburbs",
-              "Texture":  "Mods\\FlashShifter.StardewValleyExpandedCP\\spring_GrampletonSuburbs",
+              "Texture": "Mods\\FlashShifter.StardewValleyExpandedCP\\spring_GrampletonSuburbs",
               "SourceRect": {
                 "X": 0,
                 "Y": 0,
@@ -1371,7 +1378,7 @@
                 "Height": 180
               },
               "Condition": "SEASON Winter"
-            },
+            }
           ],
           "MapAreas": [
             {
@@ -1392,7 +1399,7 @@
                     "Y": 50,
                     "Width": 80,
                     "Height": 50
-                  },
+                  }
                 }
               ]
             },
@@ -1408,14 +1415,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_GrampletonSuburbsTrainStation",
-                  "Text": "Train Station",
+                  "Text": "{{i18n:ext.field.worldmap.custom-grampletonsub.text.4a734b}}",
                   "PixelArea": {
                     "X": 140,
                     "Y": 135,
                     "Width": 20,
                     "Height": 10
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1426,7 +1433,7 @@
                     "Y": 120,
                     "Width": 60,
                     "Height": 40
-                  },
+                  }
                 }
               ]
             },
@@ -1442,14 +1449,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_ScarlettsHouse",
-                  "Text": "Scarlett's House",
+                  "Text": "{{i18n:ext.field.worldmap.custom-grampletonsub.text.8233ee}}",
                   "PixelArea": {
                     "X": 125,
                     "Y": 60,
                     "Width": 25,
                     "Height": 15
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1460,11 +1467,11 @@
                     "Y": 70,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
-            },
-          ],
+            }
+          ]
         },
         "Custom_Highlands": {
           "BaseTexture": [
@@ -1511,7 +1518,7 @@
                 "Height": 180
               },
               "Condition": "SEASON Winter"
-            },
+            }
           ],
           "MapAreas": [
             {
@@ -1532,16 +1539,16 @@
                     "Y": 0,
                     "Width": 185,
                     "Height": 178
-                  },
-                },
-              ],
+                  }
+                }
+              ]
             },
             {
               "Id": "Custom_HighlandsDock",
               "Tooltips": [
                 {
                   "Id": "Custom_HighlandsDock",
-                  "Text": "Dock",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.8db0b2}}",
                   "PixelArea": {
                     "X": 200,
                     "Y": 160,
@@ -1551,12 +1558,12 @@
                 }
               ]
             },
-			{
+            {
               "Id": "Custom_BullyRex",
               "Tooltips": [
                 {
                   "Id": "Custom_BullyRex",
-                  "Text": "Bully Rex",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.63640f}}",
                   "PixelArea": {
                     "X": 93,
                     "Y": 10,
@@ -1578,14 +1585,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_HighlandsOutpost",
-                  "Text": "Highlands Outpost",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.649cce}}",
                   "PixelArea": {
                     "X": 200,
                     "Y": 120,
                     "Width": 10,
                     "Height": 13
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1596,7 +1603,7 @@
                     "Y": 125,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
@@ -1612,14 +1619,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_HighlandsCavern",
-                  "Text": "Highlands Cavern",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.ecef8f}}",
                   "PixelArea": {
                     "X": 107,
                     "Y": 35,
                     "Width": 10,
                     "Height": 10
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1630,11 +1637,11 @@
                     "Y": 40,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
-			{
+            {
               "Id": "Custom_DiamondCavern",
               "PixelArea": {
                 "X": 0,
@@ -1646,14 +1653,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_DiamondCavern",
-                  "Text": "Diamond Cavern",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.1e22f5}}",
                   "PixelArea": {
                     "X": 85,
                     "Y": 29,
                     "Width": 7,
                     "Height": 6
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1664,11 +1671,11 @@
                     "Y": 31,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
             },
-			{
+            {
               "Id": "Custom_HighlandsCavernPrison",
               "PixelArea": {
                 "X": 0,
@@ -1680,14 +1687,14 @@
               "Tooltips": [
                 {
                   "Id": "Custom_HighlandsCavernPrison",
-                  "Text": "Highlands Cavern Prison",
+                  "Text": "{{i18n:ext.field.worldmap.custom-highlands.text.bc0f86}}",
                   "PixelArea": {
                     "X": 107,
                     "Y": 35,
                     "Width": 10,
                     "Height": 10
                   }
-                },
+                }
               ],
               "WorldPositions": [
                 {
@@ -1698,13 +1705,13 @@
                     "Y": 40,
                     "Width": 1,
                     "Height": 1
-                  },
+                  }
                 }
               ]
-            },
-          ],
-        },
-      },
-    },
+            }
+          ]
+        }
+      }
+    }
   ]
 }

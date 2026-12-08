@@ -7,6 +7,14 @@
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
+  <Target Name="StageCentralI18nForSourceGen" BeforeTargets="AssignTargetPaths">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/../../../i18n/en/mods/DLX.QuickSave.json" DestinationFiles="$(IntermediateOutputPath)i18n/default.json" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <AdditionalFiles Remove="@(AdditionalFiles)" Condition="'%(Filename)%(Extension)' == 'default.json'" />
+      <AdditionalFiles Include="$(IntermediateOutputPath)i18n/default.json" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.1.0" />

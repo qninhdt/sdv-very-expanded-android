@@ -58,53 +58,58 @@ def build_layer2_prompt(d: dict, outfit_key: str) -> str:
     label = out.get("label", outfit_key)
     age = d.get("age", "").lower()
     age_bracket = ds.get("ageBracket", d.get("age", "Adult"))
-    bust_size = ds.get("bustSize", "Medium-full natural curves")
-    notes = out.get("notes", "").strip()
-    custom_pose = out.get("pose", "").strip()
     is_creative = bool(out.get("creativeNew"))
-    hint = OUTFIT_HINTS.get(outfit_key, f"{label} outfit")
 
-    if age == "elder":
-        tone_block = (
-            "IMPORTANT ELDERLY TONE RULE: Keep her genuinely elderly, warm, and modest in cozy covered attire — "
-            "DO NOT make her young or sexualized, while preserving the exact soft colored-linework pixel-art aesthetic."
-        )
-        outfit_desc = notes or f"Modest cozy {label} attire matching her age and seasonal context."
-    else:
-        tone_block = (
-            f"ADULT PROPORTIONS & ALLURE ({age_bracket}): Keep her exact {bust_size} silhouette with confident 18+ pin-up allure, "
-            "flattering bare neck/collarbones/shoulders where appropriate for the season, and spritesheet-faithful colors."
-        )
-        outfit_desc = notes or f"{hint}, upgraded into alluring 18+ pin-up fashion while staying 100% recognizable."
-
-    pose_block = (
-        f"MANDATORY NEW POSE & EXPRESSION (zero held props; follow this exact camera angle and posture — do NOT stiffly copy Image 1's hand pose): {custom_pose}"
-        if custom_pose
-        else f"POSE & EXPRESSION (zero held props): Choose a fresh, natural, alluring portrait pose & expression fitting the {label} mood — do NOT stiffly copy Image 1's hand pose."
-    )
+    outfit_txt = out.get("outfit", "").strip() or out.get("notes", "").strip() or OUTFIT_HINTS.get(outfit_key, f"{label} outfit")
+    acc_txt = out.get("accessories", "").strip()
+    hair_txt = out.get("hairStyle", "").strip() or ds.get("hair", "").strip()
+    bust_txt = out.get("bust", "").strip() or ds.get("bustSize", "Balanced natural silhouette")
+    body_pose = out.get("bodyPose", "").strip() or "Front three-quarter portrait angle with both shoulders open."
+    hand_pose = out.get("handPose", "").strip() or "Both upper arms hang straight and relaxed down along her sides past the bottom edge."
+    expr_txt = out.get("expression", "").strip() or "Warm confident smile with bright sparkling eyes."
 
     if is_creative:
-        outfit_section = f"""BRAND-NEW CREATIVE SEASONAL/FESTIVAL OUTFIT (NO IMAGE 2 — design directly from the specification below):
-- Outfit ({label}): {outfit_desc}
-- {pose_block}"""
+        ref_line = (
+            f"Image 1 is the approved master character portrait of {d['name']}. "
+            "Preserve her exact face structure, complexion, beauty marks, full-width under-bust crop sitting cleanly on the bottom edge, "
+            "and soft colored-linework Oho Davi Korean anime pixel-art rendering (harmonized colored outlines, crisp 3-4 tone cel shading, 1px white highlights)."
+        )
     else:
-        outfit_section = f"""OUTFIT & SEASONAL VARIATION (IMAGE 2):
-- Image 2 shows the exact spritesheet outfit colors, seasonal hairstyle variation, headwear/flowers/earmuffs/glasses/jewelry, and garment construction for {d['name']}'s {label} outfit.
-- NEVER copy Image 2's old blocky/childish art style or different face — ONLY transfer the outfit design, colors, and seasonal accessories onto Image 1's exact character!
-- Outfit ({label}): {outfit_desc}
-- {pose_block}"""
+        ref_line = (
+            f"Image 1 is the approved master character portrait of {d['name']}: preserve her exact face structure, complexion, beauty marks, "
+            "full-width under-bust crop sitting cleanly on the bottom edge, and soft colored-linework Oho Davi Korean anime pixel-art rendering "
+            "(harmonized colored outlines, crisp 3-4 tone cel shading, 1px white highlights).\n"
+            f"Image 2 is the in-game spritesheet color and costume reference for her {label} outfit: adopt its garment colors and seasonal silhouette."
+        )
 
-    return f"""Create ONE single 1:1 square dialogue portrait of {d['name']} ({d['mod']}) in her {label} outfit, preserving Image 1's exact character identity and art style 100%.
+    age_line = (
+        f"Elderly grandmother ({age_bracket}) portrayed warmly and modestly at her true age."
+        if age == "elder"
+        else f"Adult woman ({age_bracket}) with balanced, full-width under-bust proportions."
+    )
 
-CRITICAL IDENTITY & STYLE LOCK (IMAGE 1):
-- Image 1 is the APPROVED Layer 1 Master Portrait of {d['name']}.
-- Keep the EXACT SAME person from Image 1: identical mature/young face structure, identical eye color/shape, identical hair color, identical complexion, identical under-bust portrait crop (cut cleanly right below the bust line along the bottom edge), and exact soft colored-linework Oho Davi Korean anime pixel-art rendering style (ZERO black ink borders, crisp 3-4 tone cel shading, 1px white catchlights/sparkles).
-- {tone_block}
-
-{outfit_section}
-
-Background:
-- Pure transparent alpha=0 empty background (zero borders, zero frame boxes, zero text, zero scenery)."""
+    lines = [
+        f"Create one 1:1 square dialogue portrait of {d['name']} ({d['mod']}) in her {label} outfit.",
+        "",
+        ref_line,
+        "",
+        "CHARACTER & OUTFIT SPECIFICATION:",
+        f"- Age & Frame: {age_line}",
+        f"- Outfit ({label}): {outfit_txt}",
+    ]
+    if acc_txt:
+        lines.append(f"- Accessories: {acc_txt}")
+    if hair_txt:
+        lines.append(f"- Hairstyle: {hair_txt}")
+    lines.extend([
+        f"- Bust & Silhouette: {bust_txt}",
+        f"- Body Pose: {body_pose}",
+        f"- Arms & Hands: {hand_pose}",
+        f"- Expression & Eyes: {expr_txt}",
+        "",
+        "Canvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+    ])
+    return "\n".join(lines)
 
 
 def plan_npc_outfits(
@@ -166,7 +171,7 @@ def plan_npc_outfits(
             to_mirror.append((group, npc_id, k, out_cfg["mirrorOf"]))
             continue
 
-        if out_cfg.get("creativeNew") or out_cfg.get("notes", "").startswith("CREATIVE NEW OUTFIT:"):
+        if out_cfg.get("creativeNew"):
             to_gen.append((group, npc_id, k))
             continue
 
@@ -197,15 +202,10 @@ def generate_outfit_master(
 
     d = json.loads(cfile.read_text(encoding="utf-8"))
     out_cfg = d["outfits"][outfit_key]
-    is_creative = bool(out_cfg.get("creativeNew")) or out_cfg.get("notes", "").startswith("CREATIVE NEW OUTFIT:")
+    is_creative = bool(out_cfg.get("creativeNew"))
     ref_override = out_cfg.get("refSource")
     ref_img_path = Path(ref_override) if ref_override and Path(ref_override).is_file() else orig_p
     prompt = build_layer2_prompt(d, outfit_key)
-    if is_creative:
-        prompt = prompt.replace(
-            "OUTFIT & SEASONAL VARIATION (IMAGE 2):",
-            "BRAND-NEW CREATIVE SEASONAL/FESTIVAL OUTFIT (NO IMAGE 2 — follow the detailed outfit description below 100%):"
-        )
 
     with tempfile.TemporaryDirectory() as td:
         tdir = Path(td)

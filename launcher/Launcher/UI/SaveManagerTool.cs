@@ -111,7 +111,7 @@ internal static class SaveManagerTool
 
     static void ImportArchives(List<string> files, Action onImported)
     {
-        TaskTool.SetTitle("Importing Saves");
+        TaskTool.SetTitle(L10nTool.T("Importing Saves"));
         var imported = new List<string>();
         var failures = new List<string>();
 
@@ -310,7 +310,7 @@ internal static class SaveManagerTool
 
     static void ExportSaveInternal(SaveGameInfo save, Android.Net.Uri uri)
     {
-        TaskTool.SetTitle("Exporting Save");
+        TaskTool.SetTitle(L10nTool.T("Exporting Save"));
         TaskTool.NewLine(save.Name);
 
         var files = Directory.GetFiles(save.DirectoryPath, "*", SearchOption.AllDirectories);

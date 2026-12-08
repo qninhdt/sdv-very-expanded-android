@@ -154,6 +154,7 @@ function showView(view) {
 }
 
 async function openDetail(npc) {
+  cacheBust = Date.now();
   activeNpc = npc;
   showView('detail');
   updateNpcNavState();
@@ -389,14 +390,26 @@ function renderSpec() {
     return;
   }
   const ds = currentSpec.designSpec || {};
-  const outfitSpec = (currentSpec.outfits && currentSpec.outfits[activeOutfit.key]) || {};
-  const mirrorNote = outfitSpec.mirrorOf ? ` (Mirror của ${outfitSpec.mirrorOf})` : '';
+  const rawSpec = (currentSpec.outfits && currentSpec.outfits[activeOutfit.key]) || {};
+  const outfitSpec = rawSpec.mirrorOf && currentSpec.outfits && currentSpec.outfits[rawSpec.mirrorOf]
+    ? currentSpec.outfits[rawSpec.mirrorOf]
+    : rawSpec;
+  const mirrorNote = rawSpec.mirrorOf ? ` (Mirror của ${rawSpec.mirrorOf})` : '';
+  const outfitTxt = outfitSpec.outfit || outfitSpec.notes || '—';
+  const accTxt = outfitSpec.accessories || '—';
+  const hairTxt = outfitSpec.hairStyle || ds.hair || '—';
+  const bustTxt = outfitSpec.bust || ds.bustSize || '—';
+  const bodyPoseTxt = outfitSpec.bodyPose || outfitSpec.pose || ds.pose || '—';
+  const handPoseTxt = outfitSpec.handPose || '—';
+  const exprTxt = outfitSpec.expression || (ds.expressions && ds.expressions[0]) || '—';
   body.innerHTML = `
-    <div class="spec-item"><h3>Trang phục (${activeOutfit.label}${mirrorNote})</h3><p>${outfitSpec.notes || '—'}</p></div>
-    <div class="spec-item"><h3>Pose bối cảnh này</h3><p>${outfitSpec.pose || ds.pose || '—'}</p></div>
-    <div class="spec-item"><h3>Vóc dáng &amp; Độ tuổi</h3><p>${ds.ageBracket || currentSpec.age} · ${ds.bustSize || '—'}</p></div>
-    <div class="spec-item"><h3>Persona &amp; Archetype</h3><p>${ds.sexyArchetype || '—'}<br><span class="muted">${ds.persona || ''}</span></p></div>
-    <div class="spec-item"><h3>Tóc &amp; Khuôn mặt</h3><p>${ds.hair || '—'}<br><span class="muted">${ds.bodyAndFace || ''}</span></p></div>
+    <div class="spec-item"><h3>Trang phục (${activeOutfit.label}${mirrorNote})</h3><p>${outfitTxt}</p></div>
+    <div class="spec-item"><h3>Phụ kiện</h3><p>${accTxt}</p></div>
+    <div class="spec-item"><h3>Kiểu tóc</h3><p>${hairTxt}</p></div>
+    <div class="spec-item"><h3>Dáng ngực &amp; Độ tuổi</h3><p>${ds.ageBracket || currentSpec.age} · ${bustTxt}</p></div>
+    <div class="spec-item"><h3>Body Pose</h3><p>${bodyPoseTxt}</p></div>
+    <div class="spec-item"><h3>Hand / Arm Pose</h3><p>${handPoseTxt}</p></div>
+    <div class="spec-item"><h3>Biểu cảm &amp; Ánh mắt</h3><p>${exprTxt}</p></div>
   `;
 }
 

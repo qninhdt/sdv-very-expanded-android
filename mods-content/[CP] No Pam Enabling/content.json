@@ -70,22 +70,10 @@
       }
     },
     
-  //ENGLISH
+  //LOCALIZED TEXT PATCHES (externalized into central i18n/en/)
     {
       "Action": "Include",
-      "FromFile": "assets/i18n/default.json",
-      "When": {
-        "HasFile:i18n/{{language}}.json": false
-      }
-    },
-
-  //OTHER LANGUAGES
-    {
-      "Action": "Include",
-      "FromFile": "assets/i18n/{{language}}.json",
-      "When": {
-        "HasFile:{{FromFile}}": true
-      }
+      "FromFile": "assets/text-changes.json"
     }
   ]
 }

@@ -1,9 +1,10 @@
-.PHONY: all unpack smapi mods bundle apk apk-x64 dev-apk dev-apk-x64 native-x64 push-smapi push-mods emu clean
+.PHONY: all unpack smapi mods bundle apk apk-x64 dev-apk dev-apk-x64 native-x64 push-smapi push-mods push-i18n emu clean
 
 ADB ?= $(HOME)/Android/Sdk/platform-tools/adb
 ADB_SERIAL ?= emulator-5554
 MODS_REMOTE := /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Mods
 SMAPI_REMOTE := /storage/emulated/0/Android/data/abc.smapi.gameloader/files/Stardew Assemblies
+I18N_REMOTE := /storage/emulated/0/Android/data/abc.smapi.gameloader/files/i18n
 
 all: apk
 
@@ -41,8 +42,11 @@ push-smapi: smapi
 push-mods: mods
 	$(ADB) -s $(ADB_SERIAL) push build/mods-built/. "$(MODS_REMOTE)/"
 
+push-i18n:
+	$(ADB) -s $(ADB_SERIAL) push i18n/en/. "$(I18N_REMOTE)/en/"
+
 emu:
 	./tools/emulator/run-emulator.sh RedmiNote13ProPlus_API35_x86_64 -no-boot-anim
 
 clean:
-	rm -rf build/ dist/ launcher/Launcher/Assets/bundle/
+	rm -rf build/ dist/ launcher/Launcher/Assets/bundle/ launcher/Launcher/Assets/i18n/

@@ -29,71 +29,125 @@
   "outfits": {
     "default": {
       "label": "Default",
-      "notes": "Fitted royal-blue silk wrap blouse/dress plunging into a deep V-neckline revealing full cleavage and bare collarbones, small emerald-and-gold pendant necklace, blue gem earring."
+      "outfit": "A fitted royal-blue silk wrap blouse with ivory facing and a deep V across the front.",
+      "accessories": "Small emerald-and-gold pendant necklace and a blue gem earring.",
+      "hairStyle": "Vivid emerald-green shoulder-length waves cascade over one shoulder from a soft fringe.",
+      "bust": "The silk wrap frames large, naturally rounded cleavage and bare collarbones.",
+      "bodyPose": "She angles her torso 17 degrees left, letting the right shoulder come nearer as her eyes return to the viewer.",
+      "handPose": "She lays her left fingertips against the emerald pendant as her right sleeve drops softly beside the blue silk wrap.",
+      "expression": "Jade-green eyes settle warmly on the viewer, with a serene tea-room smile and a little rose at her cheeks."
     },
     "spring": {
       "label": "Spring",
-      "notes": "Identical alias of default.",
-      "mirrorOf": "default",
-      "pose": ""
+      "mirrorOf": "default"
     },
     "summer": {
       "label": "Summer",
-      "notes": "Sleeveless sky-blue denim button-up shirt worn unbuttoned deep at the collar to showcase bare shoulders, collarbones, and voluptuous Large MILF cleavage.",
-      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Summer.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Summer.png",
+      "outfit": "A sleeveless sky-blue denim button-up, fitted at the waist and open into a deep collared V.",
+      "accessories": "Bare — minimal natural styling",
+      "hairStyle": "Emerald-green waves brush her shoulders in a lightly tousled bob, with the ends curled inward.",
+      "bust": "The open denim collar frames a large rounded bust and broad bare collarbones.",
+      "bodyPose": "Her shoulders turn 20 degrees left while her head tilts right above the open denim collar.",
+      "handPose": "Her elbows fan out from the sleeveless denim, with both hands set easily on her hips beneath the frame.",
+      "expression": "Jade-green eyes glance toward a garden path, lips gently curved and cheeks warmed by the sun."
     },
     "fall": {
       "label": "Fall",
-      "notes": "Lush wavy green hair gathered into a loose romantic side braid over one shoulder; deep burgundy-wine off-shoulder knit top revealing bare collarbones and generous curves.",
-      "pose": "Graceful head tilt facing slightly right with one hand softly tucking a loose strand of hair behind her ear or caressing her braid over her collarbone.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Fall.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Fall.png",
+      "outfit": "A deep burgundy-wine off-shoulder knit top with a wide neckline and a close-fitting silhouette.",
+      "accessories": "A small gold chain with an amber bead.",
+      "hairStyle": "Lush wavy emerald-green hair gathers into a loose side braid draped over one shoulder.",
+      "bust": "The wide wine knit frames her large rounded cleavage and lets the braid lie against one bare collarbone.",
+      "bodyPose": "She turns her shoulders 20 degrees right and tilts her head left, letting the loose green braid settle against the knit.",
+      "handPose": "Her right hand rests lightly on her bare left upper arm below the wide wine-knit neckline, with the left arm falling straight down.",
+      "expression": "Jade-green eyes follow the viewer with a private, contented smile and faint rosy warmth."
     },
     "winter": {
       "label": "Winter",
-      "notes": "Green hair styled in two playful low side-ties; festive crimson-red Nordic knit sweater with a white ruffled collar opened into a flattering V-neckline.",
-      "pose": "Natural front-angled posture with slender fingers lightly hooking her collar, strap, or tugging the edge of her off-shoulder neckline."
+      "outfit": "A festive crimson-red Nordic knit sweater with a white ruffled collar opened into a V.",
+      "accessories": "Matching crimson ribbon ties.",
+      "hairStyle": "Bright emerald-green hair is gathered into two low side-ties, with softly curved bangs.",
+      "bust": "The ruffled opening shapes soft cleavage above her large bust while the heavy knit traces its curve.",
+      "bodyPose": "She faces the viewer with even shoulders and leans forward a little, head gently inclined to the right between the crimson ties.",
+      "handPose": "She gathers a fold of the white ruffled collar between her right fingertips, with her left arm hanging beside the Nordic knit.",
+      "expression": "Jade-green eyes brighten at the viewer with a spontaneous little laugh and pink winter cheeks."
     },
     "winter_indoor": {
       "label": "Winter Indoor",
-      "notes": "Fitted cream ribbed button-down knit sweater hugging her voluptuous silhouette, with the top buttons undone to show tasteful cleavage indoors.",
-      "pose": "One bare shoulder gently raised with her head tilted softly toward it, dreamy melting eyes and relaxed feminine posture — arms resting naturally out of frame.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Winter_Indoor.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Winter_Indoor.png",
+      "outfit": "A fitted cream ribbed button-down knit sweater with the upper buttons opened into a soft V.",
+      "accessories": "Bare — minimal natural styling",
+      "hairStyle": "Emerald-green shoulder-length waves sit neatly around her cheeks, with the fringe parted just off center.",
+      "bust": "The cream ribbing follows her large mature bust and the open button line frames gentle cleavage.",
+      "bodyPose": "She turns her torso 16 degrees right with her left shoulder nearer and brings her eyes back to the viewer.",
+      "handPose": "Her left fingertips guide a green wave behind her left ear as her right arm hangs along the cream ribbing.",
+      "expression": "Jade-green eyes rest on the viewer in a sleepy, welcoming smile."
     },
     "winter_outdoor": {
       "label": "Winter Outdoor",
-      "notes": "Sophisticated charcoal-black wool fedora with a crimson ribbon band, tailored dark wool trench coat worn open over her fitted cream ribbed sweater.",
-      "pose": "Charming expressive stance with one hand lightly holding or tipping the brim of her hat, cap, headband, or floral hairpiece.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Winter_Outdoor.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Winter_Outdoor.png",
+      "outfit": "A tailored dark charcoal wool trench coat worn open over a fitted cream ribbed sweater with a shallow V.",
+      "accessories": "Charcoal-black wool fedora with a crimson ribbon band.",
+      "hairStyle": "Emerald-green hair curves out from under the fedora in neat, shoulder-skimming waves.",
+      "bust": "The coat lapels taper into the cream V and follow her large, softly rounded bust.",
+      "bodyPose": "The trench turns 24 degrees left, its right shoulder closest, and her gaze returns from under the brim.",
+      "handPose": "Her right fingers skim the fedora brim over her right temple while her left arm falls from the charcoal coat shoulder.",
+      "expression": "Jade-green eyes look up from the brim with a mischievous smile, as if indulging a secret adventure."
     },
     "beach": {
       "label": "Beach",
-      "notes": "Green hair tied back in two cute low pigtails; daring sky-blue string bikini top showcasing bare sun-kissed shoulders and voluptuous MILF cleavage.",
-      "pose": "Body angled diagonally to the LEFT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Beach.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Beach.png",
+      "outfit": "A sky-blue string bikini top with a low triangle cut and delicate tied straps.",
+      "accessories": "Bare — minimal natural styling",
+      "hairStyle": "Emerald-green hair is tied into two low pigtails, with wispy bangs framing her cheeks.",
+      "bust": "The triangle cut frames large rounded cleavage against sun-kissed shoulders.",
+      "bodyPose": "From just above eye level, her right shoulder lifts gently and she turns her chin upward between the low green pigtails.",
+      "handPose": "With her left arm hanging below the blue strap, she settles her right palm at the right side of her nape between the low pigtails, right elbow raised behind her head.",
+      "expression": "Jade-green eyes track the sunlight on the surf and her smile widens into a relaxed laugh."
     },
     "aerobics": {
       "label": "Aerobics",
-      "notes": "Periwinkle-blue athletic headband across her green hair; soft coral-pink scoop-neck workout top slipping slightly off one shoulder and hugging her full curves.",
-      "pose": "Coquettish front-facing posture with both shoulders drawn gently inward to frame soft natural cleavage and a sweet blushing upward glance — arms relaxed down out of frame.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Aerobics.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_Aerobics.png",
+      "outfit": "A soft coral-pink stretch workout top with a low scoop slipping slightly off one shoulder.",
+      "accessories": "Periwinkle-blue athletic headband.",
+      "hairStyle": "Springy emerald-green shoulder-length waves are brushed back behind the band.",
+      "bust": "The stretchy scoop supports her large rounded bust while tracing soft cleavage.",
+      "bodyPose": "Her torso turns 23 degrees right, leading with the left shoulder while her gaze comes back from beneath the blue headband.",
+      "handPose": "She plants both hands at her hips below the crop, sending her elbows out in an easy stretch beside the coral top.",
+      "expression": "Jade-green eyes flick up toward her classmates with a breathless grin and a post-workout flush."
     },
     "flowerdance": {
       "label": "Flowerdance",
-      "notes": "Romantic off-shoulder white ruffled Flower Dance gown with a pink rose pinned at the sweetheart neckline, showcasing bare shoulders and lush MILF cleavage.",
-      "pose": "Body angled diagonally to the RIGHT with her nearer bare shoulder turned toward the camera, glancing back over her shoulder with alluring eyes — arms relaxed down out of frame.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_FlowerDance.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_FlowerDance.png",
+      "outfit": "A strapless white floral-lace corset gown with a shaped sweetheart bodice.",
+      "accessories": "Fresh pink rose pinned at the center of the bustline.",
+      "hairStyle": "Lush emerald-green waves fall to her shoulders with the front softly brushed aside.",
+      "bust": "The sweetheart cups frame large rounded cleavage and bare shoulders around the central rose.",
+      "bodyPose": "Her shoulders square to the viewer over the fitted white lace and she leans lightly forward with her head upright.",
+      "handPose": "She folds her forearms horizontally along the bottom of the frame beneath the rose-pinned bodice, with open hands settling on opposite arms.",
+      "expression": "Jade-green eyes meet the viewer with a radiant smile and a faint blush at the invitation."
     },
     "spiritseve": {
       "label": "Spiritseve",
-      "notes": "Glamorous 1920s Flapper Girl Halloween costume: sequined black-and-gold headband with a dramatic red-and-black feather plume, layered long pearl necklaces, and a plunging black beaded spaghetti-strap flapper dress.",
-      "pose": "Poised slightly-angled stance with slender fingertips lightly grazing her necklace, choker, or pearl strand above her collarbone.",
-      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_SpiritsEve.png"
+      "refSource": "/home/qninh/projects/sdv-very-expanded-android/mods-content/[CP] Seasonal Cute Characters/assets/Portraits/Caroline/Caroline_SpiritsEve.png",
+      "outfit": "A plunging black beaded spaghetti-strap dress cut with the fluid lines of a 1920s flapper costume.",
+      "accessories": "Black-and-gold sequined headband with a dramatic red-and-black feather plume, plus layered long pearl necklaces.",
+      "hairStyle": "Emerald-green waves are finger-shaped along the temple beneath the band and curl at her shoulders.",
+      "bust": "The low beaded front shows large rounded cleavage behind the layered pearl strands.",
+      "bodyPose": "Her shoulders turn 20 degrees right while her head tips softly left beneath the feather plume.",
+      "handPose": "Both arms descend straight and loose beside the black beaded dress, past the lowest drape of the pearl strands and out of frame.",
+      "expression": "Jade-green eyes gleam toward the viewer beneath their lids, and a sly stage smile breaks through."
     },
     "wedding": {
       "label": "Wedding",
-      "notes": "Breathtaking MILF Bridal Gown: lush wavy green hair cascading freely, luxurious off-shoulder white satin-and-lace sweetheart wedding dress revealing generous cleavage, and a sparkling emerald-and-pearl necklace.",
-      "pose": "Front-facing portrait with chin tucked slightly downward, gazing upward from beneath long lashes with relaxed sloped shoulders — arms resting naturally down out of frame."
+      "outfit": "An off-shoulder white satin-and-lace bridal gown with a fitted sweetheart bodice and soft scalloped edge.",
+      "accessories": "Sparkling emerald-and-pearl necklace and a sheer white bridal veil.",
+      "hairStyle": "Lush emerald-green waves cascade freely around both shoulders beneath the veil.",
+      "bust": "The satin sweetheart cups frame large mature curves and generous rounded cleavage beneath the necklace.",
+      "bodyPose": "She turns her shoulders 20 degrees left under the sheer veil and tilts her head right.",
+      "handPose": "Her left fingertips lie softly over her bare right shoulder beneath the veil, while her right arm drops alongside the satin.",
+      "expression": "Jade-green eyes lift from beneath her lashes with a tender bridal smile and luminous rosy cheeks."
     }
   }
 }

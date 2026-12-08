@@ -194,6 +194,10 @@ def main():
         check=True,
     )
 
+    # 6b. Run centralized i18n verifier
+    print("Running tools/i18n.py verify...")
+    subprocess.run([sys.executable, str(ROOT / "tools" / "i18n.py"), "verify"], check=True)
+
     # 7. Pack build/bundle/modpack.zip (fast compression; stored uncompressed in APK)
     modpack_zip = BUNDLE_DIR / "modpack.zip"
     print(f"Packing {modpack_zip.relative_to(ROOT)}...")
@@ -210,9 +214,35 @@ def main():
                     z.writestr(zi, fp.read(), compress_type=zipfile.ZIP_DEFLATED)
                 file_count += 1
 
+    # 7b. Pack build/bundle/i18n.zip (centralized SMAPI + mod translations; _launcher.json is embedded in APK Assets)
+    i18n_root = ROOT / "i18n"
+    i18n_zip = BUNDLE_DIR / "i18n.zip"
+    print(f"Packing {i18n_zip.relative_to(ROOT)}...")
+    i18n_manifest = json.loads((i18n_root / "manifest.json").read_text(encoding="utf-8"))
+    i18n_locales = i18n_manifest.get("locales", ["en"])
+    i18n_file_count = 0
+    with zipfile.ZipFile(i18n_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for loc in sorted(i18n_locales):
+            loc_dir = i18n_root / loc
+            if not loc_dir.is_dir():
+                continue
+            for root, dirs, files in os.walk(loc_dir):
+                dirs.sort()
+                for f in sorted(files):
+                    if f == "_launcher.json":
+                        continue
+                    full = os.path.join(root, f)
+                    rel = os.path.relpath(full, i18n_root)
+                    zi = zipfile.ZipInfo(rel)
+                    zi.external_attr = (0o100644 << 16)
+                    with open(full, "rb") as fp:
+                        z.writestr(zi, fp.read(), compress_type=zipfile.ZIP_DEFLATED)
+                    i18n_file_count += 1
+
     smapi_sha = sha256_file(smapi_zip)
     modpack_sha = sha256_file(modpack_zip)
-    bundle_id = f"ve-1.0-{smapi_sha[:8]}-{modpack_sha[:8]}"
+    i18n_sha = sha256_file(i18n_zip)
+    bundle_id = f"ve-1.0-{smapi_sha[:8]}-{modpack_sha[:8]}-{i18n_sha[:6]}"
 
     manifest = {
         "bundleId": bundle_id,
@@ -231,6 +261,13 @@ def main():
             "sizeBytes": modpack_zip.stat().st_size,
             "sha256": modpack_sha,
         },
+        "i18n": {
+            "asset": "bundle/i18n.zip",
+            "locales": i18n_locales,
+            "fileCount": i18n_file_count,
+            "sizeBytes": i18n_zip.stat().st_size,
+            "sha256": i18n_sha,
+        },
     }
     manifest_path = BUNDLE_DIR / "bundle-manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -239,6 +276,7 @@ def main():
     print(f"  bundleId : {bundle_id}")
     print(f"  smapi.zip: {smapi_zip.stat().st_size / 1024 / 1024:.2f} MB")
     print(f"  modpack  : {modpack_zip.stat().st_size / 1024 / 1024:.2f} MB ({file_count} files, {manifest['modpack']['modCount']} mods)")
+    print(f"  i18n.zip : {i18n_zip.stat().st_size / 1024 / 1024:.2f} MB ({i18n_file_count} files, locales={i18n_locales})")
 
 
 if __name__ == "__main__":

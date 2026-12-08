@@ -134,7 +134,7 @@ internal sealed class BusyDialog : Dialog
     /// <summary>สถานะล้มเหลว: ค้างไว้จนกว่าผู้ใช้จะแตะจอ</summary>
     public void ShowFailed(string message)
     {
-        _title.Text = "Failed";
+        _title.Text = L10nTool.T("Failed");
         _title.SetTextColor(LauncherTheme.Parse(LauncherTheme.StatusErrorTextHex));
         _bar.Visibility = ViewStates.Gone;
 

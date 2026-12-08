@@ -377,8 +377,13 @@ def sync_all() -> dict[str, Any]:
             if k not in char_data["outfits"]:
                 char_data["outfits"][k] = {
                     "label": k.replace("_", " ").title(),
-                    "notes": "",
-                    "prompt": "",
+                    "outfit": "",
+                    "accessories": "",
+                    "hairStyle": "",
+                    "bust": "",
+                    "bodyPose": "",
+                    "handPose": "",
+                    "expression": "",
                 }
 
             status = "done" if out_file else ("design_only" if design_file else "pending")

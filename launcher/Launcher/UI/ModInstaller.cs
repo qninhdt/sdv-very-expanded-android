@@ -97,7 +97,7 @@ internal static class ModInstaller
     static void InstallModZips(List<string> files, Action onInstalledCallback)
     {
         InstallDebug.Log($"install: starting {files.Count} file(s)");
-        TaskTool.SetTitle("Installing Mods");
+        TaskTool.SetTitle(L10nTool.T("Installing Mods"));
         var results = new List<ModInstallResult>();
         var failures = new List<string>();
 

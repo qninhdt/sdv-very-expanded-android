@@ -1,19 +1,17 @@
 {
-"Changes": [
-	{
-   
-   "Action": "EditData",
-   "Target": "Characters/Dialogue/Zachary",
-   "Entries": {
-
-	"Mon": "null",
-	"Tue": "null",
-	"Wed": "null",
-	"Thu": "null",
-	"Fri": "null",
-	"Sat": "null",
-	"Sun": "null",
-		},
-	},
-]
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Zachary",
+      "Entries": {
+        "Mon": "{{i18n:ext.dialogue.zachary.mon.bd5cea}}",
+        "Tue": "{{i18n:ext.dialogue.zachary.tue.6aa564}}",
+        "Wed": "{{i18n:ext.dialogue.zachary.wed.4d499b}}",
+        "Thu": "{{i18n:ext.dialogue.zachary.thu.a4dfaf}}",
+        "Fri": "{{i18n:ext.dialogue.zachary.fri.8b4fa8}}",
+        "Sat": "{{i18n:ext.dialogue.zachary.sat.45f06a}}",
+        "Sun": "{{i18n:ext.dialogue.zachary.sun.30bb20}}"
+      }
+    }
+  ]
 }

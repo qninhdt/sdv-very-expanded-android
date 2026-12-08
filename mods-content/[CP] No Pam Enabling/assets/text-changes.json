@@ -1,0 +1,80 @@
+{
+  "Changes": [
+    {
+      "LogName": "Change Pam Is Thirsty quest details (Pam)",
+      "Action": "EditData",
+      "Target": "Data/Quests",
+      "Fields": {
+        "103": {
+          "2": "{{i18n:ext.patch.quests.103.2.6fd6bf}}",
+          "3": "{{i18n:ext.patch.quests.103.3.ef1d7c}}",
+          "9": "{{i18n:ext.patch.quests.103.9.80ecad}}"
+        }
+      },
+      "When": {
+        "QuestLetterFrom": "Pam"
+      }
+    },
+    {
+      "LogName": "Change Pam Is Thirsty quest details (Penny)",
+      "Action": "EditData",
+      "Target": "Data/Quests",
+      "Fields": {
+        "103": {
+          "2": "{{i18n:ext.patch.quests.103.2.1c1480}}",
+          "3": "{{i18n:ext.patch.quests.103.3.0e1679}}",
+          "9": "{{i18n:ext.patch.quests.103.9.efa973}}"
+        }
+      },
+      "When": {
+        "QuestLetterFrom": "Penny"
+      }
+    },
+    {
+      "LogName": "Change Pam Is Thirsty quest mail (Pam)",
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "summer_14_1": "{{i18n:ext.mail.mail.summer-14-1.c31a46}}"
+      },
+      "When": {
+        "QuestLetterFrom": "Pam",
+        "ReplaceOriginalMail": "true"
+      }
+    },
+    {
+      "LogName": "Change Pam Is Thirsty quest mail (Penny)",
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "summer_14_1": "{{i18n:ext.mail.mail.summer-14-1.ac98cc}}"
+      },
+      "When": {
+        "QuestLetterFrom": "Penny",
+        "ReplaceOriginalMail": "true"
+      }
+    },
+    {
+      "LogName": "Add new Pam Is Thirsty quest mail #2 (Pam)",
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "6721DontEnablePam_NewMail": "{{i18n:ext.mail.mail.6721dontenablepam-newmai.ee1ae3}}"
+      },
+      "When": {
+        "QuestLetterFrom": "Pam"
+      }
+    },
+    {
+      "LogName": "Add new Pam Is Thirsty quest mail #2 (Penny)",
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "6721DontEnablePam_NewMail": "{{i18n:ext.mail.mail.6721dontenablepam-newmai.34fafb}}"
+      },
+      "When": {
+        "QuestLetterFrom": "Penny"
+      }
+    }
+  ]
+}

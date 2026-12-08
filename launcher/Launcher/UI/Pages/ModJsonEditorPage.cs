@@ -444,9 +444,9 @@ internal sealed class ModJsonEditorPage : LinearLayout
     void ConfirmDiscard(Action onDiscard)
     {
         new MaterialAlertDialogBuilder(_context)
-            .SetTitle("Discard changes?")
-            .SetMessage("This file has unsaved changes.")
-            .SetPositiveButton("Discard", (s, e) => onDiscard())
+            .SetTitle(L10nTool.T("Discard changes?"))
+            .SetMessage(L10nTool.T("This file has unsaved changes."))
+            .SetPositiveButton(L10nTool.T("Discard"), (s, e) => onDiscard())
             .SetNegativeButton(L10nTool.T("Cancel"), (s, e) => { })
             .Show();
     }

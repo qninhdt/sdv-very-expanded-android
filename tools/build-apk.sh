@@ -29,8 +29,9 @@ esac
 
 BUNDLE_SRC="$ROOT/build/bundle"
 ASSETS_BUNDLE="$ROOT/launcher/Launcher/Assets/bundle"
+ASSETS_I18N="$ROOT/launcher/Launcher/Assets/i18n"
 
-if [ ! -f "$BUNDLE_SRC/smapi.zip" ] || [ ! -f "$BUNDLE_SRC/modpack.zip" ] || [ ! -f "$BUNDLE_SRC/bundle-manifest.json" ]; then
+if [ ! -f "$BUNDLE_SRC/smapi.zip" ] || [ ! -f "$BUNDLE_SRC/modpack.zip" ] || [ ! -f "$BUNDLE_SRC/i18n.zip" ] || [ ! -f "$BUNDLE_SRC/bundle-manifest.json" ]; then
     echo "ERROR: build/bundle/ incomplete. Run 'make bundle' first."
     exit 1
 fi
@@ -40,12 +41,19 @@ if [ ! -f "$ROOT/launcher/SharedLibs/native/$ABI/libmm_exhelper.so" ]; then
     exit 1
 fi
 
-echo "=== [1/3] Staging Assets/bundle/ into Launcher ==="
-rm -rf "$ASSETS_BUNDLE"
-mkdir -p "$ASSETS_BUNDLE"
+echo "=== [1/3] Staging Assets/bundle/ and Assets/i18n/ into Launcher ==="
+rm -rf "$ASSETS_BUNDLE" "$ASSETS_I18N"
+mkdir -p "$ASSETS_BUNDLE" "$ASSETS_I18N"
 ln "$BUNDLE_SRC/smapi.zip" "$ASSETS_BUNDLE/smapi.zip" 2>/dev/null || cp "$BUNDLE_SRC/smapi.zip" "$ASSETS_BUNDLE/smapi.zip"
 ln "$BUNDLE_SRC/modpack.zip" "$ASSETS_BUNDLE/modpack.zip" 2>/dev/null || cp "$BUNDLE_SRC/modpack.zip" "$ASSETS_BUNDLE/modpack.zip"
+ln "$BUNDLE_SRC/i18n.zip" "$ASSETS_BUNDLE/i18n.zip" 2>/dev/null || cp "$BUNDLE_SRC/i18n.zip" "$ASSETS_BUNDLE/i18n.zip"
 ln "$BUNDLE_SRC/bundle-manifest.json" "$ASSETS_BUNDLE/bundle-manifest.json" 2>/dev/null || cp "$BUNDLE_SRC/bundle-manifest.json" "$ASSETS_BUNDLE/bundle-manifest.json"
+for loc_file in "$ROOT"/i18n/*/_launcher.json; do
+    [ -f "$loc_file" ] || continue
+    loc="$(basename "$(dirname "$loc_file")")"
+    mkdir -p "$ASSETS_I18N/$loc"
+    cp "$loc_file" "$ASSETS_I18N/$loc/_launcher.json"
+done
 
 echo "=== [2/3] Building Launcher APK ($CONFIG, $RID / $ABI, abc.smapi.gameloader) ==="
 SIGN_ARGS=()
