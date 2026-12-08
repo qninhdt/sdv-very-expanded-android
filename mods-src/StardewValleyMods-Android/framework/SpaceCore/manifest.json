@@ -1,0 +1,20 @@
+{
+  "$schema": "https://smapi.io/schemas/manifest.json",
+  "UniqueID": "spacechase0.SpaceCore",
+  "Name": "SpaceCore",
+  "Author": "kittycatcasey",
+  "Version": "1.28.4-nrt.3",
+  "Description": "The space-iest of cores. (Framework mod)",
+  "MinimumApiVersion": "4.3",
+  "MinimumGameVersion": "1.6.15",
+  "EntryDll": "SpaceCore.dll",
+  "Dependencies": [
+    {
+      "UniqueID": "Pathoschild.ContentPatcher",
+      "IsRequired": false
+    }
+  ],
+  "UpdateKeys": [
+    "Nexus:1348"
+  ]
+}

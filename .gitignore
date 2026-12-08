@@ -1,11 +1,10 @@
 # Build outputs & generated bundles
-build/
-dist/
-launcher/Launcher/Assets/bundle/
+/build/
+/dist/
+/launcher/Launcher/Assets/bundle/
 
 # Copyrighted Stardew Valley game DLLs (extracted from owned APK)
-game-refs/
-smapi/src/ReferenceAssemblies/Game/*.dll
+/game-refs/
 
 # Persistent signing keystore (KEEP LOCAL, NEVER COMMIT TO PUBLIC GIT)
 signing/*.keystore

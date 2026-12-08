@@ -47,7 +47,7 @@ METADATA_CACHE="$ROOT/build/SMAPI.metadata.json"
 if [ ! -f "$METADATA_CACHE" ]; then
     echo "Downloading SMAPI.metadata.json..."
     curl -fsSL "https://raw.githubusercontent.com/Pathoschild/SMAPI/develop/src/SMAPI.Web/wwwroot/SMAPI.metadata.json" -o "$METADATA_CACHE" \
-        || cp "$ROOT/smapi/src/SMAPI.Web/wwwroot/SMAPI.metadata.json" "$METADATA_CACHE"
+        || cp "$ROOT/smapi/src/SMAPI/SMAPI.metadata.json" "$METADATA_CACHE"
 fi
 
 STAGE="$ROOT/build/smapi-stage/SMAPI-Android-4.5.2.1"
@@ -62,7 +62,7 @@ while IFS= read -r dll; do
         continue
     fi
     cp "$SMAPI_BIN/$dll" "$STAGE/$dll"
-done < "$ROOT/smapi/src/PackSMAPIZip/dependencies.txt"
+done < "$ROOT/smapi/build/android-dependencies.txt"
 
 cp -r "$SMAPI_BIN/i18n" "$STAGE/smapi-internal/i18n"
 cp "$SMAPI_BIN/SMAPI.config.json" "$STAGE/smapi-internal/config.json"
