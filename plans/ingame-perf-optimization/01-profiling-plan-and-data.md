@@ -145,3 +145,35 @@
 | **S5_Town_0.67x** | `20.0` | `49.6 / 112.9` | `32.73` | `19.88` (`3.81 MB`) | `4,081 KB` | `107` |
 
 </details>
+
+---
+
+## 6. Final Verified Results — Waves 0–4 Release ARM64 APK (`RWYL8D8LLB7T8LNF`)
+
+> **Tested Build:** `dist/SDV-VeryExpanded-ve-1.0-c00b1ef4-76d393e0-Release-arm64.apk` (`.NET 11.0.0` CoreCLR ARM64, **Dynamic Reflections Mobile-Lite ON by default**, `0 ERROR`, `0 Harmony Warning`, visually crisp verified screenshots).
+
+### 6A. In-Game FPS, Draw Time & Memory Progression (Real Phone ARM64)
+
+| Scenario (`RWYL8D8LLB7T8LNF`) | `.NET 9` Mono | Wave 0 (`.NET 11`) | Wave 1 *(DR Off)* | **Final APK (W1–W4, DR Mobile-Lite ON)** | Speedup vs Mono |
+|---|---:|---:|---:|---:|---|
+| **S1 FarmRiver `1.0x`** (`2712×1220`) | `11.4 FPS` (`47.2 ms`) | `27.8 FPS` (`18.1 ms`) | `54.9 FPS` (`6.62 ms`) | **`59.8 FPS`** (`Draw 6.25 ms`, `RT=6`, `DR=0.94 ms`) | **5.25× FPS**, Draw **-87%** |
+| **S2 FarmRiver `0.67x`** (`4048×1821`) | `7.2 FPS` (`83.2 ms`) | `16.2 FPS` (`34.8 ms`) | `60.0 FPS` (`8.79 ms`) | **`60.0 FPS`** (`Draw 9.75 ms`, `max 24.4 ms`, `RT=6`) | **8.33× FPS**, Draw **-88%** |
+| **S3 Farm `2.0x`** (`1356×610`) | `25.4 FPS` (`20.2 ms`) | `58.9 FPS` (`7.95 ms`) | `60.1 FPS` (`3.86 ms`) | **`60.0 FPS`** (`Draw 4.51 ms`, `p99 19.75 ms`) | **60 Hz cap** |
+| **S4 Pinch-Zoom** (4s continuous) | `5.0 FPS` (`max 476 ms`) | `4.9 FPS` (`max 670 ms`) | `59.5 FPS` (`max 26.6 ms`) | **`59.9 FPS`** (`max 28.8 ms`, `DR.LoadRenderers=0`) | **12.0× FPS**, -96% hitch |
+| **S5 Town `1.0x`** *(no water in view)* | `16.0 FPS` (`36.4 ms`) | `40.5 FPS` (`15.9 ms`) | `60.0 FPS` (`4.70 ms`) | **`60.1 FPS`** (`Draw 3.76 ms`, `RT=4`, `DR=0.063 ms`) | **3.76× FPS**, Draw **-90%** |
+| **S6 Town `0.67x`** *(river visible)* | `8.2 FPS` (`75.2 ms`) | `21.8 FPS` (`31.5 ms`) | `60.0 FPS` (`6.98 ms`) | **`59.2 FPS`** (`Draw 8.30 ms`, `p50 16.57 ms`, `RT=6`) | **7.22× FPS**, Draw **-89%** |
+
+### 6B. Warps, Boot, Save Load & Memory Summary
+
+| Metric (`RWYL8D8LLB7T8LNF`) | Wave 0 (`.NET 11`) | **Final Release APK (W1–W4)** | Gain |
+|---|---:|---:|---|
+| **Warp: `Player.Warped::Content Patcher`** | `492.56 ms` | **`33.5 ms` avg** (`max 52.55 ms`, 5 warps) | **14.7× faster (-93%)** |
+| **Warp: `Player.Warped::Dynamic Reflections`** | `109.51 ms` | **`9.0 ms` avg** (`max 26.44 ms`) | **12.1× faster (-92%)** |
+| **Warp: `Player.Warped::East Scarp`** | `46.22 ms` | **`< 2 ms`** *(pre-warmed on SaveLoaded)* | **>20× faster** |
+| **Warm Boot to Title** | `~35 s` (`~48 s` Mono) | **`25 s`** (`51/51` RewriteCache hits, `0` DLL rewrites) | **-10 s vs W0 (-23 s vs Mono)** |
+| **Save Load `LoadStageChanged` (`CP`)** | `2.87 s` | **`1.79 s`** *(coalesced texture propagation)* | **-38% (-1.08 s)** |
+| **Save Load `DayStarted` (`FTM`+mods)** | `5.19 s` | **`4.30 s`** *(FTM 2.33s spawning 1,545 objs)* | **-17% (-0.89 s)** |
+| **Managed Heap (In-Game)** | `~2,550 MB` | **`1,866–1,884 MB`** *(streaming XML + List<IPatch>)* | **-670 MB RAM (-26%)** |
+| **Alloc / Frame (`S2 Farm 0.67x`)** | `4,125 KB/f` (`104` Gen0) | **`75.4 KB/f`** (`7` Gen0, `0` Gen1/Gen2) | **-98.2% GC churn** |
+| **SMAPI Watchers / Tick** | `2.59 ms` (`26.2 KB`) | **`0.077 ms`** (`0.23 KB`) | **33.6× faster** |
+| **Post-APK Bundle Provisioning** | Always re-extracts 14k files | Split `smapiSha256` / `modpackSha256` + content-hash `FastMapCache` & `RewriteCache` | **0 misses on SMAPI updates** |

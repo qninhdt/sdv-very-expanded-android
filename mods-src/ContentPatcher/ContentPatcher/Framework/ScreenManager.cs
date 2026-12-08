@@ -85,7 +85,8 @@ internal class ScreenManager
             this.Monitor.Log($"{nameof(ScreenManager)}.{nameof(this.Initialize)} was called more than once for screen {Context.ScreenId}.", LogLevel.Error);
 
         this.IsInitialized = true;
-        this.UpdateContext(ContextUpdateType.All);
+        // Initialize global tokens once before parallel pack loading (avoids redundant double UpdateContext(All))
+        this.TokenManager.UpdateContext(out _, ContextUpdateType.All);
 
         if (contentPacks.Length > 0)
         {
@@ -115,7 +116,9 @@ internal class ScreenManager
             this.CustomLocationManager.EnforceUniqueNames();
         }
 
-        this.UpdateContext(ContextUpdateType.All);
+        // Patches and modContexts were already context-updated during LoadPatchesInParallel;
+        // just flush PendingInitialReloadAssets without recomputing all 40+ global tokens & 55 mod contexts a second time!
+        this.PatchManager.UpdateContext(this.Helper.GameContent, InvariantSets.Empty, ContextUpdateType.All);
         this.CustomLocationManager.OnScreenInitialized();
     }
 
@@ -386,7 +389,21 @@ internal class ScreenManager
                         workItems.Add((i, runStart, idx - runStart, idx - runStart));
                         runStart = -1;
                     }
-                    workItems.Add((i, idx, 1, 500));
+                    int weight = 500;
+                    string? rawFrom = prepared[idx].FromFile;
+                    if (!string.IsNullOrEmpty(rawFrom) && !rawFrom.Contains("{{", StringComparison.Ordinal))
+                    {
+                        try
+                        {
+                            string firstPath = rawFrom.Split(',')[0].Trim();
+                            string full = packs[i].ContentPack.GetFullPath(firstPath);
+                            var fi = new System.IO.FileInfo(full);
+                            if (fi.Exists)
+                                weight = 500 + (int)(fi.Length / 1024);
+                        }
+                        catch { }
+                    }
+                    workItems.Add((i, idx, 1, weight));
                     continue;
                 }
 

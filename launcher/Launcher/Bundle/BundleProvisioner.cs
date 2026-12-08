@@ -42,19 +42,23 @@ internal static class BundleProvisioner
         }
     }
 
-    internal static string? ReadInstalledBundleId()
+    internal static JObject? ReadInstalledState()
     {
         try
         {
             if (!File.Exists(StateFilePath))
                 return null;
-            var obj = JObject.Parse(File.ReadAllText(StateFilePath));
-            return obj["bundleId"]?.ToString();
+            return JObject.Parse(File.ReadAllText(StateFilePath));
         }
         catch
         {
             return null;
         }
+    }
+
+    internal static string? ReadInstalledBundleId()
+    {
+        return ReadInstalledState()?["bundleId"]?.ToString();
     }
 
     internal static bool NeedsProvisioning(Context context)
@@ -73,7 +77,24 @@ internal static class BundleProvisioner
         if (!Directory.Exists(ModInstaller.ModsDirPath))
             return true;
 
-        string? installedId = ReadInstalledBundleId();
+        var state = ReadInstalledState();
+        if (state is null)
+            return true;
+
+        string? expectedSmapiSha = manifest["smapi"]?["sha256"]?.ToString();
+        string? expectedModpackSha = manifest["modpack"]?["sha256"]?.ToString();
+        string? installedSmapiSha = state["smapiSha256"]?.ToString();
+        string? installedModpackSha = state["modpackSha256"]?.ToString();
+
+        // If split SHAs are tracked, check each independently; otherwise fall back to combined bundleId
+        if (!string.IsNullOrEmpty(expectedSmapiSha) && !string.IsNullOrEmpty(expectedModpackSha)
+            && !string.IsNullOrEmpty(installedSmapiSha) && !string.IsNullOrEmpty(installedModpackSha))
+        {
+            return !string.Equals(installedSmapiSha, expectedSmapiSha, StringComparison.Ordinal)
+                || !string.Equals(installedModpackSha, expectedModpackSha, StringComparison.Ordinal);
+        }
+
+        string? installedId = state["bundleId"]?.ToString();
         return !string.Equals(installedId, expectedId, StringComparison.Ordinal);
     }
 
@@ -105,23 +126,53 @@ internal static class BundleProvisioner
 
         string bundleId = manifest["bundleId"]?.ToString() ?? "unknown";
         string smapiVer = manifest["smapi"]?["version"]?.ToString() ?? "4.5.2.1";
+        string smapiSha = manifest["smapi"]?["sha256"]?.ToString() ?? "";
+        string modpackSha = manifest["modpack"]?["sha256"]?.ToString() ?? "";
         int totalFiles = manifest["modpack"]?["fileCount"]?.Value<int>() ?? 14000;
         int modCount = manifest["modpack"]?["modCount"]?.Value<int>() ?? 0;
+
+        var prevState = ReadInstalledState();
+        string? prevSmapiSha = prevState?["smapiSha256"]?.ToString();
+        string? prevModpackSha = prevState?["modpackSha256"]?.ToString();
+
+        bool needSmapi = !SMAPIInstaller.IsInstalled
+            || string.IsNullOrEmpty(smapiSha)
+            || !string.Equals(prevSmapiSha, smapiSha, StringComparison.Ordinal);
+        bool needModpack = !Directory.Exists(ModInstaller.ModsDirPath)
+            || string.IsNullOrEmpty(modpackSha)
+            || !string.Equals(prevModpackSha, modpackSha, StringComparison.Ordinal);
 
         TaskTool.SetTitle("Installing Very Expanded Bundle");
         TaskTool.SetProgress(1);
         TaskTool.NewLine($"Bundle: {bundleId}");
-        TaskTool.NewLine($"[1/2] Installing SMAPI {smapiVer}...");
 
-        ExtractSmapiFromAsset(context);
+        if (needSmapi)
+        {
+            TaskTool.NewLine($"[1/2] Installing SMAPI {smapiVer}...");
+            ExtractSmapiFromAsset(context);
+        }
+        else
+        {
+            TaskTool.NewLine($"[1/2] SMAPI {smapiVer} up-to-date (skipped).");
+        }
         TaskTool.SetProgress(5);
-        TaskTool.NewLine($"[2/2] Extracting {modCount} mods ({totalFiles} files)...");
 
-        ExtractModpackFromAssetAtomic(context, totalFiles);
+        if (needModpack)
+        {
+            TaskTool.NewLine($"[2/2] Extracting {modCount} mods ({totalFiles} files)...");
+            ExtractModpackFromAssetAtomic(context, totalFiles);
+        }
+        else
+        {
+            TaskTool.NewLine($"[2/2] Modpack ({modCount} mods) up-to-date — skipped 14k-file re-extract!");
+            TaskTool.SetProgress(95);
+        }
 
         var state = new JObject
         {
             ["bundleId"] = bundleId,
+            ["smapiSha256"] = smapiSha,
+            ["modpackSha256"] = modpackSha,
             ["smapiVersion"] = smapiVer,
             ["modCount"] = modCount,
             ["installedAtUtc"] = DateTime.UtcNow.ToString("O"),
@@ -162,6 +213,10 @@ internal static class BundleProvisioner
                 int read;
                 while ((read = zis.Read(buffer, 0, buffer.Length)) > 0)
                     fs.Write(buffer, 0, read);
+            }
+            if (entry.Time > 0)
+            {
+                try { File.SetLastWriteTimeUtc(destPath, DateTimeOffset.FromUnixTimeMilliseconds(entry.Time).UtcDateTime); } catch { }
             }
             zis.CloseEntry();
         }
@@ -204,6 +259,10 @@ internal static class BundleProvisioner
                     int read;
                     while ((read = zis.Read(buffer, 0, buffer.Length)) > 0)
                         fs.Write(buffer, 0, read);
+                }
+                if (entry.Time > 0)
+                {
+                    try { File.SetLastWriteTimeUtc(destPath, DateTimeOffset.FromUnixTimeMilliseconds(entry.Time).UtcDateTime); } catch { }
                 }
                 zis.CloseEntry();
 

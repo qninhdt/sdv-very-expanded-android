@@ -108,20 +108,10 @@ internal class AssemblyLoader : IDisposable
             this.RewriteCacheDir = null;
         }
 
-        long smapiTicks = 0;
-        long smapiSize = 0;
-        try
-        {
-            string smapiLoc = typeof(AssemblyLoader).Assembly.Location;
-            if (!string.IsNullOrEmpty(smapiLoc) && File.Exists(smapiLoc))
-            {
-                var fi = new FileInfo(smapiLoc);
-                smapiTicks = fi.LastWriteTimeUtc.Ticks;
-                smapiSize = fi.Length;
-            }
-        }
-        catch { }
-        this.RewriteCacheStamp = $"v3-coreclr|{Constants.ApiVersionForAndroid}|{smapiTicks}|{smapiSize}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}";
+        // L6: Key rewrite cache by explicit rewriter engine version (not SMAPI DLL mtime/size),
+        // so SMAPI-only APK updates get 0/51 mod DLL rewrite misses!
+        const string RewriteEngineVersion = "v4-coreclr-net11";
+        this.RewriteCacheStamp = $"{RewriteEngineVersion}|{Constants.ApiVersionForAndroid}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}";
 #else
         this.EnsureCecilInitialized();
 #endif
@@ -448,6 +438,43 @@ internal class AssemblyLoader : IDisposable
         return modified;
     }
 
+    private static string ComputeFastContentFingerprint(FileInfo file)
+    {
+        // Fast content fingerprint: SHA256(first 4KB + last 4KB) — immune to APK re-extract mtime changes!
+        using var fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read, FileShare.Read, 4096);
+        long len = fs.Length;
+        if (len <= 8192)
+        {
+            byte[] all = new byte[len];
+            int total = 0;
+            while (total < all.Length)
+            {
+                int r = fs.Read(all, total, all.Length - total);
+                if (r <= 0) break;
+                total += r;
+            }
+            return Convert.ToHexString(SHA256.HashData(all.AsSpan(0, total)), 0, 8);
+        }
+
+        byte[] sample = new byte[8192];
+        int head = 0;
+        while (head < 4096)
+        {
+            int r = fs.Read(sample, head, 4096 - head);
+            if (r <= 0) break;
+            head += r;
+        }
+        fs.Seek(len - 4096, SeekOrigin.Begin);
+        int tail = 0;
+        while (tail < 4096)
+        {
+            int r = fs.Read(sample, 4096 + tail, 4096 - tail);
+            if (r <= 0) break;
+            tail += r;
+        }
+        return Convert.ToHexString(SHA256.HashData(sample.AsSpan(0, head + tail)), 0, 8);
+    }
+
     private string GetCacheKey(FileInfo file)
     {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(file.FullName));
@@ -498,8 +525,9 @@ internal class AssemblyLoader : IDisposable
                 string asmKey = this.GetCacheKey(asm.File);
                 string cachedDll = Path.Combine(this.RewriteCacheDir, asmKey + ".dll");
                 bool isRewritten = File.Exists(cachedDll);
-                // Format: fullPath|length|ticks|isRewritten|cachedDll
-                lines.Add($"{asm.File.FullName}|{asm.File.Length}|{asm.File.LastWriteTimeUtc.Ticks}|{(isRewritten ? 1 : 0)}|{cachedDll}");
+                // Format: fullPath|length|contentFingerprint|isRewritten|cachedDll
+                string fp = ComputeFastContentFingerprint(asm.File);
+                lines.Add($"{asm.File.FullName}|{asm.File.Length}|{fp}|{(isRewritten ? 1 : 0)}|{cachedDll}");
             }
 
             string tmpPath = metaPath + ".tmp";
@@ -543,7 +571,7 @@ internal class AssemblyLoader : IDisposable
                 var src = new FileInfo(parts[0]);
                 if (!src.Exists)
                     return false;
-                if (src.Length != long.Parse(parts[1]) || src.LastWriteTimeUtc.Ticks != long.Parse(parts[2]))
+                if (src.Length != long.Parse(parts[1]) || !string.Equals(ComputeFastContentFingerprint(src), parts[2], StringComparison.Ordinal))
                     return false;
 
                 bool isRewritten = parts[3] == "1";

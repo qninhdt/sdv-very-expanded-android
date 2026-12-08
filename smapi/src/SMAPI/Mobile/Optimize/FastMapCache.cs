@@ -45,7 +45,8 @@ internal static class FastMapCache
 
     private static readonly Lazy<string?> CacheDir = new(InitCacheDir);
     private static readonly ConcurrentDictionary<string, Map> PreloadedMaps = new(StringComparer.Ordinal);
-    private static readonly ConcurrentDictionary<string, byte> ObservedCachePaths = new(StringComparer.Ordinal);
+    private static readonly ConcurrentDictionary<string, string> ObservedSourceToCache = new(StringComparer.Ordinal);
+    private static readonly ConcurrentDictionary<(string FullName, long Length, long Ticks), string> SessionCachePathMemo = new();
     private static CancellationTokenSource? PreloadCts;
     private static Task? PreloadTask;
     private static volatile bool RecordingForNewGame;
@@ -78,7 +79,7 @@ internal static class FastMapCache
         return dir != null ? Path.Combine(dir, "preload-manifest.txt") : null;
     }
 
-    /// <summary>Start pre-deserializing cached maps in parallel on background cores (idempotent per load cycle).</summary>
+    /// <summary>Start pre-deserializing cached maps (or parallel cold-parsing TMX/tbin on first-ever boot) in background cores (idempotent per load cycle).</summary>
     public static void StartParallelPreload(bool lowPriority = false)
     {
         if (Interlocked.CompareExchange(ref PreloadStartedFlag, 1, 0) != 0)
@@ -86,43 +87,101 @@ internal static class FastMapCache
 
         try
         {
+            string? cacheDir = CacheDir.Value;
             string? manifestPath = GetManifestPath();
-            if (manifestPath == null || !File.Exists(manifestPath))
+            if (cacheDir == null || manifestPath == null)
             {
                 Interlocked.Exchange(ref PreloadStartedFlag, 0);
                 return;
             }
 
-            string[] paths = File.ReadAllLines(manifestPath);
-            if (paths.Length == 0)
+            List<(string? SourcePath, string? CachePath)> workItems;
+            if (File.Exists(manifestPath))
             {
-                Interlocked.Exchange(ref PreloadStartedFlag, 0);
-                return;
+                string[] lines = File.ReadAllLines(manifestPath);
+                if (lines.Length == 0)
+                {
+                    Interlocked.Exchange(ref PreloadStartedFlag, 0);
+                    return;
+                }
+                workItems = new List<(string?, string?)>(lines.Length);
+                foreach (string line in lines)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    int sep = line.IndexOf('|');
+                    if (sep > 0)
+                        workItems.Add((line.Substring(0, sep), line.Substring(sep + 1)));
+                    else
+                        workItems.Add((null, line));
+                }
+            }
+            else
+            {
+                // True first-ever cold boot (no preload-manifest yet): discover mod .tmx/.tbin maps and parse in parallel!
+                string modsDir = Path.Combine(EarlyConstants.ExternalFilesDir, "Mods");
+                if (string.IsNullOrEmpty(modsDir) || !Directory.Exists(modsDir))
+                {
+                    Interlocked.Exchange(ref PreloadStartedFlag, 0);
+                    return;
+                }
+                workItems = new List<(string?, string?)>(512);
+                foreach (string file in Directory.EnumerateFiles(modsDir, "*.tmx", SearchOption.AllDirectories))
+                    workItems.Add((file, null));
+                foreach (string file in Directory.EnumerateFiles(modsDir, "*.tbin", SearchOption.AllDirectories))
+                    workItems.Add((file, null));
+                if (workItems.Count == 0)
+                {
+                    Interlocked.Exchange(ref PreloadStartedFlag, 0);
+                    return;
+                }
             }
 
             var cts = new CancellationTokenSource();
             PreloadCts = cts;
             CancellationToken ct = cts.Token;
 
+            // Cap at 4 background workers so Load_ReadSave keeps a Cortex-A715 big core uncontested
             int workers = lowPriority
-                ? Math.Clamp(Environment.ProcessorCount / 2, 2, 4)
-                : Math.Clamp(Environment.ProcessorCount - 1, 2, 6);
+                ? Math.Clamp(Environment.ProcessorCount / 2, 2, 3)
+                : Math.Clamp(Environment.ProcessorCount - 2, 2, 4);
             PreloadTask = Task.Run(() =>
             {
                 try
                 {
                     Parallel.ForEach(
-                        paths,
+                        workItems,
                         new ParallelOptions { MaxDegreeOfParallelism = workers, CancellationToken = ct },
-                        cachePath =>
+                        item =>
                         {
-                            if (ct.IsCancellationRequested || string.IsNullOrEmpty(cachePath) || !File.Exists(cachePath))
+                            if (ct.IsCancellationRequested)
                                 return;
                             try
                             {
-                                Map map = ReadMapFast(cachePath);
-                                if (!ct.IsCancellationRequested)
-                                    PreloadedMaps[cachePath] = map;
+                                string? cachePath = item.CachePath;
+                                if (string.IsNullOrEmpty(cachePath) && !string.IsNullOrEmpty(item.SourcePath))
+                                {
+                                    var fi = new FileInfo(item.SourcePath);
+                                    if (!fi.Exists)
+                                        return;
+                                    cachePath = GetCachePath(cacheDir, fi);
+                                }
+                                if (string.IsNullOrEmpty(cachePath))
+                                    return;
+
+                                if (File.Exists(cachePath))
+                                {
+                                    Map map = ReadMapFast(cachePath);
+                                    if (!ct.IsCancellationRequested)
+                                        PreloadedMaps[cachePath] = map;
+                                }
+                                else if (!string.IsNullOrEmpty(item.SourcePath) && File.Exists(item.SourcePath))
+                                {
+                                    // Parallel cold TMXFormat/TbinFormat parse + atomic .xmap populate!
+                                    Map map = FormatManager.Instance.LoadMap(item.SourcePath);
+                                    try { WriteMapAtomic(cachePath, map); } catch { }
+                                    if (!ct.IsCancellationRequested)
+                                        PreloadedMaps[cachePath] = map;
+                                }
                             }
                             catch
                             {
@@ -142,7 +201,7 @@ internal static class FastMapCache
 
     public static void OnLoadForNewGameStarted()
     {
-        ObservedCachePaths.Clear();
+        ObservedSourceToCache.Clear();
         RecordingForNewGame = true;
     }
 
@@ -154,10 +213,10 @@ internal static class FastMapCache
         try
         {
             string? manifestPath = GetManifestPath();
-            if (manifestPath != null && ObservedCachePaths.Count > 0)
+            if (manifestPath != null && ObservedSourceToCache.Count > 0)
             {
                 string tmp = manifestPath + ".tmp";
-                File.WriteAllLines(tmp, ObservedCachePaths.Keys);
+                File.WriteAllLines(tmp, ObservedSourceToCache.Select(kvp => $"{kvp.Key}|{kvp.Value}"));
                 File.Move(tmp, manifestPath, overwrite: true);
             }
         }
@@ -165,7 +224,7 @@ internal static class FastMapCache
         {
             // Non-fatal
         }
-        ObservedCachePaths.Clear();
+        ObservedSourceToCache.Clear();
     }
 
     private static void CancelAndClearPreloaded()
@@ -189,7 +248,7 @@ internal static class FastMapCache
 
         string cachePath = GetCachePath(cacheDir, file);
         if (RecordingForNewGame)
-            ObservedCachePaths.TryAdd(cachePath, 0);
+            ObservedSourceToCache[file.FullName] = cachePath;
 
         // 1. O(1) hit from parallel background preloader (one-shot pop so maps are never shared/aliased)
         if (PreloadedMaps.TryRemove(cachePath, out Map? preloaded))
@@ -232,10 +291,55 @@ internal static class FastMapCache
 
     private static string GetCachePath(string cacheDir, FileInfo file)
     {
-        string key = $"{FormatVersion}|{file.FullName}|{file.Length}|{file.LastWriteTimeUtc.Ticks}";
+        // L6: Content-fingerprint cache key (FormatVersion | fullPath | length | SHA256(first 4KB + last 4KB))
+        // Immune to APK re-extract mtime changes (0/509 post-APK cache misses!), memoized in-process per (path, len, ticks).
+        var memoKey = (file.FullName, file.Length, file.LastWriteTimeUtc.Ticks);
+        if (SessionCachePathMemo.TryGetValue(memoKey, out string? cachedPath))
+            return cachedPath;
+
+        string contentFp = ComputeFastContentFingerprint(file);
+        string key = $"{FormatVersion}|{file.FullName}|{file.Length}|{contentFp}";
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(key));
         string hex = Convert.ToHexString(hash.AsSpan(0, 10));
-        return Path.Combine(cacheDir, hex + ".xmap");
+        string result = Path.Combine(cacheDir, hex + ".xmap");
+        SessionCachePathMemo[memoKey] = result;
+        return result;
+    }
+
+    private static string ComputeFastContentFingerprint(FileInfo file)
+    {
+        using var fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read, FileShare.Read, 4096);
+        long len = fs.Length;
+        if (len <= 8192)
+        {
+            byte[] all = new byte[len];
+            int total = 0;
+            while (total < all.Length)
+            {
+                int r = fs.Read(all, total, all.Length - total);
+                if (r <= 0) break;
+                total += r;
+            }
+            return Convert.ToHexString(SHA256.HashData(all.AsSpan(0, total)), 0, 8);
+        }
+
+        byte[] sample = new byte[8192];
+        int head = 0;
+        while (head < 4096)
+        {
+            int r = fs.Read(sample, head, 4096 - head);
+            if (r <= 0) break;
+            head += r;
+        }
+        fs.Seek(len - 4096, SeekOrigin.Begin);
+        int tail = 0;
+        while (tail < 4096)
+        {
+            int r = fs.Read(sample, 4096 + tail, 4096 - tail);
+            if (r <= 0) break;
+            tail += r;
+        }
+        return Convert.ToHexString(SHA256.HashData(sample.AsSpan(0, head + tail)), 0, 8);
     }
 
     private static void WriteMapAtomic(string cachePath, Map map)

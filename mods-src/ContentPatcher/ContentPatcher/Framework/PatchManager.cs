@@ -46,14 +46,20 @@ internal class PatchManager
     /// <summary>The patches which are permanently disabled for this session.</summary>
     private readonly List<DisabledPatch> PermanentlyDisabledPatches = [];
 
-    /// <summary>The patches to apply.</summary>
-    private readonly SortedSet<IPatch> Patches = new(PatchIndexComparer.Instance);
+    /// <summary>The patches to apply (kept sorted by <see cref="PatchIndexComparer"/>; O(1) append when monotonic).</summary>
+    private readonly List<IPatch> Patches = [];
+
+    /// <summary>Whether <see cref="Patches"/> needs sorting before ordered enumeration.</summary>
+    private bool PatchesNeedSort;
 
     /// <summary>The patches to apply, indexed by token.</summary>
     private readonly InvariantDictionary<HashSet<IPatch>> PatchesAffectedByToken = new();
 
-    /// <summary>The patches to apply, indexed by asset name.</summary>
-    private readonly Dictionary<IAssetName, SortedSet<IPatch>> PatchesByCurrentTarget = [];
+    /// <summary>The patches to apply, indexed by asset name (kept sorted by <see cref="PatchIndexComparer"/>; O(1) append when monotonic).</summary>
+    private readonly Dictionary<IAssetName, List<IPatch>> PatchesByCurrentTarget = [];
+
+    /// <summary>Target asset buckets that received an out-of-order insertion and need sorting before read.</summary>
+    private readonly HashSet<IAssetName> UnsortedTargetBuckets = [];
 
     /// <summary>The values under which each patch is indexed in <see cref="PatchesAffectedByToken"/> and <see cref="PatchesByCurrentTarget"/>.</summary>
     private readonly Dictionary<IPatch, IndexedPatchValues> IndexedPatchValues = new(new ObjectReferenceComparer<IPatch>());
@@ -111,11 +117,31 @@ internal class PatchManager
     [ThreadStatic]
     private static ParallelLoadBatch? CurrentParallelBatch;
 
+    internal readonly struct PreIndexedPatch
+    {
+        public readonly IPatch Patch;
+        public readonly IInvariantSet RawTokens;
+        public readonly IInvariantSet ResolvedTokens;
+
+        public PreIndexedPatch(IPatch patch, IInvariantSet rawTokens, IInvariantSet resolvedTokens)
+        {
+            this.Patch = patch;
+            this.RawTokens = rawTokens;
+            this.ResolvedTokens = resolvedTokens;
+        }
+    }
+
     internal sealed class ParallelLoadBatch
     {
-        public readonly List<IPatch> Patches = new(128);
+        public readonly List<PreIndexedPatch> Patches = new(128);
         public readonly List<DisabledPatch> Disabled = new();
     }
+
+    internal bool IsInParallelBatch => CurrentParallelBatch != null;
+
+    internal ParallelLoadBatch? GetCurrentParallelBatch() => CurrentParallelBatch;
+
+    internal void SetCurrentParallelBatch(ParallelLoadBatch? batch) => CurrentParallelBatch = batch;
 
     public ParallelLoadBatch BeginParallelBatch()
     {
@@ -129,18 +155,28 @@ internal class PatchManager
         CurrentParallelBatch = null;
     }
 
+    internal void MergeIntoParallelBatch(ParallelLoadBatch target, ParallelLoadBatch child)
+    {
+        if (child.Patches.Count > 0)
+            target.Patches.AddRange(child.Patches);
+        if (child.Disabled.Count > 0)
+            target.Disabled.AddRange(child.Disabled);
+    }
+
     public void CommitParallelBatch(ParallelLoadBatch batch, ModTokenContext modContext)
     {
         if (batch.Disabled.Count > 0)
             this.PermanentlyDisabledPatches.AddRange(batch.Disabled);
 
         bool verbose = this.Monitor.IsVerbose;
-        foreach (IPatch patch in batch.Patches)
+        foreach (PreIndexedPatch entry in batch.Patches)
         {
+            IPatch patch = entry.Patch;
             if (verbose)
                 this.Monitor.Log($"      added {patch.Type} {patch.TargetAsset}.");
-            this.Patches.Add(patch);
-            this.IndexPatch(patch, modContext);
+
+            this.AddPatchToMasterList(patch);
+            this.IndexPrecomputedPatch(patch, entry.RawTokens, entry.ResolvedTokens);
 
             if (patch.IsReady)
             {
@@ -150,6 +186,39 @@ internal class PatchManager
                     this.Monitor.Log($"Patch error: {patch.Path} has a {nameof(PatchConfig.FromFile)} which matches non-existent file '{patch.FromAsset}'.", LogLevel.Error);
             }
         }
+    }
+
+    private void AddPatchToMasterList(IPatch patch)
+    {
+        if (!this.PatchesNeedSort && this.Patches.Count > 0 && PatchIndexComparer.Instance.Compare(this.Patches[^1], patch) > 0)
+            this.PatchesNeedSort = true;
+        this.Patches.Add(patch);
+    }
+
+    private void AddPatchToTargetBucket(IAssetName target, IPatch patch)
+    {
+        List<IPatch> list = this.GetPatchesByTarget(target);
+        if (list.Count > 0 && PatchIndexComparer.Instance.Compare(list[^1], patch) > 0)
+            this.UnsortedTargetBuckets.Add(target);
+        list.Add(patch);
+    }
+
+    private void IndexPrecomputedPatch(IPatch patch, IInvariantSet rawTokens, IInvariantSet resolvedTokens)
+    {
+        IAssetName? curTarget = patch.TargetAsset;
+        var values = new IndexedPatchValues
+        {
+            Target = curTarget,
+            RawTokens = rawTokens,
+            ResolvedTokens = resolvedTokens
+        };
+        this.IndexedPatchValues[patch] = values;
+
+        if (curTarget is not null)
+            this.AddPatchToTargetBucket(curTarget, patch);
+
+        foreach (string tokenName in resolvedTokens)
+            this.GetPatchesAffectedByToken(tokenName).Add(patch);
     }
 
     /// <inheritdoc cref="IContentEvents.AssetRequested" />
@@ -416,19 +485,21 @@ internal class PatchManager
         ModTokenContext modContext = this.TokenManager.TrackLocalTokens(patch.ContentPack);
         patch.UpdateContext(modContext);
 
-        // During parallel initial pack loading, collect into the worker's thread-local batch
-        // and commit into shared PatchManager structures in deterministic pack order afterwards.
+        // During parallel initial pack loading, precompute ResolvedTokens on the worker thread
+        // and collect into the worker's thread-local batch for O(1) main-thread commit.
         ParallelLoadBatch? batch = CurrentParallelBatch;
         if (batch != null)
         {
-            batch.Patches.Add(patch);
+            IInvariantSet rawTokens = patch.GetTokensUsed();
+            IInvariantSet resolvedTokens = this.ResolveTokensUsed(rawTokens, modContext);
+            batch.Patches.Add(new PreIndexedPatch(patch, rawTokens, resolvedTokens));
             return;
         }
 
         // add to patch list
         if (this.Monitor.IsVerbose)
             this.Monitor.Log($"      added {patch.Type} {patch.TargetAsset}.");
-        this.Patches.Add(patch);
+        this.AddPatchToMasterList(patch);
         this.PendingPatches.Add(patch);
 
         // update indexes
@@ -470,6 +541,11 @@ internal class PatchManager
     /// <summary>Get valid patches regardless of context.</summary>
     public IEnumerable<IPatch> GetPatches()
     {
+        if (this.PatchesNeedSort)
+        {
+            this.Patches.Sort(PatchIndexComparer.Instance);
+            this.PatchesNeedSort = false;
+        }
         return this.Patches;
     }
 
@@ -477,16 +553,24 @@ internal class PatchManager
     /// <param name="assetName">The asset name for which to find patches.</param>
     public IEnumerable<IPatch> GetPatches(IAssetName assetName)
     {
-        if (this.PatchesByCurrentTarget.TryGetValue(assetName, out SortedSet<IPatch>? patches))
+        if (this.PatchesByCurrentTarget.TryGetValue(assetName, out List<IPatch>? patches))
+        {
+            if (this.UnsortedTargetBuckets.Remove(assetName))
+                patches.Sort(PatchIndexComparer.Instance);
             return patches;
+        }
         return [];
     }
 
     /// <summary>Get all valid patches grouped by their current target value.</summary>
     public IEnumerable<KeyValuePair<IAssetName, IEnumerable<IPatch>>> GetPatchesByTarget()
     {
-        foreach ((IAssetName assetName, ISet<IPatch> list) in this.PatchesByCurrentTarget)
+        foreach ((IAssetName assetName, List<IPatch> list) in this.PatchesByCurrentTarget)
+        {
+            if (this.UnsortedTargetBuckets.Remove(assetName))
+                list.Sort(PatchIndexComparer.Instance);
             yield return new KeyValuePair<IAssetName, IEnumerable<IPatch>>(assetName, list);
+        }
     }
 
     /// <summary>Get patches which are permanently disabled for this session, along with the reason they were.</summary>
@@ -822,7 +906,7 @@ internal class PatchManager
                     this.PatchesByCurrentTarget[prevTarget].Remove(patch);
 
                 if (curTarget is not null)
-                    this.GetPatchesByTarget(curTarget).Add(patch);
+                    this.AddPatchToTargetBucket(curTarget, patch);
             }
 
             prevValues.Target = curTarget;
@@ -895,14 +979,14 @@ internal class PatchManager
 
     /// <summary>Get an entry from <see cref="PatchesByCurrentTarget"/>, adding it if needed.</summary>
     /// <param name="assetName">The target asset name.</param>
-    private SortedSet<IPatch> GetPatchesByTarget(IAssetName assetName)
+    private List<IPatch> GetPatchesByTarget(IAssetName assetName)
     {
-        if (this.PatchesByCurrentTarget.TryGetValue(assetName, out SortedSet<IPatch>? set))
-            return set;
+        if (this.PatchesByCurrentTarget.TryGetValue(assetName, out List<IPatch>? list))
+            return list;
 
-        set = new SortedSet<IPatch>(PatchIndexComparer.Instance);
-        this.PatchesByCurrentTarget[assetName] = set;
-        return set;
+        list = new List<IPatch>(4);
+        this.PatchesByCurrentTarget[assetName] = list;
+        return list;
     }
 
     /// <summary>Get an entry from <see cref="PatchesAffectedByToken"/>, adding it if needed.</summary>

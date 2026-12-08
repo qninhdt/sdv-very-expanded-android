@@ -147,6 +147,108 @@ internal class PatchLoader
             return [];
         }
 
+        // L2: Recursive parallel fan-out for big depth-1 Include files (e.g. SVE hub includes, RSV 993KB Events.json)
+        // when running inside the initial parallel pack load. Preserves exact deterministic patch order!
+        PatchManager.ParallelLoadBatch? parentBatch = this.PatchManager.GetCurrentParallelBatch();
+        if (parentBatch != null && parentPatch != null && parentPatch.ParentPatch == null && patches.Length >= 4)
+        {
+            int nestedIncludes = 0;
+            for (int i = 0; i < patches.Length; i++)
+            {
+                if (string.Equals(patches[i].Action, "Include", StringComparison.OrdinalIgnoreCase))
+                    nestedIncludes++;
+            }
+
+            if (nestedIncludes >= 3 || patches.Length >= 48)
+            {
+                // Split into balanced chunks (isolating nested Includes as individual tasks)
+                var slices = new List<(int Start, int Count)>(patches.Length);
+                const int sliceSize = 16;
+                int runStart = -1;
+                for (int i = 0; i < patches.Length; i++)
+                {
+                    if (string.Equals(patches[i].Action, "Include", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (runStart >= 0)
+                        {
+                            slices.Add((runStart, i - runStart));
+                            runStart = -1;
+                        }
+                        slices.Add((i, 1));
+                        continue;
+                    }
+                    if (runStart < 0)
+                        runStart = i;
+                    if (i - runStart + 1 >= sliceSize)
+                    {
+                        slices.Add((runStart, sliceSize));
+                        runStart = -1;
+                    }
+                }
+                if (runStart >= 0)
+                    slices.Add((runStart, patches.Length - runStart));
+
+                var sliceBatches = new PatchManager.ParallelLoadBatch?[slices.Count];
+                var sliceLoaded = new List<IPatch>?[slices.Count];
+
+                try
+                {
+                    System.Threading.Tasks.Parallel.For(
+                        0,
+                        slices.Count,
+                        new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 4 },
+                        sliceIdx =>
+                        {
+                            var slice = slices[sliceIdx];
+                            PatchManager.ParallelLoadBatch? savedBatch = this.PatchManager.GetCurrentParallelBatch();
+                            var childBatch = this.PatchManager.BeginParallelBatch();
+                            var childLoaded = new List<IPatch>(slice.Count);
+                            try
+                            {
+                                LocalContext childValidatorCtx = new LocalContext(contentPack.Manifest.UniqueID, parentContext: modContext);
+                                foreach (ConditionType type in InternalConstants.FromFileTokens.Concat(InternalConstants.TargetTokens))
+                                    childValidatorCtx.SetLocalValue(type.ToString(), InternalConstants.TokenPlaceholder);
+                                TokenParser childTokenParser = new TokenParser(childValidatorCtx, contentPack.Manifest, contentPack.Migrator, this.InstalledMods);
+
+                                int end = slice.Start + slice.Count;
+                                for (int idx = slice.Start; idx < end; idx++)
+                                {
+                                    PatchConfig p = patches[idx];
+                                    var localPath = path.With(p.LogName!);
+                                    if (verbose)
+                                        this.Monitor.Log($"   loading {localPath}...");
+                                    IPatch? loaded = this.LoadPatch(contentPack, p, childValidatorCtx, childTokenParser, inheritLocalTokens, rootIndexPath.Concat([idx]).ToArray(), localPath, parentPatch, logSkip: reasonPhrase => this.Monitor.Log($"Ignored {localPath}: {reasonPhrase}", LogLevel.Warn));
+                                    if (loaded != null)
+                                        childLoaded.Add(loaded);
+                                }
+
+                                sliceBatches[sliceIdx] = childBatch;
+                                sliceLoaded[sliceIdx] = childLoaded;
+                            }
+                            finally
+                            {
+                                this.PatchManager.SetCurrentParallelBatch(savedBatch);
+                            }
+                        }
+                    );
+                }
+                finally
+                {
+                    this.PatchManager.SetCurrentParallelBatch(parentBatch);
+                }
+
+                List<IPatch> allLoaded = new(patches.Length);
+                for (int s = 0; s < slices.Count; s++)
+                {
+                    if (sliceBatches[s] is { } cb)
+                        this.PatchManager.MergeIntoParallelBatch(parentBatch, cb);
+                    if (sliceLoaded[s] is { } cl)
+                        allLoaded.AddRange(cl);
+                }
+                return allLoaded;
+            }
+        }
+
         // load patches
         int index = -1;
         List<IPatch> loadedPatches = new(patches.Length);
