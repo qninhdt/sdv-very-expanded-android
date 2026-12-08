@@ -1,5 +1,5 @@
 {
-  "config.check-content-integrity.desc": "Bật kiểm tra xem tệp nội dung của game có đầy đủ và nguyên vẹn không. Nên luôn bật; nếu tắt, SMAPI sẽ ghi cảnh báo vào nhật ký để dễ hỗ trợ khi gặp lỗi.",
+  "config.check-content-integrity.desc": "Kiểm tra xem dữ liệu gốc của game có đủ và nguyên vẹn không. Nên luôn bật; nếu tắt, SMAPI sẽ ghi cảnh báo vào log để dễ tìm lỗi khi cần hỗ trợ.",
   "config.check-content-integrity.name": "Kiểm tra toàn vẹn nội dung",
   "config.check-for-updates.desc": "Tự động kiểm tra bản cập nhật mới cho SMAPI và các mod khi mở game. Quá trình chạy ngầm nên không làm chậm tốc độ tải game dù mạng yếu hay ngoại tuyến.",
   "config.check-for-updates.name": "Kiểm tra cập nhật",
@@ -19,7 +19,7 @@
   "config.enable-for.desc": "Chọn các mod được bật ghi nhật ký chi tiết.",
   "config.enable-for.name": "Bật cho",
   "config.enable-for.options.all": "Tất cả (không khuyên dùng)",
-  "config.enable-for.options.selected": "Các mod chọn bên dưới",
+  "config.enable-for.options.selected": "Chỉ các mod chọn bên dưới",
   "config.read-console-input.desc": "Cho phép SMAPI nhận lệnh nhập từ cửa sổ dòng lệnh. Tắt mục này sẽ không gõ được lệnh console, nhưng có thể giảm tải CPU trên một số hệ thống Linux.",
   "config.read-console-input.name": "Đọc lệnh từ console",
   "config.section.console-window": "Cửa sổ dòng lệnh",

@@ -1144,7 +1144,10 @@ def cmd_lint_vi(args):
     child_names = {c.lower() for c, info in graph.get("characters", {}).items() if info.get("ageGroup") == "child"}
     child_forbid = [re.compile(p, re.IGNORECASE) for p in graph.get("ageGroupRules", {}).get("child", {}).get("forbiddenSelf", [])]
     char_forbid = {
-        c.lower(): [re.compile(p, re.IGNORECASE) for p in info.get("forbiddenPatterns", [])]
+        c.lower(): (
+            info.get("mod", "").lower() if info.get("scopeModOnly") else None,
+            [re.compile(p, re.IGNORECASE) for p in info.get("forbiddenPatterns", [])],
+        )
         for c, info in graph.get("characters", {}).items()
         if info.get("forbiddenPatterns")
     }
@@ -1158,6 +1161,11 @@ def cmd_lint_vi(args):
 
     for fp in targets:
         rel = str(fp.relative_to(ROOT))
+        # Determine mod UID from path (i18n/vi/mods/<uid>.json or i18n/vi/mods/<uid>/*.json)
+        parts = fp.relative_to(vi_root).parts
+        mod_uid_l = ""
+        if len(parts) >= 2 and parts[0] == "mods":
+            mod_uid_l = Path(parts[1]).stem.lower()
         data = json.loads(fp.read_text(encoding="utf-8"))
         for k, v in data.items():
             for pat, reason in forbidden_terms:
@@ -1166,16 +1174,24 @@ def cmd_lint_vi(args):
             for pat in slash_res:
                 if pat.search(v):
                     errs.append(f"[SLASH] {rel}:{k} -> forbidden pronoun slash in: {v[:90]}")
-            # Infer speaker from key prefix/segments
+            # Infer speaker from key prefix/segments (skip multi-character event/heart scripts unless direct dialogue/gift/quest)
             segs = [s.lower() for s in re.split(r"[._/\-]", k) if s]
-            for seg in segs[:3]:
-                if seg in child_names:
+            kl = k.lower()
+            is_event_multi = (
+                "hearts" in kl or "heart." in kl or "apprentice" in kl or "orderevent" in kl
+                or "playwith" in kl or k.startswith("event")
+            )
+            for seg in segs[:2]:
+                if seg in child_names and not is_event_multi:
                     for cf in child_forbid:
                         if cf.search(v):
                             errs.append(f"[CHILD-PRONOUN:{seg}] {rel}:{k} -> {v[:90]}")
                             break
                 if seg in char_forbid:
-                    for cf in char_forbid[seg]:
+                    req_mod, pats = char_forbid[seg]
+                    if req_mod and req_mod != mod_uid_l:
+                        continue
+                    for cf in pats:
                         if cf.search(v):
                             errs.append(f"[CHAR-RULE:{seg}] {rel}:{k} -> {v[:90]}")
             for pat in south_safe:
