@@ -579,13 +579,23 @@ internal static class WorldRenderOptimizer
         if (drawIdx == -1)
             return list;
 
-        // Find loop start (ldc.r4 0.1f before loop init) and loop end (the blt/blt.s after Layer.Draw)
+        // Find loop start AFTER `float num = 0.1f;` (`ldc.r4 0.1; stloc.*`) — CRITICAL: `num` is reused later by the
+        // `frontLayers` loop (`64f + num * num3`)! Removing `stloc.0` zeroes `num` and causes Front/Front2 Z-fighting!
         int loopStart = -1;
         for (int b = drawIdx; b >= Math.Max(0, drawIdx - 40); b--)
         {
             if (list[b].opcode == OpCodes.Ldc_R4 && list[b].operand is float f && Math.Abs(f - 0.1f) < 0.001f)
             {
-                loopStart = b;
+                // Preserve `ldc.r4 0.1` AND its following `stloc*` so `num` stays 0.1f for `frontLayers`!
+                if (b + 2 < drawIdx && (list[b + 1].opcode == OpCodes.Stloc_0
+                    || list[b + 1].opcode == OpCodes.Stloc_1
+                    || list[b + 1].opcode == OpCodes.Stloc_2
+                    || list[b + 1].opcode == OpCodes.Stloc_3
+                    || list[b + 1].opcode == OpCodes.Stloc_S
+                    || list[b + 1].opcode == OpCodes.Stloc))
+                {
+                    loopStart = b + 2;
+                }
                 break;
             }
         }
