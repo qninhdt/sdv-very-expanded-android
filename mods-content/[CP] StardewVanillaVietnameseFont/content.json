@@ -1,0 +1,3505 @@
+{
+  "Format": "2.8.0",
+  "Changes": [
+    {
+      "Action": "Load",
+      "Target": "{{ModId}}/spritefont_1x",
+      "FromFile": "assets/spritefont_1x.png"
+    },
+    {
+      "Action": "Load",
+      "Target": "{{ModId}}/bold_dialogue",
+      "FromFile": "assets/bold_dialogue.png"
+    },
+    {
+      "Action": "Load",
+      "Target": "{{ModId}}/bold_colored",
+      "FromFile": "assets/bold_colored.png"
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/BoldFont",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "Ả": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 0
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 0
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ạ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 1
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 1
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ă": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 2
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 2
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ằ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 3
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 3
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ắ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 4
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 4
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ẳ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 5
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 5
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ẵ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 6
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 6
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ặ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 7
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 7
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ầ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 8
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 8
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ấ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 9
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 9
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ẩ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 10
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 10
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ẫ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 11
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 11
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ậ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 12
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 12
+          },
+          "Junimo": {
+            "SpriteIndex": 257
+          }
+        },
+        "Ẻ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 13
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 13
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ẽ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 14
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 14
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ẹ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 15
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 15
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ề": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 16
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 16
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ế": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 17
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 17
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ể": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 18
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 18
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ễ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 19
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 19
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ệ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 20
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 20
+          },
+          "Junimo": {
+            "SpriteIndex": 261
+          }
+        },
+        "Ỉ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 21
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 21
+          },
+          "Junimo": {
+            "SpriteIndex": 265
+          }
+        },
+        "Ĩ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 22
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 22
+          },
+          "Junimo": {
+            "SpriteIndex": 265
+          }
+        },
+        "Ị": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 23
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 23
+          },
+          "Junimo": {
+            "SpriteIndex": 265
+          }
+        },
+        "Ỏ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 24
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 24
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ọ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 25
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 25
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ồ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 26
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 26
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ố": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 27
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 27
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ổ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 28
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 28
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ỗ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 29
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 29
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ộ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 30
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 30
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ơ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 31
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 31
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ờ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 32
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 32
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ớ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 33
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 33
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ở": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 34
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 34
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ỡ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 35
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 35
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ợ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 36
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 36
+          },
+          "Junimo": {
+            "SpriteIndex": 271
+          }
+        },
+        "Ủ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 37
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 37
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ũ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 38
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 38
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ụ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 39
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 39
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ư": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 40
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 40
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ừ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 41
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 41
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ứ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 42
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 42
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ử": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 43
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 43
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ữ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 44
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 44
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ự": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 45
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 45
+          },
+          "Junimo": {
+            "SpriteIndex": 277
+          }
+        },
+        "Ỳ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 46
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 46
+          },
+          "Junimo": {
+            "SpriteIndex": 281
+          }
+        },
+        "Ỷ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 47
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 47
+          },
+          "Junimo": {
+            "SpriteIndex": 281
+          }
+        },
+        "Ỹ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 48
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 48
+          },
+          "Junimo": {
+            "SpriteIndex": 281
+          }
+        },
+        "Ỵ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 49
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 49
+          },
+          "Junimo": {
+            "SpriteIndex": 281
+          }
+        },
+        "Đ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 50
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 50
+          },
+          "Junimo": {
+            "SpriteIndex": 260
+          }
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/BoldFont",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "ả": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 51
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 51
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ạ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 52
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 52
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ă": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 53
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 53
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ằ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 54
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 54
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ắ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 55
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 55
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ẳ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 56
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 56
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ẵ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 57
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 57
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ặ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 58
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 58
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ầ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 59
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 59
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ấ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 60
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 60
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ẩ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 61
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 61
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ẫ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 62
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 62
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ậ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 63
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 63
+          },
+          "Junimo": {
+            "SpriteIndex": 289
+          }
+        },
+        "ẻ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 64
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 64
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ẽ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 65
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 65
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ẹ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 66
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 66
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ề": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 67
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 67
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ế": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 68
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 68
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ể": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 69
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 69
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ễ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 70
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 70
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ệ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 71
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 71
+          },
+          "Junimo": {
+            "SpriteIndex": 293
+          }
+        },
+        "ỉ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 72
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 72
+          },
+          "Junimo": {
+            "SpriteIndex": 297
+          },
+          "LeftRightPadding": 1
+        },
+        "ĩ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 73
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 73
+          },
+          "Junimo": {
+            "SpriteIndex": 297
+          },
+          "LeftRightPadding": 1
+        },
+        "ị": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 74
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 74
+          },
+          "Junimo": {
+            "SpriteIndex": 297
+          },
+          "LeftRightPadding": 1
+        },
+        "ỏ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 75
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 75
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ọ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 76
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 76
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ồ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 77
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 77
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ố": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 78
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 78
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ổ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 79
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 79
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ỗ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 80
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 80
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ộ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 81
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 81
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ơ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 82
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 82
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ờ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 83
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 83
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ớ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 84
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 84
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ở": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 85
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 85
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ỡ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 86
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 86
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ợ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 87
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 87
+          },
+          "Junimo": {
+            "SpriteIndex": 303
+          }
+        },
+        "ủ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 88
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 88
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ũ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 89
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 89
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ụ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 90
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 90
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ư": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 91
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 91
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ừ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 92
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 92
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ứ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 93
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 93
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ử": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 94
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 94
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ữ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 95
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 95
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ự": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 96
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 96
+          },
+          "Junimo": {
+            "SpriteIndex": 309
+          }
+        },
+        "ỳ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 97
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 97
+          },
+          "Junimo": {
+            "SpriteIndex": 313
+          }
+        },
+        "ỷ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 98
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 98
+          },
+          "Junimo": {
+            "SpriteIndex": 313
+          }
+        },
+        "ỹ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 99
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 99
+          },
+          "Junimo": {
+            "SpriteIndex": 313
+          }
+        },
+        "ỵ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 100
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 100
+          },
+          "Junimo": {
+            "SpriteIndex": 313
+          }
+        },
+        "đ": {
+          "Dialogue": {
+            "Texture": "{{ModId}}/bold_dialogue",
+            "SpriteIndex": 101
+          },
+          "Colored": {
+            "Texture": "{{ModId}}/bold_colored",
+            "SpriteIndex": 101
+          },
+          "Junimo": {
+            "SpriteIndex": 292
+          }
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/SpriteFont1",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "Ả": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 0,
+            "Width": 5,
+            "Height": 14
+          }
+        },
+        "Ạ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 0,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ă": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 0,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "Ằ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ắ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ẳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 0,
+            "Width": 5,
+            "Height": 17
+          }
+        },
+        "Ẵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 0,
+            "Width": 5,
+            "Height": 16
+          }
+        },
+        "Ặ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ầ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ấ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ẩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 0,
+            "Width": 5,
+            "Height": 17
+          }
+        },
+        "Ẫ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 0,
+            "Width": 5,
+            "Height": 16
+          }
+        },
+        "Ậ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ẻ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 0,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ẽ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 0,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ẹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 0,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ề": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          }
+        },
+        "Ế": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          }
+        },
+        "Ể": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 24,
+            "Width": 7,
+            "Height": 17
+          }
+        },
+        "Ễ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 24,
+            "Width": 7,
+            "Height": 16
+          }
+        },
+        "Ệ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ỉ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 24,
+            "Width": 2,
+            "Height": 13
+          }
+        },
+        "Ĩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 24,
+            "Width": 3,
+            "Height": 12
+          }
+        },
+        "Ị": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 24,
+            "Width": 1,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "Ỏ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 24,
+            "Width": 8,
+            "Height": 14
+          }
+        },
+        "Ọ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 24,
+            "Width": 8,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ồ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          }
+        },
+        "Ố": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          }
+        },
+        "Ổ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 24,
+            "Width": 8,
+            "Height": 17
+          }
+        },
+        "Ỗ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 24,
+            "Width": 8,
+            "Height": 16
+          }
+        },
+        "Ộ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ơ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 24,
+            "Width": 9,
+            "Height": 10
+          }
+        },
+        "Ờ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ớ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ở": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 48,
+            "Width": 9,
+            "Height": 14
+          }
+        },
+        "Ỡ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ợ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 48,
+            "Width": 9,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ủ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 48,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ũ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 48,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ụ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 48,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ư": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 48,
+            "Width": 8,
+            "Height": 10
+          }
+        },
+        "Ừ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ứ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ử": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 48,
+            "Width": 8,
+            "Height": 14
+          }
+        },
+        "Ữ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ự": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 48,
+            "Width": 8,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ỳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 48,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ỷ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 48,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ỹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 72,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ỵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 72,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Đ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 72,
+            "Width": 7,
+            "Height": 10
+          }
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/SpriteFont1",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "ả": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 72,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ạ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 72,
+            "Width": 6,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ă": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 72,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ằ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ắ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ẳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 72,
+            "Width": 6,
+            "Height": 13
+          }
+        },
+        "ẵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 72,
+            "Width": 6,
+            "Height": 12
+          }
+        },
+        "ặ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ầ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ấ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ẩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 72,
+            "Width": 6,
+            "Height": 13
+          }
+        },
+        "ẫ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 72,
+            "Width": 6,
+            "Height": 12
+          }
+        },
+        "ậ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ẻ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 96,
+            "Width": 5,
+            "Height": 10
+          }
+        },
+        "ẽ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 96,
+            "Width": 5,
+            "Height": 9
+          }
+        },
+        "ẹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 96,
+            "Width": 5,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ề": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ế": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ể": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 96,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "ễ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 96,
+            "Width": 5,
+            "Height": 12
+          }
+        },
+        "ệ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ỉ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 96,
+            "Width": 2,
+            "Height": 10
+          },
+          "LeftSideBearing": 0.0,
+          "RightSideBearing": 0.0
+        },
+        "ĩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 96,
+            "Width": 4,
+            "Height": 9
+          },
+          "LeftSideBearing": 0.0,
+          "RightSideBearing": 0.0
+        },
+        "ị": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 96,
+            "Width": 1,
+            "Height": 10
+          },
+          "BelowBaseline": 2
+        },
+        "ỏ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 96,
+            "Width": 5,
+            "Height": 10
+          }
+        },
+        "ọ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 96,
+            "Width": 5,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ồ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ố": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ổ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 96,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "ỗ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 120,
+            "Width": 5,
+            "Height": 12
+          }
+        },
+        "ộ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 120,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ơ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 120,
+            "Width": 6,
+            "Height": 7
+          }
+        },
+        "ờ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ớ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ở": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 120,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ỡ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 84,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ợ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 98,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          },
+          "BelowBaseline": 2
+        },
+        "ủ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 112,
+            "Y": 120,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ũ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 126,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ụ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 140,
+            "Y": 120,
+            "Width": 6,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ư": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 154,
+            "Y": 120,
+            "Width": 7,
+            "Height": 7
+          }
+        },
+        "ừ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 168,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ứ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 182,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ử": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 196,
+            "Y": 120,
+            "Width": 7,
+            "Height": 10
+          }
+        },
+        "ữ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 210,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ự": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 0,
+            "Y": 144,
+            "Width": 7,
+            "Height": 9
+          },
+          "BelowBaseline": 2
+        },
+        "ỳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 14,
+            "Y": 144,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 3
+        },
+        "ỷ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 28,
+            "Y": 144,
+            "Width": 5,
+            "Height": 13
+          },
+          "BelowBaseline": 3
+        },
+        "ỹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 42,
+            "Y": 144,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 3
+        },
+        "ỵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 56,
+            "Y": 144,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 5
+        },
+        "đ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 300,
+          "SourceRect": {
+            "X": 70,
+            "Y": 144,
+            "Width": 7,
+            "Height": 10
+          }
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/SmallFont",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "Ả": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 0,
+            "Width": 5,
+            "Height": 14
+          }
+        },
+        "Ạ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 0,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ă": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 0,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "Ằ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ắ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ẳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 0,
+            "Width": 5,
+            "Height": 17
+          }
+        },
+        "Ẵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 0,
+            "Width": 5,
+            "Height": 16
+          }
+        },
+        "Ặ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ầ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ấ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          }
+        },
+        "Ẩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 0,
+            "Width": 5,
+            "Height": 17
+          }
+        },
+        "Ẫ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 0,
+            "Width": 5,
+            "Height": 16
+          }
+        },
+        "Ậ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 0,
+            "Width": 5,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ẻ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 0,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ẽ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 0,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ẹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 0,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ề": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          }
+        },
+        "Ế": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          }
+        },
+        "Ể": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 24,
+            "Width": 7,
+            "Height": 17
+          }
+        },
+        "Ễ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 24,
+            "Width": 7,
+            "Height": 16
+          }
+        },
+        "Ệ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 24,
+            "Width": 7,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ỉ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 24,
+            "Width": 2,
+            "Height": 13
+          }
+        },
+        "Ĩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 24,
+            "Width": 3,
+            "Height": 12
+          }
+        },
+        "Ị": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 24,
+            "Width": 1,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "Ỏ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 24,
+            "Width": 8,
+            "Height": 14
+          }
+        },
+        "Ọ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 24,
+            "Width": 8,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ồ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          }
+        },
+        "Ố": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          }
+        },
+        "Ổ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 24,
+            "Width": 8,
+            "Height": 17
+          }
+        },
+        "Ỗ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 24,
+            "Width": 8,
+            "Height": 16
+          }
+        },
+        "Ộ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 24,
+            "Width": 8,
+            "Height": 15
+          },
+          "BelowBaseline": 2
+        },
+        "Ơ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 24,
+            "Width": 9,
+            "Height": 10
+          }
+        },
+        "Ờ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ớ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ở": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 48,
+            "Width": 9,
+            "Height": 14
+          }
+        },
+        "Ỡ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 48,
+            "Width": 9,
+            "Height": 13
+          }
+        },
+        "Ợ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 48,
+            "Width": 9,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ủ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 48,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ũ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 48,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ụ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 48,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ư": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 48,
+            "Width": 8,
+            "Height": 10
+          }
+        },
+        "Ừ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ứ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ử": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 48,
+            "Width": 8,
+            "Height": 14
+          }
+        },
+        "Ữ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 48,
+            "Width": 8,
+            "Height": 13
+          }
+        },
+        "Ự": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 48,
+            "Width": 8,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Ỳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 48,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ỷ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 48,
+            "Width": 7,
+            "Height": 14
+          }
+        },
+        "Ỹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 72,
+            "Width": 7,
+            "Height": 13
+          }
+        },
+        "Ỵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 72,
+            "Width": 7,
+            "Height": 12
+          },
+          "BelowBaseline": 2
+        },
+        "Đ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 72,
+            "Width": 7,
+            "Height": 10
+          }
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "ichortower.FontSmasher/SmallFont",
+      "TargetField": [
+        "Glyphs"
+      ],
+      "Entries": {
+        "ả": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 72,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ạ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 72,
+            "Width": 6,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ă": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 72,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ằ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ắ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ẳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 72,
+            "Width": 6,
+            "Height": 13
+          }
+        },
+        "ẵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 72,
+            "Width": 6,
+            "Height": 12
+          }
+        },
+        "ặ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ầ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ấ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          }
+        },
+        "ẩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 72,
+            "Width": 6,
+            "Height": 13
+          }
+        },
+        "ẫ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 72,
+            "Width": 6,
+            "Height": 12
+          }
+        },
+        "ậ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 72,
+            "Width": 6,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ẻ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 96,
+            "Width": 5,
+            "Height": 10
+          }
+        },
+        "ẽ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 96,
+            "Width": 5,
+            "Height": 9
+          }
+        },
+        "ẹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 96,
+            "Width": 5,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ề": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ế": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ể": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 96,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "ễ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 96,
+            "Width": 5,
+            "Height": 12
+          }
+        },
+        "ệ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ỉ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 96,
+            "Width": 2,
+            "Height": 10
+          },
+          "LeftSideBearing": 0.0,
+          "RightSideBearing": 0.0
+        },
+        "ĩ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 96,
+            "Width": 4,
+            "Height": 9
+          },
+          "LeftSideBearing": 0.0,
+          "RightSideBearing": 0.0
+        },
+        "ị": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 96,
+            "Width": 1,
+            "Height": 10
+          },
+          "BelowBaseline": 2
+        },
+        "ỏ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 96,
+            "Width": 5,
+            "Height": 10
+          }
+        },
+        "ọ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 96,
+            "Width": 5,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ồ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ố": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 96,
+            "Width": 5,
+            "Height": 11
+          }
+        },
+        "ổ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 96,
+            "Width": 5,
+            "Height": 13
+          }
+        },
+        "ỗ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 120,
+            "Width": 5,
+            "Height": 12
+          }
+        },
+        "ộ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 120,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 2
+        },
+        "ơ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 120,
+            "Width": 6,
+            "Height": 7
+          }
+        },
+        "ờ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ớ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ở": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 120,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ỡ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 84,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ợ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 98,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          },
+          "BelowBaseline": 2
+        },
+        "ủ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 112,
+            "Y": 120,
+            "Width": 6,
+            "Height": 10
+          }
+        },
+        "ũ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 126,
+            "Y": 120,
+            "Width": 6,
+            "Height": 9
+          }
+        },
+        "ụ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 140,
+            "Y": 120,
+            "Width": 6,
+            "Height": 8
+          },
+          "BelowBaseline": 2
+        },
+        "ư": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 154,
+            "Y": 120,
+            "Width": 7,
+            "Height": 7
+          }
+        },
+        "ừ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 168,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ứ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 182,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ử": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 196,
+            "Y": 120,
+            "Width": 7,
+            "Height": 10
+          }
+        },
+        "ữ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 210,
+            "Y": 120,
+            "Width": 7,
+            "Height": 9
+          }
+        },
+        "ự": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 0,
+            "Y": 144,
+            "Width": 7,
+            "Height": 9
+          },
+          "BelowBaseline": 2
+        },
+        "ỳ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 14,
+            "Y": 144,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 3
+        },
+        "ỷ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 28,
+            "Y": 144,
+            "Width": 5,
+            "Height": 13
+          },
+          "BelowBaseline": 3
+        },
+        "ỹ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 42,
+            "Y": 144,
+            "Width": 5,
+            "Height": 12
+          },
+          "BelowBaseline": 3
+        },
+        "ỵ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 56,
+            "Y": 144,
+            "Width": 5,
+            "Height": 11
+          },
+          "BelowBaseline": 5
+        },
+        "đ": {
+          "Texture": "{{ModId}}/spritefont_1x",
+          "ScaleMetrics": 200,
+          "SourceRect": {
+            "X": 70,
+            "Y": 144,
+            "Width": 7,
+            "Height": 10
+          }
+        }
+      }
+    }
+  ]
+}

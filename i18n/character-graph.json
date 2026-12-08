@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "ageGroupRules": {
+    "child": {
+      "forbiddenSelf": ["(?<!đá )\\btôi\\b", "(?<!người )(?<!chúng )(?<!anh )(?<!cô )(?<!ông )(?<!bà )(?<!cậu )\\bta\\b", "\\btao\\b"],
+      "preferredSelf": ["cháu", "em"],
+      "note": "Trẻ em tuyệt đối không tự xưng 'tôi' hoặc 'ta'"
+    },
+    "elder": {
+      "preferredSelf": ["ông", "bà", "bác", "ta", "lão"],
+      "preferredTarget": ["cháu", "cậu"],
+      "note": "Người cao tuổi ưu tiên xưng ông/bà/bác/ta - cháu"
+    }
+  },
+  "characters": {
+    "Jas": { "mod": "Vanilla", "ageGroup": "child", "gender": "female", "romanceable": false },
+    "Vincent": { "mod": "Vanilla", "ageGroup": "child", "gender": "male", "romanceable": false },
+    "Leo": { "mod": "Vanilla", "ageGroup": "child", "gender": "male", "romanceable": false },
+    "Lewis": { "mod": "Vanilla", "ageGroup": "elder", "gender": "male", "romanceable": false, "relations": { "Lenny": "em gái" } },
+    "Evelyn": { "mod": "Vanilla", "ageGroup": "elder", "gender": "female", "romanceable": false },
+    "George": { "mod": "Vanilla", "ageGroup": "elder", "gender": "male", "romanceable": false },
+    "Linus": { "mod": "Vanilla", "ageGroup": "elder", "gender": "male", "romanceable": false },
+    "Caroline": {
+      "mod": "Solariaze.ChildhoodSweetheartCaroline",
+      "ageGroup": "adult",
+      "gender": "female",
+      "romanceable": true,
+      "toPlayer": { "early": "tớ - cậu", "romance": "em - anh^em - chị" },
+      "forbiddenPatterns": ["\\bcô\\s+.*\\bcháu\\b"],
+      "voice": "Bạn thanh mai trúc mã của Player, hoài niệm, dịu dàng"
+    },
+    "Clint": {
+      "mod": "SoftPandaBoi.ClintReforged",
+      "ageGroup": "adult",
+      "gender": "male",
+      "romanceable": true,
+      "toPlayer": { "early": "tôi - cậu", "romance": "anh - em" },
+      "voice": "Thợ rèn thật thà, chất phác, hơi rụt rè lúc đầu"
+    },
+    "Wizard": {
+      "displayNameVi": "Rasmodia",
+      "mod": "Nom0ri.RomRas",
+      "ageGroup": "ageless",
+      "gender": "female",
+      "romanceable": true,
+      "toPlayer": { "early": "ta - cháu/ngươi", "mid": "ta - cậu", "romance": "ta/chị/em - anh^em" },
+      "forbiddenPatterns": ["\\bông ấy\\b", "\\blão pháp sư\\b", "\\bchàng\\b"],
+      "voice": "Pháp sư nữ bí ẩn, uy nghiêm nhẹ lúc đầu, ấm áp sâu sắc khi yêu"
+    },
+    "Morgan": {
+      "mod": "FlashShifter.StardewValleyExpandedCP",
+      "ageGroup": "child",
+      "gender": "undefined",
+      "romanceable": false,
+      "relations": { "Wizard": "cô giáo / sư phụ" },
+      "voice": "Trẻ em học việc phép thuật, hiếu kỳ, lễ phép (xưng cháu/em)"
+    },
+    "Apples": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "child", "gender": "undefined", "romanceable": false },
+    "Peaches": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "child", "gender": "female", "romanceable": false },
+    "Marlon": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "elder", "gender": "male", "romanceable": false },
+    "Sophia": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "young_adult", "gender": "female", "romanceable": true, "toPlayer": { "early": "em - anh^em - chị" } },
+    "Victor": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "young_adult", "gender": "male", "romanceable": true },
+    "Olivia": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "adult", "gender": "female", "romanceable": true },
+    "Claire": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "adult", "gender": "female", "romanceable": true },
+    "Lance": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "adult", "gender": "male", "romanceable": true },
+    "Scarlett": { "mod": "FlashShifter.StardewValleyExpandedCP", "ageGroup": "young_adult", "gender": "female", "romanceable": true },
+    "Keahi": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "male", "romanceable": false, "relations": { "Pika": "bố", "Leilani": "mẹ" } },
+    "Yuuma": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "male", "romanceable": false, "relations": { "Naomi": "mẹ", "Shiro": "anh trai" } },
+    "Trinnie": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "female", "romanceable": false },
+    "Louie": { "mod": "Rafseazz.RSVCP", "ageGroup": "child_noble", "gender": "male", "romanceable": false, "relations": { "Maive": "bà nội" }, "voice": "Cậu ấm nhà giàu kiêu ngạo, hay xưng tôi như người lớn ở tim thấp" },
+    "Bliss": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "female", "romanceable": false },
+    "Kiwi": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "female", "romanceable": false },
+    "Pipo": { "mod": "Rafseazz.RSVCP", "ageGroup": "child", "gender": "male", "romanceable": false },
+    "Maive": { "mod": "Rafseazz.RSVCP", "ageGroup": "elder", "gender": "female", "romanceable": false },
+    "Richard": { "mod": "Rafseazz.RSVCP", "ageGroup": "elder", "gender": "male", "romanceable": false },
+    "Freddie": { "mod": "Rafseazz.RSVCP", "ageGroup": "elder", "gender": "male", "romanceable": false },
+    "Lola": { "mod": "Rafseazz.RSVCP", "ageGroup": "elder", "gender": "female", "romanceable": false },
+    "Lenny": { "mod": "Rafseazz.RSVCP", "ageGroup": "adult", "gender": "female", "romanceable": false, "relations": { "Lewis": "anh trai" } },
+    "Eloise": {
+      "mod": "Lemurkat.EastScarpNPCs",
+      "ageGroup": "child",
+      "gender": "female",
+      "romanceable": false,
+      "relations": { "Jacob": "bố" },
+      "forbiddenPatterns": ["bác nông dân"],
+      "voice": "Trẻ em hiếu kỳ ở East Scarp, xưng cháu - chú^cô hoặc gọi tên @"
+    },
+    "EthanHart": { "mod": "Lemurkat.EastScarpNPCs", "ageGroup": "child", "gender": "male", "romanceable": false },
+    "Jasper": { "mod": "Lemurkat.EastScarpNPCs", "ageGroup": "adult", "gender": "male", "romanceable": false },
+    "ToriLK": { "mod": "Lemurkat.EastScarpNPCs", "ageGroup": "adult", "gender": "female", "romanceable": true },
+    "Mateo": { "mod": "DN.SnS", "ageGroup": "adult", "gender": "undefined", "romanceable": true },
+    "Hector": { "mod": "DN.SnS", "ageGroup": "adult", "gender": "undefined", "romanceable": true },
+    "Cirrus": { "mod": "DN.SnS", "ageGroup": "adult", "gender": "female", "romanceable": true },
+    "Dandelion": { "mod": "DN.SnS", "ageGroup": "adult", "gender": "female", "romanceable": false },
+    "Nova.Eli": { "mod": "TenebrousNova.EliDylan.CP", "ageGroup": "young_adult", "gender": "male", "romanceable": false, "relations": { "Nova.Dylan": "em trai" } },
+    "Nova.Dylan": { "mod": "TenebrousNova.EliDylan.CP", "ageGroup": "young_adult", "gender": "male", "romanceable": false, "relations": { "Nova.Eli": "anh trai" } },
+    "SenS": { "mod": "7thAxis.LitD.CP", "ageGroup": "adult", "gender": "male", "romanceable": false, "relations": { "Krobus": "cùng tộc bóng tối" }, "voice": "Dịu dàng, lịch sự, giàu nội tâm" },
+    "RodneyOBrien": { "mod": "TheFrenchDodo.RodneyOBrien", "ageGroup": "adult", "gender": "male", "romanceable": true, "relations": { "Elliott": "cháu trai" }, "voice": "Nhà văn dí dỏm, ấm áp, sâu sắc" },
+    "Nora": { "mod": "Bagi.Nora.CP", "ageGroup": "adult", "gender": "female", "romanceable": true, "voice": "Nhà nghiên cứu bò sát đam mê, thẳng thắn" },
+    "Leilani": { "mod": "ZoeDoll.NPCLeilani", "ageGroup": "adult", "gender": "female", "romanceable": false, "relations": { "Pika": "chồng/gia đình", "Keahi": "con trai" } },
+    "JaviGiex": { "mod": "mistyspring.GiEXredux", "ageGroup": "adult", "gender": "male", "romanceable": false, "relations": { "Leo": "bạn/em", "Birdie": "bà" } }
+  }
+}

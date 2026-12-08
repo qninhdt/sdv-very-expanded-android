@@ -610,6 +610,9 @@ def cmd_externalize(args):
             for ch in changes:
                 if not isinstance(ch, dict):
                     continue
+                when = ch.get("When") or ch.get("when")
+                if isinstance(when, dict) and str(when.get("Language", "")).lower() == "vi":
+                    continue
                 target = str(ch.get("Target", ""))
                 tl = target.lower()
                 is_text_target = any(t in tl for t in TEXT_TARGETS)
@@ -868,6 +871,9 @@ def cmd_verify(args):
             for ch in changes:
                 if not isinstance(ch, dict):
                     continue
+                when = ch.get("When") or ch.get("when")
+                if isinstance(when, dict) and str(when.get("Language", "")).lower() == "vi":
+                    continue
                 target = str(ch.get("Target", ""))
                 tl = target.lower()
                 is_text_target = any(t in tl for t in TEXT_TARGETS)
@@ -971,6 +977,266 @@ def cmd_stats(args):
             print(f"    {k:6d} keys ({fc:2d} file{'s' if fc > 1 else ' '}) | {name}")
 
 
+def _forgiving_load_vi(path: Path) -> tuple[dict[str, str], str | None]:
+    """Load a community SMAPI JSON file; fallback to line parser if unescaped quotes exist."""
+    txt = path.read_text(encoding="utf-8-sig", errors="replace")
+    try:
+        data = parse_smapi_json(txt)
+        if isinstance(data, dict):
+            return {k: v for k, v in data.items() if isinstance(v, str)}, None
+    except Exception as e:
+        err = str(e)
+    d: dict[str, str] = {}
+    for line in txt.splitlines():
+        m = re.match(r'^\s*"([^"]+)"\s*:\s*"(.*)"\s*,?\s*(?://.*)?$', line)
+        if m:
+            d[m.group(1)] = m.group(2).replace(r'\"', '"').replace(r'\n', '\n').replace(r'\t', '\t')
+    return d, err
+
+
+def _load_locale_mod_files(locale: str, uid: str) -> list[tuple[Path, dict[str, str]]]:
+    mods_dir = I18N_ROOT / locale / "mods"
+    sdir = mods_dir / uid
+    if sdir.is_dir():
+        return [(f, json.loads(f.read_text(encoding="utf-8"))) for f in sorted(sdir.glob("*.json"))]
+    sf = mods_dir / f"{uid}.json"
+    if sf.exists():
+        return [(sf, json.loads(sf.read_text(encoding="utf-8")))]
+    return []
+
+
+def cmd_import_pack(args):
+    """Import Vietnamese translations from community JSON file(s) into i18n/vi/mods/<UniqueID>."""
+    uid = args.mod
+    en_files = _load_locale_mod_files("en", uid)
+    if not en_files:
+        sys.exit(f"ERROR: Mod '{uid}' not found in i18n/en/mods/")
+
+    src_paths: list[Path] = []
+    for sp in args.src:
+        p = Path(sp)
+        if p.is_dir():
+            src_paths.extend(sorted(p.glob("*.json")))
+        elif p.is_file():
+            src_paths.append(p)
+        else:
+            sys.exit(f"ERROR: Source path not found: {sp}")
+
+    src_map: dict[str, str] = {}
+    parse_notes = []
+    for sp in src_paths:
+        d, err = _forgiving_load_vi(sp)
+        for k, v in d.items():
+            src_map[k.lower()] = v
+        if err:
+            parse_notes.append(f"{sp.name} (auto-recovered from JSON error: {err[:80]})")
+
+    vi_mods_dir = I18N_ROOT / "vi" / "mods"
+    vi_mods_dir.mkdir(parents=True, exist_ok=True)
+    is_split = (I18N_ROOT / "en" / "mods" / uid).is_dir()
+
+    matched = 0
+    missing = 0
+    unchanged = 0
+    tok_fixed = 0
+    total_en = 0
+
+    for en_path, en_dict in en_files:
+        vi_path = (vi_mods_dir / uid / en_path.name) if is_split else (vi_mods_dir / f"{uid}.json")
+        existing_vi = json.loads(vi_path.read_text(encoding="utf-8")) if vi_path.exists() else {}
+        out_dict: dict[str, str] = {}
+        for k, en_val in en_dict.items():
+            total_en += 1
+            kl = k.lower()
+            if kl in src_map:
+                vi_val = src_map[kl]
+                if _extract_tokens(en_val) != _extract_tokens(vi_val):
+                    tok_fixed += 1
+                    # Keep existing valid translation if present, else skip importing broken-token value
+                    if k in existing_vi and _extract_tokens(en_val) == _extract_tokens(existing_vi[k]):
+                        out_dict[k] = existing_vi[k]
+                    continue
+                out_dict[k] = vi_val
+                matched += 1
+                if vi_val.strip() == en_val.strip() and len(en_val.strip()) > 4:
+                    unchanged += 1
+            elif k in existing_vi:
+                out_dict[k] = existing_vi[k]
+                matched += 1
+            else:
+                missing += 1
+        if not args.dry_run and out_dict:
+            write_strict_json(vi_path, out_dict)
+
+    mode = "(DRY RUN) " if args.dry_run else ""
+    print(f"{mode}import-pack [{uid}]: matched={matched}/{total_en} ({matched*100/max(total_en,1):.1f}%), missing={missing}, unchanged_en={unchanged}, skipped_token_mismatch={tok_fixed}")
+    for n in parse_notes:
+        print(f"  [NOTE] {n}")
+
+
+def _preserve_case_replace(match: re.Match, repl: str) -> str:
+    src = match.group(0)
+    if src.isupper() and len(src) > 1:
+        return repl.upper()
+    if src[0].isupper():
+        return repl[0].upper() + repl[1:]
+    return repl
+
+
+def cmd_normalize_north(args):
+    """Normalize safe Southern dialect words to Northern standard using i18n/glossary.json."""
+    glossary = json.loads((I18N_ROOT / "glossary.json").read_text(encoding="utf-8"))
+    rules = [(re.compile(r["pattern"], re.IGNORECASE), r["replace"], r.get("casePreserve", True)) for r in glossary.get("southToNorthSafe", [])]
+    review_res = [re.compile(p, re.IGNORECASE) for p in glossary.get("southReviewPatterns", [])]
+
+    vi_root = I18N_ROOT / "vi"
+    targets = []
+    if args.mod:
+        targets = [p for p, _ in _load_locale_mod_files("vi", args.mod)]
+    else:
+        for p in sorted(vi_root.rglob("*.json")):
+            targets.append(p)
+
+    changed_files = 0
+    changed_keys = 0
+    total_subs = 0
+    review_hits = 0
+
+    for fp in targets:
+        data = json.loads(fp.read_text(encoding="utf-8"))
+        file_dirty = False
+        for k, v in list(data.items()):
+            nv = v
+            for pat, repl, cp in rules:
+                if cp:
+                    nv, n = pat.subn(lambda m: _preserve_case_replace(m, repl), nv)
+                else:
+                    nv, n = pat.subn(repl, nv)
+                total_subs += n
+            if nv != v:
+                data[k] = nv
+                changed_keys += 1
+                file_dirty = True
+            for rp in review_res:
+                if rp.search(nv):
+                    review_hits += 1
+                    break
+        if file_dirty:
+            changed_files += 1
+            if args.apply:
+                write_strict_json(fp, data)
+
+    mode = "APPLIED" if args.apply else "DRY RUN (pass --apply to write)"
+    print(f"normalize-north [{mode}]: {total_subs} replacements across {changed_keys} keys in {changed_files} files | remaining_review_keys={review_hits}")
+
+
+def cmd_lint_vi(args):
+    """Lint i18n/vi/ against glossary.json and character-graph.json (pronouns, dialect, AI slop)."""
+    glossary = json.loads((I18N_ROOT / "glossary.json").read_text(encoding="utf-8"))
+    graph = json.loads((I18N_ROOT / "character-graph.json").read_text(encoding="utf-8"))
+
+    forbidden_terms = [(re.compile(x["pattern"], re.IGNORECASE), x["reason"]) for x in glossary.get("forbiddenTerms", [])]
+    slash_res = [re.compile(p) for p in glossary.get("forbiddenPronounSlash", [])]
+    south_safe = [re.compile(r["pattern"], re.IGNORECASE) for r in glossary.get("southToNorthSafe", [])]
+    south_rev = [re.compile(p, re.IGNORECASE) for p in glossary.get("southReviewPatterns", [])]
+    slop_res = [re.compile(p, re.IGNORECASE) for p in glossary.get("aiSlopPatterns", [])]
+
+    child_names = {c.lower() for c, info in graph.get("characters", {}).items() if info.get("ageGroup") == "child"}
+    child_forbid = [re.compile(p, re.IGNORECASE) for p in graph.get("ageGroupRules", {}).get("child", {}).get("forbiddenSelf", [])]
+    char_forbid = {
+        c.lower(): [re.compile(p, re.IGNORECASE) for p in info.get("forbiddenPatterns", [])]
+        for c, info in graph.get("characters", {}).items()
+        if info.get("forbiddenPatterns")
+    }
+
+    vi_root = I18N_ROOT / "vi"
+    targets = [p for p, _ in _load_locale_mod_files("vi", args.mod)] if args.mod else sorted(vi_root.rglob("*.json"))
+
+    errs = []
+    warns = defaultdict(int)
+    slop_samples = []
+
+    for fp in targets:
+        rel = str(fp.relative_to(ROOT))
+        data = json.loads(fp.read_text(encoding="utf-8"))
+        for k, v in data.items():
+            for pat, reason in forbidden_terms:
+                if pat.search(v):
+                    errs.append(f"[TERM] {rel}:{k} -> {reason}")
+            for pat in slash_res:
+                if pat.search(v):
+                    errs.append(f"[SLASH] {rel}:{k} -> forbidden pronoun slash in: {v[:90]}")
+            # Infer speaker from key prefix/segments
+            segs = [s.lower() for s in re.split(r"[._/\-]", k) if s]
+            for seg in segs[:3]:
+                if seg in child_names:
+                    for cf in child_forbid:
+                        if cf.search(v):
+                            errs.append(f"[CHILD-PRONOUN:{seg}] {rel}:{k} -> {v[:90]}")
+                            break
+                if seg in char_forbid:
+                    for cf in char_forbid[seg]:
+                        if cf.search(v):
+                            errs.append(f"[CHAR-RULE:{seg}] {rel}:{k} -> {v[:90]}")
+            for pat in south_safe:
+                if pat.search(v):
+                    warns["south_safe"] += 1
+                    break
+            for pat in south_rev:
+                if pat.search(v):
+                    warns["south_review"] += 1
+                    break
+            for pat in slop_res:
+                if pat.search(v):
+                    warns["ai_slop"] += 1
+                    if len(slop_samples) < 10:
+                        slop_samples.append(f"{rel}:{k} -> {v[:100]}")
+                    break
+
+    print(f"lint-vi summary: errors={len(errs)} | warnings={dict(warns)}")
+    for e in errs[:25]:
+        print(f"  [ERR] {e}")
+    if len(errs) > 25:
+        print(f"  ... and {len(errs) - 25} more errors")
+    if slop_samples:
+        print("  AI-slop samples:")
+        for s in slop_samples[:5]:
+            print(f"    [SLOP] {s}")
+    if args.strict and errs:
+        sys.exit(1)
+
+
+def cmd_progress(args):
+    """Show Vietnamese translation coverage per mod compared against i18n/en/."""
+    en_root = I18N_ROOT / "en"
+    vi_root = I18N_ROOT / "vi"
+    rows = []
+
+    for core in ("_launcher.json", "_smapi.json"):
+        en_d = json.loads((en_root / core).read_text(encoding="utf-8"))
+        vi_f = vi_root / core
+        vi_d = json.loads(vi_f.read_text(encoding="utf-8")) if vi_f.exists() else {}
+        rows.append((core, len(en_d), len(vi_d)))
+
+    en_mods = en_root / "mods"
+    for item in sorted(en_mods.iterdir()):
+        uid = item.stem if item.is_file() else item.name
+        en_cnt = sum(len(d) for _, d in _load_locale_mod_files("en", uid))
+        vi_cnt = sum(len(d) for _, d in _load_locale_mod_files("vi", uid))
+        rows.append((uid, en_cnt, vi_cnt))
+
+    tot_en = sum(r[1] for r in rows)
+    tot_vi = sum(r[2] for r in rows)
+    done_mods = sum(1 for _, e, v in rows if v >= e and e > 0)
+    partial_mods = sum(1 for _, e, v in rows if 0 < v < e)
+    print(f"=== Vietnamese (vi) Progress: {tot_vi:,} / {tot_en:,} keys ({tot_vi*100/max(tot_en,1):.2f}%) ===")
+    print(f"  Completed: {done_mods}/{len(rows)} | Partial: {partial_mods} | Pending: {len(rows)-done_mods-partial_mods}")
+    for name, e, v in sorted(rows, key=lambda x: (-x[2], -x[1]))[:20]:
+        if v > 0 or args.all:
+            pct = v * 100 / max(e, 1)
+            print(f"  {pct:5.1f}% | {v:6d}/{e:6d} | {name}")
+
+
 def main():
     p = argparse.ArgumentParser(description="Centralized i18n SSOT tool")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -988,6 +1254,26 @@ def main():
 
     p_st = sub.add_parser("stats", help="Show i18n statistics")
     p_st.set_defaults(func=cmd_stats)
+
+    p_imp = sub.add_parser("import-pack", help="Import community VI JSON(s) into i18n/vi/mods/<UniqueID>")
+    p_imp.add_argument("--mod", required=True, help="Target mod UniqueID")
+    p_imp.add_argument("--src", nargs="+", required=True, help="Source JSON file(s) or directory")
+    p_imp.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    p_imp.set_defaults(func=cmd_import_pack)
+
+    p_nor = sub.add_parser("normalize-north", help="Normalize safe Southern dialect words to Northern standard")
+    p_nor.add_argument("--mod", help="Single mod UniqueID (default: all i18n/vi)")
+    p_nor.add_argument("--apply", action="store_true", help="Write changes in-place")
+    p_nor.set_defaults(func=cmd_normalize_north)
+
+    p_lnt = sub.add_parser("lint-vi", help="Lint i18n/vi against glossary.json and character-graph.json")
+    p_lnt.add_argument("--mod", help="Single mod UniqueID (default: all i18n/vi)")
+    p_lnt.add_argument("--strict", action="store_true", help="Exit 1 on errors")
+    p_lnt.set_defaults(func=cmd_lint_vi)
+
+    p_prg = sub.add_parser("progress", help="Show vi translation progress")
+    p_prg.add_argument("--all", action="store_true", help="Show pending mods too")
+    p_prg.set_defaults(func=cmd_progress)
 
     args = p.parse_args()
     args.func(args)

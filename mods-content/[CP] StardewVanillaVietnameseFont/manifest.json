@@ -1,0 +1,16 @@
+{
+  "Name": "Stardew Vanilla Vietnamese Font",
+  "Author": "SDV Very Expanded Android",
+  "Version": "1.0.0",
+  "Description": "Extends vanilla Stardew Valley built-in fonts (BoldFont, SpriteFont1, SmallFont) with crisp Vietnamese diacritics via FontSmasher.",
+  "UniqueID": "SDVVE.VietnameseVanillaFont",
+  "MinimumApiVersion": "4.0.0",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  },
+  "Dependencies": [
+    {
+      "UniqueID": "ichortower.FontSmasher"
+    }
+  ]
+}
