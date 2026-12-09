@@ -24,8 +24,8 @@ namespace StardewModdingAPI.Mobile.Optimizer;
 /// <summary>
 /// Wave 2 E3 + E4: World &amp; Tile Render Optimizers:
 /// 1. E3a: Row-major <c>xTile.Layer.DrawNormal</c> fast-path cache (fixes column-major <c>m_tiles[k,j]</c> ~1KB cache-stride
-///    thrashing on ARM64, caches 1-entry <c>lastTileSheet</c> texture, computes <c>AnimatedTile</c> frame ONCE per tile,
-///    and calls terminal <c>SpriteBatch.Draw(..., Vector2 scale, ...)</c> directly with 0 virtual calls when no DR filter is active).
+///    thrashing on ARM64, caches 1-entry <c>lastTileSheet</c> texture,
+///    and submits untransformed tiles directly to <c>SpriteBatch.Draw</c> when no DR filter is active).
 /// 2. E3b: Collapses multi-tilesheet <c>buildingLayers</c> draw calls in <c>Game1.DrawWorld</c> via <c>SpriteSortMode.Texture</c>
 ///    (safe because tiles within a single layer never overlap; falls back to Deferred in rooms with mirrors).
 /// 3. E4: Single-pass <c>GameLocation.terrainFeatures</c> split (<c>drawFloorDecorations -> drawAboveFrontLayer</c>) with
@@ -55,12 +55,9 @@ internal static class WorldRenderOptimizer
     private static FieldInfo? LayerDirtyRowsField;
     private static FieldInfo? LayerBeforeDrawField;
     private static FieldInfo? LayerAfterDrawField;
-    private static MethodInfo? LayerRebakeRowMethod;
+    private static Action<Layer, int>? RebakeLayerRow;
     private static FieldInfo? XnaTexturesField;
     private static FieldInfo? XnaSpriteBatchField;
-    private static FieldInfo? AnimFramesField;
-    private static FieldInfo? AnimFrameIntervalField;
-    private static FieldInfo? AnimIntervalField;
 
     public static void Apply(Harmony harmony)
     {
@@ -85,25 +82,21 @@ internal static class WorldRenderOptimizer
             LayerDirtyRowsField = typeof(Layer).GetField("_dirtyRows", BF);
             LayerBeforeDrawField = typeof(Layer).GetField("BeforeDraw", BF);
             LayerAfterDrawField = typeof(Layer).GetField("AfterDraw", BF);
-            LayerRebakeRowMethod = typeof(Layer).GetMethod("_RebakeRow", BF);
+            RebakeLayerRow = typeof(Layer).GetMethod("_RebakeRow", BF)?.CreateDelegate<Action<Layer, int>>();
             XnaTexturesField = typeof(XnaDisplayDevice).GetField("m_tileSheetTextures", BF);
             XnaSpriteBatchField = typeof(XnaDisplayDevice).GetField("m_spriteBatchAlpha", BF);
-            AnimFramesField = typeof(AnimatedTile).GetField("m_tileFrames", BF);
-            AnimFrameIntervalField = typeof(AnimatedTile).GetField("m_frameInterval", BF);
-            AnimIntervalField = typeof(AnimatedTile).GetField("m_animationInterval", BF);
-
             MethodInfo? drawNormal = typeof(Layer).GetMethod("DrawNormal", BF, null,
                 new[] { typeof(IDisplayDevice), typeof(xTile.Dimensions.Rectangle), typeof(Location), typeof(int), typeof(float) }, null);
 
             if (drawNormal != null && LayerTilesField != null && LayerSkipMapField != null && LayerDirtyRowsField != null
-                && LayerRebakeRowMethod != null && XnaTexturesField != null && XnaSpriteBatchField != null)
+                && RebakeLayerRow != null && XnaTexturesField != null && XnaSpriteBatchField != null)
             {
                 var prefix = new HarmonyMethod(typeof(WorldRenderOptimizer), nameof(Prefix_Layer_DrawNormal))
                 {
                     priority = Priority.Last // MUST run AFTER DynamicReflections.LayerPatch.DrawNormalPrefix!
                 };
                 harmony.Patch(original: drawNormal, prefix: prefix);
-                monitor.Log("WorldRenderOptimizer: enabled Wave 2 E3a (row-major xTile Layer.DrawNormal + lastTileSheet cache + single AnimatedTile calc).");
+                monitor.Log("WorldRenderOptimizer: enabled Wave 2 E3a (row-major xTile Layer.DrawNormal + lastTileSheet cache).");
             }
 
             // E3b: Collapse buildingLayers draw calls via SpriteSortMode.Texture inside Game1.DrawWorld
@@ -357,13 +350,13 @@ internal static class WorldRenderOptimizer
             srcSkip = new int[layerW, layerH];
             LayerSkipMapField.SetValue(__instance, srcSkip);
             for (int r = 0; r < layerH; r++)
-                LayerRebakeRowMethod!.Invoke(__instance, new object[] { r });
+                RebakeLayerRow!(__instance, r);
         }
         else if (dirtyRows != null && dirtyRows.Count > 0)
         {
             foreach (int dirtyRow in dirtyRows)
             {
-                LayerRebakeRowMethod!.Invoke(__instance, new object[] { dirtyRow });
+                RebakeLayerRow!(__instance, dirtyRow);
                 if (!needFullRebuild && (uint)dirtyRow < (uint)layerH)
                 {
                     int rowBase = dirtyRow * layerW;
@@ -416,7 +409,6 @@ internal static class WorldRenderOptimizer
         int lastSpacingW = 0;
         int lastSpacingH = 0;
 
-        long mapElapsed = __instance.Map?.ElapsedTime ?? 0L;
         bool hasSortOffset = sort_offset >= 0f;
         float depthStep = 16 * pixelZoom;
 
@@ -432,32 +424,14 @@ internal static class WorldRenderOptimizer
                 int skip = rmSkip[cellIdx];
                 Tile? tile = rmTiles[cellIdx];
 
-                if (tile != null)
+                // Let the display device apply Tiled transforms to individual tiles.
+                if (tile?.Properties is { Count: > 0 } properties && (properties.ContainsKey("@Flip") || properties.ContainsKey("@Rotation")))
                 {
-                    TileSheet? sheet;
-                    int tileIndex;
-
-                    if (tile is StaticTile)
-                    {
-                        sheet = tile.TileSheet;
-                        tileIndex = tile.TileIndex;
-                    }
-                    else if (tile is AnimatedTile anim && AnimFramesField != null && AnimIntervalField != null && AnimFrameIntervalField != null)
-                    {
-                        long animInterval = (long)AnimIntervalField.GetValue(anim)!;
-                        long frameInterval = (long)AnimFrameIntervalField.GetValue(anim)!;
-                        StaticTile[] frames = (StaticTile[])AnimFramesField.GetValue(anim)!;
-                        int frameIdx = animInterval > 0 && frameInterval > 0 ? (int)((mapElapsed % animInterval) / frameInterval) : 0;
-                        StaticTile curFrame = frames[frameIdx];
-                        sheet = curFrame.TileSheet;
-                        tileIndex = curFrame.TileIndex;
-                    }
-                    else
-                    {
-                        sheet = tile.TileSheet;
-                        tileIndex = tile.TileIndex;
-                    }
-
+                    displayDevice.DrawTile(tile, new Location((int)posX, (int)posY), layerDepth);
+                }
+                else if (tile != null)
+                {
+                    TileSheet? sheet = tile.TileSheet;
                     if (sheet != null)
                     {
                         if (!ReferenceEquals(sheet, lastSheet))
@@ -479,6 +453,7 @@ internal static class WorldRenderOptimizer
 
                         if (lastTex != null && !lastTex.IsDisposed)
                         {
+                            int tileIndex = tile.TileIndex;
                             int srcCol = tileIndex % lastSheetCols;
                             int srcRow = tileIndex / lastSheetCols;
                             XnaRect srcRect = new XnaRect(

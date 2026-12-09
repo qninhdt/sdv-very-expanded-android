@@ -31,6 +31,9 @@ namespace ContentPatcher.Framework;
 /// <summary>Manages loaded patches.</summary>
 internal class PatchManager
 {
+    private const string PortraitRoot = "Portraits/";
+    private const string HdPortraitRoot = PortraitRoot + "VeryExpanded/Override/";
+    private readonly IGameContentHelper GameContent;
     /*********
     ** Fields
     *********/
@@ -96,9 +99,10 @@ internal class PatchManager
     /// <param name="tokenManager">Manages the available contextual tokens.</param>
     /// <param name="assetValidators">Handle special validation logic on loaded or edited assets.</param>
     /// <param name="profiler">The integration with the Profiler mod.</param>
-    public PatchManager(IMonitor monitor, TokenManager tokenManager, IAssetValidator[] assetValidators, ProfilerIntegration profiler)
+    public PatchManager(IMonitor monitor, TokenManager tokenManager, IAssetValidator[] assetValidators, ProfilerIntegration profiler, IGameContentHelper gameContent)
     {
         this.Monitor = monitor;
+        this.GameContent = gameContent;
         this.TokenManager = tokenManager;
         this.AssetValidators = assetValidators;
         this.RawFileContentManager = new LocalizedContentManager(Game1.content.ServiceProvider, Game1.content.RootDirectory);
@@ -226,6 +230,24 @@ internal class PatchManager
     /// <param name="ignoreLoadPatches">Whether to ignore any load patches for this asset.</param>
     public void OnAssetRequested(AssetRequestedEventArgs e, bool ignoreLoadPatches)
     {
+        IAssetName asset = e.NameWithoutLocale;
+        if (!ignoreLoadPatches && e.DataType == typeof(Texture2D) && e.Name.LocaleCode is null
+            && asset.StartsWith(PortraitRoot) && !asset.StartsWith(HdPortraitRoot))
+        {
+            var hdAlias = this.GameContent.ParseAssetName(HdPortraitRoot + asset.Name[PortraitRoot.Length..]);
+            LoadPatch? hdPortrait = this.GetPatches(hdAlias).OfType<LoadPatch>()
+                .Where(p => p.ContentPack.Manifest.UniqueID == "VeryExpanded.HDPortraits" && p.IsReady && p.FromAssetExists())
+                .OrderBy(p => p.Priority)
+                .LastOrDefault();
+            if (hdPortrait is not null)
+            {
+                // Original portrait packs can contain exclusive loaders and edits built for 64px frames.
+                e.LoadFrom(() => this.ApplyLoad<Texture2D>(hdPortrait, asset)!, AssetLoadPriority.High,
+                    onBehalfOf: hdPortrait.ContentPack.Manifest.UniqueID);
+                return;
+            }
+        }
+
         LoadPatch[] loaders = !ignoreLoadPatches
             ? this.GetCurrentLoaders(e).ToArray()
             : [];
@@ -457,6 +479,9 @@ internal class PatchManager
         // reload assets if needed
         if (reloadAssetNames.Any())
         {
+            foreach (IAssetName alias in reloadAssetNames.Where(name => name.StartsWith(HdPortraitRoot)).ToArray())
+                reloadAssetNames.Add(this.GameContent.ParseAssetName(PortraitRoot + alias.Name[HdPortraitRoot.Length..]));
+
             if (verbose)
             {
                 this.Monitor.Log($"   reloading {reloadAssetNames.Count} assets: {string.Join(", ", reloadAssetNames.OrderByHuman(p => p.Name))}");

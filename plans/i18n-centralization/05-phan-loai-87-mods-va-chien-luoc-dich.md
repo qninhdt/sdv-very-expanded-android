@@ -70,7 +70,7 @@ Các mod này đều đã có nguồn khớp **94%–99.6% key**, giúp tiết k
 | 4 | `Bagi.Nora.CP` *(Nora the Herpetologist)* | 883 | Hội thoại Nora (nhà nghiên cứu bò sát) | Đam mê chuyên môn, thẳng thắn, gần gũi. |
 | 5 | `mistyspring.GiEXredux` *(GI Extra Locations)* | 799 | Đảo Gừng mở rộng + NPC Javi | Khớp hoàn toàn tên địa danh Đảo Gừng & Leo/Birdie của Vanilla. |
 | 6 | `DH.Kiyuga.Characters` *(Downhill Project NPCs)* | 521 | 3 NPC Anderson, Arthur, Julia | Dân làng mộc mạc *(có bản Nexus #31201)*. |
-| 7 | `LemurKat.CommunityCenter.CP` | 458 | Mở rộng Nhà Văn hóa Cộng đồng | Khớp 100% tên các gói Junimo & phòng chức năng của Vanilla. |
+| 7 | `LemurKat.CommunityCenter.CP` | 458 | Mở rộng Nhà văn hóa | Khớp 100% tên các gói Junimo & phòng chức năng của Vanilla. |
 | 8 | `CasualInvidia.SpousesReactToDeath` | 390 | Phản ứng của Vợ/Chồng khi Player ngất ở hang | **Cực nhạy cảm về xưng hô:** Phải khớp 100% cách xưng hô sau kết hôn của từng vợ/chồng Vanilla *(có bản Nexus #32283)*. |
 | 9 | `SoftPandaBoi.ClintReforged` | 282 | Cải thiện cốt truyện & hẹn hò Clint | Khớp Vanilla Clint; chuyển mượt từ rụt rè sang chân thành. |
 | 10 | `ZoeDoll.NPCLeilani` | 186 | Hội thoại Leilani (gia đình Pika & Keahi ở RSV) | Khớp giọng & quan hệ gia đình nhà Pika của RSV. |

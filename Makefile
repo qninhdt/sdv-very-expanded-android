@@ -44,6 +44,7 @@ push-mods: mods
 
 push-i18n:
 	$(ADB) -s $(ADB_SERIAL) push i18n/en/. "$(I18N_REMOTE)/en/"
+	$(ADB) -s $(ADB_SERIAL) push i18n/vi/. "$(I18N_REMOTE)/vi/"
 
 emu:
 	./tools/emulator/run-emulator.sh RedmiNote13ProPlus_API35_x86_64 -no-boot-anim

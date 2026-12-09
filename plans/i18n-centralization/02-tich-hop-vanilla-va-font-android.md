@@ -31,11 +31,11 @@ Khi người chơi chọn **Tiếng Việt** trong game:
 
 1. **Đặt gói Vanilla Việt hóa làm một Content Pack chuẩn trong `mods-content/`:**
    - Thư mục đề xuất: `mods-content/[CP] Stardew Valley Vietnamese/`
-   - Giữ lại các asset cần thiết (`strings/*.xnb`, `metadata/Fonts/*`, `metadata/LooseSprites/*`, `metadata/Minigames/*`, `metadata/Maps/*`, `content.json`, `manifest.json`).
+   - Giữ lại các asset cần thiết (`strings/*.xnb`, `metadata/LooseSprites/*`, `metadata/Minigames/*`, `metadata/Maps/*`, `content.json`, `manifest.json`).
    - **Tách phần `i18n/` GMCM của nó vào SSOT:** Chuyển nhãn cấu hình của `ILoveFish.VietnameseTranslation` vào `i18n/en/mods/ILoveFish.VietnameseTranslation.json` và `i18n/vi/mods/ILoveFish.VietnameseTranslation.json`, xóa thư mục `i18n/` bên trong mod để giữ đúng quy tắc 0 thư mục `i18n/` rời!
 2. **Xử lý tinh gọn `content.json` của gói Vanilla cho Android:**
    - Gói gốc có tùy chọn `Graphics: true/false` (mặc định `false` để tránh đè mod đồ họa bản đồ khác như SVE/DaisyNiko). Với pack *Very Expanded*, **giữ mặc định `Graphics: false`** cho các tilesheet `Maps/*` (vì SVE/RSV/East Scarp chỉnh sửa tilesheet bản đồ), chỉ bật Việt hóa các sprite UI an toàn (`TitleButtons`, `Billboard`, `JunimoNote`, `JojaCDForm`, `Cursors`, `Intro`, `tiengviet`).
-   - Mặc định `Font: "FontPx"` (pixel font sắc nét, đồng nhất với chữ game gốc), `TimeFormat: "24"`, `TimeType: "vn"`.
+   - HUD tiếng Việt dùng `Game1.dialogueFont` (`Fonts/SpriteFont1`) và dạng ngày `T.Hai` đến `C.Nhất` kèm số ngày. Mặc định `TimeFormat: "12"` và `TimeType: "en"` để hiển thị AM/PM. Tùy chọn 24 giờ vẫn có trong cấu hình mod.
    - **Lợi ích khi dùng `"When": { "Language": "vi" }`:** Toàn bộ patch chữ & ảnh của gói Vanilla này **chỉ kích hoạt khi ngôn ngữ game là `vi`**. Khi người dùng chuyển sang **English (`en`)**, game quay về 100% nguyên bản tiếng Anh (không dính chữ Việt trên biển hiệu hay màn hình tiêu đề!).
 
 ---
@@ -59,7 +59,7 @@ Vì modpack *Very Expanded* thay đổi trực tiếp một số nhân vật Van
 1. **Conflict 1 — Wizard (Nam trong Vanilla) vs Rasmodia (Nữ trong `Nom0ri.RomRas`):**
    - `ILoveFish` dịch toàn bộ thoại Vanilla của `Wizard.xnb` là **Pháp sư nam** (*"ông ấy"*, *"Pháp sư Rasmodius"*).
    - Pack của ta cài `Nom0ri.RomRas` (**Romanceable Rasmodia — Female Wizard**) đổi Wizard thành nữ.
-   - **Giải pháp:** Content Patcher nạp `Nom0ri.RomRas` ghi đè các dòng thoại/tên của `Wizard` sau Vanilla. Đồng thời trong Phase 2D, khi biên tập `i18n/vi/mods/Nom0ri.RomRas/`, ta sẽ đối chiếu mọi dòng thoại của Rasmodia (và các câu nhắc đến Wizard trong SVE/Vanilla) để **100% thống nhất giới tính nữ ("Pháp sư Rasmodia / bà ấy / cô ấy / nàng / ta")**, không bị câu trước gọi *"ông ấy"*, câu sau gọi *"cô ấy"*.
+   - Cross-Mod Compatibility Tokens 1.1.2 cung cấp các token để Content Patcher nạp `Nom0ri.RomRas`. Mod cập nhật tên và thoại của NPC có ID `Wizard`. Đối chiếu các câu nhắc đến pháp sư trong SVE và game gốc với bản dịch Rasmodia tại `i18n/vi/mods/Nom0ri.RomRas/`.
 2. **Conflict 2 — Caroline (`Childhood Sweetheart Caroline`) & Clint (`Clint Reforged`):**
    - Cả 2 mod này ghi đè/bổ sung thoại, sự kiện và tuyến hẹn hò cho Caroline và Clint.
    - **Giải pháp:** Phải khóa chặt hồ sơ xưng hô trong [04-mang-luoi-quan-he-nhan-vat.md](04-mang-luoi-quan-he-nhan-vat.md) sao cho phần thoại Vanilla còn sót lại (như lễ hội, mưa, tặng quà) khớp liền mạch với phần thoại mới của mod.
@@ -77,8 +77,7 @@ Người dùng chỉ cần **2 ngôn ngữ Anh và Việt**, không cần ~12 ng
 |---|---|---|
 | **1. Kho `i18n/` & `i18n.zip`** | Hiện mới có `en` | `i18n/manifest.json` chỉ khai báo `"locales": ["en", "vi"]`. `i18n.zip` chỉ đóng gói đúng 2 thư mục `en/` và `vi/`. |
 | **2. Android Launcher (`L10nTool.cs`)** | Đọc động từ `Assets/i18n/<locale>/_launcher.json` | Chỉ đóng gói `en/_launcher.json` và `vi/_launcher.json`. Trong Cài đặt Launcher chỉ hiện 2 lựa chọn: **English** và **Tiếng Việt**. |
-| **3. Đồng bộ 1 chạm Launcher → Game** | Người dùng phải đổi ngôn ngữ 2 lần (ở Launcher + vào game bấm nút địa cầu) | *(Khuyến nghị triển khai)* Khi người dùng chọn `Tiếng Việt` hoặc `English` trong Launcher, Launcher tự cập nhật luôn cấu hình ngôn ngữ khởi động của Stardew Valley (`startup_preferences` `<languageCode>` → `"ILoveFish.VietnameseTranslation"` hoặc `"en"`), giúp mở game lên là ăn ngay đúng ngôn ngữ đã chọn! *(Vẫn giữ nút chọn ngôn ngữ trong game hoạt động bình thường).* |
-| **4. Màn hình chọn ngôn ngữ trong Game** | Game gốc hiện danh sách 12 ngôn ngữ + Tiếng Việt ở cuối | **An toàn nhất:** Không patch phá hủy `LanguageSelectionMenu` của game gốc bằng Harmony hack rủi ro (vì dễ ảnh hưởng save/co-op hoặc bản vá APK gốc); thay vào đó nhờ **Đồng bộ 1 chạm từ Launcher** ở mục 3, người dùng gần như không bao giờ phải lội vào danh sách 12 ngôn ngữ của game nữa. Nếu muốn, chỉ ưu tiên đưa nút Tiếng Việt lên vị trí dễ thấy trên màn hình chọn ngôn ngữ. |
+| **3. Màn hình chọn ngôn ngữ trong game** | `LanguageSelectionMenu` của Android 1.6.15.3 liệt kê cố định 12 ngôn ngữ. Content Patcher đã nạp mục `vi` vào `Data/AdditionalLanguages`. | Cho menu Android hiển thị và chọn Tiếng Việt từ `Data/AdditionalLanguages` qua `LocalizedContentManager.SetModLanguage`. Game lưu lựa chọn qua cơ chế sẵn có của `StartupPreferences`. |
 
 ---
 

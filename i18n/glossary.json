@@ -10,7 +10,7 @@
     "Ferngill Republic": "Cộng hòa Ferngill",
     "Gotoro Empire": "Đế chế Gotoro",
     "Cindersap Forest": "Rừng Cindersap",
-    "Community Center": "Nhà Văn hóa Cộng đồng",
+    "Community Center": "Nhà văn hóa",
     "Adventurer's Guild": "Hội Thám Hiểm",
     "JojaMart": "Siêu thị Joja",
     "Joja Corp": "Tập đoàn Joja",
@@ -28,14 +28,129 @@
     "Blue Moon Vineyard": "Vườn nho Blue Moon",
     "Fairhaven Farm": "Trang trại Fairhaven"
   },
+  "termAliases": {
+    "Stardew Valley": ["Thung lũng Stardew", "Stardew Valley", "thung lũng"],
+    "Pelican Town": ["Thị trấn Pelican", "Pelican", "trong thị trấn", "thị trấn này", "cả thị trấn"],
+    "Ginger Island": ["Đảo Gừng"],
+    "Calico Desert": ["Sa mạc Calico", "sa mạc"],
+    "Zuzu City": ["Thành phố Zuzu", "Zuzu", "ZuZu"],
+    "Cindersap Forest": ["Rừng Cindersap", "Cindersap"],
+    "Community Center": ["nhà văn hóa"],
+    "Adventurer's Guild": ["Hội Thám Hiểm", "Hội Thám hiểm"],
+    "JojaMart": ["Siêu thị Joja", "JojaMart", "Joja"],
+    "Joja Corp": ["Tập đoàn Joja", "Joja Corp", "Joja"],
+    "Gotoro Empire": ["Đế chế Gotoro", "Đế quốc Gotoro", "Gotoro"],
+    "Ferngill Republic": ["Cộng hòa Ferngill", "Ferngill"],
+    "Prismatic Shard": ["Mảnh Lăng Kính", "Mảnh lăng kính"],
+    "Stardrop": ["Quả Stardrop", "Stardrop"],
+    "Fairy Dust": ["Bụi Tiên", "bụi tiên"],
+    "Ridgeside Village": ["Làng Ridgeside", "Ridgeside"],
+    "East Scarp": ["East Scarp"],
+    "Spirit's Eve": ["Đêm Linh Hồn"],
+    "Blue Moon Vineyard": ["Vườn nho Blue Moon", "Vườn Nho Blue Moon", "rượu nho Blue Moon"],
+    "Fairhaven Farm": ["Trang trại Fairhaven", "Fairhaven"]
+  },
+  "knownTypos": [
+    { "pattern": "\\bquá\\s+vật\\b", "reason": "Lỗi chính tả ('quái vật')" },
+    { "pattern": "\\bcửa\\s+hành\\b", "reason": "Lỗi chính tả ('cửa hàng')" },
+    { "pattern": "\\bbán\\s+theo\\s+đồ\\b", "reason": "Lỗi chính tả ('bán thêm đồ')" },
+    { "pattern": "\\bHay\\s+tiếp\\s+tục\\b", "reason": "Lỗi chính tả ('Hãy tiếp tục')" }
+  ],
+  "mixedEnWords": [
+    "okay", "honestly", "actually", "anyway", "basically", "seriously",
+    "literally", "obviously", "definitely", "maybe", "sorry", "please",
+    "thank you", "babe", "baby", "darling", "honey", "sweetheart", "dear",
+    "winter star", "farmer"
+  ],
   "forbiddenTerms": [
-    { "pattern": "\\bĐứa Trẻ Mực\\b", "reason": "Dịch word-by-word 'Squid Kid' — dùng thuật ngữ chuẩn trong Glossary" },
-    { "pattern": "\\bchất nguyên sinh\\b", "reason": "Dịch sai nghĩa 'ectoplasm' sang sinh học — dùng 'ngoại chất' / 'linh chất'" },
-    { "pattern": "\\{\\{FarmName\\}\\}\\s+Trang trại", "reason": "Ngược trật tự danh từ tiếng Việt — sửa thành 'Trang trại {{FarmName}}'" },
-    { "pattern": "60 giây một lần", "reason": "Dịch sai kỹ thuật ticks (60 ticks = 1 giây)" },
-    { "pattern": "\\bslimes\\b", "reason": "Sót tiếng Anh số nhiều 'slimes' giữa câu tiếng Việt" },
-    { "pattern": "\\bMón quá\\b", "reason": "Lỗi chính tả ('Món quà')" },
-    { "pattern": "\\bGê nhỉ\\b", "reason": "Lỗi chính tả ('Ghê nhỉ')" }
+    {
+      "pattern": "\\b(?:nhà\\s+văn\\s+h(?:óa|oá)|trung\\s+tâm)\\s+cộng\\s+đồng\\b",
+      "reason": "Dùng tên Nhà văn hóa theo bản dịch game gốc"
+    },
+    {
+      "pattern": "\\bĐứa Trẻ Mực\\b",
+      "reason": "Dịch word-by-word 'Squid Kid' - dùng thuật ngữ chuẩn trong Glossary"
+    },
+    {
+      "pattern": "\\bchất nguyên sinh\\b",
+      "reason": "Dịch sai nghĩa 'ectoplasm' sang sinh học - dùng 'ngoại chất' / 'linh chất'"
+    },
+    {
+      "pattern": "\\{\\{FarmName\\}\\}\\s+Trang trại",
+      "reason": "Ngược trật tự danh từ tiếng Việt - sửa thành 'Trang trại {{FarmName}}'"
+    },
+    {
+      "pattern": "60 giây một lần",
+      "reason": "Dịch sai kỹ thuật ticks (60 ticks = 1 giây)"
+    },
+    {
+      "pattern": "\\bslimes\\b",
+      "reason": "Sót tiếng Anh số nhiều 'slimes' giữa câu tiếng Việt"
+    },
+    {
+      "pattern": "\\bMón quá\\b",
+      "reason": "Lỗi chính tả ('Món quà')"
+    },
+    {
+      "pattern": "\\bGê nhỉ\\b",
+      "reason": "Lỗi chính tả ('Ghê nhỉ')"
+    },
+    {
+      "pattern": "[—–]",
+      "reason": "Không dùng em-dash (—) hoặc en-dash (–) kiểu văn AI; dùng dấu phẩy, gạch ngang thường (-) hoặc ngắt câu tự nhiên"
+    },
+    {
+      "pattern": "\\bngười\\s+thương(?!\\s+(?:nhân|mại|tật|binh|tổn|tích|lượng|thảo|vong))\\b",
+      "reason": "Không dùng từ sến 'người thương'; dùng 'cưng'/'cục cưng', 'em'/'anh', 'người yêu' hoặc 'vợ/chồng' tùy ngữ cảnh"
+    },
+    {
+      "pattern": "\\bmình\\s+ơi\\b",
+      "reason": "Không xưng hô 'mình ơi'; dùng 'cưng', 'cục cưng', 'em ơi' hoặc 'anh ơi' tùy ngữ cảnh"
+    },
+    {
+      "pattern": "(?<!một )(?<!cho )(?<!của )(?<!về )(?<!làm )(?<!giúp )(?<!bên )(?<!tại )(?<!giống )(?<!sát )(?<!tự )(?<!riêng )(?<!chính )(?<!quanh )(?<!trên )(?<!dưới )(?<!xem )(?<!hỏi )(?<!cứu )(?<!nhìn )(?<!nói )(?<!với )(?<!bọn )(?<!theo )\\bmình\\s+à\\b",
+      "reason": "Không xưng hô 'mình à'; dùng 'cưng', 'cục cưng', 'em ơi' hoặc 'anh ơi' tùy ngữ cảnh"
+    },
+    {
+      "pattern": "\\bngười\\s+yêu\\s+dấu\\b",
+      "reason": "Không dùng từ sến 'người yêu dấu'; dùng 'cưng', 'cục cưng', 'em yêu' hoặc 'anh yêu' tùy ngữ cảnh"
+    },
+    {
+      "pattern": "\\btình\\s+yêu\\s+(?:bé\\s+bỏng\\s+|nhỏ\\s+bé\\s+)?của\\s+(?:anh|em|tôi|ta|đời)(?!\\s+(?:là|có\\s+thể|đã\\s+làm))\\b",
+      "reason": "Tránh xưng hô dịch word-by-word 'my love / love of my life' thành 'tình yêu của anh/em/đời'"
+    },
+    {
+      "pattern": "\\bý\\s+trung\\s+nhân\\b",
+      "reason": "Không dùng từ Hán-Việt cổ 'ý trung nhân'; dùng 'người yêu', 'đối tượng hẹn hò' hoặc 'bạn đời'"
+    },
+    {
+      "pattern": "\\btri\\s+kỷ\\b",
+      "reason": "Tránh sính từ Hán-Việt 'tri kỷ'; dùng 'bạn thân', 'bạn tâm giao', 'bạn đời' hoặc 'nửa kia'"
+    },
+    {
+      "pattern": "(?<!đất )\\bhỡi\\b",
+      "reason": "Không dùng thán từ cổ sến 'hỡi ...' khi giao tiếp thường ngày"
+    },
+    {
+      "pattern": "\\bbạn\\s+hiền\\b",
+      "reason": "Tránh lặp sáo 'bạn hiền'; dùng 'bạn mình', 'ông bạn', 'cậu', 'chiến hữu' hoặc bỏ hô ngữ thừa"
+    },
+    {
+      "pattern": "(?:công\\s+thành\\s+danh\\s+toại|thiên\\s+đường\\s+cuộc\\s+sống|nhà\\s+ngọt\\s+ngào|tia\\s+nắng\\s+(?:nhỏ\\s+)?(?:của\\s+|riêng\\s+)?(?:anh|em)|tia\\s+nắng\\s+nhỏ\\s+ạ)",
+      "reason": "Cụm dịch calque sến từ tiếng Anh; diễn đạt lại cho tự nhiên bằng tiếng Việt"
+    },
+    {
+      "pattern": "\\bbước\\s+vào\\s+cuộc\\s+đời\\b",
+      "reason": "Tránh khuôn sáo AI 'bước vào cuộc đời'; dùng 'đến bên anh/em', 'có nhau trong đời'..."
+    },
+    {
+      "pattern": "\\bmang\\s+lại\\s+cảm\\s+giác\\b",
+      "reason": "Tránh cụm AI slop 'mang lại cảm giác'; diễn đạt trực tiếp ('thấy ấm áp', 'nghe êm tai', ...)"
+    },
+    {
+      "pattern": "\\bkhông\\s+thể\\s+phủ\\s+nhận\\b",
+      "reason": "Tránh cụm dịch calque 'không thể phủ nhận'; dùng 'công nhận là', 'thú thật là', 'đúng là'"
+    }
   ],
   "forbiddenPronounSlash": [
     "\\b[Aa]nh/[Cc]hị\\b",
@@ -45,58 +160,229 @@
     "\\b[Cc]ậu/[Bb]ạn\\b"
   ],
   "southToNorthSafe": [
-    { "pattern": "\\bnha(?=[\\s.!?,\"'#$^]|$)", "replace": "nhé", "casePreserve": true },
-    { "pattern": "\\bnghen(?=[\\s.!?,\"'#$^]|$)", "replace": "nhé", "casePreserve": true },
-    { "pattern": "\\bhén(?=[\\s.!?,\"'#$^]|$)", "replace": "nhỉ", "casePreserve": true },
-    { "pattern": "\\bhổng\\b", "replace": "không", "casePreserve": true },
-    { "pattern": "\\bhông\\b", "replace": "không", "casePreserve": true },
-    { "pattern": "\\bvậy hả\\b", "replace": "thế à", "casePreserve": true },
-    { "pattern": "\\bdzậy hả\\b", "replace": "thế à", "casePreserve": true },
-    { "pattern": "\\bdzậy\\b", "replace": "thế", "casePreserve": true },
-    { "pattern": "\\bchút xíu\\b", "replace": "một chút", "casePreserve": true },
-    { "pattern": "\\btí xíu\\b", "replace": "một tí", "casePreserve": true },
-    { "pattern": "\\bgiùm\\b", "replace": "hộ", "casePreserve": true },
-    { "pattern": "\\bdùm\\b", "replace": "hộ", "casePreserve": true },
-    { "pattern": "\\bmắc cỡ\\b", "replace": "ngại", "casePreserve": true },
-    { "pattern": "\\bmắc cười\\b", "replace": "buồn cười", "casePreserve": true },
-    { "pattern": "\\btụi nhỏ\\b", "replace": "mấy đứa nhỏ", "casePreserve": true },
-    { "pattern": "\\btụi nó\\b", "replace": "bọn họ", "casePreserve": true },
-    { "pattern": "\\btụi mình\\b", "replace": "bọn mình", "casePreserve": true },
-    { "pattern": "\\bquá trời\\b", "replace": "quá chừng", "casePreserve": true },
-    { "pattern": "\\btrái bắp\\b", "replace": "bắp ngô", "casePreserve": true },
-    { "pattern": "\\btrái thơm\\b", "replace": "quả dứa", "casePreserve": true },
-    { "pattern": "\\bmuỗng\\b", "replace": "thìa", "casePreserve": true },
-    { "pattern": "\\bráng lên\\b", "replace": "cố lên", "casePreserve": true },
-    { "pattern": "\\blẹ lên\\b", "replace": "nhanh lên", "casePreserve": true },
-    { "pattern": "\\bổng\\b", "replace": "ông ấy", "casePreserve": true },
-    { "pattern": "\\bbả\\b", "replace": "bà ấy", "casePreserve": true }
+    {
+      "pattern": "\\bnha(?=[\\s.!?,\"'#$^]|$)",
+      "replace": "nhé",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bnghen(?=[\\s.!?,\"'#$^]|$)",
+      "replace": "nhé",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bhén(?=[\\s.!?,\"'#$^]|$)",
+      "replace": "nhỉ",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bhổng\\b",
+      "replace": "không",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bhông\\b",
+      "replace": "không",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bvậy hả\\b",
+      "replace": "thế à",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bdzậy hả\\b",
+      "replace": "thế à",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bdzậy\\b",
+      "replace": "thế",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bchút xíu\\b",
+      "replace": "một chút",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btí xíu\\b",
+      "replace": "một tí",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bgiùm\\b",
+      "replace": "hộ",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bdùm\\b",
+      "replace": "hộ",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bmắc cỡ\\b",
+      "replace": "ngại",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bmắc cười\\b",
+      "replace": "buồn cười",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi nhỏ\\b",
+      "replace": "mấy đứa nhỏ",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi nó\\b",
+      "replace": "chúng",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi mình\\b",
+      "replace": "bọn mình",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bquá trời\\b",
+      "replace": "quá chừng",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btrái bắp\\b",
+      "replace": "bắp ngô",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btrái thơm\\b",
+      "replace": "quả dứa",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bmuỗng\\b",
+      "replace": "thìa",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bráng lên\\b",
+      "replace": "cố lên",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\blẹ lên\\b",
+      "replace": "nhanh lên",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bổng\\b",
+      "replace": "ông ấy",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bbả\\b",
+      "replace": "bà ấy",
+      "casePreserve": true
+    }
   ],
   "southReviewPatterns": [
     "\\bthiệt\\b(?!\\s+(?:hại|thòi))",
-    "\\btui\\b",
+    "\\btui\\b(?!\\s+và\\s+La\\b)",
     "\\bbự\\b",
     "\\blẹ\\b",
     "\\bráng\\b",
-    "\\bxíu\\b",
-    "\\bhả\\?",
-    "\\bđi vô\\b|\\bvô đây\\b|\\bvô nhà\\b",
-    "\\bchén\\b(?!\\s+(?:trà|rượu|nước))"
+    "\\bđi vô\\b|\\bvô đây\\b|\\bvô nhà\\b"
   ],
   "aiSlopPatterns": [
     "người bạn của tôi",
     "tôi hy vọng rằng",
     "điều đó thật",
     "thật là một",
-    "một cách [a-zà-ỹ]+",
     "bạn có thể tin",
-    "cảm thấy một",
     "như một phần của",
     "trong thế giới của",
     "điều này khiến tôi",
-    "hãy nhớ rằng",
     "không thể phủ nhận",
-    "tôi đánh giá cao",
-    "cảm ơn vì đã",
-    "bạn thật tốt bụng"
+    "\\b(?:tôi|anh|em|chị)\\s+(?:thực sự\\s+)?đánh giá cao\\b",
+    "bạn thật tốt bụng",
+    "\\bkhông\\s+(?:chỉ|đơn thuần)\\s+là\\b.{1,55}\\bmà\\s+còn\\b",
+    "\\bmột\\s+điểm\\s+đáng\\s+chú\\s+ý\\b",
+    "\\bđiều\\s+quan\\s+trọng\\s+cần\\s+lưu\\s+ý\\b",
+    "\\bbản\\s+giao\\s+hưởng\\s+(?:của|hương\\s+vị)\\b",
+    "\\btấm\\s+thảm\\s+(?:văn\\s+hóa|đa\\s+sắc|kỷ\\s+niệm)\\b",
+    "\\bminh\\s+chứng\\s+(?:rõ\\s+ràng\\s+|hùng\\s+hồn\\s+|sống\\s+động\\s+)?cho\\b",
+    "\\bđào\\s+sâu\\s+vào\\b",
+    "\\bthở\\s+ra\\s+một\\s+hơi\\b",
+    "\\bchạy\\s+dọc\\s+sống\\s+lưng\\b",
+    "\\bchúc\\s+(?:bạn|cậu|cháu|anh|em|chị)?\\s*(?:có\\s+)?một\\s+ngày\\s+tốt\\s+lành\\b"
+  ],
+  "calquePatterns": [
+    {
+      "pattern": "\\b(?:cái|điều|thứ|người|nơi|con|chiếc|món)\\s+mà\\s+(?:tôi|bạn|anh|em|chị|cậu|nó|họ|chúng\\s+ta)\\b",
+      "reason": "Calque mệnh đề quan hệ Tây ('...mà tôi/bạn...')"
+    },
+    {
+      "pattern": "\\b(?:bị\\s+mất|làm)\\s+nó\\b",
+      "reason": "Calque đại từ vật thể 'it' ('mất nó / làm nó')"
+    },
+    {
+      "pattern": "\\btất\\s+cả\\s+mọi\\s+thứ\\b",
+      "reason": "Calque thừa từ 'everything' (dùng 'tất cả' hoặc 'mọi thứ')"
+    },
+    {
+      "pattern": "\\bcó\\s+một\\s+(?:sự\\s+thật|cảm\\s+giác|lý\\s+do)\\s+(?:là|rằng)\\b",
+      "reason": "Calque chủ ngữ giả 'there is a fact/feeling that'"
+    },
+    {
+      "pattern": "\\b(?:thành\\s+thật\\s+mà\\s+nói|vào\\s+cuối\\s+ngày|nếu\\s+tôi\\s+không\\s+nhầm)\\b",
+      "reason": "Calque quán ngữ Anh ('to be honest / at the end of the day / if I'm not mistaken')"
+    },
+    {
+      "pattern": "\\b(?:không\\s+thành\\s+vấn\\s+đề|chuyện\\s+gì\\s+đang\\s+xảy\\s+ra|không\\s+có\\s+gì\\s+(?:khác\\s+)?ngoài)\\b",
+      "reason": "Calque thoại word-by-word ('no problem / what's happening / nothing but')"
+    },
+    {
+      "pattern": "\\b(?:làm|có|tạo|thực\\s+hiện|đưa\\s+ra)\\s+một\\s+(?:cái\\s+nhìn|quyết\\s+định|giải\\s+pháp|bước|khác\\s+biệt)\\b",
+      "reason": "Calque động từ nhẹ 'make/take a ...'"
+    },
+    {
+      "pattern": "\\b(?:sự|việc)\\s+[a-zà-ỹ]+\\s+của\\b",
+      "reason": "Calque danh từ hóa ('the [N] of ...')"
+    },
+    {
+      "pattern": "\\bbạn\\s+có\\s+thể\\b",
+      "reason": "Lạm dụng chủ ngữ 'bạn có thể' ('you can ...')"
+    }
+  ],
+  "passiveAllowedBoiVerbs": [
+    "cuốn\\s+hút",
+    "mê\\s+hoặc",
+    "thu\\s+hút",
+    "chinh\\s+phục",
+    "cảm\\s+động",
+    "ám\\s+ảnh",
+    "thuyết\\s+phục",
+    "quyến\\s+rũ",
+    "bao\\s+quanh",
+    "bao\\s+bọc",
+    "truyền\\s+cảm\\s+hứng",
+    "nuôi\\s+dưỡng",
+    "định\\s+hình",
+    "chăm\\s+sóc",
+    "bảo\\s+vệ",
+    "che\\s+chở",
+    "phân\\s+tâm"
+  ],
+  "motCachAllowedNext": [
+    "để", "nào", "này", "đó", "kia", "ấy", "khác", "tự", "riêng", "mới",
+    "hay", "tuyệt", "tốt", "hiệu", "đơn", "ngắn", "dễ", "nhanh", "thông",
+    "bình", "tự\\s+nhiên", "hiệu\\s+quả", "tuyệt\\s+vời", "tốt\\s+nhất", "rõ\\s+ràng"
+  ],
+  "nonAdverbLyWords": [
+    "only", "family", "early", "daily", "weekly", "monthly", "yearly",
+    "friendly", "lovely", "lonely", "ugly", "holy", "silly", "belly",
+    "supply", "reply", "apply", "rely", "fly", "july", "ally", "bully",
+    "rally", "jelly", "lily", "folly", "italy", "emily", "lily", "haley"
   ]
 }

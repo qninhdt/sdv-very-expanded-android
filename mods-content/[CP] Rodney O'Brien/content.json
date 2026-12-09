@@ -26,8 +26,8 @@
 			"Section": "Appearance"
 		},
 		"Meredith Portrait Style": {
-			"AllowValues": "vanilla, Nyapu",
-			"Default": "vanilla",
+			"AllowValues": "Vanilla, Nyapu",
+			"Default": "Vanilla",
 			"AllowBlank": false,
 			"AllowMultiple": false,
 			"Description": "",
@@ -216,20 +216,6 @@
 			"Value": "Bassoonicorn",
 			"When": {
 				"Rodney Sprite Style": "Bassoonicorn"
-			}
-		},
-		{
-			"Name": "Meredith Portrait  Style Path",
-			"Value": "Vanilla",
-			"When": {
-				"Meredith Portrait Style": "vanilla"
-			}
-		},
-		{
-			"Name": "Meredith Portrait Style Path",
-			"Value": "Nyapu",
-			"When": {
-				"Meredith Portrait Style": "Nyapu"
 			}
 		},
 		{

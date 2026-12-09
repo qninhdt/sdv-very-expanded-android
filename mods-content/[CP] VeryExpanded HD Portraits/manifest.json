@@ -1,7 +1,7 @@
 {
   "Name": "[CP] VeryExpanded HD Portraits",
   "Author": "VeryExpanded Team",
-  "Description": "69 female NPCs (605 sheets) in crisp 128x128 Oho Davi anime pixel art. Requires HDPortraitScale.",
+  "Description": "69 female NPCs in 128x128 Oho Davi anime pixel art. Requires HDPortraitScale.",
   "Version": "1.0.0",
   "UniqueID": "VeryExpanded.HDPortraits",
   "MinimumApiVersion": "4.0.0",
@@ -14,7 +14,7 @@
       "IsRequired": true
     },
     {
-      "UniqueID": "Poltergeister.SeasonalCuteSprites",
+      "UniqueID": "Poltergeister.SeasonalCuteCharacters",
       "IsRequired": false
     },
     {
@@ -42,7 +42,7 @@
       "IsRequired": false
     },
     {
-      "UniqueID": "Airyn.RomanceableRasmodia",
+      "UniqueID": "Nom0ri.RomRas",
       "IsRequired": false
     },
     {
@@ -51,6 +51,10 @@
     },
     {
       "UniqueID": "TheFrenchDodo.RodneyOBrien",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Bagi.Nora.CP",
       "IsRequired": false
     }
   ]

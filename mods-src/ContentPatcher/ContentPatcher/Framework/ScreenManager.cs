@@ -71,7 +71,7 @@ internal class ScreenManager
         this.Helper = helper;
         this.Monitor = monitor;
         this.TokenManager = new TokenManager(helper.GameContent, installedMods, modTokens);
-        this.PatchManager = new PatchManager(this.Monitor, this.TokenManager, assetValidators, profiler);
+        this.PatchManager = new PatchManager(this.Monitor, this.TokenManager, assetValidators, profiler, helper.GameContent);
         this.PatchLoader = new PatchLoader(this.PatchManager, this.TokenManager, this.Monitor, installedMods, helper.GameContent.ParseAssetName);
         this.CustomLocationManager = new CustomLocationManager(this.Monitor, helper.GameContent);
     }

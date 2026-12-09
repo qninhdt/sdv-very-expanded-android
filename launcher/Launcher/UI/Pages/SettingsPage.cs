@@ -83,16 +83,16 @@ internal sealed class SettingsPage : LinearLayout
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 
-        body.AddView(CreateSelectField(context, "Auto-Launch Game",
-            ["Off", "On"],
+        body.AddView(CreateSelectField(context, L10nTool.T("Auto-Launch Game"),
+            [L10nTool.T("Off"), L10nTool.T("On")],
             Preferences.Get(AutoLaunchPrefKey, false) ? 1 : 0,
             index => Preferences.Set(AutoLaunchPrefKey, index == 1)),
             new LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent)
             { TopMargin = UI.Dp(context, 16) });
 
         string drOptOutPath = System.IO.Path.Combine(FileTool.ExternalFilesDir, "disable-dynamic-reflections");
-        body.AddView(CreateSelectField(context, "Dynamic Reflections",
-            ["On (Mobile-Lite)", "Off (Max Battery)"],
+        body.AddView(CreateSelectField(context, L10nTool.T("Dynamic Reflections"),
+            [L10nTool.T("On (Mobile-Lite)"), L10nTool.T("Off (Max Battery)")],
             System.IO.File.Exists(drOptOutPath) ? 1 : 0,
             index =>
             {

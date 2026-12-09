@@ -147,7 +147,7 @@ Stardew Valley hỗ trợ chia thoại theo giới tính người chơi. Phải 
 | Ferngill Republic | Cộng hòa Ferngill | Nước Ferngill |
 | Gotoro Empire | Đế chế Gotoro | Vương quốc Gotoro |
 | Cindersap Forest | Rừng Cindersap | Rừng Tro Tàn *(kiểm khớp Vanilla XNB trước khi chốt)* |
-| Community Center | Nhà Văn hóa Cộng đồng *(khớp Vanilla XNB)* | Trung tâm Cộng đồng *(nếu lệch Vanilla)* |
+| Community Center | Nhà văn hóa *(khớp Vanilla XNB)* | Các tên thêm chữ “cộng đồng” |
 | Adventurer's Guild | Hội Thám Hiểm *(khớp Vanilla XNB)* | Hiệp hội Mạo hiểm giả |
 | JojaMart / Joja Corp | Siêu thị Joja / Tập đoàn Joja | Công ty Joja |
 | Junimo | Junimo *(giữ nguyên)* | Tinh linh táo |

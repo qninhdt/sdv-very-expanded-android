@@ -40,6 +40,7 @@ internal static class InGamePerfProfiler
     // GC baseline
     private static int _gc0Start, _gc1Start, _gc2Start;
     private static long _allocStart;
+    private static TimeSpan _gcPauseStart;
 
     // Per-frame arrays (pre-allocated, 0 alloc during profiling)
     private static int _frameCount;
@@ -140,6 +141,7 @@ internal static class InGamePerfProfiler
         _gc0Start = GC.CollectionCount(0);
         _gc1Start = GC.CollectionCount(1);
         _gc2Start = GC.CollectionCount(2);
+        _gcPauseStart = GC.GetTotalPauseDuration();
         _allocStart = GC.GetAllocatedBytesForCurrentThread();
 
         long now = Stopwatch.GetTimestamp();
@@ -351,6 +353,7 @@ internal static class InGamePerfProfiler
         int gc0 = GC.CollectionCount(0) - _gc0Start;
         int gc1 = GC.CollectionCount(1) - _gc1Start;
         int gc2 = GC.CollectionCount(2) - _gc2Start;
+        double gcPauseMs = (GC.GetTotalPauseDuration() - _gcPauseStart).TotalMilliseconds;
         long totalAlloc = GC.GetAllocatedBytesForCurrentThread() - _allocStart;
 
         try { _harmony?.UnpatchAll(HarmonyId); } catch { }
@@ -366,10 +369,15 @@ internal static class InGamePerfProfiler
         var (sAvg, sP50, sP95, sP99, sMax) = Stats(_swapMs, _drawCount);
 
         long frameAllocSum = 0, frameAllocMax = 0;
+        int framesOver50Ms = 0, framesOver100Ms = 0, framesOver1s = 0;
         for (int i = 0; i < _frameCount; i++)
         {
             frameAllocSum += _frameAllocBytes[i];
             if (_frameAllocBytes[i] > frameAllocMax) frameAllocMax = _frameAllocBytes[i];
+            double frameMs = _frameMs[i];
+            if (frameMs > 50) framesOver50Ms++;
+            if (frameMs > 100) framesOver100Ms++;
+            if (frameMs > 1000) framesOver1s++;
         }
 
         // Snapshot world/render info
@@ -398,10 +406,11 @@ internal static class InGamePerfProfiler
         sb.AppendLine($"Location: {locName} (objs={curObjs}, tf={curTf}, npcs={curNpcs}) | World Locations: {totalLocs} (empty={emptyLocs})");
         sb.AppendLine($"Display: zoom={Game1.options?.zoomLevel:F3}, uiScale={Game1.options?.uiScale:F3} | screen={screen?.Width}x{screen?.Height}, uiScreen={uiScreen?.Width}x{uiScreen?.Height}, lightmap={lightmap?.Width}x{lightmap?.Height}");
         sb.AppendLine($"Frame Total (ms): avg={fAvg:F2} | p50={fP50:F2} | p95={fP95:F2} | p99={fP99:F2} | max={fMax:F2}");
+        sb.AppendLine($"Frame gaps: >50ms={framesOver50Ms} | >100ms={framesOver100Ms} | >1s={framesOver1s}");
         sb.AppendLine($"Game1.Update(ms): avg={uAvg:F2} | p50={uP50:F2} | p95={uP95:F2} | p99={uP99:F2} | max={uMax:F2}");
         sb.AppendLine($"Game1.Draw  (ms): avg={dAvg:F2} | p50={dP50:F2} | p95={dP95:F2} | p99={dP99:F2} | max={dMax:F2}");
         sb.AppendLine($"SwapBuffers (ms): avg={sAvg:F2} | p50={sP50:F2} | p95={sP95:F2} | p99={sP99:F2} | max={sMax:F2}");
-        sb.AppendLine($"GC & Alloc: Gen0={gc0}, Gen1={gc1}, Gen2={gc2} | Heap={GC.GetTotalMemory(false) / (1024.0 * 1024.0):F1}MB | Alloc/frame avg={frameAllocSum / (1024.0 * nF):F1}KB (max={frameAllocMax / 1024.0:F1}KB) | Rate={totalAlloc / (1024.0 * 1024.0 * wallSec):F2} MB/s");
+        sb.AppendLine($"GC & Alloc: Gen0={gc0}, Gen1={gc1}, Gen2={gc2} | Paused={gcPauseMs:F1}ms total | Heap={GC.GetTotalMemory(false) / (1024.0 * 1024.0):F1}MB | Alloc/frame avg={frameAllocSum / (1024.0 * nF):F1}KB (max={frameAllocMax / 1024.0:F1}KB) | Rate={totalAlloc / (1024.0 * 1024.0 * wallSec):F2} MB/s");
         sb.AppendLine($"GPU Metrics/frame: DrawCalls={_sumDrawCalls / (double)nD:F1} (max={_maxDrawCalls}) | Sprites={_sumSprites / (double)nD:F0} (max={_maxSprites}) | Prims={_sumPrimitives / (double)nD:F0} | RT Switches={_sumTargets / (double)nD:F1} (max={_maxTargets}) | Textures={_sumTextures / (double)nD:F1}");
         if (_refreshWindowCalls > 0)
             sb.AppendLine($"refreshWindowSettings: calls={_refreshWindowCalls}, total={TicksToMs(_refreshWindowTicks):F1}ms (avg={TicksToMs(_refreshWindowTicks) / _refreshWindowCalls:F2}ms/call)");

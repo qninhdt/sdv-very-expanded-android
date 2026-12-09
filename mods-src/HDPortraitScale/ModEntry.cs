@@ -1,122 +1,81 @@
 using System;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
-using StardewModdingAPI.Events;
 
 namespace HDPortraitScale;
 
 public sealed class ModEntry : Mod
 {
-    private static readonly ConditionalWeakTable<Texture2D, BoxedScale> HdTextures = new();
-    private Harmony _harmony = null!;
-
-    private sealed class BoxedScale(int factor)
-    {
-        public readonly int Factor = factor;
-    }
-
     public override void Entry(IModHelper helper)
     {
-        _harmony = new Harmony(this.ModManifest.UniqueID);
-        helper.Events.Content.AssetReady += this.OnAssetReady;
-
-        // Patch the 2 SpriteBatch.Draw overloads used by Stardew Valley's DialogueBox, ProfilePage, ShopMenu & Events
-        var drawVecScale = AccessTools.Method(
-            typeof(SpriteBatch),
-            nameof(SpriteBatch.Draw),
-            new[]
-            {
-                typeof(Texture2D), typeof(Vector2), typeof(Rectangle?), typeof(Color),
-                typeof(float), typeof(Vector2), typeof(float), typeof(SpriteEffects), typeof(float)
-            }
-        );
-        var drawRectDest = AccessTools.Method(
-            typeof(SpriteBatch),
-            nameof(SpriteBatch.Draw),
-            new[]
-            {
-                typeof(Texture2D), typeof(Rectangle), typeof(Rectangle?), typeof(Color),
-                typeof(float), typeof(Vector2), typeof(SpriteEffects), typeof(float)
-            }
-        );
-        var drawRectSimple = AccessTools.Method(
-            typeof(SpriteBatch),
-            nameof(SpriteBatch.Draw),
-            new[] { typeof(Texture2D), typeof(Rectangle), typeof(Rectangle?), typeof(Color) }
-        );
-
-        if (drawVecScale != null)
-            _harmony.Patch(drawVecScale, prefix: new HarmonyMethod(typeof(ModEntry), nameof(PrefixDrawVecScale)));
-        if (drawRectDest != null)
-            _harmony.Patch(drawRectDest, prefix: new HarmonyMethod(typeof(ModEntry), nameof(PrefixDrawRect)));
-        if (drawRectSimple != null)
-            _harmony.Patch(drawRectSimple, prefix: new HarmonyMethod(typeof(ModEntry), nameof(PrefixDrawRect)));
-
-        this.Monitor.Log("HDPortraitScale active: auto-scaling 128x128 (2x) Portraits/* sprite sheets.", LogLevel.Info);
+        var harmony = new Harmony(this.ModManifest.UniqueID);
+        harmony.Patch(AccessTools.Method(typeof(SpriteBatch), nameof(SpriteBatch.Draw),
+            [typeof(Texture2D), typeof(Vector2), typeof(Rectangle?), typeof(Color), typeof(float),
+             typeof(Vector2), typeof(Vector2), typeof(SpriteEffects), typeof(float)]),
+            prefix: new HarmonyMethod(typeof(ModEntry), nameof(ScalePositionDraw)));
+        harmony.Patch(AccessTools.Method(typeof(SpriteBatch), nameof(SpriteBatch.Draw),
+            [typeof(Texture2D), typeof(Rectangle), typeof(Rectangle?), typeof(Color), typeof(float),
+             typeof(Vector2), typeof(SpriteEffects), typeof(float)]),
+            prefix: new HarmonyMethod(typeof(ModEntry), nameof(ScaleDestinationDraw)));
+        harmony.Patch(AccessTools.Method(typeof(SpriteBatch), nameof(SpriteBatch.Draw),
+            [typeof(Texture2D), typeof(Rectangle), typeof(Rectangle?), typeof(Color)]),
+            prefix: new HarmonyMethod(typeof(ModEntry), nameof(ScaleDestinationSource)));
+        harmony.Patch(AccessTools.Method(typeof(SpriteBatch), nameof(SpriteBatch.Draw),
+            [typeof(Texture2D), typeof(Vector2), typeof(Rectangle?), typeof(Color)]),
+            prefix: new HarmonyMethod(typeof(ModEntry), nameof(ScaleSimplePositionDraw)));
     }
 
-    private void OnAssetReady(object? sender, AssetReadyEventArgs e)
+    private static int ScaleSource(Texture2D texture, ref Rectangle? sourceRectangle)
     {
-        if (!e.NameWithoutLocale.StartsWith("Portraits/"))
-            return;
-        try
+        if (sourceRectangle is not { Width: 64, Height: 64 } source || texture.Width < 256 || texture.Width % 128 != 0)
+            return 1;
+
+        int tileSize = texture.Width / 2;
+        if (texture.Height % tileSize != 0 || texture.Name is not { } name
+            || !(name.StartsWith("Portraits/", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("Portraits\\", StringComparison.OrdinalIgnoreCase)))
+            return 1;
+
+        // Vanilla computes the emotion index using the physical sheet width and 64px tiles.
+        int index = source.Y / 64 * (texture.Width / 64) + source.X / 64;
+        int rows = texture.Height / tileSize;
+        if (index >= rows * 2 || index < 0)
+            index = 0;
+
+        sourceRectangle = new Rectangle(index % 2 * tileSize, index / 2 * tileSize, tileSize, tileSize);
+        return tileSize / 64;
+    }
+
+    private static void ScalePositionDraw(Texture2D texture, ref Rectangle? sourceRectangle, ref Vector2 origin, ref Vector2 scale)
+    {
+        int factor = ScaleSource(texture, ref sourceRectangle);
+        if (factor > 1)
         {
-            if (this.Helper.GameContent.Load<Texture2D>(e.NameWithoutLocale) is Texture2D tex && tex.Width >= 256 && tex.Width % 128 == 0)
-            {
-                int factor = tex.Width / 128; // 256 -> 2x (128px tiles), 512 -> 4x (256px tiles)
-                if (factor >= 2)
-                {
-                    HdTextures.Remove(tex);
-                    HdTextures.Add(tex, new BoxedScale(factor));
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            this.Monitor.Log($"HDPortraitScale skipped {e.NameWithoutLocale}: {ex.Message}", LogLevel.Trace);
+            origin *= factor;
+            scale /= factor;
         }
     }
 
-    private static bool TryGetHdScale(Texture2D? texture, Rectangle? sourceRectangle, out int factor)
+    private static void ScaleDestinationDraw(Texture2D texture, ref Rectangle? sourceRectangle, ref Vector2 origin)
     {
-        factor = 1;
-        if (texture == null || !sourceRectangle.HasValue)
-            return false;
-        Rectangle src = sourceRectangle.Value;
-        if (src.Width != 64 || src.Height != 64)
-            return false;
-        if (HdTextures.TryGetValue(texture, out BoxedScale? boxed))
-        {
-            factor = boxed.Factor;
+        int factor = ScaleSource(texture, ref sourceRectangle);
+        if (factor > 1)
+            origin *= factor;
+    }
+
+    private static void ScaleDestinationSource(Texture2D texture, ref Rectangle? sourceRectangle)
+        => ScaleSource(texture, ref sourceRectangle);
+
+    private static bool ScaleSimplePositionDraw(SpriteBatch __instance, Texture2D texture, Vector2 position,
+        Rectangle? sourceRectangle, Color color)
+    {
+        int factor = ScaleSource(texture, ref sourceRectangle);
+        if (factor == 1)
             return true;
-        }
+
+        __instance.Draw(texture, position, sourceRectangle, color, 0f, Vector2.Zero, 1f / factor, SpriteEffects.None, 0f);
         return false;
-    }
-
-    private static void PrefixDrawVecScale(
-        Texture2D texture,
-        ref Rectangle? sourceRectangle,
-        ref Vector2 origin,
-        ref float scale)
-    {
-        if (!TryGetHdScale(texture, sourceRectangle, out int f))
-            return;
-        Rectangle r = sourceRectangle!.Value;
-        sourceRectangle = new Rectangle(r.X * f, r.Y * f, r.Width * f, r.Height * f);
-        origin *= f;
-        scale /= f;
-    }
-
-    private static void PrefixDrawRect(
-        Texture2D texture,
-        ref Rectangle? sourceRectangle)
-    {
-        if (!TryGetHdScale(texture, sourceRectangle, out int f))
-            return;
-        Rectangle r = sourceRectangle!.Value;
-        sourceRectangle = new Rectangle(r.X * f, r.Y * f, r.Width * f, r.Height * f);
     }
 }

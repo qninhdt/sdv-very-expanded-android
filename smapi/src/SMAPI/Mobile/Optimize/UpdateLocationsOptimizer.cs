@@ -151,8 +151,7 @@ internal static class UpdateLocationsOptimizer
         GameLocation? current = Game1.currentLocation;
         Game1.loopingLocationCues.Update(current);
 
-        // Periodic belt-and-suspenders flush of background NetEvents every 64 ticks
-        bool forcePeriodicFlush = (Game1.ticks & 63) == 0;
+        int tick = Game1.ticks;
 
         IList<GameLocation> locations = Game1.locations;
         int count = locations.Count;
@@ -162,6 +161,8 @@ internal static class UpdateLocationsOptimizer
             if (loc == null)
                 continue;
 
+            // Spread the 64-tick background NetEvent flush across the world to avoid one heavy tick.
+            bool forcePeriodicFlush = ((tick + i) & 63) == 0;
             UpdateLocationOrSkip(__instance, updateLocation, loc, current, time, forcePeriodicFlush);
 
             // Walk instanced building interiors ONLY when the location actually has buildings

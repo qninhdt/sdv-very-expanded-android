@@ -9,7 +9,7 @@
 
 1. **Chỉ hỗ trợ đúng 2 ngôn ngữ: Tiếng Anh (`en`) và Tiếng Việt (`vi`)**
    - `en` là nguồn chuẩn (`default` trong SMAPI) và là fallback an toàn nếu một khóa nào đó chưa kịp dịch.
-   - `vi` là ngôn ngữ đích chính thức, được đồng bộ xuyên suốt từ **Launcher Android → SMAPI → Game gốc (Vanilla 1.6) → Toàn bộ 87 mods**.
+   - Launcher dùng lựa chọn ngôn ngữ riêng. Ngôn ngữ chọn trong game điều khiển bản dịch game gốc và bản dịch các mod qua SMAPI.
    - Không mang theo ~20 ngôn ngữ thừa khác vào APK hay `i18n.zip`, giúp nhẹ dung lượng và dễ bảo trì.
 2. **Giọng văn miền Bắc chuẩn — Tự nhiên như người thật nói — 0% AI slop**
    - Mọi hội thoại phải tuân thủ tuyệt đối [03-quy-tac-dich-va-chong-ai-slop.md](03-quy-tac-dich-va-chong-ai-slop.md).
@@ -67,7 +67,7 @@ flowchart LR
 ### Phase 2A — Hạ tầng Tiếng Việt & Khóa 2 ngôn ngữ Anh–Việt
 - Đóng gói `ILoveFish.VietnameseTranslation` (rút gọn & chuẩn hóa cho Android) vào modpack; xử lý tương thích với `FontSmasher` / `No Font Shadow`.
 - Bật `"vi"` trong `i18n/manifest.json`, tạo cấu trúc `i18n/vi/`.
-- Cấu hình Launcher (`L10nTool.cs`) chỉ hỗ trợ 2 lựa chọn `English` / `Tiếng Việt`, đồng bộ gọn gàng với ngôn ngữ game.
+- Launcher (`L10nTool.cs`) chỉ hỗ trợ `English` và `Tiếng Việt`. Tích hợp mục Tiếng Việt vào menu ngôn ngữ trong game Android.
 - **Mốc kiểm tra:** Build APK cài chạy thử, vào màn hình chính game hiện tiếng Việt sắc nét không vỡ dấu, không lỗi font.
 
 ### Phase 2B — Dựng bộ chuẩn Glossary, Mạng lưới nhân vật & Công cụ tự động
@@ -86,6 +86,7 @@ flowchart LR
 - **Romanceable Rasmodia (2,814 keys):** Tách sạch khỏi file SVE cũ đi kèm, sửa toàn bộ lỗi thuật ngữ (`ectoplasm`...), sửa xưng hô bé Morgan & giọng văn pháp sư nữ Rasmodia cho mượt và khớp với SVE/Vanilla.
 
 ### Phase 2E — Nhóm C1 (15 mod NPC / Hội thoại còn lại — 7,470 keys)
+- Thống nhất tên **Nhà văn hóa** cho `Community Center` trong toàn bộ bản dịch và glossary, đối chiếu với XNB tiếng Việt trước khi dịch tiếp.
 - Dịch từng nhân vật theo đúng hồ sơ trong `04-mang-luoi-quan-he-nhan-vat.md` (hoặc nếu người dùng quyết định tải thêm nguồn cộng đồng cho 6–8 mod như Sen/Caroline/Rodney/Nora/Clint/GiEX thì đưa qua cùng pipeline audit + biên tập).
 - Đảm bảo tương thích xưng hô đặc biệt cho `Childhood Sweetheart Caroline` (bạn thuở nhỏ → người yêu), `Clint Reforged` (hẹn hò được), và `Spouses React to Death` (xưng hô vợ/chồng khớp 100% với Vanilla/SVE/RSV).
 

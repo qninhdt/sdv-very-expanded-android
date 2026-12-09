@@ -75,7 +75,7 @@ Nhờ cơ chế `i18n.zip` độc lập đã xây ở Phase 1, vòng lặp sửa
 - **Sửa Launcher / Vanilla XNB / Font:** Build lại APK (`make apk`) và cài kiểm thử.
 
 ### Bộ 10 Kịch bản Smoke-Test Bắt buộc trên Android
-1. **Đổi ngôn ngữ 2 chiều Anh ↔ Việt:** Mở Launcher chọn Tiếng Việt → vào game hiện tiếng Việt ngay; chuyển lại English → 100% tiếng Anh sạch sẽ không sót chữ Việt.
+1. **Đổi ngôn ngữ hai chiều Anh ↔ Việt:** Mở menu ngôn ngữ trong game, chọn Tiếng Việt rồi chuyển lại English. Khởi động lại game để xác nhận lựa chọn được lưu. Kiểm tra lựa chọn ngôn ngữ của Launcher riêng.
 2. **Kiểm tra Font & Dấu thanh tiếng Việt:** Kiểm tra các chữ dấu kép (`Ắ, Ặ, Ễ, Ộ, Ự, Ỷ, Đ`) ở 5 vị trí: Màn hình tiêu đề, Hộp thoại NPC, Tooltip vật phẩm trong túi đồ, Menu GMCM, và Bảng thông tin `LookupAnything` / `UIInfoSuite2`.
 3. **Kiểm tra Chia giới tính động (`^` và `${anh^chị}$`):** Tạo 2 file save (1 Farmer **Nam**, 1 Farmer **Nữ**), nói chuyện với Abigail (Vanilla `^`), Daia/Corine (RSV `${anh^chị}$`), Eloise (East Scarp) → xác nhận không bao giờ hiện ký tự `^` thô, không hiện `"Anh/Chị"`, và đúng giới tính.
 4. **Kiểm tra Rasmodia (Nữ):** Vào Tháp Pháp sư nói chuyện với Rasmodia & đọc thư/hội thoại Morgan → xác nhận 100% xưng hô nữ cho Rasmodia và `cháu/em` cho Morgan, không còn chữ `"ông ấy"` hay `"chất nguyên sinh"`.

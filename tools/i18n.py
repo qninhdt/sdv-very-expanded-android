@@ -336,7 +336,7 @@ def extract_launcher_en_keys() -> dict[str, str]:
         text = cs.read_text(encoding="utf-8", errors="ignore")
         for m in pattern.finditer(text):
             raw = m.group(1)
-            val = bytes(raw, "utf-8").decode("unicode_escape")
+            val = raw.encode("ascii", "backslashreplace").decode("unicode_escape")
             keys[val] = val
     return keys
 
@@ -1135,16 +1135,215 @@ def cmd_normalize_north(args):
     print(f"normalize-north [{mode}]: {total_subs} replacements across {changed_keys} keys in {changed_files} files | remaining_review_keys={review_hits}")
 
 
+_EVENT_CMD_RE = re.compile(r"(?:^|/)(?:skippable|pause\s+\d|move\s+|speak\s+|splitSpeak\s+|faceDirection\s+|viewport\s+|emote\s+|warp\s+|end(?:/|$))")
+_SPEAK_ACTOR_RE = re.compile(r'(?:^|/|\))\s*(?:speak|splitSpeak)\s+([A-Za-z0-9_.-]+)\s+"([^"]+)"')
+_NON_ACTOR_SPEECH_RE = re.compile(r'(?:^|/|\))\s*(?:message|textAboveHead\s+\S+)\s+"([^"]+)"')
+_QUICK_Q_RE = re.compile(r"quickQuestion\s+#([^(/]+)")
+_VI_DIAC_RE = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]", re.I)
+_VI_TONES = "àáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ"
+_DOUBLE_TONE_VOWEL_RE = re.compile(rf"[{_VI_TONES}]{{2,}}", re.I)
+_BAD_CLUSTER_RE = re.compile(
+    rf"\b[a-zà-ỹđ]*[{_VI_TONES}ăâđêôơư][a-zà-ỹđ]*(?:gn|hg|hc|hn|hm|hp|ht|hk|nhg)\b"
+    rf"|\b[a-zà-ỹđ]*(?:ưo|oư|iê[aăâeêoôơ]|ươ[aăâeêoôơy])[{_VI_TONES}a-zà-ỹđ]*\b",
+    re.I,
+)
+_FRIEND_PHRASE_RE = re.compile(
+    r"\b(?:(?:người|ông|bà|cô|chú|cậu|anh|em|chị|tình|kết|làm|bầu|các|những|hai|chỉ\s+là)\s+bạn|bạn\s+(?:thân|bè|tốt|cũ|mới|học|đời|cùng|đồng\s+hành|tâm\s+giao|mình|lâu\s+năm|nhảy|trẻ|trai|gái))\b",
+    re.IGNORECASE,
+)
+_UNIT_CONVERSION_EN_RE = re.compile(r"\b(?:lbs?|pounds?|miles?|feet|foot|inch(?:es)?|fahrenheit|°f)\b", re.I)
+
+
+def _extract_spoken_segments(val: str) -> list[tuple[str | None, str]]:
+    """Extract (actor_or_none, spoken_text) tuples cleanly from event scripts or plain dialogue."""
+    if _EVENT_CMD_RE.search(val):
+        segs: list[tuple[str | None, str]] = []
+        for m in _SPEAK_ACTOR_RE.finditer(val):
+            segs.append((m.group(1), m.group(2)))
+        for m in _NON_ACTOR_SPEECH_RE.finditer(val):
+            segs.append((None, m.group(1)))
+        for m in _QUICK_Q_RE.finditer(val):
+            for opt in m.group(1).split("#"):
+                if opt.strip():
+                    segs.append((None, opt.strip()))
+        return segs
+    return [(None, val)]
+
+
+_RE_QUERY = re.compile(r"\$query\s+[^#]+#")
+_RE_CP_TOK = re.compile(r"\$\{\{[^}]+\}\}")
+_RE_GENDER_TOK = re.compile(r"(?<!\$)\$\{(?!\{)([^{}]*)\}(\$)?")
+_RE_BRACE_TOK = re.compile(r"\{\{[^}]+\}\}|\{\d+\}")
+_RE_HASH_TOK = re.compile(r"#\$[a-zA-Z0-9_]+#?")
+_RE_DOLLAR_TOK = re.compile(r"\$[a-zA-Z0-9]+")
+_RE_PCT_TOK = re.compile(r"%(?:adj|noun|nouns|farm|pet|spouse|fork|name|place|time|season|year|band|book|rival|favorite|kid1|kid2|item|noturn|secretsanta|revealtaste|firstnameletter)\b")
+_RE_BRACKET_TOK = re.compile(r"\[[^\]]+\]")
+_RE_MULTI_WS = re.compile(r"\s+")
+
+_RE_STRUCT_TOK_PATS = [
+    re.compile(r"\$\{\{[^}]+\}\}"),
+    re.compile(r"#\$[a-zA-Z0-9]+#?"),
+    _RE_PCT_TOK,
+    re.compile(r"\$q\s+-?\d+\s+[A-Za-z0-9_./-]+\s*#|\$r\s+-?\d+\s+\d+\s+[A-Za-z0-9_.-]+#"),
+]
+_RE_Q_SPACE = re.compile(r"(\$q\s+-?\d+\s+\S+)\s+#")
+_RE_TYPO_HASH_MOOD = re.compile(r"#(\$[0-9]+)(?!#)|#(\$[hsuael])(?=#\$[be]#)")
+_RE_MD_BOLD = re.compile(r"(?:^|\s)\*\*[^*\n]{1,60}\*\*(?=\s|[.,!?]|$)")
+_RE_STYLE_NUM_TOK = re.compile(r"(?<![\[0-9\$])\$[0-9]+(?![0-9]*(?:g|G|\s*vàng|\s*gold|[.,]\d))")
+_RE_STYLE_MOOD_TOK = re.compile(r"\$[hsuael](?![a-zA-Z0-9])")
+_RE_STYLE_AT_TOK = re.compile(r"(?<![a-zA-Z0-9_.])@(?!\w)")
+_RE_PCT_WORD = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:percent|phần\s+trăm)\b", re.IGNORECASE)
+_RE_HUNDRED_PCT = re.compile(r"\b(?:a\s+|one\s+)?hundred\s+(?:percent|phần\s+trăm)\b", re.IGNORECASE)
+_RE_NUM_VAL = re.compile(r"(?<![a-zA-Z0-9_])\d+(?:[.,]\d+)?%?")
+_RE_LY_WORD = re.compile(r"\b([a-z]{4,}ly)\b")
+_RE_GENDER_START = re.compile(r"(?<!\$)\$\{(?!\{)")
+_RE_MISSING_DOLLAR = re.compile(r"[^\s\d\$]\d+#\$[be]#")
+_RE_NARR_PCT = re.compile(r"%[A-Z][^\n#$]*")
+_RE_BAN_WORD = re.compile(r"\bbạn\b")
+_RE_INTIMATE_WORD = re.compile(
+    r"(?<!thú )(?<!tôi )(?<!trông )(?<!con )(?<!bé )(?<!nhân )\b(?:em yêu|anh yêu|cục cưng|cưng(?!\s+(?:bé|nó|chiều|nựng|nhất|lắm|quá|ơi)))\b",
+    re.IGNORECASE,
+)
+_RE_CUA_WORD = re.compile(r"\bcủa\b", re.IGNORECASE)
+_RE_COLLAPSE_CHAR = re.compile(r"(.)\1+", re.IGNORECASE)
+_RE_DIALOGUE_SPLIT = re.compile(r"#\$[be]#")
+_RE_VI_Q_ENDING = re.compile(r"(?:\b(?:không|chưa|chứ|sao|nhỉ|à|hả|ư|nào|đâu|ai|gì|tại\s+sao|vì\s+sao|bao\s+nhiêu|bao\s+giờ|phải\s+không|đúng\s+không))\s*\.?$", re.IGNORECASE)
+_APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
+
+
+def _strip_gender_split_for_len(raw_vi: str, raw_en: str) -> tuple[str, str]:
+    """Return (et_plain, vt_plain) choosing a single branch when one side uses M^F '^' splitting."""
+    vi_norm = _RE_GENDER_TOK.sub(" X ", raw_vi)
+    en_norm = _RE_GENDER_TOK.sub(" X ", raw_en)
+
+    def _pick_branch(s_norm: str) -> str:
+        if s_norm.count("^") == 1:
+            left, right = s_norm.split("^", 1)
+            if ("#$e#" in left and "#$e#" in right) or ("#$b#" in left and "#$b#" in right and "#$e#" not in right) or ("#$e#" not in s_norm and "#$b#" not in s_norm):
+                return _strip_sdv_tokens(left)
+        kept = []
+        for chunk in _RE_DIALOGUE_SPLIT.split(s_norm):
+            if "^" in chunk:
+                l_c, r_c = chunk.split("^", 1)
+                kept.append(r_c if len(r_c) > len(l_c) * 1.4 else l_c)
+            else:
+                kept.append(chunk)
+        return _strip_sdv_tokens(" ".join(kept))
+
+    et_res = _pick_branch(en_norm) if ("^" in en_norm and "^" not in vi_norm) else _strip_sdv_tokens(raw_en)
+    vt_res = _pick_branch(vi_norm) if ("^" in vi_norm and "^" not in en_norm) else _strip_sdv_tokens(raw_vi)
+    return et_res, vt_res
+
+
+def _strip_sdv_tokens(val: str) -> str:
+    """Strip Stardew/SMAPI formatting, dialogue conditions, and tags for prose analysis."""
+    s = _RE_QUERY.sub(" ", val)
+    s = _RE_CP_TOK.sub(" ", s)
+    s = _RE_GENDER_TOK.sub(" X ", s)
+    s = _RE_BRACE_TOK.sub(" X ", s)
+    s = _RE_HASH_TOK.sub(" ", s)
+    s = _RE_DOLLAR_TOK.sub(" ", s)
+    s = _RE_PCT_TOK.sub(" X ", s)
+    s = re.sub(r"%(?!\d)(?=\w)", "", s)
+    s = _RE_BRACKET_TOK.sub(" ", s)
+    return _RE_MULTI_WS.sub(" ", s).strip()
+
+
+def _branch_for_token_check(raw_vi: str, raw_en: str, prefer_right: bool = False) -> str:
+    """When VI duplicates lines via 'male^female' while EN doesn't, inspect one branch per split."""
+    vi_ph = _RE_GENDER_TOK.sub(" ${GEN} ", raw_vi)
+    en_ph = _RE_GENDER_TOK.sub(" ${GEN} ", raw_en)
+    if "^" not in vi_ph or "^" in en_ph:
+        return raw_vi
+    if vi_ph.count("^") == 1:
+        left, right = vi_ph.split("^", 1)
+        if ("#$e#" in left and "#$e#" in right) or ("#$b#" in left and "#$b#" in right and "#$e#" not in right):
+            return right if prefer_right else left
+    parts_vi = re.split(r"(#\$[be]#)", vi_ph)
+    out = []
+    for p in parts_vi:
+        if "^" in p and not p.startswith("#$"):
+            l_p, r_p = p.split("^", 1)
+            out.append(r_p if prefer_right else l_p)
+        else:
+            out.append(p)
+    return "".join(out)
+
+
+def _extract_struct_tokens(val: str) -> tuple[dict[str, int], dict[str, int]]:
+    """Extract (critical_tokens, style_tokens) counts for EN-VI parity verification."""
+    norm = val.replace("#$b$", "#$b#").replace("#e#", "#$e#")
+    norm = _RE_TYPO_HASH_MOOD.sub(lambda m: m.group(1) or m.group(2), _RE_Q_SPACE.sub(r"\1#", norm))
+    crit: dict[str, int] = defaultdict(int)
+    style: dict[str, int] = defaultdict(int)
+    for pat in _RE_STRUCT_TOK_PATS:
+        for tok in pat.findall(norm):
+            crit[tok] += 1
+    for tok in _RE_STYLE_NUM_TOK.findall(norm):
+        style[tok] += 1
+    for tok in _RE_STYLE_MOOD_TOK.findall(norm):
+        style[tok] += 1
+    for tok in _RE_STYLE_AT_TOK.findall(norm):
+        style[tok] += 1
+    return dict(crit), dict(style)
+
+
+def _norm_numbers(text: str) -> list[str]:
+    """Extract normalized numeric tokens >= 100 or percentages to detect missing/changed values."""
+    s = _RE_HUNDRED_PCT.sub("100%", text)
+    s = _RE_PCT_WORD.sub(r"\1%", s)
+    out = []
+    for raw in _RE_NUM_VAL.findall(s):
+        is_pct = raw.endswith("%")
+        digits = raw.replace(".", "").replace(",", "").replace("%", "")
+        if not digits:
+            continue
+        if is_pct or int(digits) >= 100:
+            out.append(digits + ("%" if is_pct else ""))
+    return sorted(out)
+
+
+def _has_true_english_adverb_ly(en_text: str, non_adv_ly: set[str]) -> bool:
+    for w in _RE_LY_WORD.findall(en_text.lower()):
+        if w not in non_adv_ly:
+            return True
+    return False
+
+
 def cmd_lint_vi(args):
-    """Lint i18n/vi/ against glossary.json and character-graph.json (pronouns, dialect, AI slop)."""
+    """Bilingual, actor-aware, low-FP Vietnamese LQA linter against glossary.json and character-graph.json."""
     glossary = json.loads((I18N_ROOT / "glossary.json").read_text(encoding="utf-8"))
     graph = json.loads((I18N_ROOT / "character-graph.json").read_text(encoding="utf-8"))
 
     forbidden_terms = [(re.compile(x["pattern"], re.IGNORECASE), x["reason"]) for x in glossary.get("forbiddenTerms", [])]
+    known_typos = [(re.compile(x["pattern"]), x["reason"]) for x in glossary.get("knownTypos", [])]
     slash_res = [re.compile(p) for p in glossary.get("forbiddenPronounSlash", [])]
     south_safe = [re.compile(r["pattern"], re.IGNORECASE) for r in glossary.get("southToNorthSafe", [])]
     south_rev = [re.compile(p, re.IGNORECASE) for p in glossary.get("southReviewPatterns", [])]
     slop_res = [re.compile(p, re.IGNORECASE) for p in glossary.get("aiSlopPatterns", [])]
+    calque_rules = [(re.compile(x["pattern"], re.IGNORECASE), x["reason"]) for x in glossary.get("calquePatterns", [])]
+
+    terms_map: dict[str, str] = glossary.get("terms", {})
+    term_aliases: dict[str, list[str]] = glossary.get("termAliases", {})
+    term_res = [
+        (
+            en_t,
+            re.compile(r"\b" + re.escape(en_t.translate(_APOSTROPHES)) + r"\b", re.IGNORECASE),
+            tuple(a.lower().translate(_APOSTROPHES) for a in (vi_t, *term_aliases.get(en_t, []))),
+        )
+        for en_t, vi_t in terms_map.items()
+    ]
+
+    boi_allowed = glossary.get("passiveAllowedBoiVerbs", [])
+    boi_allowed_alt = "|".join(boi_allowed) if boi_allowed else "$^"
+    passive_boi_re = re.compile(rf"\b(?:bị|được)\s+(?!{boi_allowed_alt})[a-zà-ỹ]+(?:\s+[a-zà-ỹ]+)?\s+bởi\b", re.IGNORECASE)
+
+    mot_allowed = "|".join(glossary.get("motCachAllowedNext", ["để"]))
+    mot_cach_re = re.compile(rf"\bmột\s+cách\s+(?!{mot_allowed}\b)[a-zà-ỹ]{{2,}}", re.IGNORECASE)
+    non_adv_ly = {w.lower() for w in glossary.get("nonAdverbLyWords", [])}
+
+    mixed_words = [re.escape(w) for w in glossary.get("mixedEnWords", [])]
+    mixed_en_re = re.compile(r"\b(?:" + "|".join(mixed_words) + r")\b", re.IGNORECASE) if mixed_words else None
 
     child_names = {c.lower() for c, info in graph.get("characters", {}).items() if info.get("ageGroup") == "child"}
     child_forbid = [re.compile(p, re.IGNORECASE) for p in graph.get("ageGroupRules", {}).get("child", {}).get("forbiddenSelf", [])]
@@ -1157,72 +1356,297 @@ def cmd_lint_vi(args):
         if info.get("forbiddenPatterns")
     }
 
+    en_root = I18N_ROOT / "en"
     vi_root = I18N_ROOT / "vi"
     targets = [p for p, _ in _load_locale_mod_files("vi", args.mod)] if args.mod else sorted(vi_root.rglob("*.json"))
 
-    errs = []
-    warns = defaultdict(int)
-    slop_samples = []
+    errs: list[tuple[str, str]] = []
+    warn_details: dict[str, list[str]] = defaultdict(list)
+    warns: dict[str, int] = defaultdict(int)
+
+    def add_err(cat: str, msg: str):
+        errs.append((cat, f"[{cat}] {msg}"))
+
+    def add_warn(cat: str, msg: str):
+        warns[cat] += 1
+        if len(warn_details[cat]) < max(args.limit, 50):
+            warn_details[cat].append(msg)
 
     for fp in targets:
+        rel_p = fp.relative_to(vi_root)
         rel = str(fp.relative_to(ROOT))
-        # Determine mod UID from path (i18n/vi/mods/<uid>.json or i18n/vi/mods/<uid>/*.json)
-        parts = fp.relative_to(vi_root).parts
-        mod_uid_l = ""
-        if len(parts) >= 2 and parts[0] == "mods":
-            mod_uid_l = Path(parts[1]).stem.lower()
+        rel_l = str(rel_p).lower()
+        parts = rel_p.parts
+        mod_uid_l = Path(parts[1]).stem.lower() if len(parts) >= 2 and parts[0] == "mods" else ""
+
+        en_fp = en_root / rel_p
+        en_data = json.loads(en_fp.read_text(encoding="utf-8")) if en_fp.exists() else {}
         data = json.loads(fp.read_text(encoding="utf-8"))
+
+        is_ev_file = "events" in rel_l
+        is_cfg = "config" in rel_l or rel_l in ("_launcher.json", "_smapi.json")
+        is_prose_dialogue = any(x in rel_l for x in ("dialogue", "events", "festivals", "misc"))
+
         for k, v in data.items():
+            en_v = en_data.get(k, "")
+            kl = k.lower()
+            is_cfg_key = is_cfg or kl.startswith("config.") or "credits" in kl
+
+            # 0. NFC normalization check
+            if unicodedata.normalize("NFC", v) != v:
+                add_err("UNICODE-NFD", f"{rel}:{k} -> non-NFC decomposed Vietnamese")
+
+            # Skip linguistic checks on untranslated strings (vi == en), ignoring pure tokens/punct/numbers
+            if en_v and v.strip() == en_v.strip():
+                plain_chk = _strip_sdv_tokens(en_v)
+                plain_alpha = re.sub(r"[^a-zA-Z]+", "", plain_chk)
+                if len(plain_alpha) >= 3 and re.search(r"[a-z]{2,}", plain_chk):
+                    add_warn("untranslated", f"{rel}:{k} -> {plain_chk[:90]}")
+                continue
+
+            # 1. Forbidden terms & Pronoun slash
             for pat, reason in forbidden_terms:
                 if pat.search(v):
-                    errs.append(f"[TERM] {rel}:{k} -> {reason}")
+                    add_err("TERM", f"{rel}:{k} -> {reason}")
             for pat in slash_res:
                 if pat.search(v):
-                    errs.append(f"[SLASH] {rel}:{k} -> forbidden pronoun slash in: {v[:90]}")
-            # Infer speaker from key prefix/segments (skip multi-character event/heart scripts unless direct dialogue/gift/quest)
-            segs = [s.lower() for s in re.split(r"[._/\-]", k) if s]
-            kl = k.lower()
-            is_event_multi = (
-                "hearts" in kl or "heart." in kl or "apprentice" in kl or "orderevent" in kl
-                or "playwith" in kl or k.startswith("event")
-            )
-            for seg in segs[:2]:
-                if seg in child_names and not is_event_multi:
-                    for cf in child_forbid:
-                        if cf.search(v):
-                            errs.append(f"[CHILD-PRONOUN:{seg}] {rel}:{k} -> {v[:90]}")
-                            break
-                if seg in char_forbid:
-                    req_mod, pats = char_forbid[seg]
-                    if req_mod and req_mod != mod_uid_l:
+                    add_err("SLASH", f"{rel}:{k} -> {v[:90]}")
+
+            # 2. Broken gender token ${...^...} & punctuation missing '$' before mood digit
+            for start in _RE_GENDER_START.finditer(v):
+                m = _RE_GENDER_TOK.match(v, start.start())
+                if not m or not m.group(2) or "^" not in m.group(1):
+                    add_err("GENDER-TOKEN", f"{rel}:{k} -> expected '${{male^female}}$': {v[start.start():start.start() + 35]}")
+            if _RE_MISSING_DOLLAR.search(v) and not (en_v and _RE_MISSING_DOLLAR.search(en_v)):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> missing '$' before expression digit: {v[:90]}")
+            if _RE_MD_BOLD.search(v) and not (en_v and "**" in en_v):
+                add_err("TYPO", f"{rel}:{k} -> stray markdown bold '**' in dialogue: {v[:90]}")
+
+            # 3. Structural EN-VI token parity (non-event lines)
+            if en_v and not is_ev_file and not _EVENT_CMD_RE.search(en_v):
+                if _EVENT_CMD_RE.search(v):
+                    add_err("TOKEN-CRIT", f"{rel}:{k} -> stray event command leaked into dialogue: {v[:90]}")
+                else:
+                    ec, es = _extract_struct_tokens(en_v)
+                    v_tok_src = _branch_for_token_check(v, en_v, prefer_right=False)
+                    vc, vs = _extract_struct_tokens(v_tok_src)
+                    if ec != vc:
+                        vc_r, vs_r = _extract_struct_tokens(_branch_for_token_check(v, en_v, prefer_right=True))
+                        if ec == vc_r:
+                            vc, vs = vc_r, vs_r
+                        else:
+                            vc_full, vs_full = _extract_struct_tokens(v)
+                            if ec == vc_full:
+                                vc, vs = vc_full, vs_full
+                            elif "^" in _RE_GENDER_TOK.sub("", v) and "^" not in en_v and sum(vc_r.values()) >= sum(vc.values()):
+                                # Pick the branch closer in structure when mixed shared suffix exists after '^'
+                                vc, vs = vc_r, vs_r
+                    if ec != vc:
+                        # Allow EN '#$b' typo when VI fixes it to '#$b#', and allow extra '#$b#' breaks in VI for mobile wrapping
+                        ec_norm = dict(ec)
+                        vc_norm = dict(vc)
+                        if "#$b" in ec_norm and "#$b#" in vc_norm:
+                            ec_norm["#$b#"] = ec_norm.get("#$b#", 0) + ec_norm.pop("#$b")
+                        # Check non-#$b# tokens match strictly, and #$b# is not dropped (vc >= ec)
+                        ec_no_b = {tk: cnt for tk, cnt in ec_norm.items() if tk != "#$b#"}
+                        vc_no_b = {tk: cnt for tk, cnt in vc_norm.items() if tk != "#$b#"}
+                        # Ignore Penny.2hearts.09 style fix where EN omitted leading '$q -1 null#' before '#$r'
+                        if en_v.startswith("#") and "#$r " in en_v and "$q " not in en_v and "$q -1 null#" in vc_no_b:
+                            vc_no_b.pop("$q -1 null#", None)
+                        if ec_no_b == vc_no_b and vc_norm.get("#$b#", 0) >= ec_norm.get("#$b#", 0):
+                            add_warn("token_split", f"{rel}:{k} -> extra '#$b#' line breaks EN={ec_norm.get('#$b#',0)} vs VI={vc_norm.get('#$b#',0)}")
+                        else:
+                            add_err("TOKEN-CRIT", f"{rel}:{k} -> EN/VI structural token mismatch {ec} vs {vc}")
+                    if ec == vc and es != vs:
+                        # Out-of-range/double-typed tokens ($55, $00) vs plain expression deltas ($0..$35, @)
+                        bad_v = {}
+                        for tk, cnt in vs.items():
+                            if cnt > es.get(tk, 0) and tk.startswith("$"):
+                                num_s = tk[1:]
+                                if (num_s.isdigit() and (int(num_s) > 35 or (len(num_s) >= 2 and num_s.startswith("0")))):
+                                    bad_v[tk] = cnt
+                        if bad_v:
+                            add_err("TOKEN-CRIT", f"{rel}:{k} -> invalid expression token {bad_v} (expected {es})")
+                        else:
+                            add_warn("token_drop", f"{rel}:{k} -> token delta EN={es} vs VI={vs}")
+
+            # 4. Actor-aware pronoun rules (dialogue + inside event speak commands)
+            segs_v = _extract_spoken_segments(v)
+            segs_e = _extract_spoken_segments(en_v) if en_v else []
+
+            if is_ev_file or _EVENT_CMD_RE.search(v) or kl.startswith("event"):
+                for actor, line in segs_v:
+                    if not actor:
                         continue
-                    for cf in pats:
-                        if cf.search(v):
-                            errs.append(f"[CHAR-RULE:{seg}] {rel}:{k} -> {v[:90]}")
+                    al = actor.lower()
+                    if al in child_names:
+                        for cf in child_forbid:
+                            if cf.search(line):
+                                add_err("EVENT-PRONOUN", f"{rel}:{k} [{actor}] -> {line[:90]}")
+                                break
+                    if al in char_forbid:
+                        req_mod, pats = char_forbid[al]
+                        if not (req_mod and req_mod != mod_uid_l):
+                            for cf in pats:
+                                if cf.search(line):
+                                    add_err("CHAR-RULE", f"{rel}:{k} [{actor}] -> {line[:90]}")
+                                    break
+            else:
+                segs_key = [s.lower() for s in re.split(r"[._/\-]", k) if s]
+                is_event_multi = (
+                    "hearts" in kl or "heart." in kl or "apprentice" in kl
+                    or "orderevent" in kl or "playwith" in kl
+                )
+                for seg in segs_key[:2]:
+                    if seg in child_names and not is_event_multi:
+                        # Skip keys addressing the child (e.g. Morgan.Arrival.06: "There are rules, Morgan.")
+                        is_addressed = ".arrival." in kl or bool(re.search(rf"\b{re.escape(seg)}\b\s*(?:ạ|ơi|,|!|\?)", v, re.IGNORECASE))
+                        if not is_addressed:
+                            for cf in child_forbid:
+                                if cf.search(v):
+                                    add_err("CHILD-PRONOUN", f"{rel}:{k} -> {v[:90]}")
+                                    break
+                    if seg in char_forbid:
+                        req_mod, pats = char_forbid[seg]
+                        if req_mod and req_mod != mod_uid_l:
+                            continue
+                        for cf in pats:
+                            if cf.search(v):
+                                add_err("CHAR-RULE", f"{rel}:{k} -> {v[:90]}")
+
+            # Prose text for linguistic & bilingual checks
+            vt_plain = " ".join(_strip_sdv_tokens(t) for _, t in segs_v).strip()
+            et_plain = " ".join(_strip_sdv_tokens(t) for _, t in segs_e).strip() if segs_e else ""
+            if not vt_plain:
+                continue
+
+            # 5. Known typos & Telex cluster glitches (only on Vietnamese text)
+            for pat, reason in known_typos:
+                if pat.search(vt_plain):
+                    add_err("TYPO", f"{rel}:{k} -> {reason}: {vt_plain[:90]}")
+            if _VI_DIAC_RE.search(vt_plain):
+                for m in _DOUBLE_TONE_VOWEL_RE.finditer(vt_plain):
+                    collapsed = re.sub(r"(.)\1+", r"\1", m.group(0), flags=re.IGNORECASE)
+                    if _DOUBLE_TONE_VOWEL_RE.search(collapsed):
+                        add_err("TYPO", f"{rel}:{k} -> adjacent double tone '{m.group(0)}' in: {vt_plain[:80]}")
+                for m in _BAD_CLUSTER_RE.finditer(vt_plain):
+                    add_err("TYPO", f"{rel}:{k} -> invalid Vietnamese cluster '{m.group(0)}': {vt_plain[:80]}")
+
+            # 6. Mixed untranslated English words inside Vietnamese-translated dialogue
+            if mixed_en_re and not is_cfg_key and _VI_DIAC_RE.search(vt_plain):
+                for m in mixed_en_re.finditer(vt_plain):
+                    w = m.group(0)
+                    # Ignore if the exact quoted span exists in EN (e.g., song/movie/book title)
+                    if en_v and re.search(rf"['\"][^'\"]*{re.escape(w)}[^'\"]*['\"]", en_v, re.IGNORECASE):
+                        continue
+                    add_err("MIXED-EN", f"{rel}:{k} -> leftover '{w}' in: {vt_plain[:90]}")
+                    break
+
+            # 7. Bilingual checks (warnings, low-FP)
+            if et_plain:
+                # 7a. Calque '-ly' gated by true English -ly adverb
+                if mot_cach_re.search(vt_plain) and _has_true_english_adverb_ly(et_plain, non_adv_ly):
+                    add_warn("calque", f"{rel}:{k} -> '-ly' calque ('một cách ...'): {vt_plain[:90]}")
+
+                # 7b. Number mismatch (>=100 or %), ignoring unit conversion
+                if not is_ev_file and not is_cfg_key and not _UNIT_CONVERSION_EN_RE.search(et_plain):
+                    en_nums = _norm_numbers(et_plain)
+                    vi_nums = _norm_numbers(vt_plain)
+                    if en_nums != vi_nums:
+                        add_warn("num_mismatch", f"{rel}:{k} -> EN={en_nums} vs VI={vi_nums} | {vt_plain[:75]}")
+
+                # 7c. Length ratio anomaly (gender-split aware)
+                if not is_ev_file and not is_cfg_key and len(et_plain) >= 35:
+                    et_len_str, vt_len_str = _strip_gender_split_for_len(v, en_v)
+                    if len(et_len_str) >= 35:
+                        ratio = len(vt_len_str) / max(len(et_len_str), 1)
+                        if ratio > 2.8 or ratio < 0.40:
+                            add_warn("len_anomaly", f"{rel}:{k} -> ratio={ratio:.2f} | EN='{et_len_str[:45]}' | VI='{vt_len_str[:45]}'")
+
+                # 7d. Missing question mark in non-event dialogue (only when VI clause ends with interrogative cue)
+                if not is_ev_file and len(et_plain) >= 15 and et_plain.endswith("?") and "?" not in vt_plain:
+                    if _RE_VI_Q_ENDING.search(vt_plain):
+                        add_warn("punct_mismatch", f"{rel}:{k} -> EN ends '?' missing in VI: {vt_plain[:80]}")
+
+                # 7e. Glossary term consistency (non-config)
+                if not is_cfg_key:
+                    et_terms = et_plain.translate(_APOSTROPHES)
+                    vt_l = vt_plain.lower().translate(_APOSTROPHES)
+                    for en_t, en_pat, aliases in term_res:
+                        if en_pat.search(et_terms) and not any(a in vt_l for a in aliases):
+                            add_warn("glossary", f"{rel}:{k} -> EN '{en_t}' missing standard '{terms_map[en_t]}': {vt_plain[:75]}")
+                            break
+
+            # 8. Monolingual low-FP smells: passive 'bởi', 'của' chain, calques, AI slop, pronoun clash, dialect
+            if passive_boi_re.search(vt_plain):
+                add_warn("calque", f"{rel}:{k} -> passive '... bởi': {vt_plain[:90]}")
+            elif len(vt_plain) < 160 and len(re.findall(r"\bcủa\b", vt_plain, re.IGNORECASE)) >= 3:
+                add_warn("calque", f"{rel}:{k} -> dense 'của' (>=3): {vt_plain[:90]}")
+            else:
+                for pat, reason in calque_rules:
+                    if is_cfg_key and "bạn có thể" in reason:
+                        continue
+                    if pat.search(vt_plain):
+                        add_warn("calque", f"{rel}:{k} -> {reason}: {vt_plain[:90]}")
+                        break
+
+            # Pronoun clash inside same speaker/branch direct dialogue (excluding %Narration, $query | branches, and 'bạn' nouns)
+            if is_prose_dialogue and "guidebook" not in kl:
+                clashed = False
+                for _, spk_txt in segs_v:
+                    for branch in spk_txt.split("|"):
+                        no_narr = _strip_sdv_tokens(_RE_NARR_PCT.sub(" ", branch))
+                        no_friend = _FRIEND_PHRASE_RE.sub(" ", no_narr)
+                        if _RE_BAN_WORD.search(no_friend) and _RE_INTIMATE_WORD.search(no_friend):
+                            add_warn("pronoun_clash", f"{rel}:{k} -> mixed 'bạn' with intimate vocative: {no_narr[:85]}")
+                            clashed = True
+                            break
+                    if clashed:
+                        break
+
             for pat in south_safe:
                 if pat.search(v):
-                    warns["south_safe"] += 1
+                    add_warn("south_safe", f"{rel}:{k} -> {v[:80]}")
                     break
             for pat in south_rev:
                 if pat.search(v):
-                    warns["south_review"] += 1
+                    add_warn("south_review", f"{rel}:{k} -> {v[:80]}")
                     break
             for pat in slop_res:
-                if pat.search(v):
-                    warns["ai_slop"] += 1
-                    if len(slop_samples) < 10:
-                        slop_samples.append(f"{rel}:{k} -> {v[:100]}")
+                if pat.search(vt_plain):
+                    add_warn("ai_slop", f"{rel}:{k} -> {vt_plain[:90]}")
                     break
 
-    print(f"lint-vi summary: errors={len(errs)} | warnings={dict(warns)}")
-    for e in errs[:25]:
-        print(f"  [ERR] {e}")
-    if len(errs) > 25:
-        print(f"  ... and {len(errs) - 25} more errors")
-    if slop_samples:
-        print("  AI-slop samples:")
-        for s in slop_samples[:5]:
-            print(f"    [SLOP] {s}")
+    err_cats: dict[str, int] = defaultdict(int)
+    for c, _ in errs:
+        err_cats[c] += 1
+
+    print(f"lint-vi summary: errors={len(errs)} {dict(err_cats)} | warnings={dict(warns)}")
+    lim = args.limit
+    if args.cat:
+        for req_cat in [c.strip() for c in args.cat.split(",") if c.strip()]:
+            cat_u = req_cat.upper()
+            matched_errs = [msg for c, msg in errs if c == cat_u or req_cat.lower() in c.lower()]
+            matched_warns = warn_details.get(req_cat, [])
+            if matched_errs:
+                print(f"  Errors [{req_cat}] ({len(matched_errs)}):")
+                for m in matched_errs[:lim]:
+                    print(f"    [ERR] {m}")
+            if matched_warns:
+                print(f"  Warnings [{req_cat}] (total={warns.get(req_cat, len(matched_warns))}, showing {min(lim, len(matched_warns))}):")
+                for m in matched_warns[:lim]:
+                    print(f"    [WARN:{req_cat}] {m}")
+    else:
+        for _, msg in errs[:lim]:
+            print(f"  [ERR] {msg}")
+        if len(errs) > lim:
+            print(f"  ... and {len(errs) - lim} more errors (use --cat <CAT> or --limit)")
+        for sample_cat in ("calque", "ai_slop"):
+            if warn_details[sample_cat]:
+                print(f"  {sample_cat} samples (top {min(5, len(warn_details[sample_cat]))} of {warns[sample_cat]}):")
+                for s in warn_details[sample_cat][:5]:
+                    print(f"    [{sample_cat.upper()}] {s}")
+
     if args.strict and errs:
         sys.exit(1)
 
@@ -1287,9 +1711,11 @@ def main():
     p_nor.add_argument("--apply", action="store_true", help="Write changes in-place")
     p_nor.set_defaults(func=cmd_normalize_north)
 
-    p_lnt = sub.add_parser("lint-vi", help="Lint i18n/vi against glossary.json and character-graph.json")
+    p_lnt = sub.add_parser("lint-vi", help="Bilingual & actor-aware Vietnamese LQA linter")
     p_lnt.add_argument("--mod", help="Single mod UniqueID (default: all i18n/vi)")
     p_lnt.add_argument("--strict", action="store_true", help="Exit 1 on errors")
+    p_lnt.add_argument("--cat", help="Inspect specific error/warning category (e.g. calque, token_crit, mixed_en, glossary)")
+    p_lnt.add_argument("--limit", type=int, default=25, help="Max detailed lines to print (default: 25)")
     p_lnt.set_defaults(func=cmd_lint_vi)
 
     p_prg = sub.add_parser("progress", help="Show vi translation progress")

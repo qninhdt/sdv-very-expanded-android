@@ -15,6 +15,8 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from catalog import build_roster
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = ROOT.parent
 MANIFEST_PATH = ROOT / "manifest.json"
@@ -26,8 +28,37 @@ TARGET_ALIASES: dict[str, list[str]] = {
     "others/rasmodia": ["Wizard"],
     "others/meredith": ["MeredithOBrien"],
     "others/mermaid": ["OldMariner_Default", "Mermaid"],
-    "east_scarp/edith_hart": ["Edith"],
-    "east_scarp/stella_hart": ["Stella"],
+    "east_scarp/edith_hart": ["EdithHart"],
+    "east_scarp/stella_hart": ["StellaHart"],
+    "east_scarp/jade": ["JadeMalic"],
+    "east_scarp/kennedy": ["KennedyLK"],
+    "east_scarp/josephine": ["JosephineK"],
+    "east_scarp/kataryna": ["KatarynaLK"],
+    "east_scarp/tori": ["ToriLK"],
+    "east_scarp/vivienne": ["VivienneLK"],
+}
+
+# Special event and appearance assets with names that differ from their source files.
+OUTFIT_ASSETS = {
+    ("jade", "academia"): ("JadeMalic_Academia",),
+    ("jade", "academia_joja"): ("JadeMalic_AcademiaJoja", "JadeMalic_Academia_Joja"),
+    ("maddie", "lab"): ("Maddie_Lab", "Maddie_Custom_Ridgeside_AguarLab"),
+}
+
+# InternalAssetKey textures bypass Content Patcher's asset loaders.
+INTERNAL_APPEARANCES = {
+    "nora": ("Bagi.Nora.CP", {
+        "Spring Outfit": "spring",
+        "Summer Outfit": "summer",
+        "Fall Outfit": "fall",
+        "Winter Outfit - Outdoors": "winter_coat",
+        "Spirit's Eve": "spirits_eve",
+        "Egg Festival": "egg_festival",
+        "Flower Dance": "flower_dance",
+    }),
+    "meredith": ("TheFrenchDodo.RodneyOBrien", {
+        f"{season.title()} Outfit": season for season in ("spring", "summer", "fall", "winter")
+    }),
 }
 
 # Standard seasonal / weather / festival outfit key -> Content Patcher When conditions
@@ -96,6 +127,7 @@ def get_targets(group: str, npc_id: str, npc_name: str) -> list[str]:
 
 def build_pack() -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    originals = {(npc["group"], npc["id"]): npc["originals"] for npc in build_roster()}
     PACK_DIR.mkdir(parents=True, exist_ok=True)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -103,7 +135,7 @@ def build_pack() -> None:
     pack_manifest = {
         "Name": "[CP] VeryExpanded HD Portraits",
         "Author": "VeryExpanded Team",
-        "Description": "69 female NPCs (605 sheets) in crisp 128x128 Oho Davi anime pixel art. Requires HDPortraitScale.",
+        "Description": f"{len(manifest['npcs'])} female NPCs in 128x128 Oho Davi anime pixel art. Requires HDPortraitScale.",
         "Version": "1.0.0",
         "UniqueID": "VeryExpanded.HDPortraits",
         "MinimumApiVersion": "4.0.0",
@@ -112,16 +144,17 @@ def build_pack() -> None:
         },
         "Dependencies": [
             {"UniqueID": "VeryExpanded.HDPortraitScale", "IsRequired": True},
-            {"UniqueID": "Poltergeister.SeasonalCuteSprites", "IsRequired": False},
+            {"UniqueID": "Poltergeister.SeasonalCuteCharacters", "IsRequired": False},
             {"UniqueID": "Poltergeister.SeasonalCuteSpritesSVE", "IsRequired": False},
             {"UniqueID": "Poltergeister.SeasonalCuteSpritesES", "IsRequired": False},
             {"UniqueID": "Rafseazz.RSVCP", "IsRequired": False},
             {"UniqueID": "FlashShifter.StardewValleyExpandedCP", "IsRequired": False},
             {"UniqueID": "Lemurkat.EastScarp", "IsRequired": False},
             {"UniqueID": "Lemurkat.EastScarpNPCs", "IsRequired": False},
-            {"UniqueID": "Airyn.RomanceableRasmodia", "IsRequired": False},
+            {"UniqueID": "Nom0ri.RomRas", "IsRequired": False},
             {"UniqueID": "EastScarp.SwordAndSorcery", "IsRequired": False},
             {"UniqueID": "TheFrenchDodo.RodneyOBrien", "IsRequired": False},
+            {"UniqueID": "Bagi.Nora.CP", "IsRequired": False},
         ],
     }
     (PACK_DIR / "manifest.json").write_text(json.dumps(pack_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -131,14 +164,33 @@ def build_pack() -> None:
     copied = 0
     skipped = 0
     total_sheets = 0
+    exported_assets = set()
 
     order_rank = {k: i for i, k in enumerate(OUTFIT_ORDER)}
+    appearance_patches = {}
+    appearance_data = []
 
     for npc in manifest["npcs"]:
         g = npc["group"]
         nid = npc["id"]
         nname = npc["name"]
         targets = get_targets(g, nid, nname)
+        internal_targets = {}
+        if nid in INTERNAL_APPEARANCES:
+            mod_id, slots = INTERNAL_APPEARANCES[nid]
+            internal_targets = {outfit: f"Portraits/VeryExpanded/{targets[0]}_{outfit}" for outfit in slots.values()}
+            appearance_data.append({
+                "LogName": f"HD Portrait data {g}/{nid}",
+                "Action": "EditData",
+                "Target": "Data/Characters",
+                "TargetField": [targets[0], "Appearance"],
+                "Fields": {
+                    slot: {"Portrait": internal_targets[outfit].replace("/", "\\")}
+                    for slot, outfit in slots.items()
+                },
+                "Priority": "Late",
+                "When": {"Enabled": "true", "HasMod": mod_id},
+            })
 
         outfits = sorted(npc["outfits"], key=lambda o: (order_rank.get(o["key"], 999), o["key"]))
         for o in outfits:
@@ -147,7 +199,7 @@ def build_pack() -> None:
             okey = o["key"]
             src = ROOT / o["output"]
             if not src.is_file():
-                continue
+                raise FileNotFoundError(src)
 
             rel_asset = f"assets/{g}/{nid}/{okey}.png"
             dst = PACK_DIR / rel_asset
@@ -158,6 +210,40 @@ def build_pack() -> None:
             else:
                 skipped += 1
             total_sheets += 1
+            exported_assets.add(rel_asset)
+
+            if okey in internal_targets:
+                changes.append({
+                    "LogName": f"HD Portrait internal {g}/{nid}:{okey}",
+                    "Action": "Load",
+                    "Target": internal_targets[okey],
+                    "FromFile": rel_asset,
+                    "When": {"Enabled": "true"},
+                })
+
+            # Outfit mods can point Data/Characters at a separate asset for each appearance.
+            original = originals.get((g, nid), {}).get(okey)
+            outfit_assets = OUTFIT_ASSETS.get((nid, okey), ())
+            if not outfit_assets and original and okey != "default" and (
+                nid == "leilani"
+                or okey not in OUTFIT_WHEN_RULES
+                or any(
+                    part.startswith(("[CP] Seasonal Cute Characters", "[CP] RSV Seasonal Outfits",
+                                     "[CP] Childhood Sweetheart Caroline"))
+                    for part in original.parts
+                )
+            ):
+                outfit_assets = (original.stem,)
+            for asset_name in outfit_assets:
+                target = f"Portraits/{asset_name}"
+                appearance_patches[target.casefold()] = {
+                    "LogName": f"HD Portrait appearance {g}/{nid}:{okey}",
+                    "Action": "Load",
+                    "Target": target,
+                    "FromFile": rel_asset,
+                    "Priority": "High + 11",
+                    "When": {"Enabled": "true"},
+                }
 
             # Map outfit key -> CP Load entry
             if okey in ("beach", "swimsuit"):
@@ -198,6 +284,12 @@ def build_pack() -> None:
 
             if okey == "default":
                 t_list = ", ".join(f"Portraits/{t}" for t in targets)
+                if nid == "rasmodia":
+                    t_list += ", " + ", ".join(
+                        f"Portraits/{name}_{season}"
+                        for name in ("Wizard", "Magnus")
+                        for season in ("Spring", "Summer", "Fall", "Winter")
+                    )
                 changes.append({
                     "LogName": f"HD Portrait {g}/{nid}:{okey}",
                     "Action": "Load",
@@ -230,7 +322,7 @@ def build_pack() -> None:
                 changes.append({
                     "LogName": f"HD Portrait {g}/{nid}:{okey}",
                     "Action": "Load",
-                    "Target": "Portraits/Rasmodia_FlowerDance, Portraits/Wizard",
+                    "Target": "Portraits/Rasmodia_FlowerDance, Portraits/Magnus_FlowerDance, Portraits/Wizard_FlowerDance, Portraits/Wizard",
                     "FromFile": rel_asset,
                     "Priority": "High + 10",
                     "When": {"Enabled": "true", "DayEvent": "flower dance"},
@@ -252,6 +344,19 @@ def build_pack() -> None:
                     "When": when,
                 })
 
+    loads = changes + list(appearance_patches.values())
+    unmapped = exported_assets - {patch["FromFile"] for patch in loads}
+    if unmapped:
+        raise ValueError(f"HD portrait sheets without a load rule: {', '.join(sorted(unmapped))}")
+
+    for patch in loads:
+        # Keep HD load rules separate from upstream 64px loaders and overlays.
+        patch["Target"] = ", ".join(
+            target if target.startswith("Portraits/VeryExpanded/")
+            else target.replace("Portraits/", "Portraits/VeryExpanded/Override/", 1)
+            for target in patch["Target"].split(", ")
+        )
+
     content = {
         "Format": "2.8.0",
         "ConfigSchema": {
@@ -260,7 +365,7 @@ def build_pack() -> None:
                 "Default": True,
             },
         },
-        "Changes": changes,
+        "Changes": loads + appearance_data,
     }
     (PACK_DIR / "content.json").write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Exported [CP] VeryExpanded HD Portraits -> {PACK_DIR}")

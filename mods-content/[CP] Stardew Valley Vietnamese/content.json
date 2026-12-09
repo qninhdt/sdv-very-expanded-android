@@ -3,12 +3,12 @@
   "ConfigSchema": {
     "TimeFormat": {
       "AllowValues": "12, 24",
-      "Default": "24",
+      "Default": "12",
       "Section": "Time"
     },
     "TimeType": {
       "AllowValues": "en, vn",
-      "Default": "vn",
+      "Default": "en",
       "Section": "Time"
     },
     "Graphics": {
@@ -56,8 +56,8 @@
           "UseGenderedCharacterTranslations": true,
           "NumberComma": ",",
           "ClockDateFormat": "[DAY_OF_WEEK]. [DAY_OF_MONTH]",
-          "ClockTimeFormat": "[HOURS_12_0]:[MINUTES] [AM_PM]",
-          "TimeFormat": "[HOURS_12_0]:[MINUTES] [AM_PM]"
+          "ClockTimeFormat": "[HOURS_12]:[MINUTES] [AM_PM]",
+          "TimeFormat": "[HOURS_12]:[MINUTES] [AM_PM]"
         }
       },
       "When": {
@@ -67,12 +67,13 @@
     {
       "Action": "EditData",
       "Entries": {
-        "DayTimeMoneyBox.cs.10370": "am.",
-        "DayTimeMoneyBox.cs.10371": "pm."
+        "DayTimeMoneyBox.cs.10370": "AM",
+        "DayTimeMoneyBox.cs.10371": "PM"
       },
       "Target": "Strings/StringsFromCSFiles",
       "When": {
-        "TimeType": "en"
+        "TimeType": "en",
+        "Language": "vi"
       }
     },
     {
@@ -83,7 +84,8 @@
       },
       "Target": "Strings/StringsFromCSFiles",
       "When": {
-        "TimeType": "vn"
+        "TimeType": "vn",
+        "Language": "vi"
       }
     },
     {

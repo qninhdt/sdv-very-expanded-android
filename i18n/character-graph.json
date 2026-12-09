@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "ageGroupRules": {
     "child": {
-      "forbiddenSelf": ["(?<!đá )\\btôi\\b", "(?<!người )(?<!chúng )(?<!anh )(?<!cô )(?<!ông )(?<!bà )(?<!cậu )\\bta\\b", "\\btao\\b"],
+      "forbiddenSelf": ["(?<!đá )\\btôi\\b", "(?<!người )(?<!chúng )(?<!anh )(?<!cô )(?<!ông )(?<!bà )(?<!cậu )(?<!lúng )\\bta\\b", "\\btao\\b"],
       "preferredSelf": ["cháu", "em"],
       "note": "Trẻ em tuyệt đối không tự xưng 'tôi' hoặc 'ta'"
     },
@@ -41,6 +41,7 @@
     "Wizard": {
       "displayNameVi": "Rasmodia",
       "mod": "Nom0ri.RomRas",
+      "scopeModOnly": true,
       "ageGroup": "ageless",
       "gender": "female",
       "romanceable": true,

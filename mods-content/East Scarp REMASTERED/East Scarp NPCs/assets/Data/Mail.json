@@ -544,7 +544,7 @@
                 "Tristan_YarnBombing": "{{i18n:Mail.Tristan_YarnBombing}}[#]{{i18n:Mail.Tristan_YarnBombing_name}}",
                 "BeatriceCorwin_InviteRaoul": "{{i18n:Mail.BeatriceCorwin_InviteRaoul}}[#]{{i18n:Mail.BeatriceCorwin_InviteRaoul_name}}",
                 "Luma_PrismaticEgg": "{{i18n:Mail.Luma_PrismaticEgg}}%item object (O)Lemurkat.EastScarp_Prismatic_Slime_Egg 1 %%[letterbg Mods/LemurKat.EastScarp/LetterBackgrounds 5][#]{{i18n:Mail.Luma_PrismaticEgg_name}}",
-                "MichaeHart_Painting": "{{i18n:Mail.MichaeHart_Painting}}%item furniture EastScarp_MountainLandscape %%[#]{{i18n:Mail.MichaeHart_Painting.name}}",
+                "MichaeHart_Painting": "{{i18n:Mail.MichaeHart_Painting}}%item furniture EastScarp_MountainLandscape %%[#]{{i18n:Mail.MichaeHart_Painting_name}}",
                 "DaleInviteGraduationParty": "{{i18n:Mail.DaleInviteGraduationParty}}[#]{{i18n:Mail.DaleInviteGraduationParty.name}}",
                 "Rosa_Rebuild_Bridge": "{{i18n:Mail.Rosa_Rebuild_Bridge}}[#]{{i18n:Mail.Rosa_Rebuild_Bridge.name}}",
                 "KatarynaBecomesSocial": "{{i18n:Kataryna_Junkmail}}[#]{{i18n:Kataryna_Junkmail.title}}"
@@ -555,7 +555,7 @@
             "Action": "EditData",
             "Target": "Data/mail",
             "Entries": {
-                "Jasper_HomeB": "{{i18n:Mail.Jasper_HomeB_Host}}[#]{{i18n:Jasper_HomeB_Host_name}}"
+                "Jasper_HomeB": "{{i18n:Mail.Jasper_HomeB_Host}}[#]{{i18n:Mail.Jasper_HomeB_Host_name}}"
             },
             "When": {
                 "IsMainPlayer": true
@@ -565,7 +565,7 @@
             "Action": "EditData",
             "Target": "Data/mail",
             "Entries": {
-                "Jasper_HomeB": "{{i18n:Mail.Jasper_HomeB_Hand}}[#]{{i18n:Jasper_HomeB_Hand_name}}"
+                "Jasper_HomeB": "{{i18n:Mail.Jasper_HomeB_Hand}}[#]{{i18n:Mail.Jasper_HomeB_Hand_name}}"
             },
             "When": {
                 "IsMainPlayer": false
