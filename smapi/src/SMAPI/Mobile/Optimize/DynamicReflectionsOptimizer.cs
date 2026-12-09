@@ -667,13 +667,17 @@ internal static class DynamicReflectionsOptimizer
 
             LayerPatchWaterColorField!.SetValue(null, loc.waterColor.Value);
 
-            if (hasVisibleWater && wantSky)
+            // The puddle pass samples the night sky even on maps without water tiles.
+            if (wantSky && (hasVisibleWater || hasPuddles))
             {
                 EnsureRt(NightSkyRtField, rtW, rtH);
-                IsFilteringSkyField!.SetValue(null, true);
-                filteringSky = true;
-                float waterAlpha = (float)WaterAlphaField!.GetValue(null)!;
-                loc.waterColor.Value = new XnaColor(60, 240, 255) * waterAlpha;
+                filteringSky = hasVisibleWater;
+                if (filteringSky)
+                {
+                    float waterAlpha = (float)WaterAlphaField!.GetValue(null)!;
+                    loc.waterColor.Value = new XnaColor(60, 240, 255) * waterAlpha;
+                }
+
                 RenderWaterNightSkyDel?.Invoke();
             }
 
