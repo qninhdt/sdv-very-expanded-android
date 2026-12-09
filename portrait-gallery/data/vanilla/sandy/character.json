@@ -35,7 +35,13 @@
       "bust": "The low cobalt ruffle frames a full rounded bust with generous cleavage and open collarbones.",
       "bodyPose": "The viewpoint sits slightly above her lifted left shoulder as she tips her chin up beside the sculpted magenta curl.",
       "handPose": "Both arms fall straight beside the cobalt satin and past the crop, leaving the off-shoulder ruffle draped softly above them.",
-      "expression": "Ruby-red eyes catch the viewer sideways with a sly, catlike smile and a flash of desert warmth in her cheeks."
+      "expression": "Ruby-red eyes catch the viewer sideways with a sly, catlike smile and a flash of desert warmth in her cheeks.",
+      "faceBbox": [
+        51,
+        31,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -45,7 +51,13 @@
       "bust": "The green lacing and white ruffles frame full rounded cleavage beneath bare shoulders.",
       "bodyPose": "She turns her torso 17 degrees left with the right shoulder nearer, casting her gaze back toward the viewer.",
       "handPose": "She holds her left palm softly against her nape on the left, with that elbow swept up behind her head and her right arm dropping beneath the cotton ruffle.",
-      "expression": "Ruby-red eyes brighten toward a gift of spring flowers, with an appreciative grin and a rosy flush."
+      "expression": "Ruby-red eyes brighten toward a gift of spring flowers, with an appreciative grin and a rosy flush.",
+      "faceBbox": [
+        52,
+        31,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -55,7 +67,13 @@
       "bust": "The crimson-edged plunge frames full rounded cleavage and sunlit shoulders.",
       "bodyPose": "She angles her torso 22 degrees right, left shoulder nearer, then returns her gaze from beneath the midnight-blue band.",
       "handPose": "She tucks a red temple curl behind her right ear with her right fingertips under the blue headband, while her left arm hangs beside the crimson-trimmed neckline.",
-      "expression": "Ruby-red eyes glance across the oasis with a languid smile that curls upward at one corner."
+      "expression": "Ruby-red eyes glance across the oasis with a languid smile that curls upward at one corner.",
+      "faceBbox": [
+        57,
+        33,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -65,7 +83,13 @@
       "bust": "The asymmetrical silk drape follows her full bust and leaves rounded cleavage below a bare collarbone.",
       "bodyPose": "She turns her shoulders 20 degrees right and tilts her head left, letting the garlanded curls follow the line of the silk.",
       "handPose": "Her right fingertips come to rest on the delicate gold necklace at her collarbone, while her left arm hangs beside the draped plum silk.",
-      "expression": "Ruby-red eyes settle on the viewer through lowered lashes, with a soft golden-hour smile."
+      "expression": "Ruby-red eyes settle on the viewer through lowered lashes, with a soft golden-hour smile.",
+      "faceBbox": [
+        52,
+        31,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -75,7 +99,13 @@
       "bust": "The velvet sweetheart frames full rounded cleavage as the royal-blue stole sweeps around her bare shoulders.",
       "bodyPose": "The velvet bodice faces squarely toward the viewer as she leans forward with a slight tilt of her head beneath the swept fringe.",
       "handPose": "She catches a fold of the royal-blue stole between her left fingertips near her shoulder, with her right arm hanging softly beneath the fur.",
-      "expression": "Ruby-red eyes glance up with a private, fireside smile and warm pink at the cheeks."
+      "expression": "Ruby-red eyes glance up with a private, fireside smile and warm pink at the cheeks.",
+      "faceBbox": [
+        47,
+        27,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -85,7 +115,13 @@
       "bust": "The white ruffle traces generous full cleavage beneath bare collarbones and the pink gemstone.",
       "bodyPose": "Her shoulders turn 20 degrees left as her head tilts right, framing the pink-and-violet blossom with a loose curl.",
       "handPose": "Her left fingertips rest on the pink gemstone just above the cotton ruffle, and her right arm hangs softly beside the gown.",
-      "expression": "Ruby-red eyes soften toward her partner, with a dreamy smile and a delicate floral-pink blush."
+      "expression": "Ruby-red eyes soften toward her partner, with a dreamy smile and a delicate floral-pink blush.",
+      "faceBbox": [
+        50,
+        31,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -95,7 +131,43 @@
       "bust": "The sculpted white-and-blue cups frame her full rounded cleavage beneath bare, wing-framed shoulders.",
       "bodyPose": "She pivots her torso 20 degrees right with the left shoulder closer and looks back at the viewer beneath the pastel flower crown.",
       "handPose": "She floats her right knuckles against her right cheek near the magenta waves while her left arm trails down beside the shimmering satin.",
-      "expression": "Ruby-red eyes look toward the viewer in a teasing wink, with a delighted grin and fairy-pink cheeks."
+      "expression": "Ruby-red eyes look toward the viewer in a teasing wink, with a delighted grin and fairy-pink cheeks.",
+      "faceBbox": [
+        50,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "glamorous_teasing",
+    "sensualTone": "Exotic Desert Temptress — Glamorous teasing bedroom-eyes, lush glossy parted lips, warm pixel-dithered flush, confident pin-up allure",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and plump glossy lower lip",
+        "cheeks": "warm rosy-pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sultry half-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty plump glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sultry half-lidded bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty plump glossy parted lips curving in shy yearning",
+        "cheeks": "rich warm rosy-pink pixel-dithered flush across cheeks and nose bridge"
+      }
     }
   }
 }

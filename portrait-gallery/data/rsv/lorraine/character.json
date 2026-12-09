@@ -34,7 +34,59 @@
       "bust": "The white satin V and open lavender lapels outline a poised full rounded bust, with a fine line of cleavage below the pearls.",
       "bodyPose": "She angles her torso twenty degrees right with the left blazer shoulder nearer, then draws her gaze back to center with practiced composure.",
       "handPose": "Her right fingertips graze the pearl strand beside her right collarbone, while her left arm falls neatly along the tailored blazer.",
-      "expression": "Deep sapphire-cobalt eyes meet the viewer with practiced diplomatic composure, and the corners of her glossy coral lips lift with private amusement."
+      "expression": "Deep sapphire-cobalt eyes meet the viewer with practiced diplomatic composure, and the corners of her glossy coral lips lift with private amusement.",
+      "faceBbox": [
+        44,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "aristocratic_poised_milf",
+    "sensualTone": "Refined Luxury Heiress — Poised heavy-lidded mature elegance, knowing sultry smirk, refined glossy lips, composed allure",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and refined glossy lower lip",
+        "cheeks": "subtle elegant rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery poised heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty refined glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "scared_nervous",
+        "label": "Anxious Flustered Worry",
+        "brows": "upturned nervous brows",
+        "eyes": "wide tense glossy eyes glancing sideways",
+        "mouth": "small wavy nervous refined glossy mouth",
+        "cheeks": "slight anxious blush"
+      },
+      "4": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling refined glossy frown",
+        "cheeks": "flushed subtle elegant rosy cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed subtle elegant rosy cheeks"
+      }
     }
   }
 }

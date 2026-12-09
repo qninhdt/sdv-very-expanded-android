@@ -34,7 +34,59 @@
       "bust": "The loose V lacing frames a clean glimpse of cleavage on her rounded medium-full bust, with the single cape drape outlining one shoulder.",
       "bodyPose": "She turns her torso twenty degrees left to bring her right shoulder forward, then levels her gaze back at the viewer beneath the russet fringe.",
       "handPose": "Sari braces both hands at her hips beneath the frame and angles her upper arms outward, opening the line of the guardian cape across her shoulders.",
-      "expression": "Sharp emerald-green eyes meet the viewer in a guarded, battle-ready look, with a small smirk and a flicker of peach blush along her cheeks."
+      "expression": "Sharp emerald-green eyes meet the viewer in a guarded, battle-ready look, with a small smirk and a flicker of peach blush along her cheeks.",
+      "faceBbox": [
+        36,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Proud Elven Shieldmaiden — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "surprised_gasp",
+        "label": "Breathless Surprised Gasp",
+        "brows": "high delicate arched brows",
+        "eyes": "wide round bright glossy eyes with crisp catchlights",
+        "mouth": "tiny taut sultry parted 'o' lips with 1px gloss highlight",
+        "cheeks": "light defensive flustered rosy blush"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      }
     }
   }
 }

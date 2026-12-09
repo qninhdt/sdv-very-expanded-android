@@ -34,7 +34,13 @@
       "bust": "The sharp V gives her rounded medium-full bust a delicate frame, showing her collarbones and a soft line of cleavage below the tie.",
       "bodyPose": "Her torso turns sixteen degrees left, leading with her right shoulder as she raises her face to meet the viewer.",
       "handPose": "She rests the tip of her right index finger beside her chin, above the loose plum ribbon, with her left arm hanging from the sleeveless blouse.",
-      "expression": "Jade-green eyes rise to meet the viewer with careful interest and a gentle, impeccably polite smile."
+      "expression": "Jade-green eyes rise to meet the viewer with careful interest and a gentle, impeccably polite smile.",
+      "faceBbox": [
+        36,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -44,7 +50,13 @@
       "bust": "The unbuttoned collar and fitted vest outline her medium-full bust with a soft rounded contour and a neat V of upper cleavage.",
       "bodyPose": "She squares her shoulders under the argyle vest and leans forward slightly, her head upright with quiet scholarly interest.",
       "handPose": "Her white shirt sleeves fold into a neat horizontal stack of forearms along the crop just beneath the lilac argyle bustline.",
-      "expression": "Bright jade-green eyes settle on the viewer with scholarly curiosity, a fresh blush and a small expectant smile."
+      "expression": "Bright jade-green eyes settle on the viewer with scholarly curiosity, a fresh blush and a small expectant smile.",
+      "faceBbox": [
+        38,
+        25,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -58,7 +70,13 @@
       "bust": "The layered V reveals her collarbones and a small cleft while the burgundy ribbing skims the curve of her medium-full bust.",
       "bodyPose": "She sets her shoulders twenty degrees right while her head tips left beneath the sweep of her fringe.",
       "handPose": "Her left fingers slip a loose golden-ash curl behind her left ear while her right sleeve falls straight alongside the burgundy knit.",
-      "expression": "Jade-green eyes cast a reflective sideways glance toward the viewer and her lips soften into a quiet, distracted smile."
+      "expression": "Jade-green eyes cast a reflective sideways glance toward the viewer and her lips soften into a quiet, distracted smile.",
+      "faceBbox": [
+        44,
+        27,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -68,7 +86,13 @@
       "bust": "The turned-back collar opens into a neat, shallow V while the patterned wool follows her medium-full, rounded outline.",
       "bodyPose": "Seen from a little above, she raises her right shoulder into the turned-back collar and lifts her chin a fraction under the earmuff band.",
       "handPose": "With her right fingertips she adjusts the violet earmuff over her right ear, her left arm hanging from the patterned wool coat.",
-      "expression": "Jade-green eyes lift under long lashes, with a cold-pink blush and a shy, almost imperceptible smile."
+      "expression": "Jade-green eyes lift under long lashes, with a cold-pink blush and a shy, almost imperceptible smile.",
+      "faceBbox": [
+        43,
+        23,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The blue lapels frame the white V and the gentle cleavage of her rounded medium-full bust.",
       "bodyPose": "She turns eighteen degrees right, bringing the left shoulder of her rain jacket closer and turning her face back to the viewer.",
       "handPose": "Her arms fall straight with the royal-blue rain jacket seams and pass loosely out of the bottom of the frame.",
-      "expression": "Jade-green eyes focus on the viewer with a prim, dry smile and one brow raised at the weather."
+      "expression": "Jade-green eyes focus on the viewer with a prim, dry smile and one brow raised at the weather.",
+      "faceBbox": [
+        38,
+        27,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "Radiating halter pleats follow the rounded contours of her medium-full bust beneath the dipped front, with both shoulders and collarbones bare.",
       "bodyPose": "With her shoulders square to the viewer, she leans gently forward from the halter bodice and gives her head a small, delighted tilt.",
       "handPose": "Both upper arms hang straight and relaxed down along her sides past the bottom edge of the portrait.",
-      "expression": "Jade-green eyes drift back from the dance floor to the viewer, with a peach flush and a quietly delighted smile."
+      "expression": "Jade-green eyes drift back from the dance floor to the viewer, with a peach flush and a quietly delighted smile.",
+      "faceBbox": [
+        34,
+        27,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -98,7 +134,13 @@
       "bust": "The fur-lined opening and narrow scarf frame the rounded contour of her medium-full bust beneath the fitted jacket.",
       "bodyPose": "She holds her shoulders twenty degrees left and cants her head right beneath the brass goggles with a pilot's mock composure.",
       "handPose": "Both arms hang straight from the tobacco-brown flight jacket, the leather sleeves extending past the bottom edge.",
-      "expression": "Her jade-green eyes meet the viewer with a sharp, mock-serious stare before a tiny grin gives her away."
+      "expression": "Her jade-green eyes meet the viewer with a sharp, mock-serious stare before a tiny grin gives her away.",
+      "faceBbox": [
+        38,
+        29,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -108,7 +150,88 @@
       "bust": "The capelet drapes smoothly around her medium-full bust, with its parted front tracing a gentle V and softly rounded contour.",
       "bodyPose": "The capelet follows a twenty-two-degree turn to the right, left shoulder nearer, and she looks back up toward center.",
       "handPose": "She gathers the left edge of her sky-blue capelet near the throat closure with her left fingers while her right arm hangs under the wool.",
-      "expression": "Jade-green eyes flick up as though a spell has just worked, and a pleased little smile brings color to her cheeks."
+      "expression": "Jade-green eyes flick up as though a spell has just worked, and a pleased little smile brings color to her cheeks.",
+      "faceBbox": [
+        40,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "shy_flustered",
+    "sensualTone": "Refined Heiress Scholar — Innocent-sensual watery doe eyes, deep flustered nose-bridge pixel blush, breathless glossy parted lips",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and dainty breathless parted lower lip",
+        "cheeks": "deep flustered pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery watery shy doe eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty dainty breathless parted lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp watery shy doe eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed dainty breathless parted side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting watery shy doe bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty dainty breathless parted parted lips curving in shy yearning",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling dainty breathless parted frown",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "7": {
+        "origEmotion": "sad_crying",
+        "label": "Sobbing Teary Eyes",
+        "brows": "sharply upturned pained brows",
+        "eyes": "watery wide glistening eyes with 1px tears on cheeks",
+        "mouth": "open sobbing dainty breathless parted mouth",
+        "cheeks": "deep deep flustered pink pixel-dithered tear-flushed cheeks"
+      }
+    }
+  },
+  "subBaseSet": {
+    "6": {
+      "label": "Helmet-Off Bare Shoulders",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "relaxed sultry 3/4 bust pose, head tilted softly showing bare shoulders and neck",
+      "handPose": "relaxed posture with bare shoulders fully visible",
+      "hairAndProp": "aviator helmet completely removed, tousled windswept hair falling softly around her bare shoulders",
+      "costumeOverride": "fitted off-shoulder/strapless casual top showing bare shoulders and alluring collarbone",
+      "expression": "warm confident half-lidded smile with soft rosy blush",
+      "sensualFraming": "unexpectedly glamorous helmet-off pin-up reveal highlighting bare shoulders and curves"
     }
   }
 }

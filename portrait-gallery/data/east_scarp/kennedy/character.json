@@ -33,7 +33,59 @@
       "bust": "The tank's low scoop follows her medium-full sporty figure between the open cobalt fronts.",
       "bodyPose": "She turns her shoulders 20 degrees right, left shoulder forward in the hoodie, and tips her head left under the baseball cap.",
       "handPose": "She plants both hands on her hips below the crop, elbows angled wide so the cobalt hoodie opens across her shoulders.",
-      "expression": "Bright violet eyes meet the viewer beneath one raised brow, and her toothy lopsided grin reads like a friendly dare."
+      "expression": "Bright violet eyes meet the viewer beneath one raised brow, and her toothy lopsided grin reads like a friendly dare.",
+      "faceBbox": [
+        40,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "playful_mischievous",
+    "sensualTone": "Thrift-Shop Skater — Bold mischievous sparkle, daring glossy lip-bite or smirk, sweeping dark lashes, playful seductive charm",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and playful glossy lower lip",
+        "cheeks": "lively rosy pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery bold sparkling eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty playful glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "annoyed_glare",
+        "label": "Haughty Sassy Side-Eye",
+        "brows": "one brow lowered and sharp",
+        "eyes": "heavy-lidded unimpressed eyes glancing sideways with crisp lashes",
+        "mouth": "petite sultry playful glossy pout in a dismissive smirk",
+        "cheeks": "subtle cool tone"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting bold sparkling bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty playful glossy parted lips curving in shy yearning",
+        "cheeks": "rich lively rosy pixel-dithered flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed lively rosy pixel-dithered cheeks"
+      }
     }
   }
 }

@@ -34,7 +34,13 @@
       "bust": "The dark scoop frames a clear line of tanned cleavage and rounds out her full athletic bust between the open olive lapels.",
       "bodyPose": "She squares her jacket shoulders toward the viewer and leans forward a fraction, with her head level in the steady posture of a clinic greeting.",
       "handPose": "Paula lightly holds her left lapel just above the brass medic badge with her left hand, the right arm hanging naturally in its twill sleeve.",
-      "expression": "Sky-blue eyes meet the viewer steadily over sun-bronzed caramel cheeks and a confident, reassuring smile."
+      "expression": "Sky-blue eyes meet the viewer steadily over sun-bronzed caramel cheeks and a confident, reassuring smile.",
+      "faceBbox": [
+        34,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -44,7 +50,13 @@
       "bust": "The mint-bound scoop shows her sun-kissed shoulders and a soft line of cleavage over her full athletic bust.",
       "bodyPose": "She turns her shoulders twenty degrees left and tilts her head right, one mahogany wave settling forward with the movement.",
       "handPose": "Both slender upper arms hang softly and relaxed straight down along her sides past the bottom edge of the portrait.",
-      "expression": "Her sky-blue eyes study the viewer with gentle concern that turns into a warm, open smile."
+      "expression": "Her sky-blue eyes study the viewer with gentle concern that turns into a warm, open smile.",
+      "faceBbox": [
+        34,
+        29,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -54,7 +66,13 @@
       "bust": "The open white V brings her collarbones and rounded cleavage into view, while the neat seams follow her full athletic bust.",
       "bodyPose": "She shifts her left shoulder nearer with a twenty-degree turn to the right, then meets the viewer's gaze from above the open poplin collar.",
       "handPose": "Both upper arms hang softly down at her sides past the lower edge, framing her posture cleanly.",
-      "expression": "Her sky-blue eyes catch the viewer, and a bright off-duty smile brings a touch of color to her bronzed cheeks."
+      "expression": "Her sky-blue eyes catch the viewer, and a bright off-duty smile brings a touch of color to her bronzed cheeks.",
+      "faceBbox": [
+        40,
+        29,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -68,7 +86,13 @@
       "bust": "The deep-violet fur and lowered scarf frame the scoop, with a warm hint of cleavage on her full athletic bust.",
       "bodyPose": "Her midnight-blue coat turns twenty degrees left with her right shoulder forward, and she looks back to the viewer over the low loop of the scarf.",
       "handPose": "Paula folds her coat sleeves horizontally at the lower frame just beneath her bustline, resting each hand over the opposite sleeve below the violet scarf.",
-      "expression": "Her sky-blue eyes turn toward the viewer with practical warmth, and her smile brings out a faint cold-weather blush."
+      "expression": "Her sky-blue eyes turn toward the viewer with practical warmth, and her smile brings out a faint cold-weather blush.",
+      "faceBbox": [
+        34,
+        23,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The patterned V and open charcoal collar frame a slim line of cleavage and the rounded shape of her full athletic bust.",
       "bodyPose": "Her rain jacket turns twenty degrees right and her head tilts a little left, as if listening for someone just beside the viewer.",
       "handPose": "Her left hand eases a damp chestnut wisp behind her left ear, and her right arm drops straight inside the charcoal jacket.",
-      "expression": "Her sky-blue gaze fixes just past the viewer with a medic's focus, softened by a small, reassuring smile."
+      "expression": "Her sky-blue gaze fixes just past the viewer with a medic's focus, softened by a small, reassuring smile.",
+      "faceBbox": [
+        42,
+        27,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "The dropped boat neckline follows a gentle curve over her full athletic bust, showing soft cleavage beneath the pearls and sun-tanned collarbones.",
       "bodyPose": "Seen from a soft high angle, her right shoulder sits a little higher as she lifts her chin toward her dance partner.",
       "handPose": "Her left fingertips lightly touch the pearl necklace at her left collarbone, the other arm hanging beneath the silk's off-shoulder edge.",
-      "expression": "Her sky-blue eyes settle on her dance partner just to the viewer's side, narrowing pleasantly as a shy smile spreads."
+      "expression": "Her sky-blue eyes settle on her dance partner just to the viewer's side, narrowing pleasantly as a shy smile spreads.",
+      "faceBbox": [
+        51,
+        23,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -98,7 +134,13 @@
       "bust": "The gilded neckline frames deep tanned cleavage and sets off the rounded fullness of her athletic bust beneath the jeweled collar.",
       "bodyPose": "The jeweled collar turns twenty degrees right, while her head tips left beneath the golden cobra in a poised royal angle.",
       "handPose": "Her upper arms drop straight along the sides of the ivory bodice, hands below the crop and the beaded braids falling against her shoulders.",
-      "expression": "Paula's sky-blue eyes hold the viewer beneath green-gold shadow, and her knowing smile has the composure of a queen giving an order."
+      "expression": "Paula's sky-blue eyes hold the viewer beneath green-gold shadow, and her knowing smile has the composure of a queen giving an order.",
+      "faceBbox": [
+        33,
+        25,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -108,7 +150,107 @@
       "bust": "The plunging lilac drape frames rounded cleavage on her full athletic bust and sets off her bronzed shoulders.",
       "bodyPose": "Her shoulders turn twenty degrees left and her head tips right, the high auburn ringlets cascading down her back.",
       "handPose": "With both hands settled on her hips below the frame, she angles her upper arms outward to open the line of the Grecian gown's gold straps.",
-      "expression": "Sky-blue eyes slide back to the viewer, and a crooked, self-possessed smile gives the Grecian look a teasing edge."
+      "expression": "Sky-blue eyes slide back to the viewer, and a crooked, self-possessed smile gives the Grecian look a teasing edge.",
+      "faceBbox": [
+        42,
+        31,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Hot Combat-Medic Doctor — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp sharp piercing eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed taut sultry side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "6": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive sharp piercing eyes gazing playfully",
+        "mouth": "knowing taut sultry smirk with slightly parted alluring lips",
+        "cheeks": "warm defensive flustered rosy glow"
+      },
+      "7": {
+        "origEmotion": "sad_pout",
+        "label": "Sulky Pouty Disappointment",
+        "brows": "slightly knitted pouting brows",
+        "eyes": "glossy half-lidded eyes glancing away with sulky charm",
+        "mouth": "puffed downturned taut sultry pout",
+        "cheeks": "faint defensive flustered rosy tinge"
+      },
+      "8": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      },
+      "9": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled sharp piercing smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with taut sultry shine",
+        "cheeks": "defensive flustered rosy warm flush"
+      },
+      "10": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling taut sultry frown",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "11": {
+        "origEmotion": "sad_crying",
+        "label": "Sobbing Teary Eyes",
+        "brows": "sharply upturned pained brows",
+        "eyes": "watery wide glistening eyes with 1px tears on cheeks",
+        "mouth": "open sobbing taut sultry mouth",
+        "cheeks": "deep defensive flustered rosy tear-flushed cheeks"
+      }
     }
   }
 }

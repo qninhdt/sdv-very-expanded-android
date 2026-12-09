@@ -34,7 +34,13 @@
       "bust": "The tank's wide scoop brings out her rounded athletic medium bust and a touch of cleavage between the denim straps.",
       "bodyPose": "She squares her shoulders to the viewer and pitches forward a fraction, head tipped playfully into the wink.",
       "handPose": "Her elbows kick out on either side of the denim bib, opening her shoulders as her hands plant on her hips below the frame.",
-      "expression": "Her chestnut-amber eyes meet the viewer, one closing in a wink above her nose freckles as her grin gives away the prank."
+      "expression": "Her chestnut-amber eyes meet the viewer, one closing in a wink above her nose freckles as her grin gives away the prank.",
+      "faceBbox": [
+        38,
+        25,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -44,7 +50,13 @@
       "bust": "The gathered square opening sits just below her sun-kissed shoulders and frames the rounded upper curve and soft cleavage of her athletic medium bust.",
       "bodyPose": "She turns her torso twenty-two degrees left, right shoulder nearer, and swings her face back toward the viewer with her laugh.",
       "handPose": "Her shoulders stay open and unhurried with both arms dropping naturally straight down past the lower edge.",
-      "expression": "Chestnut-amber eyes lock onto the viewer with a bright laugh that lifts her freckled cheeks."
+      "expression": "Chestnut-amber eyes lock onto the viewer with a bright laugh that lifts her freckled cheeks.",
+      "faceBbox": [
+        30,
+        35,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -54,7 +66,13 @@
       "bust": "The sweetheart dip outlines the soft cleavage and compact rounded shape of her athletic medium bust.",
       "bodyPose": "Her shoulders swing twenty degrees left while her head tips right, giving the turquoise bow a jaunty slant.",
       "handPose": "Her left elbow lifts behind the left side of her head and her left palm cups the left side of her nape under the ponytail. Her right arm hangs from the thin ruffled strap.",
-      "expression": "Chestnut-amber eyes gleam at the viewer over faint nose freckles, and her broad grin has the dazzle of a day on the water."
+      "expression": "Chestnut-amber eyes gleam at the viewer over faint nose freckles, and her broad grin has the dazzle of a day on the water.",
+      "faceBbox": [
+        36,
+        33,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -68,7 +86,13 @@
       "bust": "Cream shearling frames the scoop and the natural roundness of her athletic medium bust.",
       "bodyPose": "She holds her shoulders square in the open shearling jacket and leans in gently with an expectant lift of her chin.",
       "handPose": "She seats the forest-green earmuff against her left ear with her left fingertips, and her right arm drops inside its shearling sleeve.",
-      "expression": "Her chestnut-amber eyes look up through her lashes over freckled, cold-pink cheeks and a grin that keeps growing."
+      "expression": "Her chestnut-amber eyes look up through her lashes over freckled, cold-pink cheeks and a grin that keeps growing.",
+      "faceBbox": [
+        46,
+        25,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The rust scoop curves around her athletic medium bust, with the open teal front framing a neat touch of cleavage.",
       "bodyPose": "The teal jacket angles twenty degrees right at her shoulders while her head tips left with a rain-darkened curl brushing her cheek.",
       "handPose": "Her right fingers catch the right teal lapel as her left arm hangs straight within the roomy sleeve.",
-      "expression": "Chestnut-amber eyes glance out to the side, her nose freckles warm against wind-pink cheeks and a lopsided grin."
+      "expression": "Chestnut-amber eyes glance out to the side, her nose freckles warm against wind-pink cheeks and a lopsided grin.",
+      "faceBbox": [
+        40,
+        27,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "The sweetheart bodice shapes her athletic medium bust and its rounded upper line, visible beneath the sheer mesh.",
       "bodyPose": "She turns her shoulders twenty degrees left and inclines her head softly right over the sheer pink yoke.",
       "handPose": "She tucks a loose auburn wave behind her right ear with her right hand while her left arm settles alongside the pink satin.",
-      "expression": "Her chestnut-amber eyes meet the viewer in a soft sideways glance, with a pink flush across her freckles and a surprisingly demure smile."
+      "expression": "Her chestnut-amber eyes meet the viewer in a soft sideways glance, with a pink flush across her freckles and a surprisingly demure smile.",
+      "faceBbox": [
+        43,
+        27,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -98,7 +134,13 @@
       "bust": "The draped diagonal folds cross beneath her athletic medium bust while the low neckline frames softly rounded cleavage.",
       "bodyPose": "A slight high angle catches one side of the draped linen higher at her right shoulder, her chin tipped up as if to petrify the viewer.",
       "handPose": "Both arms hang straight and loose along the ivory toga folds, disappearing below the bottom edge.",
-      "expression": "Chestnut-amber eyes fix the viewer with a mock-petrifying stare, nose freckles visible above a wicked little grin."
+      "expression": "Chestnut-amber eyes fix the viewer with a mock-petrifying stare, nose freckles visible above a wicked little grin.",
+      "faceBbox": [
+        39,
+        23,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -108,7 +150,99 @@
       "bust": "The fitted white fabric traces her athletic medium bust, and the cutout highlights a slim curve of cleavage below the high collar.",
       "bodyPose": "She angles her torso twenty-five degrees right, left shoulder leading, and swings her face back toward center beneath the magenta sweep.",
       "handPose": "She sets both elbows sharply outward from her waist, shoulders open and hands braced on her hips below the red R and the frame.",
-      "expression": "Chestnut-amber eyes sweep sideways toward the viewer above light nose freckles and a triumphant, teeth-baring grin."
+      "expression": "Chestnut-amber eyes sweep sideways toward the viewer above light nose freckles and a triumphant, teeth-baring grin.",
+      "faceBbox": [
+        37,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "shy_flustered",
+    "sensualTone": "Cheeky Sun-Kissed Tomboy — Innocent-sensual watery doe eyes, deep flustered nose-bridge pixel blush, breathless glossy parted lips",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and dainty breathless parted lower lip",
+        "cheeks": "deep flustered pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery watery shy doe eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty dainty breathless parted lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp watery shy doe eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed dainty breathless parted side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant dainty breathless parted smile",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "blush_happy",
+        "label": "Shy Giggling Flush",
+        "brows": "cheerfully arched brows",
+        "eyes": "crinkled joyous half-closed eyes",
+        "mouth": "playful open dainty breathless parted giggle",
+        "cheeks": "warm deep flustered pink pixel-dithered flush across cheeks and nose"
+      },
+      "7": {
+        "origEmotion": "sad_pout",
+        "label": "Sulky Pouty Disappointment",
+        "brows": "slightly knitted pouting brows",
+        "eyes": "glossy half-lidded eyes glancing away with sulky charm",
+        "mouth": "puffed downturned dainty breathless parted pout",
+        "cheeks": "faint deep flustered pink pixel-dithered tinge"
+      },
+      "8": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling dainty breathless parted frown",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "9": {
+        "origEmotion": "sad_crying",
+        "label": "Sobbing Teary Eyes",
+        "brows": "sharply upturned pained brows",
+        "eyes": "watery wide glistening eyes with 1px tears on cheeks",
+        "mouth": "open sobbing dainty breathless parted mouth",
+        "cheeks": "deep deep flustered pink pixel-dithered tear-flushed cheeks"
+      },
+      "10": {
+        "origEmotion": "crying_smile",
+        "label": "Bittersweet Teary Smile",
+        "brows": "softly upturned relieved brows",
+        "eyes": "glistening curved smiling eyes with bright 1px tears on lower lids",
+        "mouth": "tender open dainty breathless parted smile",
+        "cheeks": "warm deep flustered pink pixel-dithered flush"
+      }
     }
   }
 }

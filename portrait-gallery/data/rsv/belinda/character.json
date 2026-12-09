@@ -34,7 +34,88 @@
       "bust": "The plunging velvet edge sweeps across moon-pale collarbones and frames the deep rounded cleavage of her voluptuous bust.",
       "bodyPose": "Viewed from a little above, she lets her left shoulder rise toward the silver hoop and angles her chin up with amused composure.",
       "handPose": "Both upper arms hang straight and relaxed down along her sides past the bottom edge of the portrait.",
-      "expression": "Glowing crimson-ruby eyes watch the viewer through heavy lashes, with a tiny red tear streak beneath her left eye and a knowing dark-berry smirk."
+      "expression": "Glowing crimson-ruby eyes watch the viewer through heavy lashes, with a tiny red tear streak beneath her left eye and a knowing dark-berry smirk.",
+      "faceBbox": [
+        36,
+        37,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "femme_fatale_mystical",
+    "sensualTone": "Dark Occult Femme Fatale — Hypnotic half-lidded bedroom gaze, velvet dark lashes, dangerous seductive glossy smile, intoxicating poise",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and seductive dark-glossy lower lip",
+        "cheeks": "faint intoxicating rose blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery hypnotic heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty seductive dark-glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp hypnotic heavy-lidded eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed seductive dark-glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling seductive dark-glossy frown",
+        "cheeks": "flushed faint intoxicating rose cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed faint intoxicating rose cheeks"
+      },
+      "6": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive hypnotic heavy-lidded eyes gazing playfully",
+        "mouth": "knowing seductive dark-glossy smirk with slightly parted alluring lips",
+        "cheeks": "warm faint intoxicating rose glow"
+      },
+      "7": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting hypnotic heavy-lidded bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty seductive dark-glossy parted lips curving in shy yearning",
+        "cheeks": "rich faint intoxicating rose flush across cheeks and nose bridge"
+      }
+    }
+  },
+  "subBaseSet": {
+    "8": {
+      "label": "Seductive Crimson Demoness",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "commanding seductive 3/4 bust pose, chin tilted slightly down with hypnotic dominance",
+      "handPose": "keep her poised hand/shoulder framing intact",
+      "hairAndProp": "sleek dark curved demon horns emerging cleanly from her hair, subtle dark mystic aura",
+      "costumeOverride": "vivid crimson-red demon skin tone across face, neck, shoulders and cleavage while keeping her exact outfit silhouette",
+      "expression": "glowing golden-amber hypnotic bedroom eyes, mischievous sultry fang smirk",
+      "sensualFraming": "intoxicating dark-fantasy succubus pin-up allure emphasizing crimson curves"
     }
   }
 }

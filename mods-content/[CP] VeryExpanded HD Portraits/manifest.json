@@ -1,0 +1,57 @@
+{
+  "Name": "[CP] VeryExpanded HD Portraits",
+  "Author": "VeryExpanded Team",
+  "Description": "69 female NPCs (605 sheets) in crisp 128x128 Oho Davi anime pixel art. Requires HDPortraitScale.",
+  "Version": "1.0.0",
+  "UniqueID": "VeryExpanded.HDPortraits",
+  "MinimumApiVersion": "4.0.0",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  },
+  "Dependencies": [
+    {
+      "UniqueID": "VeryExpanded.HDPortraitScale",
+      "IsRequired": true
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteSprites",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteSpritesSVE",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Poltergeister.SeasonalCuteSpritesES",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Rafseazz.RSVCP",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "FlashShifter.StardewValleyExpandedCP",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Lemurkat.EastScarp",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Lemurkat.EastScarpNPCs",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "Airyn.RomanceableRasmodia",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "EastScarp.SwordAndSorcery",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "TheFrenchDodo.RodneyOBrien",
+      "IsRequired": false
+    }
+  ]
+}

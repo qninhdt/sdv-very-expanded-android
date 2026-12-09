@@ -120,4 +120,12 @@ cp "$POTC_SRC/LICENSE" "$OUT_DIR/PartOfTheCommunity/"
 cp -r "$POTC_SRC/Data" "$OUT_DIR/PartOfTheCommunity/"
 ls -la "$OUT_DIR/PartOfTheCommunity/"
 
+echo "=== Building HDPortraitScale (128x128 HD portrait auto-scaler) from mods-src/ ==="
+HDPS_SRC="$ROOT/mods-src/HDPortraitScale"
+dotnet build "$HDPS_SRC/HDPortraitScale.csproj" -c Release
+mkdir -p "$OUT_DIR/HDPortraitScale"
+cp "$HDPS_SRC/bin/Release/net11.0/HDPortraitScale.dll" "$OUT_DIR/HDPortraitScale/"
+cp "$HDPS_SRC/manifest.json" "$OUT_DIR/HDPortraitScale/"
+ls -la "$OUT_DIR/HDPortraitScale/"
+
 echo "=== mods-src build complete ==="

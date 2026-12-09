@@ -33,7 +33,13 @@
       "bust": "Darts in the brown waistcoat trace a sleek medium bust. The deep waistcoat V leads up the clean white shirt front to her fastened collar.",
       "bodyPose": "She sets both shoulders square to the viewer and leans in gently over the green bow tie, her head held upright.",
       "handPose": "Her forearms fold horizontally beneath the brown waistcoat at the lower frame edge. The silver left fingers rest on the right shirt cuff, and her right palm supports the plated left forearm.",
-      "expression": "Bright blue eyes meet the viewer with practiced ease, and the small smile beneath her lightly freckled cheeks makes the formal pose feel personal."
+      "expression": "Bright blue eyes meet the viewer with practiced ease, and the small smile beneath her lightly freckled cheeks makes the formal pose feel personal.",
+      "faceBbox": [
+        38,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -47,7 +53,13 @@
       "bust": "The loose shirt opening makes a narrow V over the rounded center of her medium bust, held in a sleek line by the sleeveless waistcoat.",
       "bodyPose": "Viewed from a little above eye level, her right shoulder lifts in a quick half-shrug and her chin tips up beneath the flicked ivory temple.",
       "handPose": "Her right fingertips guide a loose ivory lock behind her right ear. The silver left arm hangs straight beside the wine-red edging, its articulated fingers loose below the frame.",
-      "expression": "Her bright blue eyes narrow playfully at the viewer, a bright crooked smirk lifting one of her lightly freckled cheeks."
+      "expression": "Her bright blue eyes narrow playfully at the viewer, a bright crooked smirk lifting one of her lightly freckled cheeks.",
+      "faceBbox": [
+        42,
+        25,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -57,7 +69,13 @@
       "bust": "The open collar and warm lapels draw a trim V around her sleek medium bust, with a soft curve visible at the base of the shirt opening.",
       "bodyPose": "She angles her torso twenty degrees to her left, the right lapel coming nearer, and brings her appraising gaze back to the viewer.",
       "handPose": "Her right thumb and forefinger smooth the edge of the right camel-wool lapel. Her plated left arm hangs at ease with its metal fingers curved below the portrait.",
-      "expression": "Bright blue eyes come back to the viewer with a quietly appraising look, and a restrained smile creases one lightly freckled cheek."
+      "expression": "Bright blue eyes come back to the viewer with a quietly appraising look, and a restrained smile creases one lightly freckled cheek.",
+      "faceBbox": [
+        40,
+        23,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -67,7 +85,13 @@
       "bust": "The heavy wool lapels part neatly around a sleek medium bust, framing the fitted shirt and the small opening below its collar.",
       "bodyPose": "The espresso coat shoulders turn twenty degrees to her right, and she tilts her head gently to her left above the burnt-orange bow tie.",
       "handPose": "The right coat sleeve and the silver left upper arm drop straight beside the broad lapels. Both hands settle loosely at thigh level past the lower edge.",
-      "expression": "She raises one brow over her bright blue eyes and looks out from the lean with a teasing smirk and lightly freckled cheeks."
+      "expression": "She raises one brow over her bright blue eyes and looks out from the lean with a teasing smirk and lightly freckled cheeks.",
+      "faceBbox": [
+        36,
+        25,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "The scooped yellow binding follows the rounded upper line of her sleek medium bust and shows a soft hint of cleavage beneath bare collarbones.",
       "bodyPose": "Her shoulders turn twenty degrees to her left, the yellow scoop following the angle, while her head tilts softly to her right beneath the wind-lifted hair.",
       "handPose": "The backs of her right fingers settle lightly under the right corner of her chin. Her silver left arm hangs beside the sunny stripes, its palm loose near her thigh.",
-      "expression": "Her bright blue eyes settle close on the viewer. A sunlit scattering of freckles and a slow, easy smile give her a rare holiday ease."
+      "expression": "Her bright blue eyes settle close on the viewer. A sunlit scattering of freckles and a slow, easy smile give her a rare holiday ease.",
+      "faceBbox": [
+        42,
+        29,
+        40,
+        40
+      ]
     },
     "armored": {
       "label": "Armored",
@@ -87,7 +117,204 @@
       "bust": "The fitted dark tunic defines a sleek medium bust beneath the split neckline, with the gold trim tracing its shape between the pauldrons.",
       "bodyPose": "She turns her armored torso twenty degrees to her right, bringing the silver left pauldron closer. Her steady gaze returns to the viewer beside the loose ivory strand.",
       "handPose": "Both elbows angle outward under the pauldrons, the gilded right plate and cool silver left plate opening wide as her hands settle on her hips below the frame.",
-      "expression": "Bright blue eyes look directly down toward the viewer with steady resolve. A hint of a smile warms her lightly freckled face."
+      "expression": "Bright blue eyes look directly down toward the viewer with steady resolve. A hint of a smile warms her lightly freckled face.",
+      "faceBbox": [
+        38,
+        21,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Dapper Adventurer — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "shocked_panic",
+        "label": "Flustered Wide-Eyed Shock",
+        "brows": "high sharply arched brows",
+        "eyes": "super wide shocked eyes with tiny pupils and crisp sclera",
+        "mouth": "breathless open shocked taut sultry gasp",
+        "cheeks": "flustered defensive flustered rosy blush"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "6": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive sharp piercing eyes gazing playfully",
+        "mouth": "knowing taut sultry smirk with slightly parted alluring lips",
+        "cheeks": "warm defensive flustered rosy glow"
+      },
+      "10": {
+        "origEmotion": "sad_pout",
+        "label": "Sulky Pouty Disappointment",
+        "brows": "slightly knitted pouting brows",
+        "eyes": "glossy half-lidded eyes glancing away with sulky charm",
+        "mouth": "puffed downturned taut sultry pout",
+        "cheeks": "faint defensive flustered rosy tinge"
+      },
+      "11": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump taut sultry slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm defensive flustered rosy cheek glow"
+      },
+      "12": {
+        "origEmotion": "blush_intense",
+        "label": "Overwhelmed Deep Flush",
+        "brows": "knitted flustered brows",
+        "eyes": "watery melting sharp piercing eyes overwhelmed with heat",
+        "mouth": "breathless parted taut sultry lips",
+        "cheeks": "heavy intense defensive flustered rosy flush spanning cheeks and nose bridge"
+      },
+      "13": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled sharp piercing smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with taut sultry shine",
+        "cheeks": "defensive flustered rosy warm flush"
+      },
+      "14": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      },
+      "15": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp sharp piercing eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed taut sultry side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "16": {
+        "origEmotion": "scared_nervous",
+        "label": "Anxious Flustered Worry",
+        "brows": "upturned nervous brows",
+        "eyes": "wide tense glossy eyes glancing sideways",
+        "mouth": "small wavy nervous taut sultry mouth",
+        "cheeks": "slight anxious blush"
+      },
+      "17": {
+        "origEmotion": "neutral_soft",
+        "label": "Soft Tender Gaze",
+        "brows": "gently relaxed brows",
+        "eyes": "warm luminous sharp piercing eyes with soft catchlights",
+        "mouth": "subtle parted taut sultry gentle smile",
+        "cheeks": "faint defensive flustered rosy glow"
+      },
+      "18": {
+        "origEmotion": "happy_laugh",
+        "label": "Sweeping Joyful Beam",
+        "brows": "high delighted brows",
+        "eyes": "tightly curved joyful closed lashes",
+        "mouth": "beaming open laugh showing crisp teeth and taut sultry lips",
+        "cheeks": "bright defensive flustered rosy cheeks"
+      },
+      "19": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant taut sultry smile",
+        "cheeks": "rich defensive flustered rosy flush across cheeks"
+      }
+    }
+  },
+  "subBaseSet": {
+    "7": {
+      "label": "Alluring Bookworm Pose",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "soft cozy lean forward accentuating collarbone over the open book",
+      "handPose": "both delicate hands holding an open hardcover royal-blue book near her chest",
+      "hairAndProp": "open hardcover royal-blue book held gracefully in front of chest",
+      "costumeOverride": "",
+      "expression": "warm intrigued affectionate gaze with soft smile",
+      "sensualFraming": "cozy-sexy intellectual pin-up framing"
+    },
+    "8": {
+      "label": "Blushing Romance-Novel Peek",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "coy slightly hunched shoulders peeking over her open book",
+      "handPose": "both slender hands holding an open hardcover royal-blue book slightly higher near her chin",
+      "hairAndProp": "open hardcover royal-blue book held near her chin",
+      "costumeOverride": "",
+      "expression": "rosy flustered blush with shy wide eyes peeking over the pages",
+      "sensualFraming": "adorable-alluring caught-reading-romance pin-up vibe"
+    },
+    "9": {
+      "label": "Steaming Flustered Book-Hide",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "shy flustered lean back behind her open book",
+      "handPose": "both hands clutching the open hardcover royal-blue book tightly near her lower face",
+      "hairAndProp": "open hardcover royal-blue book held close to her face",
+      "costumeOverride": "",
+      "expression": "intense deep crimson blush with overwhelmed glistening eyes peeking over the book",
+      "sensualFraming": "irresistible flustered pin-up cuteness"
+    },
+    "14": {
+      "label": "Sunburned Bare-Shoulder Pout",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "tender vulnerable 3/4 turn showing off her sun-pinked bare shoulder",
+      "handPose": "one delicate hand lightly touching near her sunburned collarbone",
+      "hairAndProp": "keep her exact hair intact, soft rosy-red sunburn flush across her exposed shoulder and collarbone",
+      "costumeOverride": "",
+      "expression": "pouty vulnerable teary-eyed blush asking for gentle care",
+      "sensualFraming": "delicate summer-sunburn pin-up vulnerability"
+    },
+    "18": {
+      "label": "Scarf-Off Fitted Knit Sweater",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "warm inviting 3/4 bust pose with uncovered neck and collarbone",
+      "handPose": "relaxed feminine posture",
+      "hairAndProp": "winter scarf completely removed so her hair flows freely over her shoulders",
+      "costumeOverride": "fitted cozy knit winter sweater hugging her bust curves with clean open neckline (no scarf)",
+      "expression": "warm tender inviting smile with rosy winter blush",
+      "sensualFraming": "cozy-sexy knitwear pin-up reveal"
     }
   }
 }

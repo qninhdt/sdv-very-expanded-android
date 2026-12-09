@@ -33,7 +33,13 @@
       "bust": "The wine-red scoop defines her full rounded bust beneath narrow shoulders.",
       "bodyPose": "She leans in from square shoulders, long waves falling around the even line of the wine-red neckline as she holds her head upright.",
       "handPose": "Her right fingertips rest at the right edge of the lower black choker as her left arm hangs free along the wine-red knit.",
-      "expression": "Amber eyes hold the viewer over the upper rim and a slight smile sharpens her questioning stare."
+      "expression": "Amber eyes hold the viewer over the upper rim and a slight smile sharpens her questioning stare.",
+      "faceBbox": [
+        47,
+        32,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -43,7 +49,13 @@
       "bust": "The crimson-embroidered opening frames her large rounded cleavage.",
       "bodyPose": "The embroidered cardigan turns 20 degrees right with her left shoulder leading, and her face comes back toward the viewer.",
       "handPose": "Her left forefinger lifts the glasses at their left hinge beside the curled cheek lock. Her right arm hangs down the side of the embroidered cardigan.",
-      "expression": "Amber eyes hold an amused, probing gaze through the raised lenses and one brow arcs at the answer."
+      "expression": "Amber eyes hold an amused, probing gaze through the raised lenses and one brow arcs at the answer.",
+      "faceBbox": [
+        53,
+        27,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -53,7 +65,13 @@
       "bust": "The diagonal blue edge follows her full rounded bust and leaves one shoulder bare.",
       "bodyPose": "Her satin-clad torso turns 20 degrees left with the right shoulder nearer, while her head tilts softly right over the pearls.",
       "handPose": "She lifts her left elbow just behind the left side of her head and settles her palm at the left side of her nape, lifting the chestnut waves there. Her right arm hangs at ease.",
-      "expression": "Amber eyes glance back through her glasses, an amused tight-lipped smile adding warmth to the appraisal."
+      "expression": "Amber eyes glance back through her glasses, an amused tight-lipped smile adding warmth to the appraisal.",
+      "faceBbox": [
+        43,
+        27,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -67,7 +85,13 @@
       "bust": "The sky-blue V reveals the upper line of her full rounded cleavage between crisp wool lapels.",
       "bodyPose": "The plaid shoulders turn 20 degrees left, right one closer, and she brings her face back toward center between the long waves.",
       "handPose": "Her right fingers take a light pinch of the right plaid lapel, the left sleeve falling long beside the silk blouse.",
-      "expression": "Amber eyes focus through her rectangular lenses and a small satisfied smile suggests she has spotted a clue."
+      "expression": "Amber eyes focus through her rectangular lenses and a small satisfied smile suggests she has spotted a clue.",
+      "faceBbox": [
+        43,
+        33,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "The gold ring draws the emerald plunge into a clean frame around her large rounded cleavage.",
       "bodyPose": "She turns her shoulders 20 degrees right, left closer, and tilts her head softly left as the chestnut lengths fan over one shoulder.",
       "handPose": "Both elbows angle out below her flowing waves, with open shoulders and her hands settled on her hips beneath the gold ring clasp and the crop.",
-      "expression": "Bare clear eyes with sparkling amber irises drift toward the sea, and a dreamy smile warms at the edge."
+      "expression": "Bare clear eyes with sparkling amber irises drift toward the sea, and a dreamy smile warms at the edge.",
+      "faceBbox": [
+        44,
+        25,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -87,7 +117,13 @@
       "bust": "The white silk follows her full rounded bust and opens across her shoulders and collarbones.",
       "bodyPose": "From a slightly elevated viewpoint, her left shoulder rises above the white drape and she tips her chin gently up.",
       "handPose": "Her right hand tucks a loose auburn curl behind her right ear beside the blue wildflowers, while her left arm hangs softly by the draped silk.",
-      "expression": "Bare clear amber eyes meet her partner's gaze briefly, and a soft blush accompanies her small, unguarded smile."
+      "expression": "Bare clear amber eyes meet her partner's gaze briefly, and a soft blush accompanies her small, unguarded smile.",
+      "faceBbox": [
+        46,
+        27,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -97,7 +133,67 @@
       "bust": "The narrow black opening draws a sharp line above her full rounded bust.",
       "bodyPose": "She leans in slightly with her shoulders squared to the viewer and her masked face held upright.",
       "handPose": "The matte black sleeves drop straight from her relaxed shoulders, with both hands falling below the jacket zipper and the frame.",
-      "expression": "Amber eyes peer directly through the mask, her compressed smile betraying how much she enjoys the disguise."
+      "expression": "Amber eyes peer directly through the mask, her compressed smile betraying how much she enjoys the disguise.",
+      "faceBbox": [
+        46,
+        35,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Cryptid Reporter — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "6": {
+        "origEmotion": "angry_fierce",
+        "label": "Blazing Sharp Scowl",
+        "brows": "deeply angled fierce brows",
+        "eyes": "wide blazing glaring eyes",
+        "mouth": "firm angry shouting or tight taut sultry scowl",
+        "cheeks": "heated rosy flush"
+      }
     }
   }
 }

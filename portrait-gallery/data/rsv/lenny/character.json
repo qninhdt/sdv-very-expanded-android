@@ -34,7 +34,13 @@
       "bust": "The buttoned high collar keeps her natural, modest elderly silhouette warmly covered.",
       "bodyPose": "Lenny squares her shoulders toward the viewer and leans forward a little, her chin level beneath the sweep of her silver fringe.",
       "handPose": "Her arms hang straight beside the twill jacket, with both hands below the frame and the brass town badge in clear view.",
-      "expression": "Her kind blue-grey eyes meet the viewer directly, crinkling at the corners as she gives an easy, welcoming smile."
+      "expression": "Her kind blue-grey eyes meet the viewer directly, crinkling at the corners as she gives an easy, welcoming smile.",
+      "faceBbox": [
+        34,
+        37,
+        44,
+        44
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -48,7 +54,13 @@
       "bust": "Neatly fastened cotton falls straight over her modest natural elderly bust and covers her chest to the base of her throat.",
       "bodyPose": "Her sleeveless shoulders turn twenty degrees left as her head tips gently right, with fine silver wisps curling beside her cheeks.",
       "handPose": "She folds her forearms horizontally along the bottom edge just beneath the floral blouse's bustline, easing one open hand onto the opposite forearm.",
-      "expression": "Blue-grey eyes settle just to the viewer's left, bright with affection as a smile deepens her laugh lines."
+      "expression": "Blue-grey eyes settle just to the viewer's left, bright with affection as a smile deepens her laugh lines.",
+      "faceBbox": [
+        32,
+        37,
+        44,
+        44
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -58,7 +70,13 @@
       "bust": "The overlapping lapels and buttoned white shirt cover her modest elderly bust in crisp, warm layers.",
       "bodyPose": "She turns twenty degrees left with her right wool shoulder nearer the viewer, then brings her face back toward center as if sharing a punch line.",
       "handPose": "Her right fingers catch the right lapel of her camel jacket lightly, while her left arm drops comfortably to her side.",
-      "expression": "Her blue-grey eyes find the viewer as a warm chuckle creases her weathered cheeks."
+      "expression": "Her blue-grey eyes find the viewer as a warm chuckle creases her weathered cheeks.",
+      "faceBbox": [
+        32,
+        37,
+        44,
+        44
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -68,7 +86,13 @@
       "bust": "Wool and the high olive collar keep her natural elderly bust softly shaped and warmly covered.",
       "bodyPose": "Lenny angles her torso twenty degrees right and brings her left shoulder nearer, her gaze returning toward center from above the high collar.",
       "handPose": "Her left fingertips lightly hold the folded olive collar against the winter wool, and her right arm hangs by the coat seam.",
-      "expression": "Her blue-grey eyes look up toward the viewer under gently arched brows, and her weathered smile deepens at one corner."
+      "expression": "Her blue-grey eyes look up toward the viewer under gently arched brows, and her weathered smile deepens at one corner.",
+      "faceBbox": [
+        34,
+        37,
+        44,
+        44
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The fastened vest and white shirt cover her chest and keep her modest natural elderly silhouette comfortably sheltered.",
       "bodyPose": "Her vest turns twenty degrees right as she tips her head softly left, a damp silver wisp following the tilt.",
       "handPose": "Both upper arms hang straight against the waxed vest, with the white cuffs and her loose hands below the crop.",
-      "expression": "Her blue-grey eyes track just beyond the viewer, then narrow warmly with an affectionate, close-lipped smile."
+      "expression": "Her blue-grey eyes track just beyond the viewer, then narrow warmly with an affectionate, close-lipped smile.",
+      "faceBbox": [
+        34,
+        37,
+        44,
+        44
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "The buttoned floral front covers her modest natural elderly bust, and the neat collar frames the base of her throat.",
       "bodyPose": "She pivots her shoulders twenty degrees right and lets her head tip left with the dance rhythm.",
       "handPose": "She slips one loose silver wave behind her right ear with her right fingertips, her left arm resting straight alongside her festival blouse.",
-      "expression": "Her blue-grey eyes glance toward the imagined dance floor, and her gently crinkled smile carries a touch of nostalgia."
+      "expression": "Her blue-grey eyes glance toward the imagined dance floor, and her gently crinkled smile carries a touch of nostalgia.",
+      "faceBbox": [
+        32,
+        37,
+        44,
+        44
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -98,7 +134,13 @@
       "bust": "The high gray tunic fully covers the chest and preserves her modest natural elderly proportions.",
       "bodyPose": "She squares the tunic's angular shoulders to the viewer and inclines forward slightly, her head upright in mock ceremony.",
       "handPose": "Her gray-clad forearms fold across one another along the lower border just below the tunic's bustline, the hands resting easy against the sleeves.",
-      "expression": "She fixes the viewer with a mock-stern blue-grey stare, betrayed by a twitch at the corner of her weathered smile."
+      "expression": "She fixes the viewer with a mock-stern blue-grey stare, betrayed by a twitch at the corner of her weathered smile.",
+      "faceBbox": [
+        39,
+        23,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -108,7 +150,59 @@
       "bust": "The padded plush front wraps up to her chin and comfortably covers her modest elderly silhouette.",
       "bodyPose": "From a subtly elevated view, her right padded shoulder rises above the left and her chin tips up into the opening of the shrimp hood.",
       "handPose": "She lightly holds the plush hood's lower edge at her right collar with her right fingers, while the left dark sleeve drops beside the shrimp costume.",
-      "expression": "Her blue-grey eyes look straight out of the hood, sparkling above a broad, self-amused grandmotherly grin."
+      "expression": "Her blue-grey eyes look straight out of the hood, sparkling above a broad, self-amused grandmotherly grin.",
+      "faceBbox": [
+        43,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "elder_warm",
+    "sensualTone": "Warm, dignified, affectionate elderly grandmother charm with gentle laugh lines and kind eyes",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Joyful Warm Laugh",
+        "brows": "cheerfully raised gentle brows",
+        "eyes": "happily crinkled closed smiling eyes",
+        "mouth": "warm joyful open laugh",
+        "cheeks": "soft cheerful rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Gentle Sadness",
+        "brows": "softly upturned worried brows",
+        "eyes": "sympathetic downcast eyes with soft sheen",
+        "mouth": "small downturned worried frown",
+        "cheeks": "natural pale tone"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Wry Side-Glance",
+        "brows": "one brow slightly raised",
+        "eyes": "shrewd sideways glancing eyes",
+        "mouth": "pressed wry modest mouth",
+        "cheeks": "natural tone"
+      },
+      "4": {
+        "origEmotion": "blush_happy",
+        "label": "Delighted Blush",
+        "brows": "cheerfully raised brows",
+        "eyes": "happily crinkled smiling eyes",
+        "mouth": "bright delighted smile",
+        "cheeks": "warm rosy cheek flush"
+      },
+      "5": {
+        "origEmotion": "shocked_panic",
+        "label": "Startled Gasp",
+        "brows": "high surprised brows",
+        "eyes": "wide startled eyes",
+        "mouth": "small surprised open gasp",
+        "cheeks": "natural tone"
+      }
     }
   }
 }

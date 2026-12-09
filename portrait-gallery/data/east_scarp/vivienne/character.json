@@ -33,7 +33,13 @@
       "bust": "The buttoned collar and soft blouse drape cover her natural elder silhouette.",
       "bodyPose": "She leans in a little as if beginning a story, shoulders square and her head upright beneath the swept turquoise waves.",
       "handPose": "Both upper arms fall naturally beside the magenta floral blouse, with her hands at ease below the crop.",
-      "expression": "Clear blue eyes look straight at the listener, one brow raised over fine crow's feet and a mischievous red-lipsticked grin."
+      "expression": "Clear blue eyes look straight at the listener, one brow raised over fine crow's feet and a mischievous red-lipsticked grin.",
+      "faceBbox": [
+        48,
+        29,
+        44,
+        44
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -43,7 +49,13 @@
       "bust": "The covered neckline and lightly fitted blouse follow her modest natural elder proportions.",
       "bodyPose": "Her shoulders turn 20 degrees left with the right closer, while she tilts her head softly right above the pearl strand.",
       "handPose": "Her forearms fold easily along the bottom border, with the sky-blue floral sleeves lying one across the other well below the pearls.",
-      "expression": "Clear blue eyes meet her guest with warm creases and an affectionate red-lipsticked smile."
+      "expression": "Clear blue eyes meet her guest with warm creases and an affectionate red-lipsticked smile.",
+      "faceBbox": [
+        48,
+        27,
+        44,
+        44
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -57,7 +69,13 @@
       "bust": "The closed navy collar and soft weave cover her natural elder silhouette with a smooth, gentle drape.",
       "bodyPose": "Her left shoulder leads a 20-degree turn to the right while she inclines her silver-haired head to the left.",
       "handPose": "Her left fingers rest in a small fold of the navy collar beside the layered gold. Her right arm hangs straight inside its patterned sleeve.",
-      "expression": "Clear blue eyes crinkle affectionately at her listener above red lipstick and a fond, dimpled smile."
+      "expression": "Clear blue eyes crinkle affectionately at her listener above red lipstick and a fond, dimpled smile.",
+      "faceBbox": [
+        49,
+        31,
+        44,
+        44
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -67,7 +85,13 @@
       "bust": "Layered wool and the high crimson neckline warmly cover her modest natural elder proportions.",
       "bodyPose": "She angles 20 degrees right with the left wool shoulder nearer, then brings her face gently back toward the listener.",
       "handPose": "Both olive-wool sleeves drop straight and relaxed along her sides, extending cleanly past the bottom frame.",
-      "expression": "Clear blue eyes meet the viewer as a dry aside lifts her red-lipsticked mouth into a creased, warm chuckle."
+      "expression": "Clear blue eyes meet the viewer as a dry aside lifts her red-lipsticked mouth into a creased, warm chuckle.",
+      "faceBbox": [
+        47,
+        25,
+        44,
+        44
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "The high teal neckline and wide shawl cover her natural elder silhouette and shoulders.",
       "bodyPose": "She turns her torso 15 degrees left with the right shoulder nearer under the shawl and eases her face back toward center.",
       "handPose": "Her right hand gathers the yellow shawl lightly at her right shoulder. Her left arm hangs easily beside the teal linen.",
-      "expression": "Clear blue eyes glance toward the water as wind lifts her cheeks into a sunny, red-lipsticked smile."
+      "expression": "Clear blue eyes glance toward the water as wind lifts her cheeks into a sunny, red-lipsticked smile.",
+      "faceBbox": [
+        46,
+        29,
+        44,
+        44
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -87,7 +117,13 @@
       "bust": "The crisp high inset and soft blouse folds cover her natural elder silhouette.",
       "bodyPose": "The lavender inset shifts into a 20-degree turn to the left with her right shoulder forward, and she brings her face partway back toward center beneath the violet blossom.",
       "handPose": "The cuffs of her festival blouse lie close together as her forearms fold horizontally along the lower edge.",
-      "expression": "Clear blue eyes follow the dancers, framed by fine crow's feet and a fond red-lipsticked smile."
+      "expression": "Clear blue eyes follow the dancers, framed by fine crow's feet and a fond red-lipsticked smile.",
+      "faceBbox": [
+        48,
+        29,
+        44,
+        44
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -97,7 +133,64 @@
       "bust": "The high spotted tunic covers her natural elder silhouette in a comfortable drape.",
       "bodyPose": "The view sits a little above eye level as she lifts her right shoulder and tips her chin up under the bobbing red antennae.",
       "handPose": "Her arms hang straight down from the roomy spotted tunic, with both hands resting loosely below the frame.",
-      "expression": "Clear blue eyes widen in mock offense, then crease with a hearty laugh that brightens her signature red lipstick."
+      "expression": "Clear blue eyes widen in mock offense, then crease with a hearty laugh that brightens her signature red lipstick.",
+      "faceBbox": [
+        46,
+        29,
+        44,
+        44
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "elder_warm",
+    "sensualTone": "Warm, dignified, affectionate elderly grandmother charm with gentle laugh lines and kind eyes",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Joyful Warm Laugh",
+        "brows": "cheerfully raised gentle brows",
+        "eyes": "happily crinkled closed smiling eyes",
+        "mouth": "warm joyful open laugh",
+        "cheeks": "soft cheerful rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Gentle Sadness",
+        "brows": "softly upturned worried brows",
+        "eyes": "sympathetic downcast eyes with soft sheen",
+        "mouth": "small downturned worried frown",
+        "cheeks": "natural pale tone"
+      },
+      "3": {
+        "origEmotion": "angry_fierce",
+        "label": "Stern Scowl",
+        "brows": "firmly furrowed brows",
+        "eyes": "sharp stern glaring eyes",
+        "mouth": "firm stern frown",
+        "cheeks": "slight flushed cheeks"
+      },
+      "4": {
+        "origEmotion": "happy_laugh",
+        "label": "Joyful Warm Laugh (Alt 2)",
+        "brows": "cheerfully raised gentle brows",
+        "eyes": "happily crinkled closed smiling eyes",
+        "mouth": "warm joyful open laugh",
+        "cheeks": "soft cheerful rosy glow"
+      }
+    }
+  },
+  "subBaseSet": {
+    "4": {
+      "label": "Warm Elegant Giggle",
+      "tier": "easy",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "dignified warm upright posture with gentle friendly head tilt",
+      "handPose": "one graceful hand raised politely near her mouth in a gentle warm chuckle",
+      "hairAndProp": "keep her silver/styled elder hair and modest outfit 100% intact",
+      "costumeOverride": "",
+      "expression": "kindly crinkled warm smiling eyes and gentle grandmotherly cheer",
+      "sensualFraming": "warm dignified elder charm (respectful, non-sexualized)"
     }
   }
 }

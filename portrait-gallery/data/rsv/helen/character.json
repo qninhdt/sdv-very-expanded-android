@@ -34,7 +34,59 @@
       "bust": "The armored opening and low crimson coils frame her tanned collarbones and the rounded upper contours of her full, toned bust.",
       "bodyPose": "From a slightly higher viewpoint, her right shoulder plate rides above the left and her chin lifts just enough to meet the viewer's eye.",
       "handPose": "Both arms hang straight beneath the steel-blue plates, following the sides of the armored tunic down past the portrait edge.",
-      "expression": "Piercing amber eyes meet the viewer in a steady, commanding stare, with faint battle scarring and a subtle tenderness at the corners of her mouth."
+      "expression": "Piercing amber eyes meet the viewer in a steady, commanding stare, with faint battle scarring and a subtle tenderness at the corners of her mouth.",
+      "faceBbox": [
+        38,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Stoic Shadow-General MILF — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp sharp piercing eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed taut sultry side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling taut sultry frown",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      }
     }
   }
 }

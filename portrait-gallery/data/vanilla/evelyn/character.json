@@ -35,7 +35,13 @@
       "bust": "The high turtleneck and layered shawl warmly cover her natural, modest elderly silhouette.",
       "bodyPose": "The scalloped shawl sits square to the viewer as she leans forward a little with her head gently tilted.",
       "handPose": "Both arms hang straight beside the burgundy shawl knit and extend beneath the frame, with the scalloped pink trim draped evenly over her shoulders.",
-      "expression": "Warm brown eyes crinkle toward the viewer, with fine crow's feet and the tender smile she gives a neighbor at her door."
+      "expression": "Warm brown eyes crinkle toward the viewer, with fine crow's feet and the tender smile she gives a neighbor at her door.",
+      "faceBbox": [
+        48,
+        43,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -45,7 +51,13 @@
       "bust": "The buttoned collar and softly layered knit cover her modest elderly contours.",
       "bodyPose": "She angles her torso 16 degrees right, with the left shoulder closer and her warm gaze returning to the viewer.",
       "handPose": "Her embroidered sleeves meet in a low horizontal fold beneath her bustline, with each hand resting on the opposite forearm at the bottom edge.",
-      "expression": "Warm brown eyes lower toward the imagined garden beds, her wrinkled cheeks lifting in a satisfied little smile."
+      "expression": "Warm brown eyes lower toward the imagined garden beds, her wrinkled cheeks lifting in a satisfied little smile.",
+      "faceBbox": [
+        48,
+        41,
+        44,
+        44
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -55,7 +67,13 @@
       "bust": "The fully buttoned cotton front softly covers her modest, natural elderly shape.",
       "bodyPose": "Her torso angles 18 degrees left, leading with the right shoulder as her eyes return to the viewer.",
       "handPose": "Her right fingertips rest against a pearl above the rounded yellow collar, while her left sleeve hangs neatly down.",
-      "expression": "Warm brown eyes turn toward the sunlight, her eyes creasing at the edges as she smiles."
+      "expression": "Warm brown eyes turn toward the sunlight, her eyes creasing at the edges as she smiles.",
+      "faceBbox": [
+        48,
+        43,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -65,7 +83,13 @@
       "bust": "The plush shawl rests warmly over her covered blouse and natural elderly silhouette.",
       "bodyPose": "Her shoulders turn 20 degrees right and her head tilts left, her silver sweep following the gentle incline.",
       "handPose": "She holds the plum shawl's edge with her left fingertips near her collar while her right arm hangs softly beneath the drape.",
-      "expression": "Warm brown eyes drift toward the turning leaves, with a fond closed-lip smile and rosy elder cheeks."
+      "expression": "Warm brown eyes drift toward the turning leaves, with a fond closed-lip smile and rosy elder cheeks.",
+      "faceBbox": [
+        48,
+        43,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -75,7 +99,13 @@
       "bust": "The buttoned wool and knitted tie cover her natural elderly bust with a warm, modest line.",
       "bodyPose": "She turns her shoulders 20 degrees left and tips her head right above the neat babushka knot.",
       "handPose": "Her brushed-wool sleeves fold horizontally just beneath her bustline, with both hands resting warmly against the opposite sleeves along the lower crop.",
-      "expression": "Warm brown eyes peer out from the scarf with a gentle squint and a smile that deepens the lines at her cheeks."
+      "expression": "Warm brown eyes peer out from the scarf with a gentle squint and a smile that deepens the lines at her cheeks.",
+      "faceBbox": [
+        50,
+        43,
+        40,
+        40
+      ]
     },
     "winter_indoor": {
       "label": "Winter Indoor",
@@ -85,7 +115,13 @@
       "bust": "The high teal knit and overlapping wool layers warmly cover her modest elderly shape.",
       "bodyPose": "The cardigan turns 22 degrees right, left shoulder nearer, while her eyes return to meet the viewer.",
       "handPose": "She holds the cream collar lightly beside the tiny rose with her right fingers, letting her left sleeve hang along the navy cardigan.",
-      "expression": "Warm brown eyes look up in recollection, with a gentle, wistful smile and soft laugh lines."
+      "expression": "Warm brown eyes look up in recollection, with a gentle, wistful smile and soft laugh lines.",
+      "faceBbox": [
+        46,
+        29,
+        40,
+        40
+      ]
     },
     "winter_outdoor": {
       "label": "Winter Outdoor",
@@ -99,7 +135,13 @@
       "bust": "The high aqua neckline covers the bust in a modest, natural elderly silhouette.",
       "bodyPose": "She angles her torso 20 degrees left, bringing her right shoulder forward while her gaze stays with the viewer.",
       "handPose": "Her upper arms hang straight alongside the pastel-aqua cotton top, continuing past the lower edge with her shoulders settled.",
-      "expression": "Warm brown eyes squint toward the bright water, with a serene smile and a little color in her cheeks."
+      "expression": "Warm brown eyes squint toward the bright water, with a serene smile and a little color in her cheeks.",
+      "faceBbox": [
+        44,
+        25,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -109,7 +151,13 @@
       "bust": "The high lace collar and lined bodice cover her natural elderly silhouette gracefully.",
       "bodyPose": "She squares her shoulders to the viewer and leans gently forward with a small tilt of her head beneath the flowered brim.",
       "handPose": "Her left fingers rest on the lilac hat brim just above her left temple, while her right arm hangs beside the lace dress.",
-      "expression": "Warm brown eyes look out of the hat's shade with proud delight and a grandmotherly smile."
+      "expression": "Warm brown eyes look out of the hat's shade with proud delight and a grandmotherly smile.",
+      "faceBbox": [
+        46,
+        37,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -119,7 +167,43 @@
       "bust": "The high dress collar and capelet keep her natural elderly bust warmly covered.",
       "bodyPose": "From just above eye level, her right shoulder rises softly and her chin lifts beneath the pointed hat.",
       "handPose": "She steadies the rosy witch hat at its right brim with her right fingertips while her left arm hangs beneath the capelet's wool drape.",
-      "expression": "Warm brown eyes smile directly at the viewer, with a bright crinkled squint and a quietly mischievous fairy-godmother grin."
+      "expression": "Warm brown eyes smile directly at the viewer, with a bright crinkled squint and a quietly mischievous fairy-godmother grin.",
+      "faceBbox": [
+        49,
+        31,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "elder_warm",
+    "sensualTone": "Warm, dignified, affectionate elderly grandmother charm with gentle laugh lines and kind eyes",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Joyful Warm Laugh",
+        "brows": "cheerfully raised gentle brows",
+        "eyes": "happily crinkled closed smiling eyes",
+        "mouth": "warm joyful open laugh",
+        "cheeks": "soft cheerful rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Gentle Sadness",
+        "brows": "softly upturned worried brows",
+        "eyes": "sympathetic downcast eyes with soft sheen",
+        "mouth": "small downturned worried frown",
+        "cheeks": "natural pale tone"
+      },
+      "3": {
+        "origEmotion": "closed_eyes_sad",
+        "label": "Quiet Sigh",
+        "brows": "gently lowered worried brows",
+        "eyes": "softly closed tired eyes",
+        "mouth": "quiet downturned modest mouth",
+        "cheeks": "soft natural tone"
+      }
     }
   }
 }

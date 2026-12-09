@@ -33,7 +33,13 @@
       "bust": "The relaxed scoop follows her softly full bust and frames rounded cleavage between her open bronze shoulders.",
       "bodyPose": "She turns her shoulders twenty degrees to her right and tilts her head softly to her left toward the wave spilling forward.",
       "handPose": "Her right elbow rises behind the right side of her head, her right palm resting at her nape beneath the chestnut waves. Her left arm flows down beside the blue jersey.",
-      "expression": "Dark brown eyes settle warmly on the viewer, the corners lifting as her easy smile opens into the first words of a story about home."
+      "expression": "Dark brown eyes settle warmly on the viewer, the corners lifting as her easy smile opens into the first words of a story about home.",
+      "faceBbox": [
+        44,
+        29,
+        40,
+        40
+      ]
     },
     "luau": {
       "label": "Luau",
@@ -44,7 +50,13 @@
       "bodyPose": "The view looks down slightly as her left shoulder lifts toward the plumeria and her chin tips up into her laugh.",
       "handPose": "Both bare arms slope easily straight down along her sides past the bottom border, leaving her neckline wide open.",
       "expression": "Her dark brown eyes hold the viewer in a sun-bright gaze, and a full, delighted laugh raises her cheeks.",
-      "creativeNew": true
+      "creativeNew": true,
+      "faceBbox": [
+        50,
+        21,
+        40,
+        40
+      ]
     },
     "moonlightjellies": {
       "label": "Moonlightjellies",
@@ -54,7 +66,13 @@
       "bust": "Cream silk dips in a soft arc around her full bust, letting moonlight pick out the rounded cleavage and open line of her shoulders.",
       "bodyPose": "She turns her torso twenty degrees to her left, bringing the right drape of cream silk nearer, and turns her face back toward the lights by the viewer.",
       "handPose": "Her left fingertips rest lightly on her collarbone beside the sapphire teardrop. Her right arm falls straight beneath the gathered silk sleeve.",
-      "expression": "Dark brown eyes follow the lights just past the viewer, then soften with a closed, affectionate smile and a trace of homesick warmth."
+      "expression": "Dark brown eyes follow the lights just past the viewer, then soften with a closed, affectionate smile and a trace of homesick warmth.",
+      "faceBbox": [
+        41,
+        31,
+        40,
+        40
+      ]
     },
     "rain_indoor": {
       "label": "Rain Indoor",
@@ -64,7 +82,13 @@
       "bust": "The slightly open zip gives a glimpse of soft cleavage and bare collarbones, and the emerald shell falls gently over her full bust.",
       "bodyPose": "She squares the emerald jacket shoulders to the viewer and leans in gently, tipping her head a little left as the damp waves curve along her jaw.",
       "handPose": "Both forearms fold horizontally at the lower edge beneath the shallow V of her rain shell. Her left fingers lie along the right cuff, and her right hand settles beneath the left forearm.",
-      "expression": "Her close, dark brown gaze holds the viewer's. A small, understanding smile warms her bronze cheeks as the rain drums outside."
+      "expression": "Her close, dark brown gaze holds the viewer's. A small, understanding smile warms her bronze cheeks as the rain drums outside.",
+      "faceBbox": [
+        43,
+        23,
+        40,
+        40
+      ]
     },
     "rain_outdoor": {
       "label": "Rain Outdoor",
@@ -74,7 +98,86 @@
       "bust": "The raised collar frames the base of her throat. The closed zip and wet emerald fabric follow the softly rounded shape of her full bust.",
       "bodyPose": "She turns her rain-beaded shoulders twenty degrees to her left and tilts her head softly to her right within the raised hood, her chin lifting toward the viewer.",
       "handPose": "Her left fingers gather the blue-green facing of her rain collar along its left edge. The right sleeve hangs straight, with her right hand loose below the frame.",
-      "expression": "Dark brown eyes glance up at the viewer through long lashes. An amused closed-mouth smile brightens her warm bronze face as she waits out the shower."
+      "expression": "Dark brown eyes glance up at the viewer through long lashes. An amused closed-mouth smile brightens her warm bronze face as she waits out the shower.",
+      "faceBbox": [
+        50,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "warm_domestic_milf",
+    "sensualTone": "Sunlit Island Elegance — Warm melting mature gaze, inviting tender glossy lips, soft rosy flush, affectionate sensual warmth",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and soft inviting glossy lower lip",
+        "cheeks": "warm affectionate rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery tender melting mature eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty soft inviting glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed warm affectionate rosy cheeks"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting tender melting mature bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty soft inviting glossy parted lips curving in shy yearning",
+        "cheeks": "rich warm affectionate rosy flush across cheeks and nose bridge"
+      }
+    }
+  },
+  "subBaseSet": {
+    "5": {
+      "label": "Wet-Hair Red Swimsuit Siren",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "glamorous tropical beach 3/4 pose arching shoulders to highlight sun-kissed cleavage",
+      "handPose": "relaxed bare sun-kissed shoulders",
+      "hairAndProp": "hair flower removed, glossy damp dark hair slicked/tucked softly back behind her ear with dewy water sheen",
+      "costumeOverride": "fitted vibrant crimson-red bikini/swimsuit top accentuating her plush cleavage and bare sun-kissed shoulders",
+      "expression": "warm sultry tropical-siren smile with glistening eyes",
+      "sensualFraming": "stunning wet-hair tropical pin-up glamour"
+    },
+    "6": {
+      "label": "Splashing Swimsuit Allure",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "playful buoyant beach pose leaning slightly forward with glistening wet skin",
+      "handPose": "playful bare shoulders framed by sparkling water droplets",
+      "hairAndProp": "damp tousled dark hair with crisp sparkling aqua-white water splashes arcing playfully around her bare shoulders",
+      "costumeOverride": "fitted vibrant crimson-red swimsuit top with dewy water highlights across her cleavage",
+      "expression": "flustered playful laugh-gasp with rosy sun-kissed cheeks",
+      "sensualFraming": "dynamic wet-skin beach pin-up vitality"
+    },
+    "7": {
+      "label": "Waving Beach-Babe Splash",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "radiant inviting beach pose with lifted chest and bare wet shoulders",
+      "handPose": "one lively hand raised cheerfully waving through sparkling water splashes",
+      "hairAndProp": "damp dark hair with sparkling water droplets arcing around her shoulders",
+      "costumeOverride": "fitted vibrant crimson-red swimsuit top accentuating her sun-kissed curves",
+      "expression": "beaming flirty beach smile with sparkling eyes and warm blush",
+      "sensualFraming": "irresistible sun-kissed island pin-up charm"
     }
   }
 }

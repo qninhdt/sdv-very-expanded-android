@@ -33,7 +33,13 @@
       "bust": "The lace collar opens into a soft scoop, framing her medium-full curves on a slight frame.",
       "bodyPose": "The burgundy jacket turns 20 degrees left, right shoulder forward, while her head tips softly right beneath the rose-trimmed brim.",
       "handPose": "Her right thumb and forefinger catch the burgundy brim just beside the pink roses, with her left sleeve hanging straight at her side.",
-      "expression": "Green irises peek up at the viewer as a formal smile warms into a bashful grin."
+      "expression": "Green irises peek up at the viewer as a formal smile warms into a bashful grin.",
+      "faceBbox": [
+        48,
+        35,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -43,7 +49,13 @@
       "bust": "The white V sets off her medium-full rounded bust and delicate shoulder slope.",
       "bodyPose": "Her shoulders square to the viewer and lean in slightly, balancing the daisy beret over the crisp white V.",
       "handPose": "Both teal sleeves fall straight from her shoulders, her arms loose and her hands below the frame.",
-      "expression": "Bright green eyes meet the viewer squarely, her pleased little smile recalling a bouquet that came together."
+      "expression": "Bright green eyes meet the viewer squarely, her pleased little smile recalling a bouquet that came together.",
+      "faceBbox": [
+        40,
+        31,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -53,7 +65,13 @@
       "bust": "The open suede fronts and low knit edge underline medium-full cleavage beneath her bare collarbones.",
       "bodyPose": "She turns her rib cage 20 degrees right, bringing the left shoulder of her suede jacket nearer and her face gently back toward center.",
       "handPose": "With her left hand she slips a pale-gold curl behind her left ear. Her right arm falls along the open suede jacket.",
-      "expression": "Green eyes hold a close, inviting gaze and a grin breaks through her practiced composure."
+      "expression": "Green eyes hold a close, inviting gaze and a grin breaks through her practiced composure.",
+      "faceBbox": [
+        46,
+        23,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -67,7 +85,13 @@
       "bust": "The lace-edged opening frames a medium-full round line and a modest glimpse of cleavage.",
       "bodyPose": "The wool coat turns 15 degrees left with the right shoulder nearer and her face easing back toward the viewer beneath the plum-gray brim.",
       "handPose": "Her charcoal sleeves meet in a low, horizontal forearm fold at the frame edge beneath the ivory blouse.",
-      "expression": "Green eyes glance across the room under the brim, and one corner of her mouth lifts in quiet amusement."
+      "expression": "Green eyes glance across the room under the brim, and one corner of her mouth lifts in quiet amusement.",
+      "faceBbox": [
+        42,
+        41,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "Striped cups frame her rounded medium-full cleavage and sun-kissed shoulders.",
       "bodyPose": "From just above eye level, her right shoulder sits a touch higher above the striped neckline and her chin lifts toward the viewer.",
       "handPose": "Her right hand lifts gently to tip the wide brim of her crimson straw sun hat while her left bare arm hangs straight and relaxed down along her side.",
-      "expression": "She looks up through green eyes with a warm flush and a parted, expectant smile."
+      "expression": "She looks up through green eyes with a warm flush and a parted, expectant smile.",
+      "faceBbox": [
+        50,
+        37,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -87,7 +117,13 @@
       "bust": "The off-shoulder curve brings out her medium-full bust and bare collarbones.",
       "bodyPose": "Her shoulders turn 20 degrees right, left shoulder nearer, and her head inclines left as the blue braid ribbon falls beside the satin.",
       "handPose": "Her shoulders stay open and unhurried with both arms dropping naturally straight down past the lower edge.",
-      "expression": "Dreamy green eyes drift toward a dance partner, her lips curling into a quietly eager smile."
+      "expression": "Dreamy green eyes drift toward a dance partner, her lips curling into a quietly eager smile.",
+      "faceBbox": [
+        46,
+        33,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -97,7 +133,56 @@
       "bust": "The structured leather and open ruffles frame her medium-full rounded cleavage.",
       "bodyPose": "Seen from slightly above, she raises her left shoulder a fraction and tips her chin up beneath the brass-goggled top hat.",
       "handPose": "Both elbows angle out from the white ruffles, hands planted lightly at her hips below the crop and shoulders spread across the leather corset.",
-      "expression": "Green eyes regard the viewer from under a lifted brow, her small smile lending conviction to the costume."
+      "expression": "Green eyes regard the viewer from under a lifted brow, her small smile lending conviction to the costume.",
+      "faceBbox": [
+        40,
+        33,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "warm_domestic_milf",
+    "sensualTone": "Old-Fashioned Florist — Warm melting mature gaze, inviting tender glossy lips, soft rosy flush, affectionate sensual warmth",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "tender melting mature eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved soft inviting glossy smile slightly parted",
+        "cheeks": "soft warm affectionate rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery tender melting mature eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty soft inviting glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed warm affectionate rosy cheeks"
+      }
+    }
+  },
+  "subBaseSet": {
+    "3": {
+      "label": "Coquettish Folding-Fan Peek",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "graceful alluring 3/4 turn emphasizing collarbone and neckline",
+      "handPose": "one slender hand gracefully holding an ornate open decorative folding fan near her chin and collarbone",
+      "hairAndProp": "pretty open patterned folding fan held coyly near lower mouth/chin",
+      "costumeOverride": "",
+      "expression": "playful flirty bedroom-eyes peeking mischievously over the top edge of the fan with rosy blush",
+      "sensualFraming": "coquettish aristocratic pin-up charm"
     }
   }
 }

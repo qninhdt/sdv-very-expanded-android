@@ -34,7 +34,59 @@
       "bust": "The asymmetric silk scoop opens over her bare shoulders and frames the subtle upper cleavage of her elegant, full mature bust.",
       "bodyPose": "She sets her silk-draped shoulders twenty degrees right and inclines her head left with the measured poise of a formal sitting.",
       "handPose": "Two fingers of her left hand rest on the layered pearl choker, and her right arm drops from the shoulder fastened by the gold clasp.",
-      "expression": "Luminous emerald-green eyes hold a measured, appraising gaze at the viewer, with a lifted brow and a tiny knowing curve to her coral lips."
+      "expression": "Luminous emerald-green eyes hold a measured, appraising gaze at the viewer, with a lifted brow and a tiny knowing curve to her coral lips.",
+      "faceBbox": [
+        41,
+        19,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "aristocratic_poised_milf",
+    "sensualTone": "High-Society Ice Queen MILF — Poised heavy-lidded mature elegance, knowing sultry smirk, refined glossy lips, composed allure",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "poised heavy-lidded eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved refined glossy smile slightly parted",
+        "cheeks": "soft subtle elegant rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery poised heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty refined glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp poised heavy-lidded eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed refined glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "shocked_panic",
+        "label": "Flustered Wide-Eyed Shock",
+        "brows": "high sharply arched brows",
+        "eyes": "super wide shocked eyes with tiny pupils and crisp sclera",
+        "mouth": "breathless open shocked refined glossy gasp",
+        "cheeks": "flustered subtle elegant rosy blush"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed subtle elegant rosy cheeks"
+      }
     }
   }
 }

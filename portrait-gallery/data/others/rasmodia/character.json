@@ -35,7 +35,13 @@
       "bust": "The deep velvet neckline frames generous rounded cleavage on her large bust, while the off-shoulder cloak follows the outer curve and leaves her collarbones bare.",
       "bodyPose": "The indigo cloak turns with her shoulders twenty degrees to her right, and her head tilts softly to her left under the broad witch hat.",
       "handPose": "Her left fingertips lift the felt brim above her visible cyan eye. Her right arm hangs easily beneath the midnight-indigo cloak.",
-      "expression": "Her visible cyan-blue eye locks onto the viewer from under the brim, and parted lavender-plum lips take on the shape of an enigmatic half-smile."
+      "expression": "Her visible cyan-blue eye locks onto the viewer from under the brim, and parted lavender-plum lips take on the shape of an enigmatic half-smile.",
+      "faceBbox": [
+        41,
+        41,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -45,7 +51,13 @@
       "bust": "The secure floral cups fully cover her breasts, and their plunging V frames the rounded cleavage of her large bust.",
       "bodyPose": "Her shoulders face the viewer squarely as she leans gently forward, head tipped a little beneath the felt brim and its round gold emblem.",
       "handPose": "Both upper arms angle outward beneath the violet waves as her hands settle firmly on her hips below the frame, opening the shoulders around the loose ribbon tie.",
-      "expression": "Her visible cyan-blue eye looks straight at the viewer, bright with amusement above a teasing lavender-plum smile and a rosy blush."
+      "expression": "Her visible cyan-blue eye looks straight at the viewer, bright with amusement above a teasing lavender-plum smile and a rosy blush.",
+      "faceBbox": [
+        45,
+        39,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -56,7 +68,88 @@
       "bodyPose": "She angles her torso fifteen degrees to her left, right shoulder nearer under the sheer lace, and returns her gaze beneath the flowered brim.",
       "handPose": "She folds both forearms horizontally at the lower edge of the satin corset, left fingers resting on the lace over her right forearm and right palm under the left elbow.",
       "expression": "Her visible cyan-blue eye glimmers warmly at the viewer from beneath the flowers. A lavender-plum smile softens her normally aloof face.",
-      "creativeNew": true
+      "creativeNew": true,
+      "faceBbox": [
+        45,
+        37,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "femme_fatale_mystical",
+    "sensualTone": "Enigmatic Arcane Enchantress — Hypnotic half-lidded bedroom gaze, velvet dark lashes, dangerous seductive glossy smile, intoxicating poise",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "hypnotic heavy-lidded eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved seductive dark-glossy smile slightly parted",
+        "cheeks": "soft faint intoxicating rose glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery hypnotic heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty seductive dark-glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "shocked_panic",
+        "label": "Flustered Wide-Eyed Shock",
+        "brows": "high sharply arched brows",
+        "eyes": "super wide shocked eyes with tiny pupils and crisp sclera",
+        "mouth": "breathless open shocked seductive dark-glossy gasp",
+        "cheeks": "flustered faint intoxicating rose blush"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting hypnotic heavy-lidded bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty seductive dark-glossy parted lips curving in shy yearning",
+        "cheeks": "rich faint intoxicating rose flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed faint intoxicating rose cheeks"
+      },
+      "7": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump seductive dark-glossy slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm faint intoxicating rose cheek glow"
+      },
+      "8": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling seductive dark-glossy frown",
+        "cheeks": "flushed faint intoxicating rose cheeks"
+      }
+    }
+  },
+  "subBaseSet": {
+    "6": {
+      "label": "Crimson-Flame Witch Form",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "commanding seductive sorceress 3/4 pose with lifted chin and dramatic poise",
+      "handPose": "poised aristocratic posture",
+      "hairAndProp": "flowing fiery crimson-red hair glowing with arcane sheen",
+      "costumeOverride": "alluring fitted crimson-and-gold arcane sorceress robe with plunging dramatic neckline accentuating her bust",
+      "expression": "intoxicating powerful bedroom-eyes smirk with mystical glow",
+      "sensualFraming": "bewitching scarlet-sorceress pin-up dominance"
     }
   }
 }

@@ -31,7 +31,13 @@
       "bust": "The gold-laced sweetheart V frames her large, voluptuous bust and deep rounded cleavage beneath bare shoulders.",
       "bodyPose": "Her shoulders turn 20 degrees left beneath the gold-trimmed bodice, and she tilts her head softly right into the slant of the crooked hat.",
       "handPose": "Her right fingers lift the midnight-violet brim above her right temple in a teasing tip, while her left arm drops from its velvet sleeve.",
-      "expression": "alluring bright violet-emerald eyes peer straight out from under the brim with a crooked plum smirk and a tiny beauty mark beneath her left eye."
+      "expression": "alluring bright violet-emerald eyes peer straight out from under the brim with a crooked plum smirk and a tiny beauty mark beneath her left eye.",
+      "faceBbox": [
+        37,
+        39,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -42,7 +48,13 @@
       "bust": "The square lace neckline traces the upper curve of her large bust and shows rounded cleavage between bare shoulders.",
       "bodyPose": "She leans in with her bare shoulders square to the viewer and head upright, the spring blossoms arcing over one temple.",
       "handPose": "Both upper arms angle cleanly outward from the violet sleeve panels, elbows opening wide as her hands settle on her hips below the emerald lacing and portrait edge.",
-      "expression": "Her violet-emerald eyes brighten at the viewer, vivid violet around an emerald inner ring, and her warm grin suggests a spell just worked. A tiny beauty mark sits beneath her left eye."
+      "expression": "Her violet-emerald eyes brighten at the viewer, vivid violet around an emerald inner ring, and her warm grin suggests a spell just worked. A tiny beauty mark sits beneath her left eye.",
+      "faceBbox": [
+        40,
+        29,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -53,7 +65,13 @@
       "bust": "The plunging red silk traces the rounded cleavage of her large, voluptuous bust and leaves her collarbones sunlit.",
       "bodyPose": "She turns 25 degrees right, offering her left shoulder toward the viewer and sliding her gaze back beneath the crimson-banded brim.",
       "handPose": "Both bare upper arms angle cleanly outward at her sides as her hands settle confidently on her hips below the portrait, framing her crimson silk halter cleanly.",
-      "expression": "Violet-emerald eyes glitter from under the crimson-banded brim as she looks directly at the viewer, flashing a teasing smile above glossy parted lips. A tiny beauty mark accents her left cheek beneath the eye."
+      "expression": "Violet-emerald eyes glitter from under the crimson-banded brim as she looks directly at the viewer, flashing a teasing smile above glossy parted lips. A tiny beauty mark accents her left cheek beneath the eye.",
+      "faceBbox": [
+        38,
+        33,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -68,7 +86,83 @@
       "bust": "The icy-blue corset follows her large rounded bust, framing deep cleavage below the crystal and between the white fur edges.",
       "bodyPose": "Seen from a touch above, she raises her right shoulder beneath the plush white trim and tips her chin up under the snowflake-pinned brim.",
       "handPose": "Both upper arms fall straight and easy under her sapphire mantle, hands resting past the crop as the white fur frames her shoulders.",
-      "expression": "Her violet-emerald eyes hold the viewer under the brim with regal, amused composure, and a restrained plum smile warms her face. A tiny beauty mark sits beneath her left eye."
+      "expression": "Her violet-emerald eyes hold the viewer under the brim with regal, amused composure, and a restrained plum smile warms her face. A tiny beauty mark sits beneath her left eye.",
+      "faceBbox": [
+        34,
+        33,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "femme_fatale_mystical",
+    "sensualTone": "Bewitching Archmage Temptress — Hypnotic half-lidded bedroom gaze, velvet dark lashes, dangerous seductive glossy smile, intoxicating poise",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and seductive dark-glossy lower lip",
+        "cheeks": "faint intoxicating rose blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery hypnotic heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty seductive dark-glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp hypnotic heavy-lidded eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed seductive dark-glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting hypnotic heavy-lidded bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty seductive dark-glossy parted lips curving in shy yearning",
+        "cheeks": "rich faint intoxicating rose flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "wink_flirty",
+        "label": "Playful Flirty Wink",
+        "brows": "one brow playfully arched",
+        "eyes": "one eye crisply winked shut and the other hypnotic heavy-lidded sparkling with catchlights",
+        "mouth": "cheeky seductive dark-glossy teasing smile",
+        "cheeks": "warm faint intoxicating rose blush"
+      },
+      "6": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled hypnotic heavy-lidded smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with seductive dark-glossy shine",
+        "cheeks": "faint intoxicating rose warm flush"
+      },
+      "7": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive hypnotic heavy-lidded eyes gazing playfully",
+        "mouth": "knowing seductive dark-glossy smirk with slightly parted alluring lips",
+        "cheeks": "warm faint intoxicating rose glow"
+      },
+      "8": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant seductive dark-glossy smile",
+        "cheeks": "rich faint intoxicating rose flush across cheeks"
+      }
     }
   }
 }

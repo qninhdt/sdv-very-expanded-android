@@ -35,7 +35,13 @@
       "bust": "The open linen falls across bare collarbones and frames the rounded cleavage of her full, curvy bust between the dark teal straps.",
       "bodyPose": "She keeps her shoulders square and leans gently toward the viewer, chin level in the open linen collar as if greeting someone at the farm gate.",
       "handPose": "Both upper arms open outward from the gray linen, hands resting confidently on her hips below the portrait as the brass clasps draw the denim straps into two straight lines.",
-      "expression": "Kind emerald-green eyes meet the viewer with a warm, open smile and a healthy flush from working outdoors."
+      "expression": "Kind emerald-green eyes meet the viewer with a warm, open smile and a healthy flush from working outdoors.",
+      "faceBbox": [
+        42,
+        25,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -49,7 +55,13 @@
       "bust": "The open turquoise collar frames the rounded cleavage of her full bust and reveals the warm line of her collarbones.",
       "bodyPose": "Her shoulders turn 20 degrees left and her head tips right, letting a little light reach her face beneath the pink-ribboned hat.",
       "handPose": "Her left fingers slip a plum-burgundy ringlet behind her left ear beneath the straw brim, while her right arm hangs straight beside the turquoise shirt.",
-      "expression": "Her emerald-green eyes lift toward the viewer with a spirited laugh, and sunlight warms her lightly flushed cheeks."
+      "expression": "Her emerald-green eyes lift toward the viewer with a spirited laugh, and sunlight warms her lightly flushed cheeks.",
+      "faceBbox": [
+        41,
+        29,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -59,7 +71,13 @@
       "bust": "The scoop frames the soft rounded cleavage of her full bust beneath the golden beads.",
       "bodyPose": "She turns her torso 20 degrees right, bringing her left shoulder nearer and looking back toward the viewer as the emerald hoops catch the light.",
       "handPose": "Her right fingertips rest lightly against the harvest-gold beads at her collarbone, her left arm falling along the softly gathered terracotta cotton.",
-      "expression": "Her emerald-green eyes settle on a friend with an affectionate look and a small, pleased smile, her cheeks warm from the kitchen."
+      "expression": "Her emerald-green eyes settle on a friend with an affectionate look and a small, pleased smile, her cheeks warm from the kitchen.",
+      "faceBbox": [
+        44,
+        25,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -69,7 +87,13 @@
       "bust": "The cream knit gives her full bust a rounded shape, with the sweetheart dip showing soft cleavage between the bright jacket panels.",
       "bodyPose": "She angles her torso 20 degrees left, bringing the right quilted shoulder nearer as her gaze returns to the viewer over the high collar.",
       "handPose": "Her left hand lightly holds the blue puffer's open edge beside the cream knit, while her right arm hangs loosely in its quilted sleeve.",
-      "expression": "Her emerald-green eyes meet the viewer under one raised eyebrow as a knowing smile warms her cold-rosy cheeks."
+      "expression": "Her emerald-green eyes meet the viewer under one raised eyebrow as a knowing smile warms her cold-rosy cheeks.",
+      "faceBbox": [
+        42,
+        25,
+        40,
+        40
+      ]
     },
     "winter_indoor": {
       "label": "Winter Indoor",
@@ -79,7 +103,13 @@
       "bust": "The folded pink knit bares her collarbones and softly frames the rounded cleavage of her full bust.",
       "bodyPose": "From a slightly raised viewpoint, she lifts her right shoulder gently under the wide sweater fold and tips her chin up into the firelight.",
       "handPose": "Both rose-pink sleeves settle into a horizontal fold beneath her bust at the bottom edge, with her fingers resting easy against the opposite ribbed cuff.",
-      "expression": "Her emerald-green eyes rest on the viewer with a contented, fireside smile and a little color in her cheeks."
+      "expression": "Her emerald-green eyes rest on the viewer with a contented, fireside smile and a little color in her cheeks.",
+      "faceBbox": [
+        47,
+        25,
+        40,
+        40
+      ]
     },
     "winter_outdoor": {
       "label": "Winter Outdoor",
@@ -93,7 +123,13 @@
       "bust": "The thick straps frame sun-kissed shoulders and the deep curve of the top reveals rounded cleavage over her full bust.",
       "bodyPose": "Her shoulders turn 20 degrees right while her head tilts easily left, the hibiscus staying nestled in the loosened spirals.",
       "handPose": "Both bare arms slope easily straight down along her sides past the bottom border, leaving her neckline wide open.",
-      "expression": "Her emerald-green eyes catch the viewer with a sunlit sideways glance, and a broad, unhurried smile lights her face."
+      "expression": "Her emerald-green eyes catch the viewer with a sunlit sideways glance, and a broad, unhurried smile lights her face.",
+      "faceBbox": [
+        42,
+        25,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -103,7 +139,13 @@
       "bust": "The off-shoulder ruffles frame bare shoulders and the soft rounded cleavage of her full bust.",
       "bodyPose": "She turns 15 degrees right, bringing her left shoulder into view beneath the lavender ruffles as her eyes find her partner again.",
       "handPose": "Her left elbow arcs up and back beside the rose crown, with her palm on the left side of her nape beneath the plum curls. Her right arm hangs beside the voile ruffles.",
-      "expression": "Her emerald-green eyes find her partner with a delighted spark, and a rosy smile settles across her cheeks as the dance begins."
+      "expression": "Her emerald-green eyes find her partner with a delighted spark, and a rosy smile settles across her cheeks as the dance begins.",
+      "faceBbox": [
+        40,
+        27,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -113,7 +155,51 @@
       "bust": "The gold-edged ivory plunge frames bare shoulders and the voluptuous rounded cleavage of her full bust.",
       "bodyPose": "Seen from a little above, she lifts her left shoulder beneath the gilt edge and raises her chin with a queenly poise.",
       "handPose": "Her right fingertips rest lightly near the right side of her jaw, just below the dangling gold beads, with her left arm dropping beside the ivory drape.",
-      "expression": "Her emerald-green eyes look back toward the viewer from the corners with regal, playful mystery, and a faint knowing smile shapes her lips."
+      "expression": "Her emerald-green eyes look back toward the viewer from the corners with regal, playful mystery, and a faint knowing smile shapes her lips.",
+      "faceBbox": [
+        48,
+        23,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "warm_domestic_milf",
+    "sensualTone": "Sun-Kissed Farm Beauty — Warm melting mature gaze, inviting tender glossy lips, soft rosy flush, affectionate sensual warmth",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and soft inviting glossy lower lip",
+        "cheeks": "warm affectionate rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery tender melting mature eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty soft inviting glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed warm affectionate rosy cheeks"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting tender melting mature bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty soft inviting glossy parted lips curving in shy yearning",
+        "cheeks": "rich warm affectionate rosy flush across cheeks and nose bridge"
+      }
     }
   }
 }

@@ -33,7 +33,13 @@
       "bust": "The open scoop frames the rounded cleavage of her medium-full bust, with the jersey curving softly into her turning shoulder.",
       "bodyPose": "She sets her torso twenty-five degrees to her left, right shoulder nearer beneath the dark braids, and meets the viewer again with her chin comfortably level.",
       "handPose": "Both upper arms drop loosely alongside the forest-green jersey beneath the gold-beaded braids. Her hands hang straight past the lower edge with softly curled fingers.",
-      "expression": "Bright green eyes make assured, attentive contact, and her smile arrives just as the viewer meets her gaze."
+      "expression": "Bright green eyes make assured, attentive contact, and her smile arrives just as the viewer meets her gaze.",
+      "faceBbox": [
+        51,
+        15,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -48,7 +54,13 @@
       "bodyPose": "She turns her torso fifteen degrees to her right, bringing the left ruffle nearer. Her gaze drifts back to the viewer past the sunflower tucked in her braids.",
       "handPose": "Her right fingertips settle lightly along the right edge of her chin above the white-edged ruffle. Her left arm drapes beside the sundress below the portrait.",
       "expression": "Her bright green eyes grow dreamy and alluring bright as they drift toward the viewer. A warm, unhurried smile settles in her cheeks.",
-      "creativeNew": true
+      "creativeNew": true,
+      "faceBbox": [
+        48,
+        15,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -58,7 +70,13 @@
       "bust": "The sky-blue sweetheart shape defines her rounded medium-full cleavage, with the open flannel outlining both sides of the bust.",
       "bodyPose": "Her flannel shoulders turn twenty degrees to her left while her head tilts gently to her right, letting a few gold braid beads rest against the plaid.",
       "handPose": "Her left thumb and fingers pinch the left flannel edge beside the sky-blue halter. The right arm falls loose inside its plaid sleeve.",
-      "expression": "Bright green eyes look directly at the viewer with the concentration of an actor finding a line. One eyebrow lifts, and a quick grin breaks through."
+      "expression": "Bright green eyes look directly at the viewer with the concentration of an actor finding a line. One eyebrow lifts, and a quick grin breaks through.",
+      "faceBbox": [
+        45,
+        19,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -68,7 +86,75 @@
       "bust": "The close royal-blue knit follows her medium-full bust, while the square neck frames a shallow curve of cleavage between the winter layers.",
       "bodyPose": "From just above eye level, her right shoulder rises slightly toward the lifted beanie edge and her chin tips up to meet the viewer.",
       "handPose": "Her right index finger nudges up the right edge of the camel knit beanie above the diagonal braid sweep. Her left arm drops straight inside the ochre-shouldered jacket.",
-      "expression": "Bright green eyes meet the viewer from under the brim, with a little tenderness in her gaze and an amused smile gathering at one corner."
+      "expression": "Bright green eyes meet the viewer from under the brim, with a little tenderness in her gaze and an amused smile gathering at one corner.",
+      "faceBbox": [
+        51,
+        17,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "shy_flustered",
+    "sensualTone": "Stage-Trained Charmer — Innocent-sensual watery doe eyes, deep flustered nose-bridge pixel blush, breathless glossy parted lips",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and dainty breathless parted lower lip",
+        "cheeks": "deep flustered pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery watery shy doe eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty dainty breathless parted lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "annoyed_glare",
+        "label": "Haughty Sassy Side-Eye",
+        "brows": "one brow lowered and sharp",
+        "eyes": "heavy-lidded unimpressed eyes glancing sideways with crisp lashes",
+        "mouth": "petite sultry dainty breathless parted pout in a dismissive smirk",
+        "cheeks": "subtle cool tone"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting watery shy doe bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty dainty breathless parted parted lips curving in shy yearning",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "watery shy doe eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved dainty breathless parted smile slightly parted",
+        "cheeks": "soft deep flustered pink pixel-dithered glow"
+      },
+      "7": {
+        "origEmotion": "wink_flirty",
+        "label": "Playful Flirty Wink",
+        "brows": "one brow playfully arched",
+        "eyes": "one eye crisply winked shut and the other watery shy doe sparkling with catchlights",
+        "mouth": "cheeky dainty breathless parted teasing smile",
+        "cheeks": "warm deep flustered pink pixel-dithered blush"
+      }
     }
   }
 }

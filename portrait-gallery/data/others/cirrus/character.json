@@ -33,7 +33,13 @@
       "bust": "The tank's low scoop frames the gentle rounded cleavage of her medium-full bust, with the loose flannel collar following the slope of her shoulders.",
       "bodyPose": "She turns her torso fifteen degrees to her left, bringing her right flannel shoulder nearer. Her violet eyes lift back to the viewer beneath the uneven fringe.",
       "handPose": "The loose plaid sleeves fall straight beside her ribs, both upper arms relaxed and both hands open below the frame.",
-      "expression": "Soft violet eyes lift toward the viewer. A little warmth comes into her cheeks as one corner of her closed mouth curls into a private smile."
+      "expression": "Soft violet eyes lift toward the viewer. A little warmth comes into her cheeks as one corner of her closed mouth curls into a private smile.",
+      "faceBbox": [
+        37,
+        25,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -47,7 +53,13 @@
       "bust": "The fitted ribbing skims her medium-full shape, and the dipped scoop gives her rounded cleavage a clean edge between the mesh panels.",
       "bodyPose": "Her shoulders angle twenty degrees to her right beneath the black fishnet, while her head tips softly to her left under the stray midnight-blue curl.",
       "handPose": "Her left fingertips settle just beneath the silver-studded choker at her collarbone. Her right arm drops from the fishnet shoulder with its hand loose below the portrait.",
-      "expression": "One eyebrow arches over a soft violet sideways gaze, and the teasing half-smirk deepens as she catches the viewer looking."
+      "expression": "One eyebrow arches over a soft violet sideways gaze, and the teasing half-smirk deepens as she catches the viewer looking.",
+      "faceBbox": [
+        39,
+        25,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -57,7 +69,13 @@
       "bust": "A plum band follows her rounded medium-full bust, while the small keyhole frames soft cleavage and leaves her collarbones in view.",
       "bodyPose": "The keyhole neckline turns with her torso twenty-five degrees to her right, putting her left shoulder closer. Her gaze slides back to the viewer under her side fringe.",
       "handPose": "Both upper arms hang straight and relaxed down along her sides past the bottom edge of the portrait.",
-      "expression": "Her soft violet eyes track back toward the viewer beneath a lowered brow. A trace of blush warms the cheek above a slow, knowing smile."
+      "expression": "Her soft violet eyes track back toward the viewer beneath a lowered brow. A trace of blush warms the cheek above a slow, knowing smile.",
+      "faceBbox": [
+        37,
+        25,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -67,7 +85,13 @@
       "bust": "The cloak overlaps over her medium-full bust and parts just enough at the upper V to frame a soft suggestion of rounded cleavage.",
       "bodyPose": "She angles her cloak-covered shoulders twenty degrees to her left and tips her head softly to her right within the rosette-edged hood.",
       "handPose": "Her left thumb and forefinger catch the embroidered wool cloak edge beside her left collarbone. Her right arm falls at ease under the heavier fold.",
-      "expression": "Soft violet eyes cut toward the viewer from beneath the hood. One corner of her mouth rises just enough to make the look conspiratorial."
+      "expression": "Soft violet eyes cut toward the viewer from beneath the hood. One corner of her mouth rises just enough to make the look conspiratorial.",
+      "faceBbox": [
+        41,
+        25,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "The criss-cross V draws attention to her rounded medium-full cleavage, with the firm wrap following her toned upper body and bare shoulders.",
       "bodyPose": "From a slightly high angle, her raised right shoulder sits higher than her left. Her chin lifts a touch into the light beneath her tousled fringe.",
       "handPose": "Both toned forearms rest folded horizontally along the bottom border directly beneath her deep-violet wrap swim top.",
-      "expression": "Her soft violet eyes narrow warmly against the glare as she looks toward the viewer, a sun-warmed flush and sudden grin replacing her usual reserve."
+      "expression": "Her soft violet eyes narrow warmly against the glare as she looks toward the viewer, a sun-warmed flush and sudden grin replacing her usual reserve.",
+      "faceBbox": [
+        37,
+        21,
+        40,
+        40
+      ]
     },
     "glamrock": {
       "label": "Glamrock",
@@ -87,7 +117,303 @@
       "bust": "The black V frames a defined curve of medium-full cleavage, with the stiff leather fronts opening cleanly around her bust.",
       "bodyPose": "She squares the angular vest shoulders to the viewer and leans gently forward, her head upright beneath the upturned tuft.",
       "handPose": "Both upper arms angle outward beneath the sharp studded seams, elbows opening wide with her hands planted at her hips below the stage portrait.",
-      "expression": "Sharp violet-and-hot-pink Bowie-style eye makeup throws her soft violet irises into relief. Her gaze drops directly to the viewer above a quietly commanding half-smile."
+      "expression": "Sharp violet-and-hot-pink Bowie-style eye makeup throws her soft violet irises into relief. Her gaze drops directly to the viewer above a quietly commanding half-smile.",
+      "faceBbox": [
+        44,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "playful_mischievous",
+    "sensualTone": "Quiet Flannel Bookworm — Bold mischievous sparkle, daring glossy lip-bite or smirk, sweeping dark lashes, playful seductive charm",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and playful glossy lower lip",
+        "cheeks": "lively rosy pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery bold sparkling eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty playful glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "bold sparkling eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved playful glossy smile slightly parted",
+        "cheeks": "soft lively rosy pixel-dithered glow"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting bold sparkling bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty playful glossy parted lips curving in shy yearning",
+        "cheeks": "rich lively rosy pixel-dithered flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed lively rosy pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant playful glossy smile",
+        "cheeks": "rich lively rosy pixel-dithered flush across cheeks"
+      },
+      "8": {
+        "origEmotion": "singing_joy",
+        "label": "Passionate Joyful Song",
+        "brows": "expressively lifted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "joyful open singing playful glossy mouth",
+        "cheeks": "glowing lively rosy pixel-dithered flush"
+      },
+      "10": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled bold sparkling smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with playful glossy shine",
+        "cheeks": "lively rosy pixel-dithered warm flush"
+      },
+      "11": {
+        "origEmotion": "sad_pout",
+        "label": "Sulky Pouty Disappointment",
+        "brows": "slightly knitted pouting brows",
+        "eyes": "glossy half-lidded eyes glancing away with sulky charm",
+        "mouth": "puffed downturned playful glossy pout",
+        "cheeks": "faint lively rosy pixel-dithered tinge"
+      },
+      "12": {
+        "origEmotion": "wink_flirty",
+        "label": "Playful Flirty Wink",
+        "brows": "one brow playfully arched",
+        "eyes": "one eye crisply winked shut and the other bold sparkling sparkling with catchlights",
+        "mouth": "cheeky playful glossy teasing smile",
+        "cheeks": "warm lively rosy pixel-dithered blush"
+      },
+      "13": {
+        "origEmotion": "neutral_soft",
+        "label": "Soft Tender Gaze",
+        "brows": "gently relaxed brows",
+        "eyes": "warm luminous bold sparkling eyes with soft catchlights",
+        "mouth": "subtle parted playful glossy gentle smile",
+        "cheeks": "faint lively rosy pixel-dithered glow"
+      },
+      "14": {
+        "origEmotion": "happy_laugh",
+        "label": "Sweeping Joyful Beam",
+        "brows": "high delighted brows",
+        "eyes": "tightly curved joyful closed lashes",
+        "mouth": "beaming open laugh showing crisp teeth and playful glossy lips",
+        "cheeks": "bright lively rosy pixel-dithered cheeks"
+      },
+      "15": {
+        "origEmotion": "blush_happy",
+        "label": "Shy Giggling Flush",
+        "brows": "cheerfully arched brows",
+        "eyes": "crinkled joyous half-closed eyes",
+        "mouth": "playful open playful glossy giggle",
+        "cheeks": "warm lively rosy pixel-dithered flush across cheeks and nose"
+      },
+      "16": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp bold sparkling eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed playful glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "17": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh (4)",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and playful glossy lower lip",
+        "cheeks": "lively rosy pixel-dithered blush on cheeks"
+      },
+      "18": {
+        "origEmotion": "sad_worried",
+        "label": "Wistful Downcast Gaze",
+        "brows": "gently knitted worried brows",
+        "eyes": "glossy half-lidded eyes looking down with luminous sheen",
+        "mouth": "small trembling playful glossy frown",
+        "cheeks": "delicate pale flush"
+      },
+      "19": {
+        "origEmotion": "closed_eyes_angry",
+        "label": "Fierce Wincing Grimace",
+        "brows": "sharply furrowed brows",
+        "eyes": "tightly squeezed shut angry eyes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "heated rosy flush"
+      },
+      "20": {
+        "origEmotion": "angry_fierce",
+        "label": "Blazing Sharp Scowl",
+        "brows": "deeply angled fierce brows",
+        "eyes": "wide blazing glaring eyes",
+        "mouth": "firm angry shouting or tight playful glossy scowl",
+        "cheeks": "heated rosy flush"
+      },
+      "21": {
+        "origEmotion": "closed_eyes_angry",
+        "label": "Frustrated Tight Scowl",
+        "brows": "angled tense brows",
+        "eyes": "firmly shut irritated eyes",
+        "mouth": "tense downturned frustrated frown",
+        "cheeks": "flushed cheeks"
+      },
+      "22": {
+        "origEmotion": "happy_smile",
+        "label": "Sweet Inviting Gaze",
+        "brows": "gently arched brows",
+        "eyes": "bright affectionate bold sparkling eyes",
+        "mouth": "warm curved playful glossy closed-lip smile",
+        "cheeks": "light lively rosy pixel-dithered cheeks"
+      },
+      "23": {
+        "origEmotion": "blush_happy",
+        "label": "Adoring Flushed Beam",
+        "brows": "tender lifted brows",
+        "eyes": "serenely curved smiling closed eyes",
+        "mouth": "glowing affectionate playful glossy smile",
+        "cheeks": "deep rosy lively rosy pixel-dithered cheeks"
+      },
+      "24": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile (4)",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant playful glossy smile",
+        "cheeks": "rich lively rosy pixel-dithered flush across cheeks"
+      },
+      "25": {
+        "origEmotion": "blush_intense",
+        "label": "Overwhelmed Deep Flush",
+        "brows": "knitted flustered brows",
+        "eyes": "watery melting bold sparkling eyes overwhelmed with heat",
+        "mouth": "breathless parted playful glossy lips",
+        "cheeks": "heavy intense lively rosy pixel-dithered flush spanning cheeks and nose bridge"
+      },
+      "26": {
+        "origEmotion": "singing_joy",
+        "label": "Lively Singing Beam",
+        "brows": "cheerfully raised brows",
+        "eyes": "bright bold sparkling sparkling eyes",
+        "mouth": "wide cheerful singing playful glossy mouth",
+        "cheeks": "warm lively rosy pixel-dithered cheeks"
+      },
+      "27": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive bold sparkling eyes gazing playfully",
+        "mouth": "knowing playful glossy smirk with slightly parted alluring lips",
+        "cheeks": "warm lively rosy pixel-dithered glow"
+      },
+      "28": {
+        "origEmotion": "gloomy_shadow",
+        "label": "Brooding Dark Shadow",
+        "brows": "low heavy shadowed brows",
+        "eyes": "dim half-lidded eyes with muted catchlights under forehead shadow",
+        "mouth": "quiet flat downturned playful glossy mouth",
+        "cheeks": "cool muted gloomy forehead shadow"
+      },
+      "29": {
+        "origEmotion": "gloomy_shadow",
+        "label": "Deep Melancholy Gloom",
+        "brows": "knitted shadowed brows",
+        "eyes": "hollow downcast eyes under dark upper-face shadow",
+        "mouth": "tiny tense frown",
+        "cheeks": "cool gloomy shadow across upper face"
+      }
+    }
+  },
+  "subBaseSet": {
+    "7": {
+      "label": "Idol Stage Mic & Wave",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "energetic alluring pop-idol lean forward, chest lifted with stage charisma",
+      "handPose": "one hand holding a sleek stage microphone near her glossy lips, other hand raised playfully waving",
+      "hairAndProp": "sleek stage microphone held gracefully near her lips",
+      "costumeOverride": "",
+      "expression": "radiant dazzling idol singing smile with sparkling eyes and rosy blush",
+      "sensualFraming": "glamorous pop-idol pin-up energy accentuating curves"
+    },
+    "9": {
+      "label": "Passionate Ballad Mic",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "soulful graceful tilt of head and shoulders, leaning emotionally into the mic",
+      "handPose": "delicate hand holding a sleek stage microphone close to her parted glossy lips",
+      "hairAndProp": "sleek stage microphone held tenderly near her lips",
+      "costumeOverride": "",
+      "expression": "passionate blissfully closed-eyes singing expression with flushed cheeks",
+      "sensualFraming": "intimate enchanting ballad-singer pin-up allure"
+    },
+    "30": {
+      "label": "Sleek Alternate-Bangs Look",
+      "tier": "easy",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "confident alluring 3/4 bust pose identical to input",
+      "handPose": "keep hand/shoulder posture intact",
+      "hairAndProp": "smooth swept alternate bangs without top cowlick framing her eyes alluringly",
+      "costumeOverride": "",
+      "expression": "warm confident flirty smirk with sparkling eyes",
+      "sensualFraming": "polished glamorous idol pin-up look"
+    },
+    "37": {
+      "label": "Alt-Hair Idol Mic & Wave",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "energetic alluring pop-idol lean forward",
+      "handPose": "one hand holding a sleek stage microphone near her lips, other hand playfully waving",
+      "hairAndProp": "smooth swept alternate bangs + sleek stage microphone held gracefully near her lips",
+      "costumeOverride": "",
+      "expression": "dazzling playful idol singing smile with rosy blush",
+      "sensualFraming": "glamorous alternate-hair pop-idol pin-up charm"
+    },
+    "39": {
+      "label": "Alt-Hair Ballad Mic",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "soulful graceful tilt leaning tenderly into the microphone",
+      "handPose": "delicate hand holding a sleek stage microphone close to her lips",
+      "hairAndProp": "smooth swept alternate bangs + sleek stage microphone held near her lips",
+      "costumeOverride": "",
+      "expression": "passionate blissfully closed-eyes singing expression with soft blush",
+      "sensualFraming": "intimate alternate-hair diva pin-up allure"
+    },
+    "42": {
+      "label": "Alt-Hair Sleek Dark Collar",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "confident alluring 3/4 bust pose showcasing neckline",
+      "handPose": "relaxed poised shoulders",
+      "hairAndProp": "smooth swept alternate bangs framing her face",
+      "costumeOverride": "sleek darker-toned fitted collared top with open flattering neckline accentuating her curves",
+      "expression": "cool sultry half-lidded gaze with soft smirk",
+      "sensualFraming": "chic edgy idol pin-up styling"
     }
   }
 }

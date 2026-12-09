@@ -33,7 +33,13 @@
       "bust": "The open blue shirt frames her naturally full rounded cleavage and easy shoulder line.",
       "bodyPose": "She brings the right shoulder of the work jacket nearer in a 20-degree turn to the left, then turns her face back toward the viewer beneath the brim.",
       "handPose": "Her right thumb and forefinger lift the straw brim just beside the purple flower. Her left arm hangs along the work jacket.",
-      "expression": "Deep amber-brown eyes meet the viewer with a candid grin as if she's inviting them along."
+      "expression": "Deep amber-brown eyes meet the viewer with a candid grin as if she's inviting them along.",
+      "faceBbox": [
+        46,
+        27,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -43,7 +49,13 @@
       "bust": "The wrap line frames her bare collarbones and the rounded rise of her full bust.",
       "bodyPose": "The lilac blouse turns 20 degrees left with her right shoulder leading while her head tips right and the cobalt waves spill across her back.",
       "handPose": "Her left elbow swings up just behind the left side of her head, with her palm at the left side of her nape beneath the long waves. Her right arm drops beside the wrap blouse.",
-      "expression": "Deep amber-brown eyes look off toward the trail and a bright smile promises a story for the walk."
+      "expression": "Deep amber-brown eyes look off toward the trail and a bright smile promises a story for the walk.",
+      "faceBbox": [
+        41,
+        25,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -53,7 +65,13 @@
       "bust": "The wide emerald scoop sets off her large, naturally rounded cleavage and bare shoulders.",
       "bodyPose": "She leans forward a fraction from square shoulders, her head upright between the loose cobalt waves.",
       "handPose": "Her right fingertips rest on the silver chain above the emerald scoop, and her left arm hangs relaxed by the sleeveless top.",
-      "expression": "Deep amber-brown eyes meet the viewer and crinkle at the corners as she breaks into an airy laugh."
+      "expression": "Deep amber-brown eyes meet the viewer and crinkle at the corners as she breaks into an airy laugh.",
+      "faceBbox": [
+        44,
+        17,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -67,7 +85,13 @@
       "bust": "Warm ribbing follows the natural weight of her full bust, with the low rounded collar softly framing it.",
       "bodyPose": "The golden knit turns 20 degrees right with the left shoulder closer, and she inclines her head gently left.",
       "handPose": "Her left fingers curl under the left side of her chin just where a cobalt wave turns inward. Her right arm hangs down in its amber sleeve.",
-      "expression": "Deep amber-brown eyes drift toward the fire with a dreamy half-smile that hints at an unfinished story."
+      "expression": "Deep amber-brown eyes drift toward the fire with a dreamy half-smile that hints at an unfinished story.",
+      "faceBbox": [
+        44,
+        19,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -77,7 +101,13 @@
       "bust": "The sweetheart bandeau and keyhole frame her full rounded cleavage beneath open, sunlit shoulders.",
       "bodyPose": "Her shoulders turn 20 degrees left, right shoulder nearer, and her head tips right under the violet blossom on the brim.",
       "handPose": "Both elbows angle outward to broaden her shoulders under the lavender brim, with her hands resting confidently on her hips below the crop.",
-      "expression": "Deep amber-brown eyes look back beneath the brim and her open smile has the warmth of a day spent outdoors."
+      "expression": "Deep amber-brown eyes look back beneath the brim and her open smile has the warmth of a day spent outdoors.",
+      "faceBbox": [
+        39,
+        27,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -87,7 +117,13 @@
       "bust": "The criss-cross ribbons trace her bare collarbones above her full rounded bust.",
       "bodyPose": "She turns 15 degrees right with her left shoulder nearer above the ribboned bodice, then returns her face toward her partner.",
       "handPose": "She sweeps a loose cobalt curl behind her right ear with her right hand, while her left arm hangs long beside the white satin.",
-      "expression": "Deep amber-brown eyes find her partner and her quick grin settles into something soft."
+      "expression": "Deep amber-brown eyes find her partner and her quick grin settles into something soft.",
+      "faceBbox": [
+        41,
+        23,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -97,7 +133,72 @@
       "bust": "The low striped neckline frames her full rounded bust while the suspenders mark its shape on either side.",
       "bodyPose": "The viewer looks down slightly as she lifts her left shoulder a fraction and tips her chin down beneath the bowler.",
       "handPose": "Her arms rest effortlessly down along her sides beneath the frame edge in a calm, natural stance.",
-      "expression": "Deep amber-brown eyes make a mock solemn sidelong appeal, paired with pale mime makeup, a painted tear accent and a barely suppressed smile."
+      "expression": "Deep amber-brown eyes make a mock solemn sidelong appeal, paired with pale mime makeup, a painted tear accent and a barely suppressed smile.",
+      "faceBbox": [
+        46,
+        31,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Breezy Cowgirl — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "shocked_panic",
+        "label": "Flustered Wide-Eyed Shock",
+        "brows": "high sharply arched brows",
+        "eyes": "super wide shocked eyes with tiny pupils and crisp sclera",
+        "mouth": "breathless open shocked taut sultry gasp",
+        "cheeks": "flustered defensive flustered rosy blush"
+      },
+      "4": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump taut sultry slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm defensive flustered rosy cheek glow"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      }
+    }
+  },
+  "subBaseSet": {
+    "4": {
+      "label": "Bashful Hat-Pulled-Down",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "shy hunched shoulders leaning slightly away with coy allure",
+      "handPose": "one slender hand gripping the brim of her hat pulling it low over her eyes",
+      "hairAndProp": "hat brim pulled low shadowing her upper eyes while rosy cheeks and pouty lips peek out below",
+      "costumeOverride": "",
+      "expression": "deep flustered blush with shy pouty parted lips visible beneath the hat brim",
+      "sensualFraming": "adorable flustered pin-up mystery"
     }
   }
 }

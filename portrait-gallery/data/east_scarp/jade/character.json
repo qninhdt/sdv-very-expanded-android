@@ -30,7 +30,13 @@
       "bust": "The pink-edged plunge frames generous full rounded cleavage beneath a bare shoulder.",
       "bodyPose": "She sets her shoulders 20 degrees left, right shoulder nearest in the pink hoodie, and tips her blunt bob to the right.",
       "handPose": "Her arms rest effortlessly down along her sides beneath the frame edge in a calm, natural stance.",
-      "expression": "Wide bright magenta eyes catch the viewer with crisp white highlights and a wicked one-sided smirk."
+      "expression": "Wide bright magenta eyes catch the viewer with crisp white highlights and a wicked one-sided smirk.",
+      "faceBbox": [
+        46,
+        27,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -40,7 +46,13 @@
       "bust": "The white V follows her full rounded bust and opens across her bare shoulders and collarbones.",
       "bodyPose": "She leans forward a little from square shoulders, bringing the clean white V with her as if closing in on a point.",
       "handPose": "Both elbows jut outward from the sleeveless tank, with her hands set on her hips below the crop and her shoulders open to the viewer.",
-      "expression": "Bright magenta eyes lock on the viewer, her eager smile already halfway to an explanation."
+      "expression": "Bright magenta eyes lock on the viewer, her eager smile already halfway to an explanation.",
+      "faceBbox": [
+        46,
+        25,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -50,7 +62,13 @@
       "bust": "The slouched gray neckline skims her full rounded bust and parts into a soft asymmetrical scoop.",
       "bodyPose": "The gray fleece turns 20 degrees left with her right shoulder nearer, and she lets her face come back toward center.",
       "handPose": "Her left knuckles skim the left corner of her chin beneath the pink cheek lock, and her right arm hangs loose in its fleece sleeve.",
-      "expression": "Her bright magenta eyes dart sideways over a brash smirk, with a little pink high on her cheeks."
+      "expression": "Her bright magenta eyes dart sideways over a brash smirk, with a little pink high on her cheeks.",
+      "faceBbox": [
+        46,
+        25,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -60,7 +78,13 @@
       "bust": "The black crop top frames her full rounded cleavage and the plaid falls diagonally beside it.",
       "bodyPose": "Her flannel-clad torso angles 20 degrees right, left shoulder nearer, as she tilts her head softly left.",
       "handPose": "Her right fingertips settle on the silver choker just right of center. Her left arm drops along the slouched plaid flannel.",
-      "expression": "Bright magenta eyes track the viewer through lowered lashes, the corner of her mouth curled in a dare."
+      "expression": "Bright magenta eyes track the viewer through lowered lashes, the corner of her mouth curled in a dare.",
+      "faceBbox": [
+        44,
+        27,
+        40,
+        40
+      ]
     },
     "beach": {
       "label": "Beach",
@@ -70,7 +94,13 @@
       "bust": "Black triangle cups contrast with fair skin and frame her full rounded cleavage.",
       "bodyPose": "Seen from slightly above, her left shoulder sits a little higher and she lifts her chin toward the viewer.",
       "handPose": "Both bare forearms rest folded horizontally along the bottom edge directly beneath her jet-black string bikini top, elbows tucked snug at her sides.",
-      "expression": "Bright magenta eyes look up through crisp lashes at the viewer, and a sly smile deepens into a blush."
+      "expression": "Bright magenta eyes look up through crisp lashes at the viewer, and a sly smile deepens into a blush.",
+      "faceBbox": [
+        42,
+        23,
+        40,
+        40
+      ]
     },
     "academia": {
       "label": "Academia",
@@ -80,7 +110,13 @@
       "bust": "The white shirt's open V and fitted tweed frame her full rounded bust.",
       "bodyPose": "She pivots 25 degrees right from the torso, bringing her left tweed shoulder forward and her face back toward the listener.",
       "handPose": "The tweed sleeves cross in a low, level forearm fold beneath the open white shirt, just where the portrait crops.",
-      "expression": "Bright magenta eyes hold the listener as one brow arches over a confident, teasing smile."
+      "expression": "Bright magenta eyes hold the listener as one brow arches over a confident, teasing smile.",
+      "faceBbox": [
+        46,
+        27,
+        40,
+        40
+      ]
     },
     "academia_joja": {
       "label": "Academia Joja",
@@ -90,7 +126,13 @@
       "bust": "The open collar shapes a clear V over her full rounded bust.",
       "bodyPose": "She leans in a fraction with the left and right tweed shoulders square to the viewer, her head upright beneath the Joja beanie.",
       "handPose": "Her left fingertips give the beanie's left cuff a light nudge beside her pink fringe, while her right arm falls against the blazer.",
-      "expression": "Bright magenta eyes flash directly at the viewer as she breaks into a conspiratorial grin."
+      "expression": "Bright magenta eyes flash directly at the viewer as she breaks into a conspiratorial grin.",
+      "faceBbox": [
+        42,
+        31,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -100,7 +142,13 @@
       "bust": "The gathered halter cups her full rounded bust, framing the cleavage and both bare shoulders.",
       "bodyPose": "Her halter bodice turns 20 degrees left with her right shoulder forward, while her head dips softly to the right.",
       "handPose": "Her right fingertips fold a glossy pink end behind her right ear just under the rose crown, and her left arm hangs easily by the satin.",
-      "expression": "Bright magenta eyes linger on her partner and a bashful, dreamy smile softens her usual bravado."
+      "expression": "Bright magenta eyes linger on her partner and a bashful, dreamy smile softens her usual bravado.",
+      "faceBbox": [
+        45,
+        27,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -110,7 +158,75 @@
       "bust": "The crimson sweetheart panels cup her full bust and frame its rounded cleavage against the blue satin.",
       "bodyPose": "She turns her shoulders 20 degrees right, left shoulder nearer, then lets her head tilt left against the sapphire wings.",
       "handPose": "Both arms hang straight beneath the glittering wing roots, their relaxed hands falling below the crimson-and-blue bodice.",
-      "expression": "Bright magenta eyes gaze dreamily past the viewer, a small delighted smile giving away how much she likes the wings."
+      "expression": "Bright magenta eyes gaze dreamily past the viewer, a small delighted smile giving away how much she likes the wings.",
+      "faceBbox": [
+        44,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "shy_flustered",
+    "sensualTone": "Playful Streetwear Tease — Innocent-sensual watery doe eyes, deep flustered nose-bridge pixel blush, breathless glossy parted lips",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "watery shy doe eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved dainty breathless parted smile slightly parted",
+        "cheeks": "soft deep flustered pink pixel-dithered glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery watery shy doe eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty dainty breathless parted lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "surprised_gasp",
+        "label": "Breathless Surprised Gasp",
+        "brows": "high delicate arched brows",
+        "eyes": "wide round bright glossy eyes with crisp catchlights",
+        "mouth": "tiny dainty breathless parted parted 'o' lips with 1px gloss highlight",
+        "cheeks": "light deep flustered pink pixel-dithered blush"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting watery shy doe bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty dainty breathless parted parted lips curving in shy yearning",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "sad_crying",
+        "label": "Tearful Vulnerable Cry",
+        "brows": "upturned aching inner brows",
+        "eyes": "glossy brimming half-lidded eyes with bright 1px teardrops rolling down lower lids",
+        "mouth": "parted trembling dainty breathless parted frown",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "7": {
+        "origEmotion": "crying_smile",
+        "label": "Bittersweet Teary Smile",
+        "brows": "softly upturned relieved brows",
+        "eyes": "glistening curved smiling eyes with bright 1px tears on lower lids",
+        "mouth": "tender open dainty breathless parted smile",
+        "cheeks": "warm deep flustered pink pixel-dithered flush"
+      }
     }
   }
 }

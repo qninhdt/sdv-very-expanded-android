@@ -1,0 +1,6347 @@
+{
+  "Format": "2.8.0",
+  "ConfigSchema": {
+    "Enabled": {
+      "AllowValues": "true, false",
+      "Default": true
+    }
+  },
+  "Changes": [
+    {
+      "LogName": "HD Portrait sve/sophia:default",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:spring",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:summer",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:fall",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:winter",
+      "Action": "Load",
+      "Target": "Portraits/Sophia, Portraits/Sophia_Winter",
+      "FromFile": "assets/sve/sophia/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Sophia, Portraits/Sophia_Winter",
+      "FromFile": "assets/sve/sophia/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Sophia, Portraits/Sophia_Winter",
+      "FromFile": "assets/sve/sophia/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Sophia",
+      "FromFile": "assets/sve/sophia/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/sophia:beach",
+      "Action": "Load",
+      "Target": "Portraits/Sophia_Beach",
+      "FromFile": "assets/sve/sophia/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:default",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:spring",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:summer",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:fall",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:winter",
+      "Action": "Load",
+      "Target": "Portraits/Olivia, Portraits/Olivia_Winter",
+      "FromFile": "assets/sve/olivia/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Olivia, Portraits/Olivia_Winter",
+      "FromFile": "assets/sve/olivia/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Olivia, Portraits/Olivia_Winter",
+      "FromFile": "assets/sve/olivia/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:beach",
+      "Action": "Load",
+      "Target": "Portraits/Olivia_Beach",
+      "FromFile": "assets/sve/olivia/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/olivia:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Olivia",
+      "FromFile": "assets/sve/olivia/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:default",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:spring",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:summer",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:fall",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:winter",
+      "Action": "Load",
+      "Target": "Portraits/Claire, Portraits/Claire_Winter",
+      "FromFile": "assets/sve/claire/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Claire, Portraits/Claire_Winter",
+      "FromFile": "assets/sve/claire/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Claire, Portraits/Claire_Winter",
+      "FromFile": "assets/sve/claire/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:beach",
+      "Action": "Load",
+      "Target": "Portraits/Claire_Beach",
+      "FromFile": "assets/sve/claire/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:joja",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/joja.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "JojaMart"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/claire:theater",
+      "Action": "Load",
+      "Target": "Portraits/Claire",
+      "FromFile": "assets/sve/claire/theater.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "MovieTheater"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/camilla:default",
+      "Action": "Load",
+      "Target": "Portraits/Camilla",
+      "FromFile": "assets/sve/camilla/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/camilla:spring",
+      "Action": "Load",
+      "Target": "Portraits/Camilla",
+      "FromFile": "assets/sve/camilla/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/camilla:summer",
+      "Action": "Load",
+      "Target": "Portraits/Camilla",
+      "FromFile": "assets/sve/camilla/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/camilla:fall",
+      "Action": "Load",
+      "Target": "Portraits/Camilla",
+      "FromFile": "assets/sve/camilla/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/camilla:winter",
+      "Action": "Load",
+      "Target": "Portraits/Camilla, Portraits/Camilla_Winter",
+      "FromFile": "assets/sve/camilla/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:default",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:spring",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:summer",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:fall",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:winter",
+      "Action": "Load",
+      "Target": "Portraits/Susan, Portraits/Susan_Winter",
+      "FromFile": "assets/sve/susan/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Susan, Portraits/Susan_Winter",
+      "FromFile": "assets/sve/susan/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Susan, Portraits/Susan_Winter",
+      "FromFile": "assets/sve/susan/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Susan",
+      "FromFile": "assets/sve/susan/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/susan:beach",
+      "Action": "Load",
+      "Target": "Portraits/Susan_Beach",
+      "FromFile": "assets/sve/susan/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:default",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:spring",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:summer",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:fall",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:winter",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett, Portraits/Scarlett_Winter",
+      "FromFile": "assets/sve/scarlett/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett, Portraits/Scarlett_Winter",
+      "FromFile": "assets/sve/scarlett/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett, Portraits/Scarlett_Winter",
+      "FromFile": "assets/sve/scarlett/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett",
+      "FromFile": "assets/sve/scarlett/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/scarlett:beach",
+      "Action": "Load",
+      "Target": "Portraits/Scarlett_Beach",
+      "FromFile": "assets/sve/scarlett/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:default",
+      "Action": "Load",
+      "Target": "Portraits/Alesia",
+      "FromFile": "assets/sve/alesia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:spring",
+      "Action": "Load",
+      "Target": "Portraits/Alesia",
+      "FromFile": "assets/sve/alesia/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:summer",
+      "Action": "Load",
+      "Target": "Portraits/Alesia",
+      "FromFile": "assets/sve/alesia/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:fall",
+      "Action": "Load",
+      "Target": "Portraits/Alesia",
+      "FromFile": "assets/sve/alesia/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:winter",
+      "Action": "Load",
+      "Target": "Portraits/Alesia, Portraits/Alesia_Winter",
+      "FromFile": "assets/sve/alesia/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/alesia:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Alesia",
+      "FromFile": "assets/sve/alesia/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/jolyne:default",
+      "Action": "Load",
+      "Target": "Portraits/Jolyne",
+      "FromFile": "assets/sve/jolyne/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/jolyne:spring",
+      "Action": "Load",
+      "Target": "Portraits/Jolyne",
+      "FromFile": "assets/sve/jolyne/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/jolyne:summer",
+      "Action": "Load",
+      "Target": "Portraits/Jolyne",
+      "FromFile": "assets/sve/jolyne/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/jolyne:fall",
+      "Action": "Load",
+      "Target": "Portraits/Jolyne",
+      "FromFile": "assets/sve/jolyne/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait sve/jolyne:winter",
+      "Action": "Load",
+      "Target": "Portraits/Jolyne, Portraits/Jolyne_Winter",
+      "FromFile": "assets/sve/jolyne/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:default",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:spring",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:summer",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:fall",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:winter",
+      "Action": "Load",
+      "Target": "Portraits/Aideen, Portraits/Aideen_Winter",
+      "FromFile": "assets/east_scarp/aideen/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Aideen",
+      "FromFile": "assets/east_scarp/aideen/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/aideen:beach",
+      "Action": "Load",
+      "Target": "Portraits/Aideen_Beach",
+      "FromFile": "assets/east_scarp/aideen/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:default",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:summer",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:fall",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:winter",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice, Portraits/Beatrice_Winter",
+      "FromFile": "assets/east_scarp/beatrice/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:rain",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:luau",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:eggfestival",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/eggfestival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:icefestival",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/icefestival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:svfair",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/svfair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/beatrice:winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Beatrice",
+      "FromFile": "assets/east_scarp/beatrice/winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/edith_hart:default",
+      "Action": "Load",
+      "Target": "Portraits/Edith",
+      "FromFile": "assets/east_scarp/edith_hart/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/edith_hart:winter",
+      "Action": "Load",
+      "Target": "Portraits/Edith, Portraits/Edith_Winter",
+      "FromFile": "assets/east_scarp/edith_hart/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/edith_hart:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Edith",
+      "FromFile": "assets/east_scarp/edith_hart/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/edith_hart:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Edith",
+      "FromFile": "assets/east_scarp/edith_hart/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:default",
+      "Action": "Load",
+      "Target": "Portraits/Jade",
+      "FromFile": "assets/east_scarp/jade/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:summer",
+      "Action": "Load",
+      "Target": "Portraits/Jade",
+      "FromFile": "assets/east_scarp/jade/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:fall",
+      "Action": "Load",
+      "Target": "Portraits/Jade",
+      "FromFile": "assets/east_scarp/jade/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:winter",
+      "Action": "Load",
+      "Target": "Portraits/Jade, Portraits/Jade_Winter",
+      "FromFile": "assets/east_scarp/jade/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Jade",
+      "FromFile": "assets/east_scarp/jade/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Jade",
+      "FromFile": "assets/east_scarp/jade/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jade:beach",
+      "Action": "Load",
+      "Target": "Portraits/Jade_Beach",
+      "FromFile": "assets/east_scarp/jade/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:default",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:spring",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:summer",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:fall",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:winter",
+      "Action": "Load",
+      "Target": "Portraits/Jessie, Portraits/Jessie_Winter",
+      "FromFile": "assets/east_scarp/jessie/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:beach",
+      "Action": "Load",
+      "Target": "Portraits/Jessie_Beach",
+      "FromFile": "assets/east_scarp/jessie/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/jessie:joja",
+      "Action": "Load",
+      "Target": "Portraits/Jessie",
+      "FromFile": "assets/east_scarp/jessie/joja.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "JojaMart"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:default",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:spring",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:summer",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:fall",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:winter",
+      "Action": "Load",
+      "Target": "Portraits/Josephine, Portraits/Josephine_Winter",
+      "FromFile": "assets/east_scarp/josephine/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Josephine",
+      "FromFile": "assets/east_scarp/josephine/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/josephine:beach",
+      "Action": "Load",
+      "Target": "Portraits/Josephine_Beach",
+      "FromFile": "assets/east_scarp/josephine/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:default",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:spring",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:summer",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:fall",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:winter",
+      "Action": "Load",
+      "Target": "Portraits/Juliet, Portraits/Juliet_Winter",
+      "FromFile": "assets/east_scarp/juliet/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:beach",
+      "Action": "Load",
+      "Target": "Portraits/Juliet_Beach",
+      "FromFile": "assets/east_scarp/juliet/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:eggfest",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/eggfest.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:joja",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/joja.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "JojaMart"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:svfair",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/svfair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:swimsuit",
+      "Action": "Load",
+      "Target": "Portraits/Juliet_Beach",
+      "FromFile": "assets/east_scarp/juliet/swimsuit.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/juliet:theater",
+      "Action": "Load",
+      "Target": "Portraits/Juliet",
+      "FromFile": "assets/east_scarp/juliet/theater.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "MovieTheater"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:default",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:spring",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:summer",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:fall",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:winter",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna, Portraits/Kataryna_Winter",
+      "FromFile": "assets/east_scarp/kataryna/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna",
+      "FromFile": "assets/east_scarp/kataryna/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kataryna:beach",
+      "Action": "Load",
+      "Target": "Portraits/Kataryna_Beach",
+      "FromFile": "assets/east_scarp/kataryna/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/kennedy:default",
+      "Action": "Load",
+      "Target": "Portraits/Kennedy",
+      "FromFile": "assets/east_scarp/kennedy/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:default",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:spring",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:summer",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:fall",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:winter",
+      "Action": "Load",
+      "Target": "Portraits/Rosa, Portraits/Rosa_Winter",
+      "FromFile": "assets/east_scarp/rosa/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Rosa",
+      "FromFile": "assets/east_scarp/rosa/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/rosa:beach",
+      "Action": "Load",
+      "Target": "Portraits/Rosa_Beach",
+      "FromFile": "assets/east_scarp/rosa/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/stella_hart:default",
+      "Action": "Load",
+      "Target": "Portraits/Stella",
+      "FromFile": "assets/east_scarp/stella_hart/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/stella_hart:winter",
+      "Action": "Load",
+      "Target": "Portraits/Stella, Portraits/Stella_Winter",
+      "FromFile": "assets/east_scarp/stella_hart/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/stella_hart:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Stella",
+      "FromFile": "assets/east_scarp/stella_hart/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:default",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:spring",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:summer",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:fall",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:winter",
+      "Action": "Load",
+      "Target": "Portraits/Tori, Portraits/Tori_Winter",
+      "FromFile": "assets/east_scarp/tori/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Tori, Portraits/Tori_Winter",
+      "FromFile": "assets/east_scarp/tori/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:luau",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:fair",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:beach",
+      "Action": "Load",
+      "Target": "Portraits/Tori_Beach",
+      "FromFile": "assets/east_scarp/tori/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:eggfestival",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/eggfestival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:icefestival",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/icefestival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/tori:winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Tori",
+      "FromFile": "assets/east_scarp/tori/winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:default",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:spring",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:summer",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:fall",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:winter",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne, Portraits/Vivienne_Winter",
+      "FromFile": "assets/east_scarp/vivienne/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne",
+      "FromFile": "assets/east_scarp/vivienne/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait east_scarp/vivienne:beach",
+      "Action": "Load",
+      "Target": "Portraits/Vivienne_Beach",
+      "FromFile": "assets/east_scarp/vivienne/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:default",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:spring",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:summer",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:fall",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:winter",
+      "Action": "Load",
+      "Target": "Portraits/Alissa, Portraits/Alissa_Winter",
+      "FromFile": "assets/rsv/alissa/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:rain",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/alissa:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Alissa",
+      "FromFile": "assets/rsv/alissa/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/althea:default",
+      "Action": "Load",
+      "Target": "Portraits/Althea",
+      "FromFile": "assets/rsv/althea/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:default",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:spring",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:summer",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:fall",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:winter",
+      "Action": "Load",
+      "Target": "Portraits/Ariah, Portraits/Ariah_Winter",
+      "FromFile": "assets/rsv/ariah/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:rain",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ariah:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Ariah",
+      "FromFile": "assets/rsv/ariah/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/belinda:default",
+      "Action": "Load",
+      "Target": "Portraits/Belinda",
+      "FromFile": "assets/rsv/belinda/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:default",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:spring",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:summer",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:fall",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:winter",
+      "Action": "Load",
+      "Target": "Portraits/Blair, Portraits/Blair_Winter",
+      "FromFile": "assets/rsv/blair/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:rain",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/blair:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Blair",
+      "FromFile": "assets/rsv/blair/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:default",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:spring",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:summer",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:fall",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:winter",
+      "Action": "Load",
+      "Target": "Portraits/Carmen, Portraits/Carmen_Winter",
+      "FromFile": "assets/rsv/carmen/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:rain",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/carmen:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Carmen",
+      "FromFile": "assets/rsv/carmen/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:default",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:spring",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:summer",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:fall",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:winter",
+      "Action": "Load",
+      "Target": "Portraits/Corine, Portraits/Corine_Winter",
+      "FromFile": "assets/rsv/corine/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:rain",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/corine:spring13",
+      "Action": "Load",
+      "Target": "Portraits/Corine",
+      "FromFile": "assets/rsv/corine/spring13.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:default",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:spring",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:summer",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:fall",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:winter",
+      "Action": "Load",
+      "Target": "Portraits/Daia, Portraits/Daia_Winter",
+      "FromFile": "assets/rsv/daia/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:rain",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/daia:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Daia",
+      "FromFile": "assets/rsv/daia/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:default",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:spring",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:summer",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:fall",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:winter",
+      "Action": "Load",
+      "Target": "Portraits/Faye, Portraits/Faye_Winter",
+      "FromFile": "assets/rsv/faye/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:rain",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/faye:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Faye",
+      "FromFile": "assets/rsv/faye/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:default",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:spring",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:summer",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:fall",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:winter",
+      "Action": "Load",
+      "Target": "Portraits/Flor, Portraits/Flor_Winter",
+      "FromFile": "assets/rsv/flor/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:rain",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/flor:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Flor",
+      "FromFile": "assets/rsv/flor/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/helen:default",
+      "Action": "Load",
+      "Target": "Portraits/Helen",
+      "FromFile": "assets/rsv/helen/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:default",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:spring",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:summer",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:fall",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:winter",
+      "Action": "Load",
+      "Target": "Portraits/Irene, Portraits/Irene_Winter",
+      "FromFile": "assets/rsv/irene/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:rain",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/irene:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Irene",
+      "FromFile": "assets/rsv/irene/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:default",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:spring",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:summer",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:fall",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:winter",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra, Portraits/Kiarra_Winter",
+      "FromFile": "assets/rsv/kiarra/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:rain",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/kiarra:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Kiarra",
+      "FromFile": "assets/rsv/kiarra/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:default",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:spring",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:summer",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:fall",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:winter",
+      "Action": "Load",
+      "Target": "Portraits/Lenny, Portraits/Lenny_Winter",
+      "FromFile": "assets/rsv/lenny/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:rain",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lenny:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Lenny",
+      "FromFile": "assets/rsv/lenny/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:default",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:spring",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:summer",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:fall",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:winter",
+      "Action": "Load",
+      "Target": "Portraits/Lola, Portraits/Lola_Winter",
+      "FromFile": "assets/rsv/lola/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:rain",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lola:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Lola",
+      "FromFile": "assets/rsv/lola/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/lorraine:default",
+      "Action": "Load",
+      "Target": "Portraits/Lorraine",
+      "FromFile": "assets/rsv/lorraine/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:default",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:spring",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:summer",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:fall",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:winter",
+      "Action": "Load",
+      "Target": "Portraits/Maddie, Portraits/Maddie_Winter",
+      "FromFile": "assets/rsv/maddie/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:rain",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maddie:lab",
+      "Action": "Load",
+      "Target": "Portraits/Maddie",
+      "FromFile": "assets/rsv/maddie/lab.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "LocationName": "Custom_Ridgeside_RSVTheHike, Custom_Ridgeside_MaddieHouse"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:default",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:spring",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:summer",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:fall",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:winter",
+      "Action": "Load",
+      "Target": "Portraits/Maive, Portraits/Maive_Winter",
+      "FromFile": "assets/rsv/maive/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:rain",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/maive:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Maive",
+      "FromFile": "assets/rsv/maive/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:default",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:spring",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:summer",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:fall",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:winter",
+      "Action": "Load",
+      "Target": "Portraits/Malaya, Portraits/Malaya_Winter",
+      "FromFile": "assets/rsv/malaya/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:rain",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/malaya:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Malaya",
+      "FromFile": "assets/rsv/malaya/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:default",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:spring",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:summer",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:fall",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:winter",
+      "Action": "Load",
+      "Target": "Portraits/Naomi, Portraits/Naomi_Winter",
+      "FromFile": "assets/rsv/naomi/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:rain",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/naomi:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Naomi",
+      "FromFile": "assets/rsv/naomi/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:default",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:spring",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:summer",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:fall",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:winter",
+      "Action": "Load",
+      "Target": "Portraits/Olga, Portraits/Olga_Winter",
+      "FromFile": "assets/rsv/olga/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:rain",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/olga:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Olga",
+      "FromFile": "assets/rsv/olga/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:default",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:spring",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:summer",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:fall",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:winter",
+      "Action": "Load",
+      "Target": "Portraits/Paula, Portraits/Paula_Winter",
+      "FromFile": "assets/rsv/paula/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:rain",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/paula:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Paula",
+      "FromFile": "assets/rsv/paula/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/raeriyala:default",
+      "Action": "Load",
+      "Target": "Portraits/Raeriyala",
+      "FromFile": "assets/rsv/raeriyala/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/sari:default",
+      "Action": "Load",
+      "Target": "Portraits/Sari",
+      "FromFile": "assets/rsv/sari/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:default",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:spring",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:summer",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:fall",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:winter",
+      "Action": "Load",
+      "Target": "Portraits/Shanice, Portraits/Shanice_Winter",
+      "FromFile": "assets/rsv/shanice/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:rain",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/shanice:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Shanice",
+      "FromFile": "assets/rsv/shanice/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:default",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:spring",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:summer",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:fall",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:winter",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle, Portraits/Ysabelle_Winter",
+      "FromFile": "assets/rsv/ysabelle/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:rain",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/rain.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:spring24",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/spring24.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:fall27_1",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/fall27_1.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:fall27_2",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/fall27_2.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait rsv/ysabelle:spring13",
+      "Action": "Load",
+      "Target": "Portraits/Ysabelle",
+      "FromFile": "assets/rsv/ysabelle/spring13.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:default",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus",
+      "FromFile": "assets/others/cirrus/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:spring",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus, Portraits/spring_Cirrus",
+      "FromFile": "assets/others/cirrus/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:summer",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus, Portraits/summer_Cirrus",
+      "FromFile": "assets/others/cirrus/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:fall",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus, Portraits/fall_Cirrus",
+      "FromFile": "assets/others/cirrus/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:winter",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus, Portraits/winter_Cirrus",
+      "FromFile": "assets/others/cirrus/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:beach",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus_Beach",
+      "FromFile": "assets/others/cirrus/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/cirrus:glamrock",
+      "Action": "Load",
+      "Target": "Portraits/Cirrus_Glamrock",
+      "FromFile": "assets/others/cirrus/glamrock.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:default",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion",
+      "FromFile": "assets/others/dandelion/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:spring",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion, Portraits/spring_Dandelion",
+      "FromFile": "assets/others/dandelion/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:summer",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion, Portraits/summer_Dandelion",
+      "FromFile": "assets/others/dandelion/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:fall",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion, Portraits/fall_Dandelion",
+      "FromFile": "assets/others/dandelion/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:winter",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion, Portraits/winter_Dandelion",
+      "FromFile": "assets/others/dandelion/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:beach",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion_Beach",
+      "FromFile": "assets/others/dandelion/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/dandelion:armored",
+      "Action": "Load",
+      "Target": "Portraits/Dandelion_armored",
+      "FromFile": "assets/others/dandelion/armored.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/roslin:default",
+      "Action": "Load",
+      "Target": "Portraits/Roslin",
+      "FromFile": "assets/others/roslin/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/roslin:spring",
+      "Action": "Load",
+      "Target": "Portraits/Roslin, Portraits/HoodDown/spring_Roslin, Portraits/HoodUp/spring_Roslin",
+      "FromFile": "assets/others/roslin/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/roslin:summer",
+      "Action": "Load",
+      "Target": "Portraits/Roslin, Portraits/HoodDown/summer_Roslin, Portraits/HoodUp/summer_Roslin",
+      "FromFile": "assets/others/roslin/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/roslin:fall",
+      "Action": "Load",
+      "Target": "Portraits/Roslin, Portraits/HoodDown/fall_Roslin, Portraits/HoodUp/fall_Roslin",
+      "FromFile": "assets/others/roslin/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/roslin:winter",
+      "Action": "Load",
+      "Target": "Portraits/Roslin, Portraits/HoodDown/winter_Roslin, Portraits/HoodUp/winter_Roslin",
+      "FromFile": "assets/others/roslin/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/leilani:default",
+      "Action": "Load",
+      "Target": "Portraits/Leilani",
+      "FromFile": "assets/others/leilani/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/leilani:luau",
+      "Action": "Load",
+      "Target": "Portraits/Leilani",
+      "FromFile": "assets/others/leilani/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/leilani:moonlightjellies",
+      "Action": "Load",
+      "Target": "Portraits/Leilani",
+      "FromFile": "assets/others/leilani/moonlightjellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/leilani:rain_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Leilani",
+      "FromFile": "assets/others/leilani/rain_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/leilani:rain_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Leilani",
+      "FromFile": "assets/others/leilani/rain_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Weather": "Rain, Storm",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/julia:default",
+      "Action": "Load",
+      "Target": "Portraits/Julia",
+      "FromFile": "assets/others/julia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/julia:winter",
+      "Action": "Load",
+      "Target": "Portraits/Julia, Portraits/Julia_Winter",
+      "FromFile": "assets/others/julia/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:default",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:spring",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:summer",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:fall",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:luau",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:egg_festival",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/egg_festival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:flower_dance",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/flower_dance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:ice_festival",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/ice_festival.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:spirits_eve",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/spirits_eve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:winter_coat",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/winter_coat.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:winter_star",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/winter_star.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/nora:winter_vest",
+      "Action": "Load",
+      "Target": "Portraits/Nora",
+      "FromFile": "assets/others/nora/winter_vest.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/meredith:default",
+      "Action": "Load",
+      "Target": "Portraits/MeredithOBrien",
+      "FromFile": "assets/others/meredith/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/meredith:spring",
+      "Action": "Load",
+      "Target": "Portraits/MeredithOBrien",
+      "FromFile": "assets/others/meredith/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/meredith:summer",
+      "Action": "Load",
+      "Target": "Portraits/MeredithOBrien",
+      "FromFile": "assets/others/meredith/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/meredith:fall",
+      "Action": "Load",
+      "Target": "Portraits/MeredithOBrien",
+      "FromFile": "assets/others/meredith/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/meredith:winter",
+      "Action": "Load",
+      "Target": "Portraits/MeredithOBrien, Portraits/MeredithOBrien_Winter",
+      "FromFile": "assets/others/meredith/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/mermaid:default",
+      "Action": "Load",
+      "Target": "Portraits/OldMariner_Default, Portraits/Mermaid",
+      "FromFile": "assets/others/mermaid/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/rasmodia:default",
+      "Action": "Load",
+      "Target": "Portraits/Wizard",
+      "FromFile": "assets/others/rasmodia/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/rasmodia:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Rasmodia_FlowerDance, Portraits/Wizard",
+      "FromFile": "assets/others/rasmodia/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait others/rasmodia:beach",
+      "Action": "Load",
+      "Target": "Portraits/Wizard_Beach",
+      "FromFile": "assets/others/rasmodia/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:default",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:spring",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:summer",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:fall",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:winter",
+      "Action": "Load",
+      "Target": "Portraits/Abigail, Portraits/Abigail_Winter",
+      "FromFile": "assets/vanilla/abigail/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Abigail, Portraits/Abigail_Winter",
+      "FromFile": "assets/vanilla/abigail/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Abigail, Portraits/Abigail_Winter",
+      "FromFile": "assets/vanilla/abigail/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:luau",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:fair",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Abigail",
+      "FromFile": "assets/vanilla/abigail/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/abigail:beach",
+      "Action": "Load",
+      "Target": "Portraits/Abigail_Beach",
+      "FromFile": "assets/vanilla/abigail/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:default",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:spring",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:summer",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:fall",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:winter",
+      "Action": "Load",
+      "Target": "Portraits/Caroline, Portraits/Caroline_Winter",
+      "FromFile": "assets/vanilla/caroline/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Caroline, Portraits/Caroline_Winter",
+      "FromFile": "assets/vanilla/caroline/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Caroline, Portraits/Caroline_Winter",
+      "FromFile": "assets/vanilla/caroline/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:wedding",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/wedding.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "wedding"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:beach",
+      "Action": "Load",
+      "Target": "Portraits/Caroline_Beach",
+      "FromFile": "assets/vanilla/caroline/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/caroline:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Caroline",
+      "FromFile": "assets/vanilla/caroline/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:default",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:spring",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:summer",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:fall",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:winter",
+      "Action": "Load",
+      "Target": "Portraits/Emily, Portraits/Emily_Winter",
+      "FromFile": "assets/vanilla/emily/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Emily, Portraits/Emily_Winter",
+      "FromFile": "assets/vanilla/emily/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Emily, Portraits/Emily_Winter",
+      "FromFile": "assets/vanilla/emily/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:luau",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:fair",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:beach",
+      "Action": "Load",
+      "Target": "Portraits/Emily_Beach",
+      "FromFile": "assets/vanilla/emily/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/emily:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Emily",
+      "FromFile": "assets/vanilla/emily/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:default",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:spring",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:summer",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:fall",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:winter",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn, Portraits/Evelyn_Winter",
+      "FromFile": "assets/vanilla/evelyn/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn, Portraits/Evelyn_Winter",
+      "FromFile": "assets/vanilla/evelyn/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn, Portraits/Evelyn_Winter",
+      "FromFile": "assets/vanilla/evelyn/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn",
+      "FromFile": "assets/vanilla/evelyn/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/evelyn:beach",
+      "Action": "Load",
+      "Target": "Portraits/Evelyn_Beach",
+      "FromFile": "assets/vanilla/evelyn/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:default",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:spring",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:summer",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:fall",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:winter",
+      "Action": "Load",
+      "Target": "Portraits/Haley, Portraits/Haley_Winter",
+      "FromFile": "assets/vanilla/haley/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Haley, Portraits/Haley_Winter",
+      "FromFile": "assets/vanilla/haley/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Haley, Portraits/Haley_Winter",
+      "FromFile": "assets/vanilla/haley/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:luau",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:fair",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Haley",
+      "FromFile": "assets/vanilla/haley/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/haley:beach",
+      "Action": "Load",
+      "Target": "Portraits/Haley_Beach",
+      "FromFile": "assets/vanilla/haley/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:default",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:spring",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:summer",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:fall",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:winter",
+      "Action": "Load",
+      "Target": "Portraits/Jodi, Portraits/Jodi_Winter",
+      "FromFile": "assets/vanilla/jodi/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Jodi, Portraits/Jodi_Winter",
+      "FromFile": "assets/vanilla/jodi/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Jodi, Portraits/Jodi_Winter",
+      "FromFile": "assets/vanilla/jodi/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:beach",
+      "Action": "Load",
+      "Target": "Portraits/Jodi_Beach",
+      "FromFile": "assets/vanilla/jodi/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/jodi:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Jodi",
+      "FromFile": "assets/vanilla/jodi/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:default",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:spring",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:summer",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:fall",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:winter",
+      "Action": "Load",
+      "Target": "Portraits/Leah, Portraits/Leah_Winter",
+      "FromFile": "assets/vanilla/leah/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Leah, Portraits/Leah_Winter",
+      "FromFile": "assets/vanilla/leah/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Leah, Portraits/Leah_Winter",
+      "FromFile": "assets/vanilla/leah/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:luau",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:fair",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Leah",
+      "FromFile": "assets/vanilla/leah/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/leah:beach",
+      "Action": "Load",
+      "Target": "Portraits/Leah_Beach",
+      "FromFile": "assets/vanilla/leah/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:default",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:spring",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:summer",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:fall",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:winter",
+      "Action": "Load",
+      "Target": "Portraits/Marnie, Portraits/Marnie_Winter",
+      "FromFile": "assets/vanilla/marnie/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Marnie, Portraits/Marnie_Winter",
+      "FromFile": "assets/vanilla/marnie/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Marnie, Portraits/Marnie_Winter",
+      "FromFile": "assets/vanilla/marnie/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:beach",
+      "Action": "Load",
+      "Target": "Portraits/Marnie_Beach",
+      "FromFile": "assets/vanilla/marnie/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/marnie:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Marnie",
+      "FromFile": "assets/vanilla/marnie/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:default",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:spring",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:summer",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:fall",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:winter",
+      "Action": "Load",
+      "Target": "Portraits/Maru, Portraits/Maru_Winter",
+      "FromFile": "assets/vanilla/maru/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Maru, Portraits/Maru_Winter",
+      "FromFile": "assets/vanilla/maru/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Maru, Portraits/Maru_Winter",
+      "FromFile": "assets/vanilla/maru/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:luau",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:fair",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Maru",
+      "FromFile": "assets/vanilla/maru/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:beach",
+      "Action": "Load",
+      "Target": "Portraits/Maru_Beach",
+      "FromFile": "assets/vanilla/maru/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/maru:hospital",
+      "Action": "Load",
+      "Target": "Portraits/Maru_Hospital",
+      "FromFile": "assets/vanilla/maru/hospital.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:default",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:spring",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:summer",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:fall",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:winter",
+      "Action": "Load",
+      "Target": "Portraits/Pam, Portraits/Pam_Winter",
+      "FromFile": "assets/vanilla/pam/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Pam, Portraits/Pam_Winter",
+      "FromFile": "assets/vanilla/pam/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Pam, Portraits/Pam_Winter",
+      "FromFile": "assets/vanilla/pam/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:beach",
+      "Action": "Load",
+      "Target": "Portraits/Pam_Beach",
+      "FromFile": "assets/vanilla/pam/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/pam:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Pam",
+      "FromFile": "assets/vanilla/pam/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:default",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:spring",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:summer",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:fall",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:winter",
+      "Action": "Load",
+      "Target": "Portraits/Penny, Portraits/Penny_Winter",
+      "FromFile": "assets/vanilla/penny/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Penny, Portraits/Penny_Winter",
+      "FromFile": "assets/vanilla/penny/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Penny, Portraits/Penny_Winter",
+      "FromFile": "assets/vanilla/penny/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:eggf",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/eggf.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "egg festival"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:luau",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/luau.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "luau"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:jellies",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/jellies.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "dance of the moonlight jellies"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:fair",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/fair.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "stardew valley fair"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:winter_icef",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/winter_icef.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "festival of ice"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:winter_winterstar",
+      "Action": "Load",
+      "Target": "Portraits/Penny",
+      "FromFile": "assets/vanilla/penny/winter_winterstar.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "feast of the winter star"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/penny:beach",
+      "Action": "Load",
+      "Target": "Portraits/Penny_Beach",
+      "FromFile": "assets/vanilla/penny/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:default",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:spring",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:summer",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:fall",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:winter",
+      "Action": "Load",
+      "Target": "Portraits/Robin, Portraits/Robin_Winter",
+      "FromFile": "assets/vanilla/robin/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:winter_indoor",
+      "Action": "Load",
+      "Target": "Portraits/Robin, Portraits/Robin_Winter",
+      "FromFile": "assets/vanilla/robin/winter_indoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "false"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:winter_outdoor",
+      "Action": "Load",
+      "Target": "Portraits/Robin, Portraits/Robin_Winter",
+      "FromFile": "assets/vanilla/robin/winter_outdoor.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter",
+        "IsOutdoors": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:beach",
+      "Action": "Load",
+      "Target": "Portraits/Robin_Beach",
+      "FromFile": "assets/vanilla/robin/beach.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/robin:aerobics",
+      "Action": "Load",
+      "Target": "Portraits/Robin",
+      "FromFile": "assets/vanilla/robin/aerobics.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayOfWeek": "Tuesday",
+        "LocationName": "SeedShop"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:default",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/default.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:spring",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/spring.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "spring"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:summer",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/summer.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "summer"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:fall",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/fall.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "fall"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:winter",
+      "Action": "Load",
+      "Target": "Portraits/Sandy, Portraits/Sandy_Winter",
+      "FromFile": "assets/vanilla/sandy/winter.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "Season": "winter"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:flowerdance",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/flowerdance.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "flower dance"
+      }
+    },
+    {
+      "LogName": "HD Portrait vanilla/sandy:spiritseve",
+      "Action": "Load",
+      "Target": "Portraits/Sandy",
+      "FromFile": "assets/vanilla/sandy/spiritseve.png",
+      "Priority": "High + 10",
+      "When": {
+        "Enabled": "true",
+        "DayEvent": "spirit's eve"
+      }
+    }
+  ]
+}

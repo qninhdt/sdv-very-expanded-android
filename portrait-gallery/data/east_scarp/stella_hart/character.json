@@ -30,7 +30,13 @@
       "bust": "Her deep blue V frames bare collarbones, a slender neck and crisply defined medium-full rounded cleavage.",
       "bodyPose": "She angles 25 degrees right through the torso with the left collar point nearer, then turns her face back toward the viewer.",
       "handPose": "Her left fingertips tuck a stray ruby wave behind her left ear, exposing the silver drop as her right arm falls along the blue shirt.",
-      "expression": "Sparkling sapphire-blue eyes hold the viewer with crisp dark lashes and tiny white catchlights as she gives a sharp closed-lip smirk."
+      "expression": "Sparkling sapphire-blue eyes hold the viewer with crisp dark lashes and tiny white catchlights as she gives a sharp closed-lip smirk.",
+      "faceBbox": [
+        40,
+        29,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -40,7 +46,13 @@
       "bust": "The open parka frames her sculpted medium-full curves beneath the soft drape of the scarf.",
       "bodyPose": "Seen from a little above, her left parka shoulder lifts toward the scarf and her chin tips up to the viewer.",
       "handPose": "Her right hand takes the edge of the plush purple scarf in a small pinch, her left arm hanging from the quilted parka.",
-      "expression": "Sapphire-blue eyes look up with pinprick white catchlights, and a small knowing smirk warms her face."
+      "expression": "Sapphire-blue eyes look up with pinprick white catchlights, and a small knowing smirk warms her face.",
+      "faceBbox": [
+        39,
+        27,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -50,7 +62,75 @@
       "bust": "The sculpted breastplate follows her medium-full silhouette and the crimson scarf softens its neckline.",
       "bodyPose": "Both silver pauldrons face the viewer squarely as she leans forward a touch, the open-faced helmet held upright.",
       "handPose": "Both forearms overlap in a low horizontal fold at the lower border of the portrait, beneath the silver breastplate.",
-      "expression": "Sapphire-blue eyes flash with crisp white catchlights from the open helmet and a victorious smirk plays across her lips."
+      "expression": "Sapphire-blue eyes flash with crisp white catchlights from the open helmet and a victorious smirk plays across her lips.",
+      "faceBbox": [
+        42,
+        23,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Chic Glamorous Marketing Siren — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp sharp piercing eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed taut sultry side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "sad_pout",
+        "label": "Sulky Pouty Disappointment",
+        "brows": "slightly knitted pouting brows",
+        "eyes": "glossy half-lidded eyes glancing away with sulky charm",
+        "mouth": "puffed downturned taut sultry pout",
+        "cheeks": "faint defensive flustered rosy tinge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "6": {
+        "origEmotion": "annoyed_glare",
+        "label": "Haughty Sassy Side-Eye",
+        "brows": "one brow lowered and sharp",
+        "eyes": "heavy-lidded unimpressed eyes glancing sideways with crisp lashes",
+        "mouth": "petite sultry taut sultry pout in a dismissive smirk",
+        "cheeks": "subtle cool tone"
+      },
+      "7": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      }
     }
   }
 }

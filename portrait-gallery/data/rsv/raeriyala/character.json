@@ -34,7 +34,73 @@
       "bust": "The crossed forest silk dips low over her large, plush hourglass bust, framing deep cleavage between bare draconic shoulders and olive-green collarbone scales.",
       "bodyPose": "She squares her bare shoulders to the viewer and leans gently forward, her chin tipped down beneath the sweep of her gold-tipped horns.",
       "handPose": "Both slender upper arms hang softly and relaxed straight down along her sides past the bottom edge of the portrait.",
-      "expression": "Glowing amber eyes look down toward the viewer, and a playful fang-tip smile lifts her golden-bronze cheeks and their delicate olive-green scale markings."
+      "expression": "Glowing amber eyes look down toward the viewer, and a playful fang-tip smile lifts her golden-bronze cheeks and their delicate olive-green scale markings.",
+      "faceBbox": [
+        38,
+        16,
+        40,
+        40
+      ]
+    }
+  },
+  "subBaseSet": {
+    "1": {
+      "label": "Happy Perked Fox-Spirit",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "radiant graceful 3/4 bust pose with uplifted shoulders",
+      "handPose": "graceful relaxed posture",
+      "hairAndProp": "fluffy fox ears perked high and lively, lush fluffy fox tail curling playfully behind her shoulder",
+      "costumeOverride": "",
+      "expression": "beaming enchanting smile with sparkling eyes and warm rosy blush",
+      "sensualFraming": "mystical alluring kitsune pin-up charm"
+    },
+    "2": {
+      "label": "Vulnerable Drooped Fox-Spirit",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "soft tender leaning-in pose with delicate slumped shoulders",
+      "handPose": "graceful relaxed posture",
+      "hairAndProp": "fluffy fox ears drooped softly downward, fluffy tail lowered gently",
+      "costumeOverride": "",
+      "expression": "vulnerable shimmering pouty eyes with tender soft frown",
+      "sensualFraming": "heart-melting delicate kitsune pin-up vulnerability"
+    },
+    "4": {
+      "label": "Blushing Tilted Fox-Spirit",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "coy shy tilt of head and shoulders toward viewer",
+      "handPose": "graceful relaxed posture",
+      "hairAndProp": "fluffy fox ears tilted shyly back with rosy inner-ear tint, fluffy tail curling shyly",
+      "costumeOverride": "",
+      "expression": "deep infatuated rosy blush, glistening bedroom eyes, soft parted lips",
+      "sensualFraming": "irresistible bashful kitsune pin-up allure"
+    },
+    "5": {
+      "label": "Feisty Startled Fox-Spirit",
+      "tier": "medium",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "alert arched posture lifting her bust silhouette",
+      "handPose": "graceful alert posture",
+      "hairAndProp": "fluffy fox ears bristled and tilted sharply sideways, tail puffed up behind shoulder",
+      "costumeOverride": "",
+      "expression": "fiery startled wide eyes with sharp pouty scowl and rosy cheeks",
+      "sensualFraming": "spirited alluring kitsune pin-up energy"
+    }
+  },
+  "expressionSet": {
+    "archetype": "alluring_kitsune",
+    "sensualTone": "enchanting alluring kitsune goddess with warm playful charm",
+    "slots": {
+      "3": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Kitsune Laugh",
+        "brows": "happy lifted curved brows",
+        "eyes": "joyful smiling closed-arc eyes with fluttering lashes",
+        "mouth": "open cheerful laughing smile with rosy glossy lips",
+        "cheeks": "warm rosy blush across cheeks"
+      }
     }
   }
 }

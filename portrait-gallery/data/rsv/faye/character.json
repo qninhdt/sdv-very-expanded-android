@@ -34,7 +34,13 @@
       "bust": "The low ruffle follows her rounded medium-full bust and frames her bare collarbones and a soft line of cleavage.",
       "bodyPose": "She angles her shoulders twenty degrees right while her head tips left, setting the butterfly clip and lace neckline at different slants.",
       "handPose": "She adjusts the rimless oval glasses at her right temple with her right index finger, and her left arm hangs from the powder-blue ruffles.",
-      "expression": "Golden-hazel eyes study the viewer through her glasses with an appraising sparkle and a glossy, playful pink smirk."
+      "expression": "Golden-hazel eyes study the viewer through her glasses with an appraising sparkle and a glossy, playful pink smirk.",
+      "faceBbox": [
+        38,
+        35,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -48,7 +54,13 @@
       "bust": "The sunburst gathers open into a deep V, accenting the rounded cleavage of her shapely medium-full bust.",
       "bodyPose": "She turns her shoulders twenty degrees left and tips her head right, as if a new idea has just caught her attention.",
       "handPose": "She sweeps the long auburn lock behind her left ear with her left fingers while her right arm hangs from the fine gold strap.",
-      "expression": "Golden-hazel eyes turn toward the viewer in a sudden flash of inspiration, with rosy cheeks and an excited smile."
+      "expression": "Golden-hazel eyes turn toward the viewer in a sudden flash of inspiration, with rosy cheeks and an excited smile.",
+      "faceBbox": [
+        38,
+        31,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -58,7 +70,13 @@
       "bust": "The lace-trimmed neckline dips over one bare shoulder and skims the rounded upper curve of her medium-full bust.",
       "bodyPose": "She turns eighteen degrees right, drawing her bare left shoulder nearer, and turns her gaze back to the viewer through her glasses.",
       "handPose": "Both upper arms hang softly down at her sides past the lower edge, framing her posture cleanly.",
-      "expression": "Golden-hazel eyes glance at the viewer through the glasses with a knowing half-smile and a rosy autumn flush."
+      "expression": "Golden-hazel eyes glance at the viewer through the glasses with a knowing half-smile and a rosy autumn flush.",
+      "faceBbox": [
+        43,
+        33,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -68,7 +86,13 @@
       "bust": "The open plum collar traces a neat V at the top of the jacket's rounded outline over her medium-full bust.",
       "bodyPose": "She faces the viewer with square shoulders and a slight forward lean, lifting her chin over the quilted collar.",
       "handPose": "She lightly holds the right side of her open puffer collar with her right thumb and forefinger while her left arm hangs down through the quilting.",
-      "expression": "Golden-hazel eyes peer up through her glasses with pink winter cheeks and a cozy smile."
+      "expression": "Golden-hazel eyes peer up through her glasses with pink winter cheeks and a cozy smile.",
+      "faceBbox": [
+        42,
+        23,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The open plaid front sets off the white scoop and the soft rounded cleavage of her medium-full bust.",
       "bodyPose": "From a little above, her left shoulder lifts under the lavender plaid and she tips her chin up behind her silver glasses.",
       "handPose": "Her left elbow lifts behind the left side of her head, with her left palm at the left side of her nape just below the twist. Her right arm hangs from the plaid hoodie.",
-      "expression": "Golden-hazel eyes dart from the rain to the viewer through her glasses, and a curious little grin brightens her face."
+      "expression": "Golden-hazel eyes dart from the rain to the viewer through her glasses, and a curious little grin brightens her face.",
+      "faceBbox": [
+        40,
+        31,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "The lilac-trimmed sweetheart bodice follows the rounded cleavage of her shapely medium-full bust beneath the translucent sleeves.",
       "bodyPose": "She turns her shoulders twenty degrees left and inclines her head right, accenting the line from the pale blue hair petals to her glasses.",
       "handPose": "Her sheer embroidered sleeves trace two low horizontal forearms folded at the bottom frame edge, directly beneath the satin sweetheart bustline.",
-      "expression": "Golden-hazel eyes look past the rim of her glasses toward the viewer, and a dreamy smile brings out a warm blush."
+      "expression": "Golden-hazel eyes look past the rim of her glasses toward the viewer, and a dreamy smile brings out a warm blush.",
+      "faceBbox": [
+        49,
+        23,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -98,7 +134,13 @@
       "bust": "The airy scoop under the silk bow follows the rounded silhouette of her medium-full bust through the close-fitting violet fabric.",
       "bodyPose": "She turns twenty-three degrees left so her right shoulder leads, then swings her face back toward the viewer under the purple headband.",
       "handPose": "She lightly holds the left edge of her lime neckerchief with her left hand, and her right arm hangs beside the violet jersey.",
-      "expression": "Golden-hazel eyes search to the side and swing back to the viewer, with a cheeky smile as though she has spotted a clue."
+      "expression": "Golden-hazel eyes search to the side and swing back to the viewer, with a cheeky smile as though she has spotted a clue.",
+      "faceBbox": [
+        42,
+        27,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -108,7 +150,91 @@
       "bust": "The bordered brocade parts over the rounded cleavage of her medium-full bust as pink lotus petals rise along her shoulders.",
       "bodyPose": "She squares her shoulders along the brocade drape and leans forward ever so slightly, her head upright under the ceremonial gold pins.",
       "handPose": "Her right fingertips rest on her bare right collarbone just below the pink lotus petals, while her left arm hangs with the golden brocade.",
-      "expression": "Golden-hazel eyes gaze serenely at the viewer above a poised rose-pink smile and a warm flush fit for stage lights."
+      "expression": "Golden-hazel eyes gaze serenely at the viewer above a poised rose-pink smile and a warm flush fit for stage lights.",
+      "faceBbox": [
+        47,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "glamorous_teasing",
+    "sensualTone": "Glamorous Boutique Designer — Glamorous teasing bedroom-eyes, lush glossy parted lips, warm pixel-dithered flush, confident pin-up allure",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and plump glossy lower lip",
+        "cheeks": "warm rosy-pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sultry half-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty plump glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "surprised_gasp",
+        "label": "Breathless Surprised Gasp",
+        "brows": "high delicate arched brows",
+        "eyes": "wide round bright glossy eyes with crisp catchlights",
+        "mouth": "tiny plump glossy parted 'o' lips with 1px gloss highlight",
+        "cheeks": "light warm rosy-pink pixel-dithered blush"
+      },
+      "4": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant plump glossy smile",
+        "cheeks": "rich warm rosy-pink pixel-dithered flush across cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed warm rosy-pink pixel-dithered cheeks"
+      },
+      "7": {
+        "origEmotion": "sleepy_tired",
+        "label": "Drowsy Bedroom Sleepiness",
+        "brows": "low relaxed droopy brows",
+        "eyes": "heavy half-closed drowsy eyes with soft glossy sheen",
+        "mouth": "softly parted yawning plump glossy lips",
+        "cheeks": "warm cozy warm rosy-pink pixel-dithered tint"
+      }
+    }
+  },
+  "subBaseSet": {
+    "6": {
+      "label": "Coy Giggling Glasses-Beauty",
+      "tier": "easy",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "graceful alluring lean forward accentuating her plush cleavage",
+      "handPose": "one slender manicured hand raised gently in front of her mouth in a coy giggle/yawn",
+      "hairAndProp": "keep her wavy red hair and delicate oval glasses frame 100% intact if present",
+      "costumeOverride": "",
+      "expression": "warm playful crinkled laughing eyes with rosy blush behind her fingertips",
+      "sensualFraming": "glamorous feminine pin-up charm highlighting delicate hands and cleavage"
+    },
+    "8": {
+      "label": "Flustered Hand-Over-Mouth Blush",
+      "tier": "easy",
+      "model": "bh5/gemini-3.1-flash-lite-image",
+      "bodyPose": "coy slightly hunched shoulders accentuating her plush cleavage",
+      "handPose": "one slender hand pressed gently over her mouth in flustered embarrassment",
+      "hairAndProp": "keep her wavy red hair and delicate glasses frame 100% intact if present",
+      "costumeOverride": "",
+      "expression": "deep steaming rosy blush with wide flustered bashful eyes peeking over her hand",
+      "sensualFraming": "irresistible flustered pin-up vulnerability"
     }
   }
 }

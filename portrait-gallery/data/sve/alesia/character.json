@@ -36,7 +36,13 @@
       "bust": "The gold-edged V follows her medium-full athletic curves and frames rounded cleavage between bare collarbones.",
       "bodyPose": "Her torso pivots a measured 25 degrees right, bringing her left shoulder forward with the quiver at her back and her gaze settling on the viewer.",
       "handPose": "The ranger's bare upper arms hang straight beside her plum corset, with easy wrists and both hands below the portrait edge.",
-      "expression": "Plum-amber eyes hold a measured look on the viewer, and one corner of her mouth lifts in a rare approving smile."
+      "expression": "Plum-amber eyes hold a measured look on the viewer, and one corner of her mouth lifts in a rare approving smile.",
+      "faceBbox": [
+        39,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -47,7 +53,13 @@
       "bust": "The silver-gray collar opens around her bare collarbones and the sculpted, rounded cleavage of her medium-full athletic bust.",
       "bodyPose": "From a slightly raised viewpoint, her left shoulder lifts in a wry shrug, the crimson scarf dipping toward the other side as she tips her chin up.",
       "handPose": "Her silver-gray linen sleeves follow both forearms as they fold horizontally beneath her bust at the lower frame edge, fingers resting lightly on opposite sleeves.",
-      "expression": "Her plum-amber eyes flick toward the viewer and her crooked smirk gives the game away."
+      "expression": "Her plum-amber eyes flick toward the viewer and her crooked smirk gives the game away.",
+      "faceBbox": [
+        33,
+        21,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -58,7 +70,13 @@
       "bust": "The white halter frames her sun-kissed shoulders and the rounded cleavage of her medium-full, athletic bust.",
       "bodyPose": "She turns 20 degrees left, bringing her right shoulder nearer and the white halter collar into three-quarter view as her eyes return to the viewer.",
       "handPose": "Her right elbow sweeps up beside her head and slightly back, palm settling against the right side of her nape beneath the high indigo ponytail. Her left arm hangs beside the white halter.",
-      "expression": "Her plum-amber eyes glance back to meet the viewer, and a warm, knowing smile breaks through her usual composure."
+      "expression": "Her plum-amber eyes glance back to meet the viewer, and a warm, knowing smile breaks through her usual composure.",
+      "faceBbox": [
+        35,
+        27,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -73,7 +91,13 @@
       "bust": "The fur-lined V borders her medium-full athletic bust, with rounded cleavage visible between the folded edges of the knit.",
       "bodyPose": "Her shoulders turn 20 degrees right beneath the forest-green wool, while her head tips softly left and the embroidered band follows the tilt.",
       "handPose": "Her right thumb and forefinger gather a corner of the crimson wool scarf above the fur trim, while her left sleeve falls straight beside the tunic.",
-      "expression": "Plum-amber eyes peer directly out from beneath her headband with the alert warmth of a ranger offering shelter, her lips parted in a small smile."
+      "expression": "Plum-amber eyes peer directly out from beneath her headband with the alert warmth of a ranger offering shelter, her lips parted in a small smile.",
+      "faceBbox": [
+        43,
+        29,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -83,7 +107,59 @@
       "bust": "The narrow straps bare her shoulders while the soft scoop frames the full rounded shape and cleavage of her medium-full bust.",
       "bodyPose": "She squares her shoulders to her dance partner and leans gently forward, chin level between the loose waves and both mint straps resting evenly.",
       "handPose": "She touches the gemstone at her collarbone with two left fingertips, her right arm hanging loosely beneath the mint dress strap.",
-      "expression": "Her plum-amber eyes drift toward her dance partner and a shy smile softens her usually watchful face."
+      "expression": "Her plum-amber eyes drift toward her dance partner and a shy smile softens her usually watchful face.",
+      "faceBbox": [
+        38,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Lethal Elegant Anime Ranger — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive sharp piercing eyes gazing playfully",
+        "mouth": "knowing taut sultry smirk with slightly parted alluring lips",
+        "cheeks": "warm defensive flustered rosy glow"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      }
     }
   }
 }

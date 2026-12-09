@@ -33,7 +33,13 @@
       "bust": "The mantle opens around her naturally full bust, and the low laced panel follows its rounded shape and frames her cleavage.",
       "bodyPose": "She turns her torso twenty-five degrees to her right, setting the left edge of the fur mantle nearer, then brings her amber-red gaze back to the viewer.",
       "handPose": "Her left fingertips rest along the left side of her jaw below the loose white curl, leaving the lip ring in view. Her right arm hangs from the fur-trimmed mantle.",
-      "expression": "Amber-red eyes hold the viewer in a still, searching stare. A slight lift at the pierced corner of her mouth hints at warmth."
+      "expression": "Amber-red eyes hold the viewer in a still, searching stare. A slight lift at the pierced corner of her mouth hints at warmth.",
+      "faceBbox": [
+        45,
+        25,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -47,7 +53,13 @@
       "bust": "The leather V and cream lacing frame rounded cleavage on her naturally full bust, while the low green cloak traces her bare bronze shoulders.",
       "bodyPose": "The emerald cloak follows a twenty-degree turn of her shoulders to her right while her head tilts softly to her left, the white streak curving beside her cheek.",
       "handPose": "Her arms rest effortlessly down along her sides beneath the frame edge in a calm, natural stance.",
-      "expression": "Amber-red eyes glance back at the viewer with the alertness of a ranger on familiar ground. A swift one-corner smile softens her cheek."
+      "expression": "Amber-red eyes glance back at the viewer with the alertness of a ranger on familiar ground. A swift one-corner smile softens her cheek.",
+      "faceBbox": [
+        46,
+        27,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -57,7 +69,13 @@
       "bust": "Her naturally full bust rounds into the low leather neckline, with soft cleavage framed by the open crimson folds and cream lacing.",
       "bodyPose": "She turns her torso twenty degrees to her left, bringing the bare right shoulder forward above the crimson wool, and levels her gaze back at the viewer.",
       "handPose": "Her left fingers ease the pale temple curl behind her left pointed ear. Her right arm settles straight beside the crimson mantle.",
-      "expression": "Her amber-red eyes settle on the viewer in a protective, level stare, and her lips soften into a small smile as recognition sets in."
+      "expression": "Her amber-red eyes settle on the viewer in a protective, level stare, and her lips soften into a small smile as recognition sets in.",
+      "faceBbox": [
+        49,
+        27,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -67,7 +85,171 @@
       "bust": "The open fur lining frames her naturally full bust, and the fitted tunic's low rounded edge outlines soft cleavage above the lacing.",
       "bodyPose": "In a subtly high view, she lifts her left shoulder into the plush fur and tips her chin up slightly to meet the viewer.",
       "handPose": "Both upper arms fall straight and easy inside the open frost-blue cloak, hands hanging low past the frame beneath the pale fur lining.",
-      "expression": "Amber-red eyes glance sharply toward the viewer, then warm with recognition. A trace of cold-weather blush and a relieved half-smile soften her face."
+      "expression": "Amber-red eyes glance sharply toward the viewer, then warm with recognition. A trace of cold-weather blush and a relieved half-smile soften her face.",
+      "faceBbox": [
+        48,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "playful_mischievous",
+    "sensualTone": "Arcane Protector — Bold mischievous sparkle, daring glossy lip-bite or smirk, sweeping dark lashes, playful seductive charm",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "bold sparkling eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved playful glossy smile slightly parted",
+        "cheeks": "soft lively rosy pixel-dithered glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery bold sparkling eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty playful glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "annoyed_glare",
+        "label": "Haughty Sassy Side-Eye",
+        "brows": "one brow lowered and sharp",
+        "eyes": "heavy-lidded unimpressed eyes glancing sideways with crisp lashes",
+        "mouth": "petite sultry playful glossy pout in a dismissive smirk",
+        "cheeks": "subtle cool tone"
+      },
+      "4": {
+        "origEmotion": "blush_intense",
+        "label": "Overwhelmed Deep Flush",
+        "brows": "knitted flustered brows",
+        "eyes": "watery melting bold sparkling eyes overwhelmed with heat",
+        "mouth": "breathless parted playful glossy lips",
+        "cheeks": "heavy intense lively rosy pixel-dithered flush spanning cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed lively rosy pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and playful glossy lower lip",
+        "cheeks": "lively rosy pixel-dithered blush on cheeks"
+      },
+      "7": {
+        "origEmotion": "wink_flirty",
+        "label": "Playful Flirty Wink",
+        "brows": "one brow playfully arched",
+        "eyes": "one eye crisply winked shut and the other bold sparkling sparkling with catchlights",
+        "mouth": "cheeky playful glossy teasing smile",
+        "cheeks": "warm lively rosy pixel-dithered blush"
+      },
+      "8": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump playful glossy slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm lively rosy pixel-dithered cheek glow"
+      },
+      "9": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp bold sparkling eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed playful glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "10": {
+        "origEmotion": "surprised_gasp",
+        "label": "Breathless Surprised Gasp",
+        "brows": "high delicate arched brows",
+        "eyes": "wide round bright glossy eyes with crisp catchlights",
+        "mouth": "tiny playful glossy parted 'o' lips with 1px gloss highlight",
+        "cheeks": "light lively rosy pixel-dithered blush"
+      },
+      "11": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled bold sparkling smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with playful glossy shine",
+        "cheeks": "lively rosy pixel-dithered warm flush"
+      },
+      "12": {
+        "origEmotion": "blush_intense",
+        "label": "Steaming Embarrassed Blush",
+        "brows": "high flustered shy brows",
+        "eyes": "half-lidded swimming glossy eyes",
+        "mouth": "tiny stammering parted playful glossy mouth",
+        "cheeks": "deep glowing lively rosy pixel-dithered cheek flush"
+      },
+      "13": {
+        "origEmotion": "sad_worried",
+        "label": "Wistful Downcast Gaze",
+        "brows": "gently knitted worried brows",
+        "eyes": "glossy half-lidded eyes looking down with luminous sheen",
+        "mouth": "small trembling playful glossy frown",
+        "cheeks": "delicate pale flush"
+      },
+      "14": {
+        "origEmotion": "closed_eyes_sad",
+        "label": "Pained Closed-Eyes Sigh",
+        "brows": "knitted aching brows",
+        "eyes": "tightly closed sweeping lashes with faint sheen",
+        "mouth": "softly downturned playful glossy sigh",
+        "cheeks": "pale delicate tone"
+      },
+      "15": {
+        "origEmotion": "angry_fierce",
+        "label": "Blazing Sharp Scowl",
+        "brows": "deeply angled fierce brows",
+        "eyes": "wide blazing glaring eyes",
+        "mouth": "firm angry shouting or tight playful glossy scowl",
+        "cheeks": "heated rosy flush"
+      },
+      "16": {
+        "origEmotion": "smug_tease",
+        "label": "Sultry Teasing Bedroom-Eyes",
+        "brows": "one brow subtly arched in teasing confidence",
+        "eyes": "heavy-lidded seductive bold sparkling eyes gazing playfully",
+        "mouth": "knowing playful glossy smirk with slightly parted alluring lips",
+        "cheeks": "warm lively rosy pixel-dithered glow"
+      },
+      "17": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Suspicious Narrowed Look",
+        "brows": "uneven quizzical brows",
+        "eyes": "half-lidded sideways gaze",
+        "mouth": "small skeptical curved playful glossy mouth",
+        "cheeks": "clean skin tone"
+      },
+      "18": {
+        "origEmotion": "happy_smile",
+        "label": "Sweet Inviting Gaze",
+        "brows": "gently arched brows",
+        "eyes": "bright affectionate bold sparkling eyes",
+        "mouth": "warm curved playful glossy closed-lip smile",
+        "cheeks": "light lively rosy pixel-dithered cheeks"
+      },
+      "19": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant playful glossy smile",
+        "cheeks": "rich lively rosy pixel-dithered flush across cheeks"
+      }
     }
   }
 }

@@ -33,7 +33,13 @@
       "bust": "The high brick-red collar and soft cardigan warmly cover her modest, naturally elderly silhouette.",
       "bodyPose": "Her cardigan shoulders face the viewer squarely as she leans gently forward, head upright beneath the high silver bun.",
       "handPose": "She nudges the right rim of her round glasses upward with her right index finger. Her left arm hangs softly along the cream cardigan.",
-      "expression": "Warm brown eyes meet the visitor through her round lenses, crinkling into the age lines at their corners as her soft cheeks lift in a generous smile."
+      "expression": "Warm brown eyes meet the visitor through her round lenses, crinkling into the age lines at their corners as her soft cheeks lift in a generous smile.",
+      "faceBbox": [
+        42,
+        33,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -43,7 +49,43 @@
       "bust": "The high coat front and layered lilac scarf warmly cover her natural elder proportions, with soft wool folds across her chest.",
       "bodyPose": "She turns her torso fifteen degrees to her right, bringing the round left coat shoulder closer. Above her lilac scarf, her eyes return warmly to the visitor.",
       "handPose": "Both forearms fold horizontally along the bottom edge of her coat. Her right fingers rest against the turquoise left sleeve, and her left hand nestles below the right elbow.",
-      "expression": "Her warm brown eyes brighten at the visitor through the glasses, and a small grandmotherly chuckle deepens the smile lines around her cheeks."
+      "expression": "Her warm brown eyes brighten at the visitor through the glasses, and a small grandmotherly chuckle deepens the smile lines around her cheeks.",
+      "faceBbox": [
+        42,
+        39,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "elder_warm",
+    "sensualTone": "Warm, dignified, affectionate elderly grandmother charm with gentle laugh lines and kind eyes",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Joyful Warm Laugh",
+        "brows": "cheerfully raised gentle brows",
+        "eyes": "happily crinkled closed smiling eyes",
+        "mouth": "warm joyful open laugh",
+        "cheeks": "soft cheerful rosy glow"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Gentle Sadness",
+        "brows": "softly upturned worried brows",
+        "eyes": "sympathetic downcast eyes with soft sheen",
+        "mouth": "small downturned worried frown",
+        "cheeks": "natural pale tone"
+      },
+      "3": {
+        "origEmotion": "angry_fierce",
+        "label": "Stern Scowl",
+        "brows": "firmly furrowed brows",
+        "eyes": "sharp stern glaring eyes",
+        "mouth": "firm stern frown",
+        "cheeks": "slight flushed cheeks"
+      }
     }
   }
 }

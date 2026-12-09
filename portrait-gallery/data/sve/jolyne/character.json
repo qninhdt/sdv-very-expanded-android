@@ -35,7 +35,13 @@
       "bust": "The gold-edged plunge frames strong, full rounded cleavage while the lowered cloak reveals one sun-tanned shoulder.",
       "bodyPose": "She squares her shoulders to the viewer and leans in slightly, chin level above the gold clasp in a captain's attentive stance.",
       "handPose": "Her hands settle firmly on her hips below the portrait edge, both upper arms flaring outward to frame the broad slope of the royal-blue cloak.",
-      "expression": "Crimson-amber eyes meet the viewer with a commanding half-smirk on a face marked by a tiny X-shaped cheek scar."
+      "expression": "Crimson-amber eyes meet the viewer with a commanding half-smirk on a face marked by a tiny X-shaped cheek scar.",
+      "faceBbox": [
+        46,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -46,7 +52,13 @@
       "bust": "The orange lace-up plunge reveals the rounded cleavage of her full warrior bust and brings out her sun-kissed collarbones.",
       "bodyPose": "Her torso turns 20 degrees left, bringing her right shoulder nearer beneath the open mantle as she looks back to meet an approaching friend.",
       "handPose": "Her left hand guides a chestnut lock behind her left ear just below the braided band, her right arm dropping straight from the mantle.",
-      "expression": "Her crimson-amber eyes focus on an approaching friend and she breaks into a hearty grin, creasing the cheek with her tiny X-shaped scar."
+      "expression": "Her crimson-amber eyes focus on an approaching friend and she breaks into a hearty grin, creasing the cheek with her tiny X-shaped scar.",
+      "faceBbox": [
+        50,
+        27,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -61,7 +73,13 @@
       "bust": "The burgundy suede shapes her full warrior bust, with the laced V framing firm, rounded cleavage below one bare shoulder.",
       "bodyPose": "Seen from just above, she draws her mantled right shoulder a little higher and lifts her chin to meet the viewer's gaze.",
       "handPose": "Her right fingertips lightly hold a fold of the royal-blue mantle just above the gold ring, keeping her left arm long beside the burgundy suede.",
-      "expression": "She looks upward from under long lashes with wary crimson-amber eyes and a firm protective mouth, her tiny X-shaped cheek scar visible."
+      "expression": "She looks upward from under long lashes with wary crimson-amber eyes and a firm protective mouth, her tiny X-shaped cheek scar visible.",
+      "faceBbox": [
+        50,
+        23,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -71,7 +89,59 @@
       "bust": "The knit V cradles her full, strong bust and shows soft rounded cleavage between the open fur-lined edges.",
       "bodyPose": "Her shoulders turn 20 degrees right within the fur-lined cloak, while her head tips left and a chestnut wave falls toward her scarred cheek.",
       "handPose": "Her deep-blue sleeves lie in a low horizontal fold across the frame edge beneath her bust, one hand settled along the opposite forearm inside the open cloak.",
-      "expression": "Her crimson-amber eyes rest gently on the viewer, and a soft, rare smile warms her scarred cheek."
+      "expression": "Her crimson-amber eyes rest gently on the viewer, and a soft, rare smile warms her scarred cheek.",
+      "faceBbox": [
+        49,
+        27,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "cool_tsundere_fierce",
+    "sensualTone": "Charismatic Warrior Queen — Sharp confident gaze with flustered defensive blush when teased, bold lashes, expressive sultry pout or smirk",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and taut sultry lower lip",
+        "cheeks": "defensive flustered rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery sharp piercing eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty taut sultry lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed defensive flustered rosy cheeks"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting sharp piercing bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty taut sultry parted lips curving in shy yearning",
+        "cheeks": "rich defensive flustered rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "happy_smile",
+        "label": "Warm Alluring Smile",
+        "brows": "softly relaxed brows",
+        "eyes": "sharp piercing eyes sparkling with luminous 1px catchlights",
+        "mouth": "tender curved taut sultry smile slightly parted",
+        "cheeks": "soft defensive flustered rosy glow"
+      }
     }
   }
 }

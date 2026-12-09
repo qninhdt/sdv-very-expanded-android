@@ -34,7 +34,13 @@
       "bust": "The asymmetric embroidered neckline frames her olive-tan collarbones and a rounded line of cleavage on her full bust.",
       "bodyPose": "She angles her shoulders twenty degrees right and inclines her head left, the low ponytail falling along her back as she greets the viewer.",
       "handPose": "Both upper arms hang straight and relaxed down along her sides past the bottom edge of the portrait.",
-      "expression": "Luminous cobalt-blue eyes meet the viewer, and her hospitable smile lifts her warm olive-tan cheeks."
+      "expression": "Luminous cobalt-blue eyes meet the viewer, and her hospitable smile lifts her warm olive-tan cheeks.",
+      "faceBbox": [
+        35,
+        29,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -48,7 +54,13 @@
       "bust": "The open floral neckline follows her large rounded bust, framing clear cleavage and honey-bronze shoulders beneath the pearls.",
       "bodyPose": "She turns her torso fifteen degrees left with her right shoulder nearer, bringing her gaze back to center in the middle of a laugh.",
       "handPose": "Her left elbow rises behind the left side of her head with her left palm at the nape by her low ponytail, and her right arm rests straight beside the floral cotton.",
-      "expression": "Her cobalt-blue eyes sparkle toward the viewer, and her mouth opens in an easy laugh that brings warmth to her cheeks."
+      "expression": "Her cobalt-blue eyes sparkle toward the viewer, and her mouth opens in an easy laugh that brings warmth to her cheeks.",
+      "faceBbox": [
+        34,
+        23,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -58,7 +70,13 @@
       "bust": "The open striped scoop spans her collarbones and follows the rounded upper curves of her full bust, with a soft line of cleavage beneath the pendant.",
       "bodyPose": "She turns twenty degrees right and brings her left shoulder forward, then looks back toward the viewer with her chin dipped fondly.",
       "handPose": "Her right fingertips guide a loose dark-red wave behind her right ear, her left striped sleeve hanging easily at her side.",
-      "expression": "Her cobalt-blue eyes look a little down toward the viewer, and a fond, tucked-in smile takes hold as if someone has shared a familiar story."
+      "expression": "Her cobalt-blue eyes look a little down toward the viewer, and a fond, tucked-in smile takes hold as if someone has shared a familiar story.",
+      "faceBbox": [
+        37,
+        29,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -68,7 +86,13 @@
       "bust": "The open coat and soft sage collar outline her full rounded bust, with a small sweep of cleavage visible inside the layers.",
       "bodyPose": "She squares the chestnut coat to the viewer and leans gently forward, her head tipped a fraction beneath the green hatband.",
       "handPose": "Her left fingers gently adjust the fur-trimmed edge of her burgundy hat at her left temple, while her right arm hangs close to the coat.",
-      "expression": "Her cobalt-blue eyes glance up to the viewer with a small welcoming smile and a winter blush along her cheeks."
+      "expression": "Her cobalt-blue eyes glance up to the viewer with a small welcoming smile and a winter blush along her cheeks.",
+      "faceBbox": [
+        33,
+        23,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -78,7 +102,13 @@
       "bust": "The blue scoop gives a small glimpse of cleavage, and the open trench frames the rounded shape of her full bust.",
       "bodyPose": "A subtly high view catches her left trench shoulder lifting as her chin tips up in recognition, her rain-damp wave falling beside her cheek.",
       "handPose": "Her right hand holds the right trench lapel lightly between her fingertips, her left arm resting straight along the waterproof sleeve.",
-      "expression": "Her cobalt-blue eyes turn just past the viewer with a curious lift of the brows and a quick smile of recognition."
+      "expression": "Her cobalt-blue eyes turn just past the viewer with a curious lift of the brows and a quick smile of recognition.",
+      "faceBbox": [
+        33,
+        27,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -88,7 +118,13 @@
       "bust": "The plunging white silk frames rounded cleavage on her full bust between sun-warm bare shoulders.",
       "bodyPose": "She turns the slender dress straps twenty degrees left and tips her head softly right toward the blossom beside her ear.",
       "handPose": "Both slender arms hang relaxed straight down along her sides past the bottom edge of the portrait.",
-      "expression": "Her cobalt-blue eyes look toward the viewer's side with a dreamy, affectionate gaze and a smile tinged with blush."
+      "expression": "Her cobalt-blue eyes look toward the viewer's side with a dreamy, affectionate gaze and a smile tinged with blush.",
+      "faceBbox": [
+        42,
+        23,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -99,7 +135,13 @@
       "bust": "The charcoal corset defines the shape of her full bust and frames rounded cleavage above the white emblem.",
       "bodyPose": "Her torso turns twenty-five degrees left with her right shoulder nearer, and she turns her face back toward the viewer in time for a wink.",
       "handPose": "She lightly steadies the tilted chef toque at its lower right edge with her right hand, her left white sleeve dropping beside the corset.",
-      "expression": "Cobalt-blue eyes meet the viewer with a cheeky wink and the pleased grin of a cook whose joke landed."
+      "expression": "Cobalt-blue eyes meet the viewer with a cheeky wink and the pleased grin of a cook whose joke landed.",
+      "faceBbox": [
+        42,
+        35,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -109,7 +151,59 @@
       "bust": "The long, clean velvet V frames pronounced cleavage on her full rounded bust.",
       "bodyPose": "She turns her torso twenty degrees right and leads with her left shoulder, her eyes sliding back to center between the straight curtains of black hair.",
       "handPose": "Shanice folds her long velvet sleeves horizontally below the bustline at the lower edge, one hand draped over the opposite forearm.",
-      "expression": "Her cobalt-blue eyes slide back to the viewer, and a sly smile pulls at the edges of her glossy crimson lipstick."
+      "expression": "Her cobalt-blue eyes slide back to the viewer, and a sly smile pulls at the edges of her glossy crimson lipstick.",
+      "faceBbox": [
+        38,
+        19,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "warm_domestic_milf",
+    "sensualTone": "Warm Peasant-Blouse Beauty — Warm melting mature gaze, inviting tender glossy lips, soft rosy flush, affectionate sensual warmth",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and soft inviting glossy lower lip",
+        "cheeks": "warm affectionate rosy blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery tender melting mature eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty soft inviting glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp tender melting mature eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed soft inviting glossy side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting tender melting mature bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty soft inviting glossy parted lips curving in shy yearning",
+        "cheeks": "rich warm affectionate rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed warm affectionate rosy cheeks"
+      }
     }
   }
 }

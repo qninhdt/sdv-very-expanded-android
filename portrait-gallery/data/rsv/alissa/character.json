@@ -35,7 +35,13 @@
       "bust": "The peach scoop skims her collarbones and frames the soft upper curve and slight natural cleavage of her rounded medium bust.",
       "bodyPose": "She squares her shoulders toward the viewer and leans in a touch, her chin dipping shyly above the peach scoop.",
       "handPose": "Both arms hang straight alongside the emerald bib, their easy line continuing below the crop.",
-      "expression": "Bright sapphire-blue eyes peek up at the viewer over sun-rosy cheeks, with a bashful smile just beginning to show."
+      "expression": "Bright sapphire-blue eyes peek up at the viewer over sun-rosy cheeks, with a bashful smile just beginning to show.",
+      "faceBbox": [
+        51,
+        33,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -49,7 +55,13 @@
       "bust": "The broad off-shoulder neckline frames her medium, naturally rounded bust with a soft hint of cleavage and sunlit collarbones.",
       "bodyPose": "She angles her shoulders twenty degrees right and tips her head left, letting the mint bow ride slightly off level.",
       "handPose": "Her right elbow lifts behind the right side of her head, with her palm cupping the golden waves at the right side of her nape. Her left arm hangs beneath its puff sleeve.",
-      "expression": "Sapphire-blue eyes meet the viewer in a squint of summer laughter, with pink cheeks and an open grin."
+      "expression": "Sapphire-blue eyes meet the viewer in a squint of summer laughter, with pink cheeks and an open grin.",
+      "faceBbox": [
+        52,
+        27,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -59,7 +71,13 @@
       "bust": "The green bib cradles her medium bust while the blouse forms a shallow V over softly rounded upper curves.",
       "bodyPose": "She angles her shoulders twenty degrees left and lets her head tip right beneath the broad brim.",
       "handPose": "She tips the right edge of the straw brim with her right thumb and forefinger while her left arm hangs beside the green overalls.",
-      "expression": "Sapphire-blue eyes glance up from the brim's shadow with one brow lifted and a crooked orchard-girl grin."
+      "expression": "Sapphire-blue eyes glance up from the brim's shadow with one brow lifted and a crooked orchard-girl grin.",
+      "faceBbox": [
+        44,
+        29,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -69,7 +87,13 @@
       "bust": "A low scarf loop leaves the sky-blue V visible, tracing the rounded shape and soft center line of her medium bust.",
       "bodyPose": "She turns eighteen degrees right with her left shoulder nearer and looks back toward the viewer over the cocoa scarf.",
       "handPose": "Her coat sleeves meet in two horizontal forearms folded just beneath the blue knit bustline at the lower edge.",
-      "expression": "Sapphire-blue eyes look up warmly, her nose and cheeks pink from the cold and her lips curved in a small closed smile."
+      "expression": "Sapphire-blue eyes look up warmly, her nose and cheeks pink from the cold and her lips curved in a small closed smile.",
+      "faceBbox": [
+        46,
+        23,
+        40,
+        40
+      ]
     },
     "rain": {
       "label": "Rain",
@@ -79,7 +103,13 @@
       "bust": "The half-open zipper makes a narrow V over the light top, following the gentle roundness of her medium bust.",
       "bodyPose": "The rain jacket follows a twenty-degree turn to the left, right shoulder nearer, as she brings her face back toward the viewer.",
       "handPose": "Her left fingertips pinch the left waxed-canvas edge beside the half-open zipper, while her right arm hangs along the jacket seam.",
-      "expression": "Sapphire-blue eyes glance sideways toward the viewer beneath an amused raised brow, with a teasing smile at one corner."
+      "expression": "Sapphire-blue eyes glance sideways toward the viewer beneath an amused raised brow, with a teasing smile at one corner.",
+      "faceBbox": [
+        50,
+        27,
+        40,
+        40
+      ]
     },
     "spring24": {
       "label": "Spring24",
@@ -89,7 +119,13 @@
       "bust": "The gently scalloped off-shoulder edge bares both collarbones and frames her medium bust with soft, rounded cleavage.",
       "bodyPose": "She faces the viewer squarely and leans forward a little, her head inclined as if keeping time with her dance tune.",
       "handPose": "Her arms rest effortlessly down along her sides beneath the frame edge in a calm, natural stance.",
-      "expression": "Sapphire-blue eyes rest dreamily just beside the viewer, and her rosy lips part as she hums a dance tune."
+      "expression": "Sapphire-blue eyes rest dreamily just beside the viewer, and her rosy lips part as she hums a dance tune.",
+      "faceBbox": [
+        52,
+        29,
+        40,
+        40
+      ]
     },
     "fall27_1": {
       "label": "Fall27 1",
@@ -99,7 +135,13 @@
       "bust": "The dipped sweetheart cups shape her naturally rounded medium bust and frame a soft center curve.",
       "bodyPose": "From slightly above, her left puff sleeve sits higher than the right as she lifts her chin beneath the sparkling crown.",
       "handPose": "Both forearms fold comfortably along the bottom edge of the portrait beneath her bustline, keeping her neckline and jewelry clearly framed.",
-      "expression": "Sapphire-blue eyes open wide toward the viewer, with rosy cheeks and a delighted smile that breaks her royal composure."
+      "expression": "Sapphire-blue eyes open wide toward the viewer, with rosy cheeks and a delighted smile that breaks her royal composure.",
+      "faceBbox": [
+        45,
+        33,
+        40,
+        40
+      ]
     },
     "fall27_2": {
       "label": "Fall27 2",
@@ -109,7 +151,107 @@
       "bust": "The two shell-shaped cups give her medium bust a rounded outline and meet at a clean, low center dip.",
       "bodyPose": "Her torso turns twenty-four degrees left, right shoulder nearer the viewer, as her face returns toward center beside the loose spiral.",
       "handPose": "She stacks her forearms loosely across the bottom of the portrait just beneath the shell cups, one wrist resting on the opposite forearm.",
-      "expression": "Sapphire-blue eyes catch the viewer sidelong over a small, conspiratorial smile and a warm trace of blush."
+      "expression": "Sapphire-blue eyes catch the viewer sidelong over a small, conspiratorial smile and a warm trace of blush.",
+      "faceBbox": [
+        50,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "shy_flustered",
+    "sensualTone": "Sweet Orchard Country Girl — Innocent-sensual watery doe eyes, deep flustered nose-bridge pixel blush, breathless glossy parted lips",
+    "slots": {
+      "1": {
+        "origEmotion": "happy_laugh",
+        "label": "Radiant Flirty Laugh",
+        "brows": "playfully raised brows",
+        "eyes": "happily closed in curved sweeping lash arcs",
+        "mouth": "bright joyful open laugh with clean white smile and dainty breathless parted lower lip",
+        "cheeks": "deep flustered pink pixel-dithered blush on cheeks"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery watery shy doe eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty dainty breathless parted lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "skeptical_side_eye",
+        "label": "Cool Skeptical Side-Glance",
+        "brows": "one brow subtly arched in doubt",
+        "eyes": "sharp watery shy doe eyes glancing sideways with bright catchlights",
+        "mouth": "slightly pursed dainty breathless parted side-pout",
+        "cheeks": "subtle cheek highlight"
+      },
+      "4": {
+        "origEmotion": "blush_happy",
+        "label": "Blissful Blushing Smile",
+        "brows": "softly raised delighted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "sweet radiant dainty breathless parted smile",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed deep flustered pink pixel-dithered cheeks"
+      },
+      "6": {
+        "origEmotion": "singing_joy",
+        "label": "Passionate Joyful Song",
+        "brows": "expressively lifted brows",
+        "eyes": "happily closed sweeping curved lashes",
+        "mouth": "joyful open singing dainty breathless parted mouth",
+        "cheeks": "glowing deep flustered pink pixel-dithered flush"
+      },
+      "7": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting watery shy doe bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty dainty breathless parted parted lips curving in shy yearning",
+        "cheeks": "rich deep flustered pink pixel-dithered flush across cheeks and nose bridge"
+      },
+      "12": {
+        "origEmotion": "happy_laugh",
+        "label": "Bright Playful Giggle",
+        "brows": "cheerfully lifted brows",
+        "eyes": "crinkled watery shy doe smiling eyes with luminous catchlights",
+        "mouth": "wide lively open grin with dainty breathless parted shine",
+        "cheeks": "deep flustered pink pixel-dithered warm flush"
+      }
+    }
+  },
+  "subBaseSet": {
+    "8": {
+      "label": "Bare-Shoulder Swimsuit Glow",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "relaxed radiant 3/4 bust pose, bare shoulders angled warmly toward viewer",
+      "handPose": "graceful relaxed shoulders, hair falling freely without headband/hairpin",
+      "hairAndProp": "her dark wavy hair completely free (headband/hairpin removed) cascading over bare shoulders",
+      "costumeOverride": "fitted vibrant coral-pink/teal summer swimsuit top with low neckline accentuating her bust and bare sun-kissed shoulders",
+      "expression": "warm radiant alluring smile with soft rosy cheeks",
+      "sensualFraming": "sun-drenched summer pin-up radiance emphasizing bare shoulders and curves"
+    },
+    "12": {
+      "label": "Joyful Swimsuit Radiance",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "lively buoyant 3/4 bust pose with lifted chest and bare shoulders",
+      "handPose": "relaxed joyful posture showing bare shoulders",
+      "hairAndProp": "her dark wavy hair completely free (hairpin removed) framing her smiling face",
+      "costumeOverride": "fitted summer swimsuit top with flattering low neckline accentuating her bust",
+      "expression": "beaming blissful smile with sparkling eyes and warm blush",
+      "sensualFraming": "bright alluring beach-babe pin-up glow"
     }
   }
 }

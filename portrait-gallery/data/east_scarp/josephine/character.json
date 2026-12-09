@@ -30,7 +30,13 @@
       "bust": "The low sweetheart frames her medium-full rounded cleavage between folds of cobalt velvet.",
       "bodyPose": "She angles the shawl 20 degrees right with her left shoulder leading, then returns her face toward the viewer.",
       "handPose": "The tips of her right fingers touch the sapphire teardrop where it rests above the lace, her left arm falling easily beneath the velvet shawl.",
-      "expression": "alluring bright sapphire eyes rest on the viewer and a warm knowing smile suggests a shared joke."
+      "expression": "alluring bright sapphire eyes rest on the viewer and a warm knowing smile suggests a shared joke.",
+      "faceBbox": [
+        35,
+        21,
+        40,
+        40
+      ]
     },
     "spring": {
       "label": "Spring",
@@ -40,7 +46,13 @@
       "bust": "The pale scoop frames the gentle roundness of her medium-full bust beneath the open cardigan.",
       "bodyPose": "With even shoulders facing the guest, she leans in slightly and holds her head upright above the white pearls.",
       "handPose": "Both upper arms hang straight and easy inside the lavender cardigan, with her hands settling below the silk shell and the frame.",
-      "expression": "Sapphire eyes settle on the listener as a fleeting smile softens her formal greeting."
+      "expression": "Sapphire eyes settle on the listener as a fleeting smile softens her formal greeting.",
+      "faceBbox": [
+        41,
+        23,
+        40,
+        40
+      ]
     },
     "summer": {
       "label": "Summer",
@@ -50,7 +62,13 @@
       "bust": "The floral sweetheart frames her medium-full cleavage and opens across the collarbones.",
       "bodyPose": "The floral blouse turns 20 degrees left with the right shoulder coming forward, while her head tilts right toward the turquoise drops.",
       "handPose": "Her shoulders open above the crimson floral fabric as both elbows angle out, her hands poised on her hips below the frame.",
-      "expression": "Sapphire eyes flash toward the viewer above a cultured, conspiratorial half-smile."
+      "expression": "Sapphire eyes flash toward the viewer above a cultured, conspiratorial half-smile.",
+      "faceBbox": [
+        45,
+        15,
+        40,
+        40
+      ]
     },
     "fall": {
       "label": "Fall",
@@ -60,7 +78,13 @@
       "bust": "Fine ribbing follows her medium-full mature bust beneath the turtleneck and velvet lapels.",
       "bodyPose": "The plum jacket turns 20 degrees left, right shoulder leading, and she brings her face gently toward center.",
       "handPose": "She takes a small fold of the left plum velvet lapel between her left fingers, letting her right arm fall alongside the ribbed knit.",
-      "expression": "Sapphire eyes look thoughtfully to the side as a small smile surfaces at the corner of her mouth."
+      "expression": "Sapphire eyes look thoughtfully to the side as a small smile surfaces at the corner of her mouth.",
+      "faceBbox": [
+        43,
+        15,
+        40,
+        40
+      ]
     },
     "winter": {
       "label": "Winter",
@@ -74,7 +98,13 @@
       "bust": "The plunging dotted top defines her medium-full rounded cleavage across the open neckline.",
       "bodyPose": "From slightly above eye level, her right shoulder lifts a little over the polka-dot neckline and she tips her chin up into the light.",
       "handPose": "Her left fingertips rest lightly on her slender gold necklace chain at her collarbone while her right bare arm hangs relaxed straight down.",
-      "expression": "Sapphire eyes narrow fondly toward the light and her reserved smile opens into a bright laugh."
+      "expression": "Sapphire eyes narrow fondly toward the light and her reserved smile opens into a bright laugh.",
+      "faceBbox": [
+        39,
+        21,
+        40,
+        40
+      ]
     },
     "flowerdance": {
       "label": "Flowerdance",
@@ -84,7 +114,13 @@
       "bust": "The white drape opens across both bare shoulders and frames her medium-full rounded bust.",
       "bodyPose": "She turns both shoulders 20 degrees right with the left closer and inclines her silver chignon gently left.",
       "handPose": "Her shoulders stay open and unhurried with both arms dropping naturally straight down past the lower edge.",
-      "expression": "Sapphire eyes drift to her partner and a soft smile gathers at the first beat of the dance."
+      "expression": "Sapphire eyes drift to her partner and a soft smile gathers at the first beat of the dance.",
+      "faceBbox": [
+        37,
+        29,
+        40,
+        40
+      ]
     },
     "spiritseve": {
       "label": "Spiritseve",
@@ -94,7 +130,59 @@
       "bust": "The emerald lacing and gathered blouse trace her medium-full curves below the open shoulder line.",
       "bodyPose": "She turns 15 degrees left with her right shoulder nearer above the dirndl bodice, the cap and face coming back toward center.",
       "handPose": "She brings her left knuckles to the left side of her cheek beside the pale curls, letting her right arm fall below the peasant sleeve.",
-      "expression": "Sapphire eyes glance sidelong at the viewer and her poised little smile turns playfully theatrical."
+      "expression": "Sapphire eyes glance sidelong at the viewer and her poised little smile turns playfully theatrical.",
+      "faceBbox": [
+        40,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "aristocratic_poised_milf",
+    "sensualTone": "Elegant Silver Muse — Poised heavy-lidded mature elegance, knowing sultry smirk, refined glossy lips, composed allure",
+    "slots": {
+      "1": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump refined glossy slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm subtle elegant rosy cheek glow"
+      },
+      "2": {
+        "origEmotion": "closed_eyes_sad",
+        "label": "Pained Closed-Eyes Sigh",
+        "brows": "knitted aching brows",
+        "eyes": "tightly closed sweeping lashes with faint sheen",
+        "mouth": "softly downturned refined glossy sigh",
+        "cheeks": "pale delicate tone"
+      },
+      "3": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery poised heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty refined glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "4": {
+        "origEmotion": "blush_shy",
+        "label": "Infatuated Sultry Blush",
+        "brows": "gently softened brows",
+        "eyes": "melting poised heavy-lidded bedroom eyes with luminous glossy catchlights",
+        "mouth": "dainty refined glossy parted lips curving in shy yearning",
+        "cheeks": "rich subtle elegant rosy flush across cheeks and nose bridge"
+      },
+      "5": {
+        "origEmotion": "angry_fierce",
+        "label": "Feisty Fierce Glare",
+        "brows": "sharply V-furrowed brows",
+        "eyes": "intense narrowed glaring eyes with crisp dark lashes",
+        "mouth": "sharp downturned angry pout with tight scowling lips",
+        "cheeks": "flushed subtle elegant rosy cheeks"
+      }
     }
   }
 }

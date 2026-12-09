@@ -33,7 +33,43 @@
       "bust": "The scalloped neckline cups her full, softly rounded bust and frames a smooth curve of cleavage above the pearly shell edges.",
       "bodyPose": "Her shoulders turn twenty degrees to her left while her head tilts softly to her right, the pearl scallops and temple starfish catching the angle.",
       "handPose": "Her left elbow arcs behind the left side of her head, and her left palm cups the same side of her nape under a cyan-lit wave. Her right arm hangs in a soft line beside the shell top.",
-      "expression": "Cool teal eyes rest half-open on the viewer. A knowing little smile lifts her softly rounded cheeks as if she has just heard a secret she already knew."
+      "expression": "Cool teal eyes rest half-open on the viewer. A knowing little smile lifts her softly rounded cheeks as if she has just heard a secret she already knew.",
+      "faceBbox": [
+        43,
+        25,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "archetype": "femme_fatale_mystical",
+    "sensualTone": "Tidal Siren — Hypnotic half-lidded bedroom gaze, velvet dark lashes, dangerous seductive glossy smile, intoxicating poise",
+    "slots": {
+      "1": {
+        "origEmotion": "wink_flirty",
+        "label": "Playful Flirty Wink",
+        "brows": "one brow playfully arched",
+        "eyes": "one eye crisply winked shut and the other hypnotic heavy-lidded sparkling with catchlights",
+        "mouth": "cheeky seductive dark-glossy teasing smile",
+        "cheeks": "warm faint intoxicating rose blush"
+      },
+      "2": {
+        "origEmotion": "sad_worried",
+        "label": "Vulnerable Pouty Sadness",
+        "brows": "softly upturned worried inner brows",
+        "eyes": "glossy watery hypnotic heavy-lidded eyes gazing upward with 1px tear sheen",
+        "mouth": "dainty downturned pouty seductive dark-glossy lips",
+        "cheeks": "faint soft blush"
+      },
+      "3": {
+        "origEmotion": "closed_eyes_serene",
+        "label": "Blissful Kissable Closed-Eyes",
+        "brows": "gently relaxed brows",
+        "eyes": "long sweeping eyelashes softly closed in serene anticipation",
+        "mouth": "plump seductive dark-glossy slightly-parted kissable lips curving tenderly",
+        "cheeks": "warm faint intoxicating rose cheek glow"
+      }
     }
   }
 }
