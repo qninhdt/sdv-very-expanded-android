@@ -90,7 +90,7 @@ internal sealed partial class ModContentManager : BaseContentManager
 
         assetName = this.ResolveAssetName(assetName);
         FileInfo file = this.GetModFile<T>(assetName.Name);
-        return file.Exists;
+        return ModFileExists(file);
     }
 
     /// <inheritdoc />
@@ -117,7 +117,7 @@ internal sealed partial class ModContentManager : BaseContentManager
 #if SMAPI_FOR_ANDROID
             long mt1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
 #endif
-            if (!file.Exists)
+            if (!ModFileExists(file))
                 this.ThrowLoadError(assetName, ContentLoadErrorType.AssetDoesNotExist, "the specified path doesn't exist.");
 
             // load content
@@ -199,7 +199,12 @@ internal sealed partial class ModContentManager : BaseContentManager
     {
         this.AssertValidType<T>(assetName, file, typeof(XmlSource));
 
+#if SMAPI_FOR_ANDROID
+        using var reader = new StreamReader(ApkContent.OpenRead(file.FullName));
+        string source = reader.ReadToEnd();
+#else
         string source = File.ReadAllText(file.FullName);
+#endif
         return (T)(object)new XmlSource(source);
     }
 
@@ -209,7 +214,11 @@ internal sealed partial class ModContentManager : BaseContentManager
     /// <param name="file">The file to load.</param>
     private T LoadDataFile<T>(IAssetName assetName, FileInfo file)
     {
+#if SMAPI_FOR_ANDROID
+        if (!ApkContent.ReadJsonFileIfExists(this.JsonHelper, file.FullName, out T? asset))
+#else
         if (!this.JsonHelper.ReadJsonFileIfExists(file.FullName, out T? asset))
+#endif
             this.ThrowLoadError(assetName, ContentLoadErrorType.InvalidData, "the JSON file is invalid."); // should never happen since we check for file existence before calling this method
 
         return asset;
@@ -274,7 +283,11 @@ internal sealed partial class ModContentManager : BaseContentManager
     [SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "The 'forRawData' parameter is only added for mods which may intercept this method.")]
     private IRawTextureData LoadRawImageData(FileInfo file, bool forRawData)
     {
-        using FileStream stream = File.OpenRead(file.FullName);
+#if SMAPI_FOR_ANDROID
+        using Stream stream = ApkContent.OpenRead(file.FullName);
+#else
+        using Stream stream = File.OpenRead(file.FullName);
+#endif
 
         // Fast 1-pass native Skia decode directly into XNA Color[] (RGBA8888 premultiplied),
         // avoiding 3 intermediate pixel arrays and managed per-pixel conversion loops.
@@ -422,15 +435,15 @@ internal sealed partial class ModContentManager : BaseContentManager
     private FileInfo GetModFile<T>(string path)
     {
         // get exact file
-        FileInfo file = this.FileLookup.GetFile(path);
+        FileInfo file = this.ResolveModFile(path);
 
         // try with default image extensions via in-memory FileLookup first (zero FUSE stat syscalls)
-        if (!file.Exists && typeof(Texture2D).IsAssignableFrom(typeof(T)) && !ModContentManager.LocalTilesheetExtensions.Contains(file.Extension, StringComparer.OrdinalIgnoreCase))
+        if (!ModFileExists(file) && typeof(Texture2D).IsAssignableFrom(typeof(T)) && !ModContentManager.LocalTilesheetExtensions.Contains(file.Extension, StringComparer.OrdinalIgnoreCase))
         {
             foreach (string extension in ModContentManager.LocalTilesheetExtensions)
             {
-                FileInfo result = this.FileLookup.GetFile(path + extension);
-                if (result.Exists)
+                FileInfo result = this.ResolveModFile(path + extension);
+                if (ModFileExists(result))
                 {
                     file = result;
                     break;
@@ -439,6 +452,25 @@ internal sealed partial class ModContentManager : BaseContentManager
         }
 
         return file;
+    }
+
+    private FileInfo ResolveModFile(string relativePath)
+    {
+#if SMAPI_FOR_ANDROID
+        string fullPath = Path.Combine(this.FullRootDirectory, relativePath);
+        if (ApkContent.TryGet(fullPath, out _))
+            return new FileInfo(fullPath);
+#endif
+        return this.FileLookup.GetFile(relativePath);
+    }
+
+    private static bool ModFileExists(FileInfo file)
+    {
+#if SMAPI_FOR_ANDROID
+        if (ApkContent.TryGet(file.FullName, out _))
+            return true;
+#endif
+        return file.Exists;
     }
 
     /// <summary>Fix custom map tilesheet paths so they can be found by the content manager.</summary>
@@ -550,7 +582,7 @@ internal sealed partial class ModContentManager : BaseContentManager
         if (!relativePath.StartsWith(climbSegment) && PathUtilities.GetSegments(relativePath, 2)[0] != climbSegment) // directory climbing can only be at the start of the path
         {
             string localKey = Path.Combine(modRelativeMapFolder, relativePath);
-            if (this.GetModFile<Texture2D>(localKey).Exists)
+            if (ModFileExists(this.GetModFile<Texture2D>(localKey)))
             {
                 assetName = this.GetInternalAssetKey(localKey);
                 this.TilesheetAssetCache[cacheKey] = assetName;

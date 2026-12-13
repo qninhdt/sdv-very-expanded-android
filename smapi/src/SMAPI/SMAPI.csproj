@@ -90,6 +90,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="../../../launcher/Launcher/Bundle/ContentLayout.cs" Link="Mobile/ContentLayout.cs" />
     <ProjectReference Include="..\SMAPI.Toolkit.CoreInterfaces\SMAPI.Toolkit.CoreInterfaces.csproj" />
     <ProjectReference Include="..\SMAPI.Toolkit\SMAPI.Toolkit.csproj" />
   </ItemGroup>

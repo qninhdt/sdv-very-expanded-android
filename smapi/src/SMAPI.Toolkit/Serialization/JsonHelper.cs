@@ -126,7 +126,8 @@ public class JsonHelper
 #if NET6_0_OR_GREATER
         [NotNullWhen(true)]
 #endif
-        out TModel? result
+        out TModel? result,
+        Func<Stream>? openAsset = null
     )
     {
         // validate
@@ -135,7 +136,7 @@ public class JsonHelper
 
 #if NET6_0_OR_GREATER
         // Fast UTF-8 streaming path for flat string dictionaries (e.g. multi-MB i18n/*.json files)
-        if (typeof(TModel) == typeof(Dictionary<string, string>))
+        if (openAsset is null && typeof(TModel) == typeof(Dictionary<string, string>))
         {
             if (this.TryReadFlatStringDictionaryFast(fullPath, out Dictionary<string, string>? fastDict, out bool notFound))
             {
@@ -153,13 +154,13 @@ public class JsonHelper
 
         // Fast streaming deserialize (avoids allocating multi-MB UTF-16 string + per-call JsonSerializer)
         byte[]? preloadedBytes = null;
-        if (this.PreloadedJsonBytes?.TryRemove(fullPath, out preloadedBytes) == true && ProfileEnabled)
+        if (openAsset is null && this.PreloadedJsonBytes?.TryRemove(fullPath, out preloadedBytes) == true && ProfileEnabled)
             System.Threading.Interlocked.Increment(ref ProfilePreloadedHits);
         try
         {
-            using Stream fs = preloadedBytes != null
+            using Stream fs = openAsset?.Invoke() ?? (preloadedBytes != null
                 ? new MemoryStream(preloadedBytes, writable: false)
-                : new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, 16384);
+                : new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, 16384));
             using StreamReader sr = new(fs);
             using JsonTextReader reader = new(sr);
             result = this.CachedSerializer.Value!.Deserialize<TModel>(reader);
@@ -183,7 +184,13 @@ public class JsonHelper
         string json;
         try
         {
-            json = File.ReadAllText(fullPath);
+            if (openAsset is null)
+                json = File.ReadAllText(fullPath);
+            else
+            {
+                using var reader = new StreamReader(openAsset());
+                json = reader.ReadToEnd();
+            }
         }
         catch (Exception ex) when (ex is DirectoryNotFoundException or FileNotFoundException)
         {
@@ -297,6 +304,10 @@ public class JsonHelper
         string json = this.Serialize(model);
         File.WriteAllText(fullPath, json);
     }
+
+    /// <summary>Read JSON from an asset, reopening its stream if relaxed syntax recovery is needed.</summary>
+    public bool ReadJsonAsset<TModel>(string path, Func<Stream> open, out TModel? result)
+        => this.ReadJsonFileIfExistsCore(path, out result, open);
 
     /// <summary>Deserialize JSON text if possible.</summary>
     /// <typeparam name="TModel">The model type.</typeparam>

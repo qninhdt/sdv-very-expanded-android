@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Android.Systems;
@@ -96,14 +97,19 @@ internal static class AndroidModLoaderManager
     static object _lock_queueTaskStartModEntry = new();
     internal static void TryStartModEntry(IMod mod)
     {
-        //main thread safe
+        long queued = Stopwatch.GetTimestamp();
         Task taskModEntry = new Task(() =>
         {
-            long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            long start = Stopwatch.GetTimestamp();
             mod.Entry(mod.Helper);
+            long entered = Stopwatch.GetTimestamp();
             AndroidModFixManager.Instance.OnPostfixModEntry(mod);
-            if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
-                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordModEntry(mod.ModManifest.Name, System.Diagnostics.Stopwatch.GetTimestamp() - t0);
+            long end = Stopwatch.GetTimestamp();
+            if (Optimizer.DeepLoadProfiler.Enabled)
+            {
+                Optimizer.DeepLoadProfiler.RecordModEntry(mod.ModManifest.Name, end - start);
+                SCore.Instance.SMAPIMonitor.Log($"[Entry] {mod.ModManifest.UniqueID} queue={Stopwatch.GetElapsedTime(queued, start).TotalMilliseconds:F1}ms entry={Stopwatch.GetElapsedTime(start, entered).TotalMilliseconds:F1}ms postfix={Stopwatch.GetElapsedTime(entered, end).TotalMilliseconds:F1}ms");
+            }
         });
 
         lock (_lock_queueTaskStartModEntry)

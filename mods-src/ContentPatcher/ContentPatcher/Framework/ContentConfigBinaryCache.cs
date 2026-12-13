@@ -43,6 +43,7 @@ internal static class ContentConfigBinaryCache
     private static readonly Lazy<string?> CacheDir = new(InitCacheDir);
     private static readonly ConcurrentDictionary<string, PackCacheState> PackStates = new(StringComparer.OrdinalIgnoreCase);
 
+    private static int PreparedHits;
     private static long CacheHits;
     private static long CacheMisses;
 
@@ -69,6 +70,9 @@ internal static class ContentConfigBinaryCache
     private sealed class PackCacheState
     {
         public readonly string CacheFilePath;
+        public readonly ConcurrentDictionary<string, ContentConfig> Prepared = new(StringComparer.OrdinalIgnoreCase);
+        public readonly ConcurrentDictionary<string, int> Weights = new(StringComparer.OrdinalIgnoreCase);
+        public volatile bool Finished;
         public byte[]? LoadedArchiveBytes;
         public Dictionary<string, EntrySlice>? LoadedIndex;
         public readonly ConcurrentDictionary<string, (long Length, long Ticks, byte[] Payload)> DirtyEntries = new(StringComparer.OrdinalIgnoreCase);
@@ -92,13 +96,13 @@ internal static class ContentConfigBinaryCache
         if (dir == null)
             return;
 
-        var packList = new List<(string Key, string CachePath)>();
+        var packList = new List<(string Key, IContentPack Pack)>();
         foreach (IContentPack pack in packs)
         {
             string key = GetPackKey(pack);
             string path = GetPackCachePath(dir, key);
             PackStates.TryAdd(key, new PackCacheState(path));
-            packList.Add((key, path));
+            packList.Add((key, pack));
         }
 
         if (packList.Count == 0)
@@ -114,7 +118,10 @@ internal static class ContentConfigBinaryCache
                     item =>
                     {
                         if (PackStates.TryGetValue(item.Key, out PackCacheState? state))
+                        {
                             EnsureLoaded(state);
+                            PrepareIncludes(item.Pack, state, "content.json", new(StringComparer.OrdinalIgnoreCase), 0);
+                        }
                     }
                 );
             }
@@ -123,6 +130,51 @@ internal static class ContentConfigBinaryCache
                 // non-fatal preload failure
             }
         });
+    }
+
+    // Streamed JSON has no FileInfo and bypasses the disk archive. Snapshot child paths before
+    // publishing the mutable model to a single consumer. Never resolve game tokens on a worker.
+    private static int PrepareIncludes(IContentPack pack, PackCacheState state, string path, HashSet<string> seen, int depth)
+    {
+        if (state.Finished || depth > 32 || !seen.Add(path))
+            return 0;
+        try
+        {
+            if (!pack.HasFile(path) || File.Exists(pack.GetFullPath(path)))
+                return 0;
+
+            var model = pack.ReadJsonFile<ContentConfig>(path);
+            if (model == null)
+                return 0;
+
+            int weight = model.Changes.Length;
+            var children = new List<string>();
+            foreach (var patch in model.Changes)
+            {
+                if (string.Equals(patch.Action, "Include", StringComparison.OrdinalIgnoreCase)
+                    && patch.FromFile is { Length: > 0 } from && !from.Contains("{{", StringComparison.Ordinal))
+                {
+                    foreach (string child in from.Split(','))
+                        children.Add(NormalizeRelativePath(child.Trim()));
+                }
+            }
+            state.Prepared.TryAdd(path, model);
+            foreach (string child in children)
+                weight += PrepareIncludes(pack, state, child, seen, depth + 1);
+            state.Weights[path] = weight;
+            return weight;
+        }
+        catch (Exception)
+        {
+            // Optional or invalid includes are diagnosed by the normal loader if enabled.
+            return 0;
+        }
+    }
+
+    internal static int GetIncludeWeight(IContentPack pack, string path)
+    {
+        return PackStates.TryGetValue(GetPackKey(pack), out var state)
+            && state.Weights.TryGetValue(NormalizeRelativePath(path), out int weight) ? weight : 0;
     }
 
     /// <summary>
@@ -144,6 +196,12 @@ internal static class ContentConfigBinaryCache
             fi = new FileInfo(fullPath);
             if (!fi.Exists)
             {
+                if (PackStates.TryGetValue(GetPackKey(pack), out var preparedState)
+                    && preparedState.Prepared.TryRemove(normRel, out var prepared))
+                {
+                    Interlocked.Increment(ref PreparedHits);
+                    return prepared;
+                }
                 // Case-insensitive fallback on Android/Linux (handled by SMAPI's FileLookup inside ReadJsonFile)
                 return pack.ReadJsonFile<ContentConfig>(relativePath);
             }
@@ -222,12 +280,20 @@ internal static class ContentConfigBinaryCache
     /// </summary>
     public static void FlushAndReleaseInBackground(IMonitor monitor)
     {
+        int prepared = Interlocked.Exchange(ref PreparedHits, 0);
+        monitor.Log($"Content Patcher consumed {prepared} preloaded configs.", LogLevel.Trace);
         long hits = Interlocked.Exchange(ref CacheHits, 0);
         long misses = Interlocked.Exchange(ref CacheMisses, 0);
         if (hits + misses > 0)
             monitor.Log($"ContentConfigBinaryCache: {hits} hits, {misses} misses.", LogLevel.Trace);
 
         var statesSnapshot = new List<PackCacheState>(PackStates.Values);
+        foreach (var state in statesSnapshot)
+        {
+            state.Finished = true;
+            state.Prepared.Clear();
+            state.Weights.Clear();
+        }
         PackStates.Clear();
 
         _ = Task.Run(() =>

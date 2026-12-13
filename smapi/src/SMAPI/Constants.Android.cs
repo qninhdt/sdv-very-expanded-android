@@ -1,5 +1,6 @@
 #if SMAPI_FOR_ANDROID
 using Android.App;
+using System.IO;
 
 namespace StardewModdingAPI;
 
@@ -8,6 +9,9 @@ internal static partial class EarlyConstants
 {
     /// <summary>The app's external files directory, which replaces the game's app-data folder on Android.</summary>
     public static string ExternalFilesDir { get; } = Application.Context.GetExternalFilesDir(null).AbsolutePath;
+
+    public static string InternalFilesDir { get; } = Application.Context.NoBackupFilesDir.AbsolutePath;
+    public static string AndroidModsPath { get; } = Path.Combine(InternalFilesDir, "Mods");
 
     /// <summary>The Android-specific patch number appended as the fourth version component.</summary>
     internal const string AndroidPatchNumber = "1";

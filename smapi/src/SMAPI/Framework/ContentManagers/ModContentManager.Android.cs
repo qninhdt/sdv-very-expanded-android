@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using Microsoft.Xna.Framework.Content;
+using StardewModdingAPI.Mobile;
 
 namespace StardewModdingAPI.Framework.ContentManagers;
 
@@ -15,7 +16,7 @@ internal sealed partial class ModContentManager
         {
             assetName = assetName.Replace("//", "/");
             string externalAbsolutePath = Path.Combine(this.RootDirectory, assetName) + ".xnb";
-            using FileStream stream = new(externalAbsolutePath, FileMode.Open, FileAccess.Read);
+            using Stream stream = ApkContent.OpenRead(externalAbsolutePath);
             MemoryStream destination = new();
             stream.CopyTo(destination);
             destination.Seek(0L, SeekOrigin.Begin);

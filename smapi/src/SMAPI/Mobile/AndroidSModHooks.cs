@@ -194,6 +194,7 @@ internal static class AndroidSModHooks
     }
     internal static Task StartTaskBackground(Task gameTask, string nameID)
     {
+        long queued = Stopwatch.GetTimestamp();
         Monitor.Log($"Try StartTask name: '{nameID}' on Android SModHook");
 
         Interlocked.Increment(ref activeBackgroundTaskCount);
@@ -201,6 +202,7 @@ internal static class AndroidSModHooks
         //setup
         var currentModHookTask = new Task(() =>
         {
+            long started = Stopwatch.GetTimestamp();
             bool deferReadSave = nameID == "Load_ReadSave";
             try
             {
@@ -215,7 +217,7 @@ internal static class AndroidSModHooks
                 }
 
                 var st = Stopwatch.StartNew();
-                Monitor.Log($"Starting Task On Background id: '{nameID}'");
+                Monitor.Log($"Starting Task On Background id: '{nameID}' queue={Stopwatch.GetElapsedTime(queued, started).TotalMilliseconds:F1}ms setup={Stopwatch.GetElapsedTime(started).TotalMilliseconds:F1}ms");
                 gameTask.RunSynchronously();
                 st.Stop();
                 Monitor.Log($"Completed Task On Background id: {nameID} in {st.Elapsed.TotalMilliseconds}ms");

@@ -66,6 +66,10 @@ internal class ContentPack : IContentPack
         if (!PathUtilities.IsSafeRelativePath(path))
             throw new InvalidOperationException($"You must call {nameof(IContentPack)} methods with a relative path.");
 
+#if SMAPI_FOR_ANDROID
+        if (Mobile.ApkContent.TryGet(Path.Combine(this.DirectoryPath, path), out _))
+            return true;
+#endif
         return this.FileLookup.Exists(path);
     }
 
@@ -75,9 +79,15 @@ internal class ContentPack : IContentPack
         path = PathUtilities.NormalizePath(path);
 
         FileInfo file = this.GetFile(path);
+#if SMAPI_FOR_ANDROID
+        return Mobile.ApkContent.ReadJsonFileIfExists(this.JsonHelper, file.FullName, out TModel? model)
+            ? model
+            : null;
+#else
         return file.Exists && this.JsonHelper.ReadJsonFileIfExists(file.FullName, out TModel? model)
             ? model
             : null;
+#endif
     }
 
     /// <inheritdoc />

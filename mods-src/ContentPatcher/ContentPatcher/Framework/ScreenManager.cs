@@ -248,6 +248,7 @@ internal class ScreenManager
     [SuppressMessage("ReSharper", "AccessToModifiedClosure", Justification = "The value is used immediately, so this isn't an issue.")]
     private void LoadPatchesInParallel(LoadedContentPack[] packs, ModTokenContext[] modContexts, IInvariantSet installedMods)
     {
+        var timer = System.Diagnostics.Stopwatch.StartNew();
         // Use flat worker count matched to mobile big+little cores (avoid oversubscription & GC lock contention)
         int workers = Math.Clamp(Environment.ProcessorCount, 2, 6);
 
@@ -370,6 +371,7 @@ internal class ScreenManager
             }
         );
 
+        long prepareMs = timer.ElapsedMilliseconds;
         // Step 3: Build flat chunked work items across ALL packs. Isolate top-level Include patches into single-item
         // high-weight tasks so big nested Include files (SVE, RSV, East Scarp) fan out across all CPU cores evenly.
         var workItems = new List<(int PackIndex, int Start, int Count, int Weight)>(packs.Length * 4);
@@ -397,10 +399,15 @@ internal class ScreenManager
                         try
                         {
                             string firstPath = rawFrom.Split(',')[0].Trim();
-                            string full = packs[i].ContentPack.GetFullPath(firstPath);
-                            var fi = new System.IO.FileInfo(full);
-                            if (fi.Exists)
-                                weight = 500 + (int)(fi.Length / 1024);
+                            int changes = ContentConfigBinaryCache.GetIncludeWeight(packs[i].ContentPack, firstPath);
+                            if (changes > 0)
+                                weight += changes;
+                            else
+                            {
+                                var fi = new System.IO.FileInfo(packs[i].ContentPack.GetFullPath(firstPath));
+                                if (fi.Exists)
+                                    weight += (int)(fi.Length / 1024);
+                            }
                         }
                         catch { }
                     }
@@ -425,13 +432,16 @@ internal class ScreenManager
             .OrderByDescending(idx => workItems[idx].Weight)
             .ToArray();
 
+        long scheduleMs = timer.ElapsedMilliseconds;
+        // Parallel.For partitions ranges. Hand out expensive subtrees first even on slower cores.
+        int next = -1;
         System.Threading.Tasks.Parallel.For(
             0,
             scheduleOrder.Length,
             new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = workers },
-            orderIdx =>
+            _ =>
             {
-                int workIdx = scheduleOrder[orderIdx];
+                int workIdx = scheduleOrder[System.Threading.Interlocked.Increment(ref next)];
                 var item = workItems[workIdx];
                 LoadedContentPack current = packs[item.PackIndex];
                 PatchManager.ParallelLoadBatch batch = this.PatchManager.BeginParallelBatch();
@@ -457,11 +467,13 @@ internal class ScreenManager
                 }
             }
         );
+        long parsedMs = timer.ElapsedMilliseconds;
         for (int i = 0; i < workItems.Count; i++)
         {
             if (chunkBatches[i] is { } batch)
                 this.PatchManager.CommitParallelBatch(batch, modContexts[workItems[i].PackIndex]);
         }
+        this.Monitor.Log($"Patch load (ms) prepare={prepareMs} schedule={scheduleMs - prepareMs} parse={parsedMs - scheduleMs} commit={timer.ElapsedMilliseconds - parsedMs}", LogLevel.Trace);
     }
 
     /// <summary>Reapply a content pack when its configuration changes.</summary>

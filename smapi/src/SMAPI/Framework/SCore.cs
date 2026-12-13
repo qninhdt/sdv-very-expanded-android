@@ -2239,7 +2239,14 @@ internal partial class SCore : IDisposable
                 // get mod API
                 try
                 {
+#if SMAPI_FOR_ANDROID
+                    long apiStart = Stopwatch.GetTimestamp();
+#endif
                     object? api = mod.GetApi();
+#if SMAPI_FOR_ANDROID
+                    if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                        this.Monitor.Log($"[GetApi] {metadata.DisplayName} {Stopwatch.GetElapsedTime(apiStart).TotalMilliseconds:F1}ms");
+#endif
                     if (api != null && !api.GetType().IsPublic)
                     {
                         api = null;
