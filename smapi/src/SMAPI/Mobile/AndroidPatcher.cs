@@ -58,6 +58,7 @@ internal static class AndroidPatcher
     {
         //Register mod fix here
         var modFix = AndroidModFixManager.Init();
+        AndroidGameOptions.Init(modFix);
         //list mods
         FarmTypeManagerFix.Init(modFix);
         SpaceCoreFix.Init(modFix);

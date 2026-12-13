@@ -35,9 +35,10 @@ public class OptionsPageFacade : OptionsPage, IRewriteFacade
         typeof(float), typeof(float),
         ])]
     static void PostfixOptionsPage(OptionsPage __instance,
-        ref List<OptionsElement> ___options,
+        ref List<OptionsElement> ___options, MobileScrollbox ___scrollArea,
         int x, int y, int width, int height, float widthMod = 1f, float heightMod = 1f)
     {
+        int originalCount = ___options.Count;
         // added Toggle sound typing dialog
         int toggleAnimalSoundsIndex = ___options.FindIndex(e =>
         {
@@ -56,5 +57,9 @@ public class OptionsPageFacade : OptionsPage, IRewriteFacade
 
         // check QuickSave mod available
         ModQuickSaveOptionPage.SetupOptionPage(__instance, ref ___options);
+        AndroidGameOptions.AddTo(___options);
+        // OptionsPage sized its scroll area before these extra checkboxes existed.
+        int rowHeight = OptionsCheckbox.HEIGHT + (Game1.uiViewport.Height < 600 ? 8 : 20);
+        ___scrollArea.setMaxYOffset(___scrollArea.getMaxYOffset() + (___options.Count - originalCount) * rowHeight);
     }
 }
