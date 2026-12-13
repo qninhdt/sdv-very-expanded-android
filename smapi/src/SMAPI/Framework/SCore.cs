@@ -238,7 +238,11 @@ internal partial class SCore : IDisposable
 
     /// <summary>Launch SMAPI.</summary>
     [SecurityCritical]
+#if SMAPI_FOR_ANDROID
+    public void RunInteractively(Action<View>? attach = null)
+#else
     public void RunInteractively()
+#endif
     {
         // initialize SMAPI
         try
@@ -334,20 +338,32 @@ internal partial class SCore : IDisposable
         {
             var activity = SMAPIActivityTool.MainActivity;
             var gameView = GameRunner.instance.Services.GetService<View>();
-            activity.SetContentView(gameView);
+            if (attach == null)
+                activity.SetContentView(gameView);
+            else
+                attach(gameView);
+            this.Game.MaxElapsedTime = this.Game.TargetElapsedTime * 2;
 
             Console.WriteLine("try Game.Run()");
             this.IsGameRunning = true;
             StardewValley.Program.releaseBuild = true; // game's debug logic interferes with SMAPI opening the game window
-            // The render worker can run before Activity.OnResume sets its initial state.
-            if (gameView is MonoGameAndroidGameView { RenderOnUIThread: false } androidGameView)
-                androidGameView.Resume();
+            // Async preparation missed Activity.Resumed. View.Resume alone leaves Platform.IsActive
+            // false, so AndroidGameWindow clears to black instead of calling Game.Tick.
+            if (!this.Game.IsActive)
+            {
+                var platform = AccessTools.Field(typeof(Game), "Platform").GetValue(this.Game)!;
+                AccessTools.Method(platform.GetType(), "Activity_Resumed").Invoke(platform, [activity, EventArgs.Empty]);
+            }
+            else if (gameView is MonoGameAndroidGameView androidView)
+                androidView.Resume();
+            Debug.Assert(this.Game.IsActive);
             this.Game.Run();
             Console.WriteLine("done Game.Run()");
         }
         catch (Exception ex)
         {
             Console.WriteLine("error try game.run(): " + ex);
+            throw;
         }
 #else
         try
@@ -502,12 +518,13 @@ internal partial class SCore : IDisposable
                 foreach (string entry in Directory.EnumerateFileSystemEntries(this.ModsPath))
                     topNames.Add(Path.GetFileName(entry));
                 topNames.Sort(StringComparer.Ordinal);
-                string bundleStatePath = Path.Combine(EarlyConstants.ExternalFilesDir, ".ve-bundle-state.json");
+                string bundleStatePath = Path.Combine(EarlyConstants.InternalFilesDir, ".ve-bundle-state.json");
                 long bundleStateLen = File.Exists(bundleStatePath) ? new FileInfo(bundleStatePath).Length : 0;
                 long bundleStateTicks = File.Exists(bundleStatePath) ? File.GetLastWriteTimeUtc(bundleStatePath).Ticks : 0;
                 long blLen = File.Exists(Constants.ApiBlacklistActualPath) ? new FileInfo(Constants.ApiBlacklistActualPath).Length : 0;
                 byte[] nameHash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(string.Join('|', topNames)));
-                blacklistFingerprint = $"{topNames.Count}|{Convert.ToHexString(nameHash, 0, 8)}|{bundleStateLen}|{bundleStateTicks}|{blLen}";
+                long contentTicks = File.GetLastWriteTimeUtc(Path.Combine(EarlyConstants.InternalFilesDir, ".svve-content-index.json")).Ticks;
+                blacklistFingerprint = $"{contentTicks}|{topNames.Count}|{Convert.ToHexString(nameHash, 0, 8)}|{bundleStateLen}|{bundleStateTicks}|{blLen}";
                 if (File.Exists(blacklistStampPath) && string.Equals(File.ReadAllText(blacklistStampPath).Trim(), blacklistFingerprint, StringComparison.Ordinal))
                     skipMaliciousScan = true;
             }
@@ -547,7 +564,7 @@ internal partial class SCore : IDisposable
 #if SMAPI_FOR_ANDROID
         Console.WriteLine("start loading mods in background thread");
         AndroidModLoaderManager.CurrentStatus = AndroidModLoaderManager.LoadStatus.Starting;
-        AndroidModLoaderManager.StartLoggerToScreen();
+        AndroidModLoaderManager.StartLoadingScreen();
         Task.Run(() =>
 #endif
         // load mods
@@ -616,6 +633,7 @@ internal partial class SCore : IDisposable
                 new GenericModConfigMenuIntegration(this.Monitor, this.Translator, () => this.Settings, this.ReloadSettings).Register(this.ModRegistry);
 
 #if SMAPI_FOR_ANDROID
+            AndroidModLoaderManager.Progress = 75;
             AndroidModLoaderManager.CurrentStatus = AndroidModLoaderManager.LoadStatus.LoadedAndNeedToConfirm;
 #endif
         }
@@ -764,6 +782,10 @@ internal partial class SCore : IDisposable
             ** Run game update
             *********/
             runGameUpdate();
+#if SMAPI_FOR_ANDROID
+            if (this.AndroidBootUpdateTicks == 0)
+                AndroidModLoaderManager.Progress = 100;
+#endif
 
             /*********
             ** Reset crash timer
@@ -771,7 +793,7 @@ internal partial class SCore : IDisposable
             if (this.AndroidBootUpdateTicks < 2 && ++this.AndroidBootUpdateTicks == 2)
             {
 #if SMAPI_FOR_ANDROID
-                AndroidModLoaderManager.StopLoggerToScreen();
+                AndroidModLoaderManager.StopLoadingScreen();
                 if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
                 {
                     var jp = JsonHelper.ResetProfileStats();
@@ -2182,6 +2204,9 @@ internal partial class SCore : IDisposable
             IInterfaceProxyFactory proxyFactory = new InterfaceProxyFactory();
 
             // load mods
+#if SMAPI_FOR_ANDROID
+            int processed = 0;
+#endif
             foreach (IModMetadata mod in mods)
             {
                 if (!this.TryLoadMod(mod, mods, modAssemblyLoader, proxyFactory, jsonHelper, contentCore, modDatabase, suppressUpdateChecks, out ModFailReason? failReason, out string? errorPhrase, out string? errorDetails))
@@ -2189,6 +2214,9 @@ internal partial class SCore : IDisposable
                     mod.SetStatus(ModMetadataStatus.Failed, failReason.Value, errorPhrase, errorDetails);
                     skippedMods.Add(mod);
                 }
+#if SMAPI_FOR_ANDROID
+                AndroidModLoaderManager.Progress = 5 + 35 * ++processed / mods.Length;
+#endif
             }
         }
 
@@ -2209,6 +2237,8 @@ internal partial class SCore : IDisposable
         // Pre-warm content pack FileLookups and pre-read non-i18n JSON bytes in parallel on background
         // threads while Mod.Entry() / Harmony runs on the main thread, hiding FUSE latency on Tick 1.
         this.StartBackgroundContentPackPrewarm(loadedContentPacks, jsonHelper);
+        int launched = 0;
+        AndroidModLoaderManager.Progress = 45;
 #endif
 
         // initialize loaded non-content-pack mods
@@ -2267,6 +2297,9 @@ internal partial class SCore : IDisposable
                     metadata.LogAsMod($"Mod implements both {nameof(Mod.GetApi)}() and {nameof(Mod.GetApi)}({nameof(IModInfo)}), which isn't allowed. The latter will be ignored.", LogLevel.Error);
             }
             Context.HeuristicModsRunningCode.TryPop(out _);
+#if SMAPI_FOR_ANDROID
+            AndroidModLoaderManager.Progress = 45 + 30 * ++launched / loadedMods.Length;
+#endif
         }
 
         // unlock mod integrations
@@ -2708,45 +2741,35 @@ internal partial class SCore : IDisposable
     {
         var index = new Dictionary<string, (FileInfo? SmapiFile, Dictionary<string, List<FileInfo>> ModFiles)>(StringComparer.OrdinalIgnoreCase);
 
+#if SMAPI_FOR_ANDROID
+        string centralRoot = Path.Combine(EarlyConstants.InternalFilesDir, "i18n");
+        var packaged = ApkContent.EnumeratePackagedFiles("i18n/");
+#else
         string centralRoot = Path.Combine(Constants.DataPath, "i18n");
-        if (!Directory.Exists(centralRoot))
-            return index;
+        var packaged = Enumerable.Empty<string>();
+#endif
+        var physical = Directory.Exists(centralRoot)
+            ? Directory.EnumerateFiles(centralRoot, "*.json", SearchOption.AllDirectories)
+            : Enumerable.Empty<string>();
 
-        foreach (DirectoryInfo localeDir in new DirectoryInfo(centralRoot).EnumerateDirectories())
+        foreach (var localeGroup in physical.Concat(packaged).Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(path => (File: new FileInfo(path), Segments: Path.GetRelativePath(centralRoot, path).Split(Path.DirectorySeparatorChar)))
+            .Where(entry => entry.Segments.Length is >= 2 and <= 4)
+            .GroupBy(entry => entry.Segments[0].ToLowerInvariant().Trim()))
         {
-            string locale = localeDir.Name.ToLowerInvariant().Trim();
-            if (string.IsNullOrEmpty(locale))
+            string locale = localeGroup.Key;
+            if (string.IsNullOrEmpty(locale) || (allowedLocales != null && locale != "en" && !allowedLocales.Contains(locale)))
                 continue;
 
-            // Always allow "en" because it serves as the canonical "default" fallback locale.
-            if (allowedLocales != null && locale != "en" && !allowedLocales.Contains(locale))
-                continue;
-
-            FileInfo smapiCandidate = new(Path.Combine(localeDir.FullName, "_smapi.json"));
-            FileInfo? smapiFile = smapiCandidate.Exists ? smapiCandidate : null;
-
+            FileInfo? smapiFile = localeGroup
+                .FirstOrDefault(entry => entry.Segments.Length == 2 && entry.File.Name == "_smapi.json").File;
             var modFiles = new Dictionary<string, List<FileInfo>>(StringComparer.OrdinalIgnoreCase);
-            DirectoryInfo modsDir = new(Path.Combine(localeDir.FullName, "mods"));
-            if (modsDir.Exists)
-            {
-                foreach (FileInfo file in modsDir.EnumerateFiles("*.json"))
-                {
-                    string uid = Path.GetFileNameWithoutExtension(file.Name);
-                    if (!string.IsNullOrEmpty(uid))
-                        modFiles[uid] = new List<FileInfo> { file };
-                }
-
-                foreach (DirectoryInfo modSubDir in modsDir.EnumerateDirectories())
-                {
-                    string uid = modSubDir.Name;
-                    if (string.IsNullOrEmpty(uid) || modFiles.ContainsKey(uid))
-                        continue;
-
-                    var files = modSubDir.EnumerateFiles("*.json").OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToList();
-                    if (files.Count > 0)
-                        modFiles[uid] = files;
-                }
-            }
+            var modEntries = localeGroup
+                .Where(entry => entry.Segments.Length >= 3 && entry.Segments[1] == "mods" && entry.File.Extension == ".json");
+            foreach (var entry in modEntries.Where(entry => entry.Segments.Length == 3))
+                modFiles[Path.GetFileNameWithoutExtension(entry.File.Name)] = [entry.File];
+            foreach (var modGroup in modEntries.Where(entry => entry.Segments.Length == 4).GroupBy(entry => entry.Segments[2]))
+                modFiles.TryAdd(modGroup.Key, modGroup.Select(entry => entry.File).OrderBy(file => file.Name, StringComparer.OrdinalIgnoreCase).ToList());
 
             index[locale] = (smapiFile, modFiles);
         }
@@ -2795,7 +2818,11 @@ internal partial class SCore : IDisposable
                 Dictionary<string, string>? data;
                 try
                 {
+#if SMAPI_FOR_ANDROID
+                    if (!ApkContent.ReadJsonFileIfExists(jsonHelper, file.FullName, out data) || data == null)
+#else
                     if (!jsonHelper.ReadJsonFileIfExists(file.FullName, out data) || data == null)
+#endif
                     {
                         errors.Add($"i18n/{locale}/{file.Name} couldn't be read.");
                         continue;

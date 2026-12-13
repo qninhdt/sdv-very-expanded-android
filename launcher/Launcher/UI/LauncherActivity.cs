@@ -22,17 +22,19 @@ using static Android.Provider.DocumentsContract;
 
 namespace Launcher.UI;
 
+#if DEBUG
 [Activity(
     Label = "@string/app_name",
     Icon = "@drawable/smapi_icon",
     MainLauncher = false,
-    Exported = true,
-    TaskAffinity = "abc.smapi.gameloader.launcher",
+    Exported = false,
+    ExcludeFromRecents = true,
     Theme = "@style/Theme.SMAPILauncher",
     AlwaysRetainTaskState = true,
     LaunchMode = LaunchMode.SingleTask,
     ScreenOrientation = ScreenOrientation.FullSensor
 )]
+#endif
 public class LauncherActivity : AppCompatActivity
 {
     public static LauncherActivity Instance { get; private set; }
@@ -41,8 +43,12 @@ public class LauncherActivity : AppCompatActivity
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
-        Instance = this;
         base.OnCreate(savedInstanceState);
+#if !DEBUG
+        // Older home-screen shortcuts can still point to this activity.
+        ActivityTool.SwapActivity<SMAPIActivity>(this);
+#else
+        Instance = this;
         InstallDebug.Log("app: onCreate");
 
         Platform.Init(this, savedInstanceState);
@@ -65,7 +71,6 @@ public class LauncherActivity : AppCompatActivity
             ProcessAdbExtras();
         });
 
-#if DEBUG
         RegisterMcpReceiver();
 #endif
     }
@@ -502,11 +507,6 @@ public class LauncherActivity : AppCompatActivity
     //prevent Load Game Assembly in scope function LaunchGameActivityInternal()
     static void StartSMAPIActivity(Activity launcherActivity)
     {
-        // Launch SMAPIActivity in its own :game process & Recents task while keeping
-        // LauncherActivity alive in its own Recents task so the user can switch between them.
-        var intent = new Intent(launcherActivity, typeof(SMAPIActivity));
-        intent.AddFlags(ActivityFlags.NewTask);
-        launcherActivity.StartActivity(intent);
+        launcherActivity.StartActivity(new Intent(launcherActivity, typeof(SMAPIActivity)));
     }
-
 }

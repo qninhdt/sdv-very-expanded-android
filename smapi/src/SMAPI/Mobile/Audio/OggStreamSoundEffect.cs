@@ -35,7 +35,7 @@ public class OggStreamSoundEffect : SoundEffect
     public static OggStreamSoundEffect CreateOggStreamFromFileName(string oggFileName)
     {
         var ogg = AccessTools.CreateInstance<OggStreamSoundEffect>();
-        using (VorbisReader reader = new VorbisReader(oggFileName))
+        using (VorbisReader reader = new VorbisReader(ApkContent.OpenRead(oggFileName), closeOnDispose: true))
         {
             ogg.OggFileName = oggFileName;
             ogg.TotalSamplesPerChannel = reader.TotalSamples;
@@ -114,7 +114,7 @@ public class OggStreamSoundEffect : SoundEffect
             byte[] finalSmallBuffer = new byte[remainingBufferSize]; // บัฟเฟอร์สำหรับข้อมูลสุดท้ายที่ไม่เต็มขนาด
 
             // สร้าง VorbisReader สำหรับอ่านข้อมูล Ogg
-            VorbisReader vorbisReader = new(this.OggFileName);
+            VorbisReader vorbisReader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
 
             //fixme
             //this works, fix bug:

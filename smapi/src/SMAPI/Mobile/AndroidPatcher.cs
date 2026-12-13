@@ -26,7 +26,7 @@ internal static class AndroidPatcher
             Log.enabled = true;
             harmony = new Harmony(nameof(AndroidPatcher));
 
-            VersionInfoMenu.Init();
+            TitleMenuSplashFix.Init();
 
             // Android: let the ADB shell push SMAPI console commands into the running game.
             Adb.SmapiAdbBridge.Initialize();

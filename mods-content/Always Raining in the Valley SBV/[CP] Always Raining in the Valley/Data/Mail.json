@@ -1,0 +1,37 @@
+{
+  "Changes": [
+    {
+      "LogName": "Load Letter BG",
+      "Action": "Load",
+      "Target": "Mods/Himetarts.ARV/LetterBG",
+      "FromFile": "assets/LetterBG.png"
+    },
+    {
+      "LogName": "ARV Mail",
+      "Action": "EditData",
+      "Target": "Data/Mail",
+      "Entries": {
+        "SterlingHandwritten": "{{i18n:ext.mail.mail.sterlinghandwritten.dd97aa}}",
+        "MiaPinkCake": "{{i18n:ext.mail.mail.miapinkcake.429ddb}}",
+        "TJSeeds": "{{i18n:ext.mail.mail.tjseeds.fcb1c5}}",
+        "{{ModId}}_BearPancakes": "{{i18n:ext.mail.mail.modid-bearpancakes.5e7207}}",
+        "{{ModId}}_CatToast": "{{i18n:ext.mail.mail.modid-cattoast.7d5fe1}}",
+        "{{ModId}}_FroggyBurger": "{{i18n:ext.mail.mail.modid-froggyburger.c2f933}}",
+        "{{ModId}}_OwlRiceCrisp": "{{i18n:ext.mail.mail.modid-owlricecrisp.1cb6d1 | p0={{SBVKidMail}}}}",
+        "{{ModId}}_BerryParfait": "{{i18n:ext.mail.mail.modid-berryparfait.73cf78}}",
+        "{{ModId}}_KittyMuffin": "{{i18n:ext.mail.mail.modid-kittymuffin.c4c8d2}}",
+        "{{ModId}}_BearMuffin": "{{i18n:ext.mail.mail.modid-bearmuffin.5c78f6}}",
+        "{{ModId}}_BerryDelights": "{{i18n:ext.mail.mail.modid-berrydelights.cf336e}}",
+        "{{ModId}}_PlainCroissant": "{{i18n:ext.mail.mail.modid-plaincroissant.9b18ae}}",
+        "{{ModId}}_ScallopedPotatoes": "{{i18n:ext.mail.mail.modid-scallopedpotatoes.9bb38e}}",
+        "{{ModId}}_MiaWelcome": "{{i18n:ext.mail.mail.modid-miawelcome.94367e}}",
+        "{{ModId}}_MiaSummer": "{{i18n:ext.mail.mail.modid-miasummer.7de5c1}}",
+        "{{ModId}}_MiaSummer2": "{{i18n:ext.mail.mail.modid-miasummer2.0f7c2d}}",
+        "{{ModId}}_HenryWelcome": "{{i18n:ext.mail.mail.modid-henrywelcome.3435fc}}",
+        "{{ModId}}_SterlingBike": "{{i18n:ext.mail.mail.modid-sterlingbike.0c9cb8}}",
+        "{{ModId}}_SterlingDinner": "{{i18n:ext.mail.mail.modid-sterlingdinner.164950}}",
+        "{{ModId}}_SterlingBirthday2": "{{i18n:ext.mail.mail.modid-sterlingbirthday2.e68420}}"
+      }
+    }
+  ]
+}

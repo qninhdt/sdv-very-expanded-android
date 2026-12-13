@@ -137,7 +137,7 @@ public class OggStream : IDisposable
 
     internal void Open(bool precache = false)
     {
-        this.Reader = new VorbisReader(this.oggFileName);
+        this.Reader = new VorbisReader(ApkContent.OpenRead(this.oggFileName), closeOnDispose: true);
         this._instance = new OggStreamSoundEffectInstance(this.Reader.SampleRate, (this.Reader.Channels == 1) ? AudioChannels.Mono : AudioChannels.Stereo);
         this._instance.BufferNeeded += delegate
         {

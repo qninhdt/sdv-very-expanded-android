@@ -11,7 +11,7 @@ namespace Launcher.UI;
 
 internal static class ModInstaller
 {
-    public static string ModsDirPath = Path.Combine(FileTool.ExternalFilesDir, "Mods");
+    public static string ModsDirPath => Path.Combine(FileTool.InternalFilesDir, "Mods");
     public static Version GetMinGameVersion(JObject manifest)
     {
         try

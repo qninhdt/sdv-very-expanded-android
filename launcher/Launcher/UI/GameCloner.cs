@@ -1,122 +1,61 @@
-﻿using Android.App;
-using Android.OS;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Org.Json;
 using Launcher.Game.Rewriter;
-using System;
-using System.Collections.Generic;
+using Newtonsoft.Json;
 using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Text.Json.Nodes;
-using System.Threading.Tasks;
-using static Launcher.UI.GameCloner;
 
 namespace Launcher.UI;
 
 internal static class GameCloner
 {
-    public const string ClonerStateFileName = "cloner_state.json";
-    public static string ClonerStateFilePath => Path.Combine(FileTool.ExternalFilesDir, ClonerStateFileName);
+    static string StatePath => Path.Combine(FileTool.InternalFilesDir, "cloner_state.json");
 
-    public sealed class ClonerState
+    sealed class ClonerState
     {
-        //for detect should Cloner again
-        public int LastLauncherBuildCode { get; set; } = 0;
-        public string LastGameVersionString { get; set; } = "0.0.0.0";
-
-        public void SaveToFile()
-        {
-            string jsonString = JsonConvert.SerializeObject(this, Formatting.Indented);
-            File.WriteAllText(ClonerStateFilePath, jsonString);
-            Console.WriteLine("done save ClonerState into file");
-        }
-        public void MarkCloenGameDone()
-        {
-            this.LastLauncherBuildCode = ApkTool.LauncherBuildCode;
-            this.LastGameVersionString = GameApkTool.CurrentGameVersion.ToString();
-        }
-        public bool IsNeedToCloneGame()
-        {
-            //check if you have edit logic or new launcher version
-            Console.WriteLine("last build code: " + LastLauncherBuildCode);
-            if (ApkTool.LauncherBuildCode != LastLauncherBuildCode)
-                return true;
-
-            //check if has new update game
-            if (GameApkTool.CurrentGameVersion != new Version(LastGameVersionString))
-                return true;
-
-            //don't clone game again
-            return false;
-        }
+        public int LastLauncherBuildCode { get; set; }
     }
-    public static ClonerState GetClonerState()
+
+    static bool NeedsSetup()
     {
         try
         {
-            //throw exception here if file never crate
-            var jsonString = File.ReadAllText(ClonerStateFilePath);
-            var clonerState = JsonConvert.DeserializeObject<ClonerState>(jsonString);
-            return clonerState ?? new ClonerState();
+            return JsonConvert.DeserializeObject<ClonerState>(File.ReadAllText(StatePath))?.LastLauncherBuildCode
+                    != ApkTool.LauncherBuildCode
+                || !File.Exists(GameAssemblyManager.StardewValleyFilePath);
         }
-        catch (Exception ex)
+        catch (IOException)
         {
-            //Recreate Game Cloner State always
-            return new ClonerState();
+            return true;
+        }
+        catch (JsonException)
+        {
+            return true;
         }
     }
+
     public static void Setup()
     {
-        ClonerState clonerState = GetClonerState();
-        bool isNeedCloenGame = clonerState.IsNeedToCloneGame();
-
-        TaskTool.NewLine(isNeedCloenGame
-            ? "Game files need an update, this may take a minute"
-            : "Game files are up to date");
-
-        //clone each section
-        if (isNeedCloenGame)
+        bool needsSetup = NeedsSetup();
+        if (needsSetup)
         {
-            TaskTool.NewLine("Copying game assets");
-            GameAssetManager.VerifyAssets();
             TaskTool.NewLine("Copying game assemblies");
             GameAssemblyManager.VerifyAssemblies();
-            TaskTool.NewLine("Copying native libraries");
             GameAssemblyManager.VerifyLibs();
         }
 
-        //Load MonoGame.Framework.dll into reference
         GameAssemblyManager.LoadAssembly(GameAssemblyManager.MonoGameDLLFileName);
+        if (!needsSetup)
+            return;
 
-        //Rewrite StardewValley.dll
-        if (isNeedCloenGame)
+        TaskTool.NewLine("Patching StardewValley.dll");
+        using (var stream = File.Open(GameAssemblyManager.StardewValleyFilePath, FileMode.Open, FileAccess.ReadWrite))
+        using (var assembly = StardewGameRewriter.ReadAssembly(stream))
         {
-            TaskTool.NewLine("Patching StardewValley.dll");
-            using (var stardewAssemblyStream = File.Open(GameAssemblyManager.StardewValleyFilePath,
-                FileMode.Open, FileAccess.ReadWrite))
-            {
-                var stardewAssemblyDef = StardewGameRewriter.ReadAssembly(stardewAssemblyStream);
-                StardewGameRewriter.Rewrite(stardewAssemblyDef);
-                StardewAudioRewriter.Rewrite(stardewAssemblyDef);
-
-                TaskTool.NewLine("Saving patched assembly");
-                stardewAssemblyDef.Write();
-            }
-
-            //Don't load StardewValley assembly here
-            //you should load at SMAPIActivity
-            //Assembly.LoadFrom(stardewDllFilePath);
+            StardewGameRewriter.Rewrite(assembly);
+            StardewAudioRewriter.Rewrite(assembly);
+            assembly.Write();
         }
 
-        //Finally
-        if (isNeedCloenGame)
-        {
-            clonerState.MarkCloenGameDone();
-            clonerState.SaveToFile();
-            TaskTool.NewLine("Game files ready");
-        }
+        var state = new ClonerState { LastLauncherBuildCode = ApkTool.LauncherBuildCode };
+        File.WriteAllText(StatePath, JsonConvert.SerializeObject(state));
+        TaskTool.NewLine("Game files ready");
     }
 }

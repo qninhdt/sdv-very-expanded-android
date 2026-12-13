@@ -17,7 +17,8 @@ namespace Launcher;
 internal static class FileTool
 {
     public static string ExternalFilesDir = Application.Context.GetExternalFilesDir(null).AbsolutePath;
-    public static string InternalFilesDir = Application.Context.FilesDir.AbsolutePath;
+    // The vanilla game moves the contents of FilesDir to its external save directory at startup.
+    public static string InternalFilesDir { get; } = Application.Context.NoBackupFilesDir.AbsolutePath;
     public static string ExternalAppDir = ExternalFilesDir.Substring(0, ExternalFilesDir.Length - 6);
     public static string SafePath(string path)
     {

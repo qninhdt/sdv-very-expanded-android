@@ -2,6 +2,7 @@
 /build/
 /dist/
 /launcher/Launcher/Assets/bundle/
+/launcher/Launcher/Assets/Content/
 /launcher/Launcher/Assets/i18n/
 
 # Copyrighted Stardew Valley game DLLs (extracted from owned APK)
@@ -11,6 +12,8 @@
 signing/*.keystore
 signing/*.jks
 signing/*.env
+signing/*-private.pem
+signing/*-public.pem
 
 # .NET / MSBuild artifacts
 **/bin/

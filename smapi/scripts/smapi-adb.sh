@@ -11,7 +11,7 @@
 #   ./scripts/smapi-adb.sh clear
 set -euo pipefail
 
-PKG="${SMAPI_PACKAGE:-abc.smapi.gameloader}"
+PKG="${SMAPI_PACKAGE:-com.qninhdt.svve}"
 ADB="${ADB:-adb}"
 QUEUE_PATH="/storage/emulated/0/Android/data/$PKG/files/adb-commands.txt"
 

@@ -22,6 +22,7 @@ internal static class AndroidSaveLoaderManager
     {
         monitor = SCore.Instance.SMAPIMonitor as Monitor;
         saveParsedRaised = false;
+        AndroidModLoaderManager.Progress = 0;
         monitor.Log("Game loader with AndroidSaveLoader currentLoader.MoveNext()", Monitor.ContextLogLevel);
         AndroidGameLoopManager.RegisterOnGameUpdating(OnGameUpdating_AndroidSaveLoader);
     }
@@ -41,6 +42,8 @@ internal static class AndroidSaveLoaderManager
 
             // raise load stage changed
             int? step = Game1.currentLoader?.Current;
+            if (step.HasValue)
+                AndroidModLoaderManager.Progress = Math.Clamp(step.Value, 1, 100);
             switch (step)
             {
                 case 20 when (!saveParsedRaised && SaveGame.loaded != null):
@@ -64,6 +67,7 @@ internal static class AndroidSaveLoaderManager
 
             if (step is null)
             {
+                AndroidModLoaderManager.StopLoadingScreen();
                 monitor.Log("Game loader done.", Monitor.ContextLogLevel);
                 AndroidGameLoopManager.UnregisterOnGameUpdating(OnGameUpdating_AndroidSaveLoader);
                 return false;

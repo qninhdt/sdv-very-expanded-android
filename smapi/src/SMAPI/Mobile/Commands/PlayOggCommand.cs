@@ -75,14 +75,14 @@ internal sealed class PlayOggCommand : IInternalCommand
 
         // resolve to a file path: literal path first, then a Data/AudioChanges cue Id
         string path = this.ResolvePath(target);
-        if (!File.Exists(path))
+        if (!ApkContent.Exists(path))
         {
             string? cuePath = this.TryResolveCueFile(target);
             if (cuePath != null)
                 path = cuePath;
         }
 
-        if (!File.Exists(path))
+        if (!ApkContent.Exists(path))
         {
             monitor.Log($"play_ogg: file or cue not found: '{target}'", LogLevel.Error);
             return;
@@ -166,7 +166,7 @@ internal sealed class PlayOggCommand : IInternalCommand
                 continue;
 
             string candidate = Path.Combine(root, path);
-            if (File.Exists(candidate))
+            if (ApkContent.Exists(candidate))
                 return candidate;
         }
 

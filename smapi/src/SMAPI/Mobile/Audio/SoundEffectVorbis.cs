@@ -39,7 +39,9 @@ public class SoundEffectVorbis : SoundEffect
     /// <summary>Decode an OGG file to raw 16-bit PCM. Safe to call off the main thread (no audio hardware access).</summary>
     public static DecodedVorbis DecodeFile(string soundFilePath)
     {
-        using FileStream stream = new FileStream(soundFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, FileBufferSize, FileOptions.SequentialScan);
+        using Stream stream = ApkContent.TryGet(soundFilePath, out var asset)
+            ? ApkContent.OpenRead(asset)
+            : new FileStream(soundFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, FileBufferSize, FileOptions.SequentialScan);
         using VorbisReader vorbis_reader = new VorbisReader(stream, closeOnDispose: true);
 
         int channels = Math.Max(vorbis_reader.Channels, 1);

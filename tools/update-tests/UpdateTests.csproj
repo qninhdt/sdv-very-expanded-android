@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../launcher/Launcher/Bundle/ContentLayout.cs" Link="ContentLayout.cs" />
+    <Compile Include="../../launcher/Launcher/Bundle/ContentUpdateStore.cs" Link="ContentUpdateStore.cs" />
+    <Compile Include="../../launcher/Launcher/Game/UpdateManifest.cs" Link="UpdateManifest.cs" />
+    <Compile Include="../../launcher/Launcher/Game/ApkPatch.cs" Link="ApkPatch.cs" />
+    <Compile Include="../../launcher/Launcher/Bundle/RuntimeStore.cs" Link="RuntimeStore.cs" />
+  </ItemGroup>
+</Project>

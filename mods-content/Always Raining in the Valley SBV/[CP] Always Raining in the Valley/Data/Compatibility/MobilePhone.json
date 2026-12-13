@@ -1,0 +1,37 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sterling",
+      "Entries": {
+        "MobilePhoneGreeting": "{{i18n:ext.dialogue.sterling.mobilephonegreeting.6a5ef0}}",
+        "MobilePhoneReminisce": "{{i18n:ext.dialogue.sterling.mobilephonereminisce.74d1ee}}",
+        "MobilePhoneGoodBye": "{{i18n:ext.dialogue.sterling.mobilephonegoodbye.41201b}}"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sterling",
+      "When": {
+        "Relationship:Sterling": "Dating"
+      },
+      "Entries": {
+        "MobilePhoneGreeting": "{{i18n:ext.dialogue.sterling.mobilephonegreeting.aeaa2b}}",
+        "MobilePhoneReminisce": "{{i18n:ext.dialogue.sterling.mobilephonereminisce.651102}}",
+        "MobilePhoneGoodBye": "{{i18n:ext.dialogue.sterling.mobilephonegoodbye.b6a612}}"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sterling",
+      "When": {
+        "Relationship:Sterling": "Married"
+      },
+      "Entries": {
+        "MobilePhoneGreeting": "{{i18n:ext.dialogue.sterling.mobilephonegreeting.604091}}",
+        "MobilePhoneReminisce": "{{i18n:ext.dialogue.sterling.mobilephonereminisce.a0aa61}}",
+        "MobilePhoneGoodBye": "{{i18n:ext.dialogue.sterling.mobilephonegoodbye.0a4051}}"
+      }
+    }
+  ]
+}

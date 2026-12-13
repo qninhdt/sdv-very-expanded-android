@@ -1,0 +1,1474 @@
+{
+	"Changes": [
+
+		{
+			"LogName": "Gunnar Dialogue",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Priority": "Late",
+			"Entries": {
+
+				//"Introduction": "{{i18n:GunnarIntroduction}}",
+				"BearsIntroductionNoMatterWhat": "{{i18n:GunnarIntroduction}}",
+				"FlowerDance_Decline": "{{i18n:GunnardanceRejection}}",
+				"FlowerDance_Accept_Spouse": "{{i18n:GunnarDanceSpouseAccept}}",
+				"FlowerDance_Accept": "{{i18n:GunnarDanceAccept}}",
+				"WinterStar_GiveGift_Before_Spouse": "{{i18n:GunnarWinterStarBeforeSpouse}}",
+				"WinterStar_GiveGift_Before": "{{i18n:GunnarWinterStarBefore}}",
+				"WinterStar_GiveGift_After_Spouse": "{{i18n:GunnarWinterStarAfterSpouse}}",
+				"WinterStar_GiveGift_After": "{{i18n:GunnarWinterStarAfter}}",
+				"WinterStar_ReceiveGift": "{{i18n:GunnarWinterStarReceiveGift}}",
+				"WinterStar_ReceiveGift_(O)Book_Bombs": "{{i18n:Gunnar.WinterStarReceiveGift.Book_Bombs}}",
+				"WinterStar_ReceiveGift_category_minerals": "{{i18n:Gunnar.WinterStarReceiveGift.category_minerals{{Random: 1, 2, 3}}}}",
+				"WinterStar_ReceiveGift_(O)874": "{{i18n:Gunnar.WinterStarReceiveGift.BugSteak}}",
+				"WinterStar_ReceiveGift_(O)109": "{{i18n:Gunnar.WinterStarReceiveGift.AncientSword}}",
+				"WinterStar_ReceiveGift_(O)557": "{{i18n:Gunnar.WinterStarReceiveGift.PetrifiedSlime}}",
+				"WinterStar_ReceiveGift_(O)MadDog.HashtagBearFam_Citrus_City_Gin_Sour": "{{i18n:Gunnar.WinterStarGiftReaction.BearFam.Citrus_City_Gin_Sour}}",
+				"divorced": "{{i18n:Gunnardivorced}}",
+				"dumped_Boys": "{{i18n:Gunnardumped_Boys}}",
+				"secondChance_Boys": "{{i18n:GunnarsecondChance_Boys}}",
+				"Fair_Judging": "{{i18n:GunnarFairJudging{{BearFamGlobalToken}}}}",
+				"Fair_Judged_PlayerLost_PurpleShorts": "{{i18n:GunnarFairPurpleShorts}}",
+				"Fair_Judged_PlayerLost_Skipped": "{{i18n:GunnarFairSkipped}}",
+				"Fair_Judged_PlayerLost": "{{i18n:GunnarFairLost{{BearFamGlobalToken}}}}",
+				"Fair_Judged_PlayerWon": "{{i18n:GunnarFairWon}}",
+				"DumpsterDiveComment": "{{i18n:GunnarDumpsterDiveComment}}",
+				"HitBySlingshot": "{{i18n:GunnarHitBySlingshot}}",
+				"RejectBouquet_NotDatable": "{{i18n:GunnarRejectBouquet}}",
+				"RejectBouquet_NpcAlreadyMarried": "{{i18n:GunnarRejectBouquetAlreadyMarried}}",
+				"RejectBouquet_Divorced": "{{i18n:GunnarRejectBouquetDivorced}}",
+				"RejectBouquet_VeryLowHearts": "{{i18n:GunnarRejectBouquetVeryLowHearts{{Random:{{Range: 1, 2}}}}}}",
+				"RejectBouquet_LowHearts": "{{i18n:GunnarRejectBouquetLowHearts{{Random:{{Range: 1, 2}}}}}}",
+				"AcceptBouquet": "{{i18n:GunnarAcceptBouquet}}",
+				"GreenRain": "{{i18n:GunnarGreenRain}}",
+				"GreenRainFinished": "{{i18n:GunnarGreenRainFinished}}",
+				"GreenRain_2": "{{i18n:GunnarGreenRain2}}",
+				"HitBySlingshot_bomb_item": "{{i18n:GunnarHitbySlingShotBombItem{{BearFamGlobalToken}}}}",
+				"HitBySlingshot_(O)441": "{{i18n:GunnarHitbySlingShotExplosiveAmmo}}",
+				"HitBySlingshot_category_egg": "{{i18n:GunnarHitbySlingShotEggCategory{{BearFamGlobalToken}}}}",
+				"HitBySlingshot_arrow_item": "{{i18n:GunnarHitbySlingShotArrow{{Random:1++2|inputSeparator=++}}}}",
+				"HitBySlingshot_(O)Cornucopia_Durian": "{{i18n:GunnarHitbySlingShotCornucopiaDurian}}",
+				"HitBySlingshot_(O)TenebrousNova.EliDylan.CP_TenebrousNova.EnD.SanguineHeart": "{{i18n:GunnarHitbySlingShotEnDSanguineHeart}}",
+
+				"Saloon_Entry": "{{i18n:GunnarSaloonEntry1}}/{{i18n:GunnarSaloonEntry2}}/{{i18n:GunnarSaloonEntry3}}/{{i18n:GunnarSaloonEntry4}}",
+				"ArchaeologyHouse_Entry": "{{i18n:GunnarMuseumEntry1}}/{{i18n:GunnarMuseumEntry2}}/{{i18n:GunnarMuseumEntry3}}/{{i18n:GunnarMuseumEntry4}}",
+				"Town_Entry": "{{i18n:GunnarTownEntry1}}/{{i18n:GunnarTownEntry2}}/{{i18n:GunnarTownEntry3}}/{{i18n:GunnarTownEntry4}}",
+				"Mine_Entry": "{{i18n:GunnarMineEntry1}}/{{i18n:GunnarMineEntry2}}/{{i18n:GunnarMineEntry3}}/{{i18n:GunnarMineEntry4}}",
+				"Blacksmith_Entry": "{{i18n:GunnarBlacksmithEntry1}}/{{i18n:GunnarBlacksmithEntry2}}/{{i18n:GunnarBlacksmithEntry3}}/{{i18n:GunnarBlacksmithEntry4}}",
+				"Mountain_Entry": "{{i18n:GunnarMountainEntry1}}/{{i18n:GunnarMountainEntry2}}/{{i18n:GunnarMountainEntry3}}/{{i18n:GunnarMountainEntry4}}",
+				"AdventureGuild_Entry": "{{i18n:GunnarAdventureGuildEntry1}}/{{i18n:GunnarAdventureGuildEntry2}}/{{i18n:GunnarAdventureGuildEntry3}}/{{i18n:GunnarAdventureGuildEntry4}}",
+				"EastScarp_Village_Entry": "{{i18n:GunnarESVillageEntry1}}/{{i18n:GunnarESVillageEntry2}}/{{i18n:GunnarESVillageEntry3}}/{{i18n:GunnarESVillageEntry4}}",
+
+				"SpouseStardrop": "{{i18n:GunnarSpouseStardrop{{GunnarSpousePetName}}}}",
+				"WipedMemory": "{{i18n:GunnarWipedMemory}}",
+				"SpouseFarmhouseClutter": "{{i18n:GunnarSpouseFarmhouseClutter}}",
+				"SpouseGiftJealous": "{{i18n:GunnarSpouseGiftJealous{{GunnarSpousePetName}}}}",
+				"Spouse_MonstersInHouse": "{{i18n:GunnarSpouseMonstersInHouse}}",
+
+				"RejectMermaidPendant_Divorced": "{{i18n:GunnarRejectMermaidPendantDivorced}}",
+				"RejectMermaidPendant_NeedHouseUpgrade": "{{i18n:GunnarRejectMermaidPendantHouseUpgrade}}",
+				"RejectMermaidPendant_NotDatable": "{{i18n:GunnarRejectMermaidPendantNotDatable}}",
+				"RejectMermaidPendant_NpcWithSomeoneElse": "{{i18n:GunnarRejectMermaidPendantNPCinRelationship}}",
+				"RejectMermaidPendant_PlayerWithSomeoneElse": "{{i18n:GunnarRejectMermaidPendantPlayerinRelationship{{BearFamGlobalToken}}}}",
+				"RejectMermaidPendant_Under8Hearts": "{{i18n:GunnarRejectMermaidPendantUnder8Hearts}}",
+				"RejectMermaidPendant_Under10Hearts": "{{i18n:GunnarRejectMermaidPendantUnder10Hearts}}",
+				"RejectMermaidPendant_Under10Hearts_AskedAgain": "{{i18n:GunnarRejectMermaidPendantUnder10HeartsAnnoy}}",
+				"RejectMermaidPendant": "{{i18n:GunnarRejectMermaidPendantDefault}}",
+
+				"RejectBouquet_AlreadyAccepted_Engaged": "{{i18n:Gunnar.RejectBouquet.AlreadyAccepted.Engaged}}",
+				"RejectBouquet_AlreadyAccepted_Married": "{{i18n:Gunnar.RejectBouquet.AlreadyAccepted.Married}}",
+				"RejectBouquet_AlreadyAccepted": "{{i18n:Gunnar.RejectBouquet.AlreadyAccepted.Default}}",
+
+				"RejectMermaidPendant_AlreadyAccepted_Engaged": "{{i18n:Gunnar.RejectMermaidPendant.AlreadyAccepted.Engaged}}",
+				"RejectMermaidPendant_AlreadyAccepted_Married": "{{i18n:Gunnar.RejectMermaidPendant.AlreadyAccepted.Married}}",
+				"RejectMermaidPendant_AlreadyAccepted": "{{i18n:Gunnar.RejectMermaidPendant.AlreadyAccepted.Default}}",
+
+				"RejectMovieTicket_AlreadyInvitedBySomeoneElse": "{{i18n:GunnarRejectMovieTicketAlreadyInvited}}",
+				"RejectMovieTicket_AlreadyWatchedThisWeek": "{{i18n:GunnarRejectMovieTicketAlreadyWatched}}",
+				"RejectMovieTicket_DontWantToSeeThatMovie": "{{i18n:GunnarRejectMovieTicketNotInterested}}",
+				"RejectMovieTicket_Divorced": "{{i18n:GunnarRejectMovieTicketDivorced}}",
+				"RejectMovieTicket": "{{i18n:GunnarRejectMovieTicketDefault}}",
+
+				"dating_MadDog.HashtagBearFam.Sigurd": "{{i18n:GunnardatingSig}}",
+				"married_MadDog.HashtagBearFam.Sigurd": "{{i18n:GunnarmarriedSig}}",
+				"divorced_MadDog.HashtagBearFam.Sigurd": "{{i18n:GunnardivorcedSig}}",
+
+				"dating_MadDog.HashtagBearFam.Teren": "{{i18n:GunnardatingTeren}}",
+				"married_MadDog.HashtagBearFam.Teren": "{{i18n:GunnarmarriedTeren}}",
+				"divorced_MadDog.HashtagBearFam.Teren": "{{i18n:GunnardivorcedTeren}}",
+
+				"married_memory_oneweek": "{{i18n:Gunnarfarmermarriedoneweek.{{Relationship:MadDog.HashtagBearFam.Gunnar |contains=Married}}}}",
+				"firstVisit_Railroad": "{{i18n:Gunnarfirstrailroad}}",
+				"firstVisit_Sewer": "{{i18n:Gunnarfirstsewer}}",
+				"gotPet": "{{i18n:GunnargotPet}}",
+				"SquidFest": "{{i18n:GunnarSquidfest}}",
+				"married": "{{i18n:Gunnarfarmermarried.{{Relationship:MadDog.HashtagBearFam.Gunnar |contains=Married}}}}",
+				"houseUpgrade_1": "{{i18n:Gunnarhouseupgradefirst}}",
+
+				"achievement_25": "{{i18n:Gunnarachievementlotsfish}}", //catch a lot of fish    Gun
+				"achievement_28": "{{i18n:Gunnarachievementdonatemuseum}}", //donate much treasure Gun
+				"wonIceFishing": "{{i18n:Gunnarwonicefishing}}", //Gun
+				"purchasedAnimal_Goat": "{{i18n:GunnarpurchaseGoat}}", //Gun
+				"structureBuilt_Slime Hutch": "{{i18n:GunnarbuiltSlimeHutch}}", //Gun
+				"structureBuilt_Fish Pond": "{{i18n:GunnarbuiltFishPond}}", //Gun
+				"mineArea_121": "{{i18n:GunnarmineSkull}}", //skull cav         Gun 
+				"mineArea_40": "{{i18n:Gunnarminefloor40}}", //level 40 mine        Gun 
+				"purchasedAnimal_Dinosaur": "{{i18n:GunnarpurchaseDino}}",
+				"cropMatured_276": "{{i18n:GunnargrewPumpkin}}",
+				"cropMatured_421": "{{i18n:GunnargrewSunflower}}", //Gun
+				"fishCaught_838": "{{i18n:GunnarcaughtBlueDiscus}}", //gun
+				"fishCaught_799": "{{i18n:GunnarcaughtSpookFish}}", //gun
+
+				"DitR_CT_PipoShorts": "{{i18n:GunnarCTDiTRPipoShorts}}",
+				"DitR_CT_UsedExpiredMegaBomb": "{{i18n:GunnarCTDiTRUsedExpiredMegaBomb}}",
+				"YouShotSondra": "{{i18n:GunnarCTYouShotSondra}}",
+				"YouShotGudrun": "{{i18n:GunnarCTYouShotGudrun}}",
+				"Gunnar_PotionsGoingMissing": "{{i18n:GunnarCT.PotionsGoingMissing}}",
+				"Gunnar_PotionsGoingMissingMore": "{{i18n:GunnarCT.PotionsGoingMissingMore}}",
+				"Gunnar_SuspicionRising": "{{i18n:GunnarCT.SuspicionRising}}",
+				"Gunnar_InvestigationTime": "{{i18n:GunnarCT.InvestigationTime}}",
+				"Gunnar_WasItYou": "{{i18n:GunnarCT.WasItYou}}",
+				"Gunnar_FinalConfrontation": "{{i18n:GunnarCT.FinalConfrontation}}",
+				"GudrunGrades": "{{i18n:GunnarCTGudrunGrades}}",
+				"SootPocketAdventure": "{{i18n:GunnarCTSootPocketAdventure}}",
+				"TerensRecipes": "{{i18n:GunnarCTTerenRecipes}}",
+				"BearRecipes": "{{i18n:GunnarCTBearRecipes}}",
+				"GunnarRecipes": "{{i18n:GunnarCTGunnarRecipes}}",
+				"SondraRecipes": "{{i18n:GunnarCTSondraRecipes}}",
+				"GrandpaHaunts": "{{i18n:GunnarCTGrandpaHaunts}}",
+				"BookLaunchParty": "{{i18n:ConversationTopic_Gunnar_BookLaunchParty}}",
+				"RodneyPoetryReading": "{{i18n:ConversationTopic_Gunnar_RodneyPoetryReading}}",
+
+				//sve fishies caught
+				"fishCaught_FlashShifter.StardewValleyExpandedCP_Bonefish": "{{i18n:Gunnar.caught.SVE.Bonefish}}",
+				"fishCaught_FlashShifter.StardewValleyExpandedCP_Undeadfish": "{{i18n:Gunnar.caught.SVE.Undeadfish}}",
+				//mnf fishies caught
+				"fishCaught_MNF.MoreNewFish_brain_slug": "{{i18n:Gunnar.caught.MNF.brain_slug}}",
+				"fishCaught_MNF.MoreNewFish_barreleye": "{{i18n:Gunnar.caught.MNF.barreleye}}",
+				"fishCaught_MNF.MoreNewFish_brief_squid": "{{i18n:Gunnar.caught.MNF.brief_squid}}",
+				"fishCaught_MNF.MoreNewFish_vampire_squid": "{{i18n:Gunnar.caught.MNF.vampire_squid}}",
+				"fishCaught_MNF.MoreNewFish_stubby_squid": "{{i18n:Gunnar.caught.MNF.stubby_squid}}",
+				"fishCaught_MNF.MoreNewFish_void_evilpus": "{{i18n:Gunnar.caught.MNF.void_evilpus}}",
+				"fishCaught_MNF.MoreNewFish_mimic_octopus": "{{i18n:Gunnar.caught.MNF.mimic_octopus}}",
+				"fishCaught_MNF.MoreNewFish_dumbo_octopus": "{{i18n:Gunnar.caught.MNF.dumbo_octopus}}",
+				"fishCaught_MNF.MoreNewFish_blue_ringed_octopus": "{{i18n:Gunnar.caught.MNF.blue_ringed_octopus}}",
+				"fishCaught_MNF.MoreNewFish_holy_grenade_starfish": "{{i18n:Gunnar.caught.MNF.holy_grenade_starfish}}",
+				//rsv fishies caught
+				"fishCaught_Rafseazz.RSVCP_Pebble_Back_Crab": "{{i18n:Gunnar.caught.RSV.Pebble_Back_Crab}}",
+				"fishCaught_Rafseazz.RSVCP_Fixer_Eel": "{{i18n:Gunnar.caught.RSV.Fixer_Eel}}",
+				//void fishies caught
+				"fishCaught_VoidWitchCult.CP.TheFishmongerNPC_charcoalbetta": "{{i18n:Gunnar.caught.Void.charcoalbetta}}",
+				"fishCaught_VoidWitchCult.CP.TheFishmongerNPC_fairyflossbetta": "{{i18n:Gunnar.caught.Void.fairyflossbetta}}",
+				"fishCaught_VoidWitchCult.CP.TheFishmongerNPC_sheephead": "{{i18n:Gunnar.caught.Void.sheephead}}",
+				"fishCaught_VoidWitchCult.CP.TheFishmongerNPC_sunrisebetta": "{{i18n:Gunnar.caught.Void.sunrisebetta}}",
+				"fishCaught_VoidWitchCult.CP.TheFishmongerNPC_sunsetbetta": "{{i18n:Gunnar.caught.Void.sunsetbetta}}",
+
+				//romance dialogue
+				"give_flowersA": "{{i18n:GunnarFlowersA}}",
+				"give_flowersB": "{{i18n:GunnarFlowersB}}",
+				"give_pendant": "{{i18n:GunnarPendant}}",
+				"stardrop_gift": "{{i18n:GunnarStardrop{{GunnarSpousePetName}}}}",
+				"giftquestion_yes": "{{i18n:GunnarGiftYes{{GunnarSpousePetName}}}}",
+				"giftquestion_lie": "{{i18n:GunnarGiftNo}}",
+
+				"breakUp": "{{i18n:Gunnarbreakup}}",
+				"reject_two_heartA": "{{i18n:Gunnar2HeartsA}}",
+				"reject_two_heartB": "{{i18n:Gunnar2HeartsB}}",
+				"reject_four_heartA": "{{i18n:Gunnar4HeartsA}}",
+				"reject_four_heartB": "{{i18n:Gunnar4HeartsB}}",
+				"engageA": "{{i18n:GunnarEngageA}}",
+				"engageB": "{{i18n:GunnarEngageB}}",
+				"marriedA": "{{i18n:GunnarMarriedA{{BearFamGlobalToken}}}}",
+				"marriedB": "{{i18n:GunnarMarriedB}}",
+				"refusal_no_heartsA": "{{i18n:GunnarRefusal0A}}",
+				"refusal_no_heartsB": "{{i18n:GunnarRefusal0B}}",
+				"refusal_knownA": "{{i18n:GunnarKnownA}}",
+				"refusal_knownB": "{{i18n:GunnarKnownB}}",
+				"refusal_botherA": "{{i18n:GunnarBotherA}}",
+				"refusal_botherB": "{{i18n:GunnarBotherB}}",
+
+				"baby_anxiety": "{{i18n:Gunnar_baby_anxiety{{GunnarSpousePetName}}}}",
+				"adopt_excitedA": "{{i18n:Gunnar_adopt_excitedA{{GunnarSpousePetName}}}}",
+				"adopt_excitedB": "{{i18n:Gunnar_adopt_excitedB{{GunnarSpousePetName}}}}",
+				"yourePregnantA": "{{i18n:Gunnar_yourePregnantA{{GunnarSpousePetName}}}}",
+				"yourePregnantB": "{{i18n:Gunnar_yourePregnantB{{GunnarSpousePetName}}}}",
+				"annoyedParent": "{{i18n:Gunnar_annoyedParent{{GunnarSpousePetName}}}}",
+				"aloneTime": "{{i18n:Gunnar_aloneTime{{GunnarSpousePetName}}}}",
+				// Resort Lines //done
+				"Resort_Entering": "{{i18n:GunnarResEnter}}",
+				"Resort_Leaving": "{{i18n:GunnarResLeave}}",
+				"Resort_Shore": "{{i18n:GunnarResShore}}",
+				"Resort_Umbrella": "{{i18n:GunnarResUmbrella}}",
+				"Resort_Wander": "{{i18n:GunnarResWander}}",
+				"Resort_Wander_2": "{{i18n:GunnarResWander2}}",
+				"Resort_Chair": "{{i18n:GunnarResChair}}",
+				"Resort_Bar": "{{i18n:GunnarResBar}}",
+				"Resort_Towel": "{{i18n:GunnarResTowel}}",
+				"Resort_Towel_2": "{{i18n:GunnarResTowel2}}",
+				"Resort_Towel_3": "{{i18n:GunnarResTowel3}}",
+				"Resort": "{{i18n:GunnarResort}}",
+
+				//poly dialogue?
+				//"RejectBouquet_IsPolyamorous_PlayerWithSomeoneMonogamous": "{{i18n:Gunnar.PolyMod.CantDate}}",
+				"RejectMermaidPendant_IsPolyamorous_PlayerWithSomeoneMonogamous": "{{i18n:Gunnar.PolyMod.CantMarry}}",
+
+				//Specific Dialogue
+
+				"spring_18_{{ThisYear}}": "{{i18n:GunnarSpring18}}",
+				"spring_28_{{ThisYear}}": "{{i18n:GunnarSpring27}}",
+				"fall_1_{{ThisYear}}": "{{i18n:GunnarFall1}}",
+				"fall_18_{{ThisYear}}": "{{i18n:GunnarFall18}}",
+				"winter_23_{{ThisYear}}": "{{i18n:GunnarWinter23}}",
+				"winter_28_{{ThisYear}}": "{{i18n:GunnarWinter28}}",
+
+				"spring_12_{{ThisYear}}": "{{i18n:GunnarSpring12}}",
+				"spring_23_{{ThisYear}}": "{{i18n:GunnarSpring23}}",
+				"summer_10_{{ThisYear}}": "{{i18n:GunnarSummer10}}",
+				"summer_27_{{ThisYear}}": "{{i18n:GunnarSummer27}}",
+				"fall_15_{{ThisYear}}": "{{i18n:GunnarFall15{{BearFamGlobalToken}}}}",
+				"fall_26_{{ThisYear}}": "{{i18n:GunnarFall26}}",
+				"winter_7_{{ThisYear}}": "{{i18n:GunnarWinter7}}",
+				"winter_16_{{ThisYear}}": "{{i18n:GunnarWinter.{{Random:{{Range: 1, 3}}}}}}",
+				"winter_24_{{ThisYear}}": "{{i18n:GunnarWinter24}}",
+				"BearFamFullHouse": "{{i18n:CT.Gunnar.BearFamFullHouse}}",
+
+				"GudrunWeird": "{{i18n:CT.Gunnar.GudrunWeird}}",
+				"GudrunRunAway": "{{i18n:CT.Gunnar.GudrunRunAway}}",
+				"GudrunComesHome": "{{i18n:CT.Gunnar.GudrunComesHome}}",
+
+				"SigatHome": "{{i18n:CT.Gunnar.SigatHome{{BearFamGlobalToken}}}}",
+				"GunnartheLost": "{{i18n:CT.Gunnar.GunnartheLost}}",
+				"GunnarCellarBomb": "{{i18n:CT.Gunnar.GunnarCellarBomb}}",
+				"GunnarMysteryCave": "{{i18n:CT.Gunnar.GunnarMysteryCave}}",
+				"GunnarFailure": "{{i18n:CT.Gunnar.GunnarFailure}}",
+
+				//positive
+				"AcceptGift_(O)121": "{{i18n:GiftsGunnarGiftReactionDwarvishHelm1}}",
+				"AcceptGift_(O)685": "{{i18n:GiftsGunnarGiftReactionBait{{Random:1++2++3|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)557": "{{i18n:GiftsGunnarGiftReactionPetrifiedSlime1}}",
+				"AcceptGift_(O)167": "{{i18n:GiftsGunnarGiftReactionJojaCola1}}",
+				"AcceptGift_(O)684": "{{i18n:GiftsGunnarGiftReactionBugMeat1}}",
+				"AcceptGift_(O)109": "{{i18n:GiftsGunnarGiftReactionAncientSword1}}",
+				"AcceptGift_(O)398": "{{i18n:GiftsGunnarGiftReactionGrapes{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)874": "{{i18n:GiftsGunnarGiftReactionBugSteak1}}",
+				"AcceptGift_category_minerals": "{{i18n:GiftsGunnarGiftReactionCategoryMinerals{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_category_gems": "{{i18n:GiftsGunnarGiftReactionCategoryMinerals{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)StardropTea": "{{i18n:GiftsGunnarGiftReactionStardropTea}}",
+				"AcceptGift_(O)226": "{{i18n:GiftsGunnarGiftReactionSpicyEel1}}",
+				"AcceptGift_(O)260": "{{i18n:GiftsGunnarGiftReactionHotPepper1}}",
+				"AcceptGift_(O)215": "{{i18n:GiftsGunnarGiftReactionPepperPoppers1}}",
+				"AcceptGift_(O)SkillBook_1": "{{i18n:GiftsGunnarGiftReactionSkillBook1}}",
+				"AcceptGift_(O)Book_Bombs": "{{i18n:GiftsGunnarGiftReactionBookBombs}}",
+				"AcceptGift_(O)SkillBook_4": "{{i18n:GiftsGunnarGiftReactionSkillBook4}}",
+				"AcceptGift_(O)Book_Defense": "{{i18n:GiftsGunnarGiftReactionBookDefense}}",
+				"AcceptGift_(O)Book_Void": "{{i18n:GiftsGunnarGiftReactionBookVoid}}",
+				"AcceptGift_(O)Book_Marlon": "{{i18n:GiftsGunnarGiftReactionBookMarlon}}",
+				"AcceptGift_(O)459": "{{i18n:GiftsGunnarGiftReactionMead}}",
+				"AcceptGift_(O)276": "{{i18n:GiftsGunnarGiftReactionPumpkin{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)421": "{{i18n:GiftsGunnarGiftReactionSunflower}}",
+				"AcceptGift_(O)838": "{{i18n:GiftsGunnarGiftReactionBlueDiscus}}",
+				"AcceptGift_(O)799": "{{i18n:GiftsGunnarGiftReactionSpookFish}}",
+				"AcceptGift_(O)170": "{{i18n:GiftsGunnarGiftReactionBrokenGlasses.{{Random:1++2++3++4++5++6++7++8++9++10|inputSeparator=++}}}}",
+				"AcceptGift_(O)286": "{{i18n:Gunnar.GiftReaction.Bomb.{{Random:1++2++3++4++5|inputSeparator=++}}}}",
+				"AcceptGift_(O)287": "{{i18n:Gunnar.GiftReaction.Bomb.{{Random:1++2++3++4++5|inputSeparator=++}}}}",
+				"AcceptGift_(O)288": "{{i18n:Gunnar.GiftReaction.Bomb.{{Random:1++2++3++4++5|inputSeparator=++}}}}",
+
+				"AcceptGift_(O)MadDog.HashtagBearFam_BrazierSecretAlfredo": "{{i18n:GiftsGunnarGiftReactionMadDogBSA}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SondraAutumnCookie": "{{i18n:GiftsGunnarGiftReactionMadDogAutumnCookie}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SondraSpringtimeShortbread": "{{i18n:GiftsGunnarGiftReactionMadDogSpringtimeSB}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SondraWinterBar": "{{i18n:GiftsGunnarGiftReactionMadDogWinterBar}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SondraSummerCake": "{{i18n:GiftsGunnarGiftReactionMadDogSummerCake}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_TriangleGrilledCheese": "{{i18n:GiftsGunnarGiftReactionMadDogTGC}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GudrunPerfectRamen": "{{i18n:GiftsGunnarGiftReactionMadDogGudrunRamen}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarPerfectRamen": "{{i18n:GiftsGunnarGiftReactionMadDogGunnarRamen}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SondraPerfectRamen": "{{i18n:GiftsGunnarGiftReactionMadDogSondraRamen}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SigurdPerfectRamen": "{{i18n:GiftsGunnarGiftReactionMadDogSigRamen}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_PeachJoja": "{{i18n:GiftsGunnarGiftReactionMadDogPeachJoja}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_PumpkinJoja": "{{i18n:GiftsGunnarGiftReactionMadDogPumpkinJoja}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeach": "{{i18n:GiftsGunnarGiftReactionMadDogFerskenPeach}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeachCobbler": "{{i18n:GiftsGunnarGiftReactionMadDogFPC}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SlicedPeaches": "{{i18n:GiftsGunnarGiftReactionMadDogSlicedPeaches}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_HoneyWheatBread": "{{i18n:GiftsGunnarGiftReactionMadDogHWB}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_SesameBrownBread": "{{i18n:GiftsGunnarGiftReactionMadDogSBB}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_CornbreadMuffins": "{{i18n:GiftsGunnarGiftReactionMadDogCBM}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_BananaBread": "{{i18n:GiftsGunnarGiftReactionMadDogBB}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_RoseCupcakes": "{{i18n:GiftsGunnarGiftReactionMadDogRC}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_TTBrownies": "{{i18n:GiftsGunnarGiftReactionMadDogTTB}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_HoneyCakes": "{{i18n:GiftsGunnarGiftReactionHoneyCakes}}",
+				"AcceptGift_food_caritas_bakery_item": "{{i18n:Gunnar.GiftReaction.BearFam.food_caritas_bakery_item}}",
+				"AcceptGift_food_caritas_savory_item": "{{i18n:Gunnar.GiftReaction.BearFam.food_caritas_bakery_item}}",
+				"AcceptGift_maddog_bearfam_coffee_item": "{{i18n:Gunnar.GiftReaction.BearFam.maddog_bearfam_coffee_item}}",
+
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeach_Mead": "{{i18n:GiftsGunnarGiftReactionFerskenMead}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeach_Mead_Tankard": "{{i18n:GiftsGunnarGiftReactionMeadTankard}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeach_PotentMead": "{{i18n:Gunnar.GiftReaction.FerskenPeachPotentMead}}",
+
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarThirdPotion": "{{i18n:GiftsGunnarGiftReactionMadDogThirdPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarPerfectPotion": "{{i18n:GiftsGunnarGiftReactionMadDogPerfectPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarPhoenixDown": "{{i18n:GiftsGunnarGiftReactionMadDogPhoenixDown}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarRemedyAll": "{{i18n:GiftsGunnarGiftReactionMadDogRemedyAll}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_NineHerbsCharm": "{{i18n:GiftsGunnarGiftReactionMadDogNineHerbsCharm}}",
+
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarBadPotion": "{{i18n:GiftsGunnarGiftReactionMadDogBadPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarFirstPotion": "{{i18n:GiftsGunnarGiftReactionMadDogFirstPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarMysteryPotion": "{{i18n:GiftsGunnarGiftReactionMadDogMysteryPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarSecondPotion": "{{i18n:GiftsGunnarGiftReactionMadDogSecondPotion}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_GunnarWeirdPotion": "{{i18n:GiftsGunnarGiftReactionMadDogWeirdPotion}}",
+
+				"RejectItem_gunnar_potion_item": "{{i18n:Gunnar.GiftReaction.BearFam.gunnar_potion_item}}",
+
+				"AcceptGift_(O)MadDog.HashtagBearFam_FerskenPeach_GingerBeer": "{{i18n:Gunnar.GiftReaction.BearFam.FerskenPeach_GingerBeer}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_StoneBrambleBerry_GingerBeer": "{{i18n:Gunnar.GiftReaction.BearFam.StoneBrambleBerry_GingerBeer}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_StoneBrambleJam": "{{i18n:Gunnar.GiftReaction.BearFam.StoneBrambleJam}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_BrambleBerryPie": "{{i18n:Gunnar.GiftReaction.BearFam.BrambleBerryPie}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_DronningMaud": "{{i18n:Gunnar.GiftReaction.BearFam.DronningMaud}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_StoneBrambleBerry": "{{i18n:Gunnar.GiftReaction.BearFam.StoneBrambleBerry}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_StoneBrambleSeed": "{{i18n:Gunnar.GiftReaction.BearFam.StoneBrambleSeed}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_JojaFloat": "{{i18n:Gunnar.GiftReaction.BearFam.JojaFloat}}",
+				"AcceptGift_(O)MadDog.HashtagBearFam_Citrus_City_Gin_Sour": "{{i18n:Gunnar.GiftReaction.BearFam.Citrus_City_Gin_Sour}}",
+				//negative
+				"AcceptGift_(O)651": "{{i18n:GiftsGunnarGiftReactionPoppyseedMuffin1}}",
+				"AcceptGift_(O)413": "{{i18n:GiftsGunnarGiftReactionBlueSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)437": "{{i18n:GiftsGunnarGiftReactionRedSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)439": "{{i18n:GiftsGunnarGiftReactionPurpleSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)680": "{{i18n:GiftsGunnarGiftReactionGreenSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)857": "{{i18n:GiftsGunnarGiftReactionTigerSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Gold_Slime_Egg": "{{i18n:GiftsGunnarGiftReactionTigerSlimeEgg1{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)766": "{{i18n:GiftsGunnarGiftReactionSlime{{Random:1++2|inputSeparator=++}}}}",
+				"AcceptGift_(O)WWWA.AutographedPhoto": "{{i18n:GiftsGunnarGiftReactionAnAutographedPhoto}}",
+				"AcceptGift_(O)WWWA.GenuineAutograph": "{{i18n:GiftsGunnarGiftReactionAGenuineAutographedPhoto}}",
+				"reject_EastScarp_Vintage_Ruby_Ring": "{{i18n:GiftsGunnarGiftReactionESRubyRing}}",
+				"RejectItem_(O)EastScarp_Vintage_Ruby_Ring": "{{i18n:GiftsGunnarGiftReactionESRubyRing}}",
+
+				//birthday
+				"AcceptBirthdayGift_(O)121": "{{i18n:BirthdayGiftReactionGunnarDwarvishHelm}}",
+				"AcceptBirthdayGift_(O)685": "{{i18n:BirthdayGiftReactionGunnarBait{{Random:1++2++3++4++5|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)774": "{{i18n:BirthdayGiftReactionGunnarBait{{Random:1++2++3++4++5|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)908": "{{i18n:BirthdayGiftReactionGunnarBait{{Random:1++2++3++4++5|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)DeluxeBait": "{{i18n:BirthdayGiftReactionGunnarBait{{Random:1++2++3++4++5|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)ChallengeBait": "{{i18n:BirthdayGiftReactionGunnarBait{{Random:1++2++3++4++5|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)557": "{{i18n:BirthdayGiftReactionGunnarPetrifiedSlime}}",
+				"AcceptBirthdayGift_(O)167": "{{i18n:BirthdayGiftReactionGunnarJojaCola{{BearFamGlobalToken}}}}",
+				"AcceptBirthdayGift_(O)874": "{{i18n:BirthdayGiftReactionGunnarBugSteak}}",
+				"AcceptBirthdayGift_(O)109": "{{i18n:BirthdayGiftReactionGunnarAncientSword}}",
+				"AcceptBirthdayGift_(O)MadDog.HashtagBearFam_Citrus_City_Gin_Sour": "{{i18n:Gunnar.BirthdayGiftReaction.BearFam.Citrus_City_Gin_Sour}}",
+
+				//rodney
+				"AcceptGift_(O)WWWA.Book.ArcanaCatcherPrunus": "{{i18n:GiftsGunnarGiftReactionPrunusBook}}",
+				"AcceptGift_(O)WWWA.Book.ArtifactOrCutlery": "{{i18n:GiftsGunnarGiftReactionCutleryBook}}",
+				"AcceptGift_(O)WWWA.Book.CrabsAndWhyIHateThem": "{{i18n:GiftsGunnarGiftReactionHateCrabsBook}}",
+				"AcceptGift_(O)WWWA.Book.DeferenceArlington": "{{i18n:GiftsGunnarGiftReactionArlingtonBook}}",
+				"AcceptGift_(O)WWWA.Book.FishingForDumbDumbs": "{{i18n:GiftsGunnarGiftReactionFishingDumbBook}}",
+				"AcceptGift_(O)WWWA.Book.GettingChicksToLoveYou": "{{i18n:GiftsGunnarGiftReactionShaneChicksBook}}",
+				"AcceptGift_(O)WWWA.Book.Goblins": "{{i18n:GiftsGunnarGiftReactionGoblinsBook}}",
+				"AcceptGift_(O)WWWA.Book.GuideToSculptingWithGold": "{{i18n:GiftsGunnarGiftReactionGoldSculptBook}}",
+				"AcceptGift_(O)WWWA.Book.HerpetologyOfFerngill": "{{i18n:GiftsGunnarGiftReactionHerpetologyBook}}",
+				"AcceptGift_(O)WWWA.Book.LunarkinTrollTales": "{{i18n:GiftsGunnarGiftReactionLunarkinBook}}",
+				"AcceptGift_(O)WWWA.Book.MysteriesOfTheDwarves": "{{i18n:GiftsGunnarGiftReactionMysteryDwarfBook}}",
+				"AcceptGift_(O)WWWA.Book.PepperRexes": "{{i18n:GiftsGunnarGiftReactionPepperRexBook}}",
+				"AcceptGift_(O)WWWA.Book.TheBookOfYoba": "{{i18n:GiftsGunnarGiftReactionBoYBook}}",
+				"AcceptGift_(O)WWWA.Book.TheGreatBookOfSlimes": "{{i18n:GiftsGunnarGiftReactionGreatSlimesBook}}",
+				"AcceptGift_(O)WWWA.Book.TheGreatTomeOfMayo": "{{i18n:GiftsGunnarGiftReactionMayoTomeBook}}",
+				"AcceptGift_(O)WWWA.Book.TheJojaConspiracy": "{{i18n:GiftsGunnarGiftReactionJojaConspiracyBook}}",
+				"AcceptGift_(O)WWWA.Book.TheTarotRevealed": "{{i18n:GiftsGunnarGiftReactionTarotRevealBook}}",
+				"AcceptGift_(O)WWWA.Book.WhyPepperRexesAreTheBest": "{{i18n:GiftsGunnarGiftReactionBestPepperRexBook}}",
+				//PITV
+				"AcceptGift_(O)sapphicsaph_pitv.PridePop": "{{i18n:GiftsGunnarGiftReactionpitvPridePop}}",
+				"AcceptGift_(O)sapphicsaph_pitv.BiBerryMuffin": "{{i18n:GiftsGunnarGiftReactionpitvBiBerryMuffin}}",
+				//Cornucopia
+				"AcceptGift_herb_item": "{{i18n:GiftsGunnarGiftReactionHerbItem}}",
+				"AcceptGift_(O)Cornucopia_CottonBoll": "{{i18n:GiftsGunnarGiftReactionCornucopiaCottonBoll}}",
+				"AcceptGift_nut_item": "{{i18n:GiftsGunnarGiftReactionCornucopiaNutItem}}",
+				"AcceptGift_chili_item": "{{i18n:GiftsGunnarGiftReactionChiliItem}}",
+				"AcceptGift_mushroom_item": "{{i18n:GiftsGunnarGiftReactionMushroomItem}}",
+				"AcceptGift_(O)Cornucopia_JuniperBerries": "{{i18n:GiftsGunnarGiftReactionCornucopiaJuniperBerries}}",
+				"AcceptGift_(O)Cornucopia_Peppercorn": "{{i18n:GiftsGunnarGiftReactionCornucopiaPeppercorn}}",
+				"AcceptGift_(O)Cornucopia_Aloe": "{{i18n:GiftsGunnarGiftReactionCornucopiaAloe}}",
+				"AcceptGift_(O)Cornucopia_Turmeric": "{{i18n:GiftsGunnarGiftReactionCornucopiaTurmeric}}",
+				"RejectItem_(O)Cornucopia_Durian": "{{i18n:GiftsGunnarGiftReactionCornucopiaDurian}}",
+				"AcceptGift_alcohol_item": "{{i18n:GiftsGunnarGiftReactionAlcoholItem}}",
+				"AcceptGift_(O)Cornucopia_Chamomile": "{{i18n:GiftsGunnarGiftReactionCornucopiaChamomile}}",
+				"AcceptGift_(O)Cornucopia_Daisy": "{{i18n:GiftsGunnarGiftReactionCornucopiaDaisy.{{Relationship:MadDog.HashtagBearFam.Gunnar |contains=Dating, Engaged, Married}}}}",
+				"AcceptGift_(O)Cornucopia_Lavender": "{{i18n:GiftsGunnarGiftReactionCornucopiaLavender}}",
+				"AcceptGift_(O)QL_Lavender": "{{i18n:GiftsGunnarGiftReactionCornucopiaLavender}}",
+				"AcceptGift_(O)Cornucopia_Wolfsbane": "{{i18n:GiftsGunnarGiftReactionCornucopiaWolfsbane}}",
+				"RejectItem_(O)Cornucopia_EssentialOil": "{{i18n:GiftsGunnarGiftReactionCornucopiaEssentialOil}}",
+				"AcceptGift_(O)Cornucopia_Beeswax": "{{i18n:GiftsGunnarGiftReactionCornucopiaBeeswax}}",
+				"AcceptGift_(O)Cornucopia_CopperThread": "{{i18n:GiftsGunnarGiftReactionCornucopiaCopperThread}}",
+				"AcceptGift_(O)Cornucopia_GoldThread": "{{i18n:GiftsGunnarGiftReactionCornucopiaGoldThread}}",
+				"AcceptGift_(O)Cornucopia_IridiumThread": "{{i18n:GiftsGunnarGiftReactionCornucopiaIridiumThread}}",
+				"AcceptGift_(O)Cornucopia_SilveryThread": "{{i18n:GiftsGunnarGiftReactionCornucopiaSilveryThread}}",
+				"AcceptGift_(O)Cornucopia_Twine": "{{i18n:GiftsGunnarGiftReactionCornucopiaTwine}}",
+				"AcceptGift_(O)Cornucopia_Moonshine": "{{i18n:GiftsGunnarGiftReactionCornucopiaMoonshine{{BearFamGlobalToken}}}}",
+				"RejectItem_(O)Cornucopia_MintChipIceCream": "{{i18n:GiftsGunnarGiftReactionCornucopiaMintChipIceCream}}",
+				"AcceptGift_(O)Cornucopia_Rum": "{{i18n:GiftsGunnarGiftReactionCornucopiaRum}}",
+				"AcceptGift_(O)Cornucopia_Tequila": "{{i18n:GiftsGunnarGiftReactionCornucopiaTequila}}",
+				"AcceptGift_(O)Cornucopia_Absinthe": "{{i18n:GiftsGunnarGiftReactionCornucopiaAbsinthe}}",
+				//ES, FC, SnS
+				"RejectItem_(O)Fellowclown.PC_AdáuulaCakes": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_TropaWine": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaTail": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FirePepper": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_StuffedMidnightCarp": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaTailPudding": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FirePepperMeatPie": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MidnightSurpise": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MovoraptorEgg": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MovoraptorMayo": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaWhiskey": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaClaw": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaTongue": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FairyCap": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ZinfazuIcecream": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_PaneekiStirFry": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_PopachiniStew": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HoneyGopper": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_BudJelly": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ChocoBar": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HoneyDrops": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_RainbowHoneyPichi": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ChocoFrog": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_JellyBellyBumbleBees": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SnowPop": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_BayDrop": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_GreenAppleHoneyPop": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_CherryBlossomHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SnowHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SunshineHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HotChoco": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MidnightBubbly": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MegaWrap": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_KingsRangoonDish": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SweetenBreadPudding": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HoneyCrumble": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ButtonFruitCake": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_YohoHash": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ChocoBun": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaDoughnut": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_CapWedges": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LoMaCakes": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_IceBerryWine": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FarmhandsSupper": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_WarpRootTea": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LavaPop": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_MilkCoffee": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_EnchantedDrink": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FireSnapper": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaEye": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_BellPods": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LureBerries": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DarkTuff": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_CaveFlower": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FairyFingerTea": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DarkTuffWedges": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_AdáuulaStalks": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ZinfazuFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_TropaFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_IceBerries": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_Paneeki": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LavaHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SeafoamHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ChocoFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ButtonFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_YohoFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LemonberryJuice": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_AcornCake": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FrenchDodoEgg": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DodoMayo": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ToughenTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_SootheingCure": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_PeircingShot": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_CucaSerum": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_Popachini": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_Páneeki": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ButterTuff": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_StoneShroom": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HeavyRoot": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FairyFingers": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LureBerryJuice": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_Cucumaba": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_TwistedBread": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_VoidHoney": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DeepCaveFruit": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DeepCaveFruitJuice": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_WarpRoot": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FireSnapperEssence": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DefensiveBrew": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_RootJuice": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaTailTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FairyFingerTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaEyeTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_GreenThumbTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ProtectiveTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_EssenceOfLuck": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_RestingTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_EnchantedTonic": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_StoneShroomExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FireSnapperExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaTailExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_FairyFingersExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DragaEyeExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_BellPodsExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_LureBerriesExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_DarkTuffExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_HeavyRootExtract": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_ArcaCoin": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_GaggleShrooms": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Fellowclown.PC_VultureSkull": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"AcceptGift_(O)DN.SnS_salishbourbon": "{{i18n:GiftsGunnarGiftReactionSnSsalishburbon}}",
+				"AcceptGift_(O)DN.SnS_zuzustylepizza": "{{i18n:GiftsGunnarGiftReactionSnSzuzustylepizza}}",
+				"AcceptGift_(O)DN.SnS_zuzustylebagelwithlox": "{{i18n:GiftsGunnarGiftReactionSnSzuzustylebagelwithlox}}",
+				"AcceptGift_(O)DN.SnS_zuzustylecheesecake": "{{i18n:GiftsGunnarGiftReactionSnSzuzustylecheesecake}}",
+				"AcceptGift_(O)DN.SnS_glowingpolyporemushrooms": "{{i18n:GiftsGunnarGiftReactionSnSglowingpolyporemushrooms}}",
+				"AcceptGift_(O)DN.SnS_ancientelderberry": "{{i18n:GiftsGunnarGiftReactionSnSancientelderberry{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_verdantpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_matrixpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_pistachiopotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_dahliapotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_toirneachpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_scarletpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_heatherpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_zydratepotion": "{{i18n:Gunnar.GiftReaction.SnS.zydratepotion}}",
+				"AcceptGift_(O)DN.SnS_slushiepotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_mcdougalpotion": "{{i18n:Gunnar.GiftReaction.SnS.potion{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)DN.SnS_orangegingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_blueberrygingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_pineapplegingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_rhubarbgingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_strawberrygingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_peachgingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_ancientelderberrygingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.ancientelderberrygingerbeer}}",
+				"AcceptGift_(O)DN.SnS_ancientappleberrygingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_ancienthuckleberrygingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)DN.SnS_ancientfruitgingerbeer": "{{i18n:Gunnar.GiftReaction.SnS.gingerbeer}}",
+				"AcceptGift_(O)EastScarp_Rosas_Spanakopita": "{{i18n:GiftsGunnarGiftReactionRosaSpanakopita}}",
+				"AcceptGift_(O)Fellowclown.AND_WhiteTruffle": "{{i18n:GiftsGunnarGiftReactionFCANDWhiteTruffle}}",
+				"RejectItem_(O)EastScarp_Rosas_Baklava": "{{i18n:GiftsGunnarGiftReactionRosaBaklava}}",
+				"AcceptGift_(O)TenebrousNova.EliDylan.CP_TenebrousNova.EnD.SanguineHeart": "{{i18n:GiftsGunnarGiftReactionENDSanguineHeart}}",
+				"AcceptGift_(O)TenebrousNova.EliDylan.CP_TenebrousNova.EnD.FrogspawnCoral": "{{i18n:GiftsGunnarGiftReactionFrogspawnCoral}}",
+				"AcceptGift_(O)DN.SnS_Arrow": "{{i18n:GiftsGunnarGiftReactionSnS_Arrow}}",
+				"AcceptGift_(O)DN.SnS_FirestormArrow": "{{i18n:GiftsGunnarGiftReactionSnS_FirestormArrow}}",
+				"AcceptGift_(O)DN.SnS_IcicleArrow": "{{i18n:GiftsGunnarGiftReactionSnS_IcicleArrow}}",
+				"AcceptGift_(O)DN.SnS_RicochetArrow": "{{i18n:GiftsGunnarGiftReactionSnS_RicochetArrow}}",
+				"AcceptGift_(O)DN.SnS_WindwakerArrow": "{{i18n:GiftsGunnarGiftReactionSnS_WindwakerArrow}}",
+				"AcceptGift_(O)DN.SnS_LightbringerArrow": "{{i18n:GiftsGunnarGiftReactionSnS_LightbringerArrow}}",
+				"AcceptGift_(O)7thAxis.DitR_Items.ExpiredMegaBomb": "{{i18n:GiftsGunnarGiftReactionDitRExpiredMegaBomb{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)CITV_GrizzlyTuberFries": "{{i18n:Gunnar.GiftReaction.CITV.GrizzlyTuberFries}}",
+				"AcceptGift_(O)CITV_BerryCurrantFruitLeather": "{{i18n:Gunnar.GiftReaction.CITV.BerryCurrantFruitLeather}}",
+				"AcceptGift_(O)CITV_GrizzlyTuber": "{{i18n:Gunnar.GiftReaction.CITV.GrizzlyTuber}}",
+				"AcceptGift_(O)CITV_MuscovyFeather": "{{i18n:Gunnar.GiftReaction.CITV.MuscovyFeather}}",
+				"AcceptGift_(O)CITV_TurkeyFeather": "{{i18n:Gunnar.GiftReaction.CITV.TurkeyFeather}}",
+				"RejectItem_(O)Fellowclown.PC_ArkaCoin": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				//VMV
+				"AcceptGift_(O)Lumisteria.MtVapius_BlueAgathe": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVBlueAgathe}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_Treasures_GiantTusk": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVGiantTusk}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_Treasures_OldMinerLamp": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVOldMinerLamp}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_Treasures_OldShield": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVOldShield}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_GalaxyFruit": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVGalaxyFruit}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_GoblinGentian": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVGoblinGentian}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_BlackChanterelle": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVBlackChanterelle}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_Porchini": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVPorchini}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_BirchSap": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVBirchSap}}",
+				"AcceptGift_(O)Lumisteria.MtVapius_WoodgoatMushroom": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVWoodgoatMushroom}}",
+				"RejectItem_(O)Lumisteria.MtVapius_WeirdCoins": "{{i18n:GiftsGunnarGiftReactionLumisteriaVMVWeirdCoins}}",
+				//DTZ
+				"AcceptGift_(O)DTZ.DowntownZuzuCP_BigBurger": "{{i18n:GiftsGunnarGiftReactionBigBurger}}",
+				"AcceptGift_(O)DTZ.DowntownZuzuCP_ZuzuSignatureCocktail": "{{i18n:GiftsGunnarGiftReactionZuzuSignatureCocktail}}",
+				"AcceptGift_(O)DTZ.DowntownZuzuCP_Cider": "{{i18n:GiftsGunnarGiftReactionCider}}",
+				//Wildflour
+				"RejectItem_incense_item": "{{i18n:GiftsGunnarGiftReactionWFIncenseItem}}",
+				"RejectItem_sachet_item": "{{i18n:GiftsGunnarGiftReactionWFSatchetItem}}",
+				"RejectItem_wildflour_botanical_item": "{{i18n:GiftsGunnarGiftReactionWFBotanicalItem}}",
+				"RejectItem_(O)wildflour.atelierfrozen_coconut_popsicle": "{{i18n:GiftsGunnarGiftReactionWFatelierfrozen_coconut_popsicle}}",
+				"AcceptGift_(O)wildflour.ateliermakeup_forest_echo": "{{i18n:Gunnar.GiftReaction.wildflour.forest_echo}}",
+				"AcceptGift_(O)Wildflour.AtelierGoods_Forest_Echo": "{{i18n:Gunnar.GiftReaction.wildflour.forest_echo}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_amber_juice": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_jade_juice": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_lapis_juice": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_pearl_juice": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_apple_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_apricot_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_cherry_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_mango_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_orange_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_peach_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_pomegranate_elixir": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_ambrosia_apple_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_moongold_apricot_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_ladyfinger_banana_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_sour_cherry_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_sunset_mango_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_blood_orange_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_snow_peach_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_eversweet_pomegranate_ale": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_ambrosia_apple_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_moongold_apricot_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_ladyfinger_banana_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_sunset_mango_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_sour_cherry_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_blood_orange_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_snow_peach_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.alesxmeads_eversweet_pomegranate_mead": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierfrozen_cheesecake_froyo": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.atelierfrozen_cake_froyo": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_(O)wildflour.gourmetpantry_caramel_syrup": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_magical_fruit_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_magical_flower_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_magical_mushroom_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_magical_forage_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Faerie}}",
+				"RejectItem_ground_coffee_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_wildflour_coffee_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_wildflour_iced_tea_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_kombucha_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_yogurt_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_(O)wildflour.atelierjuicebar_FruitBoba": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_tea_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_wildflour_bouquet_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_wildflour_perfume_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_dried_flower_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_sundae_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_wildflour_candle_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"RejectItem_soap_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Generic}}",
+				"AcceptGift_lotion_item": "{{i18n:Gunnar.GiftReaction.Wildflour.Lotion}}",
+				"AcceptGift_nail_polish_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_blush_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_cleanser_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_powder_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_lipstick_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_lipgloss_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_mascara_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_palette_item": "{{i18n:Gunnar.GiftReaction.Wildflour.makeup{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)HXW.Mixology_raspberry_lemon_drop": "{{i18n:Gunnar.GiftReaction.HxWMixology.raspberry_lemon_drop}}",
+				"AcceptGift_(O)HXW.Mixology_gin_tonic": "{{i18n:Gunnar.GiftReaction.HxWMixology.gin_tonic}}",
+				"AcceptGift_(O)HXW.Mixology_spirited_away": "{{i18n:Gunnar.GiftReaction.HxWMixology.spirited_away}}",
+				"AcceptGift_(O)HXW.Mixology_frozen_margarita": "{{i18n:Gunnar.GiftReaction.HxWMixology.frozen_margarita}}",
+				"AcceptGift_(O)wildflour.ateliermakeup_virgo_lotion": "{{i18n:Gunnar.GiftReaction.Wildflour.VirgoLotion}}",
+				"AcceptGift_(O)Wildflour.AtelierGoods_Virgo_Lotion": "{{i18n:Gunnar.GiftReaction.Wildflour.VirgoLotion}}",
+				"AcceptGift_(O)HXW.FreshlyBaked_baguettes": "{{i18n:Gunnar.GiftReaction.HxWBakery.baguettes}}",
+				"AcceptGift_(O)HXW.FreshlyBaked_croissants": "{{i18n:Gunnar.GiftReaction.HxWBakery.croissants}}",
+				"RejectItem_(O)HXW.FreshlyBaked_celebration_cake": "{{i18n:Gunnar.GiftReaction.HxWBakery.Faerie}}",
+				"AcceptGift_(O)Wildflour.AtelierGoods_Baguettes": "{{i18n:Gunnar.GiftReaction.HxWBakery.baguettes}}",
+				"AcceptGift_(O)Wildflour.AtelierGoods_Croissants": "{{i18n:Gunnar.GiftReaction.HxWBakery.croissants}}",
+				//misc mods
+				"AcceptGift_(O)yourdorkbrains_ConiferInfusedVodka": "{{i18n:GiftsGunnarGiftReactionyourdorkbrains_ConiferInfusedVodka}}",
+				"AcceptGift_(O)yourdorkbrains_PineNeedleTincture": "{{i18n:GiftsGunnarGiftReactionyourdorkbrains_PineNeedleTincture}}",
+				"AcceptGift_(O)VoidWitchCult.CP.TheFishmongerNPC_mouthwateringfishburger": "{{i18n:Gunnar.GiftReaction.Void.mouthwateringfishburger}}",
+				"AcceptGift_(O)VoidWitchCult.CP.TheFishmongerNPC_petrichor": "{{i18n:Gunnar.GiftReaction.Void.petrichor}}",
+				"RejectItem_(O)ApryllForever.CPPolyamorySweet_AineFlower": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)ApryllForever.CPPolyamorySweet_AtagartisPendant": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)ApryllForever.CPPolyamorySweet_MermaidBouquet": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)ApryllForever.CPPolyamorySweet_RoomieBGone": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"AcceptGift_(O)miru.forestamber_AmberResinLiquid": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberResinLiquid}}",
+				"AcceptGift_(O)miru.forestamber_AmberShovel": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberShovel}}",
+				"AcceptGift_(O)miru.forestamber_AmberCowboyBoots": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberCowboyBoots}}",
+				"AcceptGift_(O)miru.forestamber_AmberHandaxe": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberHandaxe}}",
+				"AcceptGift_(O)miru.forestamber_AmberHelm": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberHelm}}",
+				"AcceptGift_(O)miru.forestamber_AmberSword": "{{i18n:Gunnar.GiftReaction.miruforestamber.AmberSword}}",
+				"AcceptGift_(O)miru.forestamber_JadeKohakutou": "{{i18n:Gunnar.GiftReaction.miruforestamber.JadeKohakutou}}",
+				"AcceptGift_(O)DuchessIvy.ShadowRecipes_Savory_Squid_Stew": "{{i18n:Gunnar.GiftReaction.DuchessIvySR.Savory_Squid_Stew}}",
+				"AcceptGift_(O)DuchessIvy.ShadowRecipes_Void_Cake": "{{i18n:Gunnar.GiftReaction.DuchessIvySR_Void_Cake}}",
+				"AcceptGift_(O)CyberZ.NewRecipes_Mushroom_Soup": "{{i18n:Gunnar.GiftReaction.CyberZNR.Mushroom_Soup}}",
+				"AcceptGift_(O)CyberZ.NewRecipes_Fugu": "{{i18n:Gunnar.GiftReaction.CyberZNR.Fugu}}",
+				"AcceptGift_Sushi_fish": "{{i18n:Gunnar.GiftReaction.BeazNeesTSP.sushifish{{Random:1++2++3|inputSeparator=++}}{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)cosmicRetribution.HiddenCropRecipes_CarrotGingerSoup": "{{i18n:Gunnar.GiftReaction.HiddenCropRecipe.CarrotGingerSoup}}",
+				"AcceptGift_(O)stinkyvicki_SlimeEggSouffle": "{{i18n:Gunnar.GiftReaction.DeliciousinStardew.SlimeFood{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)stinkyvicki_SlimeJellySandwich": "{{i18n:Gunnar.GiftReaction.DeliciousinStardew.SlimeFood{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)stinkyvicki_SlimeTorte": "{{i18n:Gunnar.GiftReaction.DeliciousinStardew.SlimeFood{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)stinkyvicki_Slimeade": "{{i18n:Gunnar.GiftReaction.DeliciousinStardew.SlimeFood{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)stinkyvicki_RoastedBug": "{{i18n:Gunnar.GiftReaction.DeliciousinStardew.RoastedBug}}",
+				"AcceptGfit_(O)Aimon111.CharityDSA_Cert_PreventionofCrueltytoSlimes": "{{i18n:Gunnar.GiftReaction.AimonCharityMod.PreventionofCrueltytoSlimes}}",
+				"AcceptGift_(O)Tulaash.IridiumChef_Steak_And_Pasta": "{{i18n:Gunnar.GiftReaction.IridiumChef.SteakandPasta}}",
+				"AcceptGift_(O)Tulaash.IridiumChef_Beer_Battered_Onion_Rings": "{{i18n:Gunnar.GiftReaction.IridiumChef.BeerBatteredOnionRings}}",
+				"AcceptGift_(O)AvalonMFX.CPLoveFestival_BoxOfChocolates": "{{i18n:Gunnar.ReceiveGift.LoveFest.BoxOfChocolates.{{GunIsRomanced}}{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)queermoth.bcgcm_hotChocolate": "{{i18n:Gunnar.GiftReaction.BCGCM.hotChocolate}}",
+				"RejectItem_potion_item_consumable": "{{i18n:Gunnar.GiftReaction.GenericPotionReject}}",
+				"AcceptGift_(O)appleseed.BCP.FeltSlime": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltSlime}}",
+				"AcceptGift_bauble_material": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.bauble_material.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltRockCrab": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltGrub": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltBat": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltDustSprite": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltGhost": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltSkeleton": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltSquidKid": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltMetalHead": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltHauntedSkull": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltSerpent": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltMummy": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)appleseed.BCP.FeltDinosaur": "{{i18n:Gunnar.GiftReaction.appleseed.BCP.FeltMonster.{{Random:1++2++3|inputSeparator=++}}}}",
+				"AcceptGift_(O)HeyKatu.CulinaryDelight_sweet_potato_fries": "{{i18n:Gunnar.GiftReaction.HeyKatuCulinaryDelight.sweet_potato_fries}}",
+				"AcceptGift_(O)HeyKatu.CulinaryDelight_spicy_chocolate_bar": "{{i18n:Gunnar.GiftReaction.HeyKatuCulinaryDelight.spicy_chocolate_bar}}",
+				"AcceptGift_(O)HeyKatu.CulinaryDelight_enchiladas": "{{i18n:Gunnar.GiftReaction.HeyKatuCulinaryDelight.enchiladas}}",
+				"AcceptGift_(O)HeyKatu.CulinaryDelight_sweet_potato_mash": "{{i18n:Gunnar.GiftReaction.HeyKatuCulinaryDelight.sweet_potato_mash}}",
+
+				//sve
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Super_Joja_Cola": "{{i18n:Gunnar.ReceiveGift.SVE.Super_Joja_Cola}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Monster_Mushroom": "{{i18n:Gunnar.ReceiveGift.SVE.Monster_Mushroom}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Monster_Fruit": "{{i18n:Gunnar.ReceiveGift.SVE.Monster_Fruit}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Void_Soul": "{{i18n:Gunnar.ReceiveGift.SVE.Void_Soul}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Void_Shard": "{{i18n:Gunnar.ReceiveGift.SVE.Void_Shard}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Void_Pebble": "{{i18n:Gunnar.ReceiveGift.SVE.Void_Pebble}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Big_Bark_Burger": "{{i18n:Gunnar.ReceiveGift.SVE.Big_Bark_Burger}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Lightning_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Lightning_Elixir}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Hero_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Hero_Elixir}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Haste_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Haste_Elixir}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Gravity_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Gravity_Elixir}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Barbarian_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Barbarian_Elixir}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Armor_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Armor_Elixir{{BearFamGlobalToken}}}}",
+				"AcceptGift_(O)FlashShifter.StardewValleyExpandedCP_Aegis_Elixir": "{{i18n:Gunnar.ReceiveGift.SVE.Aegis_Elixir}}",
+				"RejectItem_(O)FlashShifter.StardewValleyExpandedCP_Aurora_Vineyard_Property_Deed": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)FlashShifter.StardewValleyExpandedCP_Golden_Key": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)FlashShifter.StardewValleyExpandedCP_Lance's_Schedule": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)FlashShifter.StardewValleyExpandedCP_Property_Deed": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				//rsv
+				"RejectItem_(O)Rafseazz.RSVCP_Kedi_Delight": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Freddie_s_Sword": "{{i18n:GenericRejectDialogue.QuestItem.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Old_Lucky_Foxtail_Charm": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Richard_s_Glasses": "{{i18n:GenericRejectDialogue.QuestItem.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Yuuma_s_Ring": "{{i18n:GenericRejectDialogue.QuestItem.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Entombed_Ring": "{{i18n:GenericRejectDialogue1.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Spiritual_Essence": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Mistbloom_Syrup": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Kek_s_Small_Dream": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"RejectItem_(O)Rafseazz.RSVCP_Kek_s_Style_Shortcake": "{{i18n:GenericRejectDialogue.Gunnar}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Tropic_Mango_Cake": "{{i18n:Gunnar.GiftReaction.RSV.Tropic_Mango_Cake}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Zesty_Tuna": "{{i18n:Gunnar.GiftReaction.RSV.Zesty_Tuna}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Ridgeside_Monkshood": "{{i18n:Gunnar.GiftReaction.RSV.Ridgeside_Monkshood}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Sierra_Wintergreen": "{{i18n:Gunnar.GiftReaction.RSV.Sierra_Wintergreen}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Hollowed_Bear": "{{i18n:Gunnar.GiftReaction.RSV.Hollowed_Bear}}",
+				"AcceptGift_(O)Rafseazz.RSVCP_Inked_Fossil": "{{i18n:Gunnar.GiftReaction.RSV.Inked_Fossil}}",
+				//mnf
+				"AcceptGift_(O)MNF.MoreNewFish_fishing_elixir": "{{i18n:Gunnar.GiftReaction.MNF.fishing_elixir}}",
+				//"AcceptGift_(O)MNF.MoreNewFish_i_voted_sticker": "{{i18n:Gunnar.GiftReaction.MNF.i_voted_sticker.{{Claw.NoTownNoMayor}}}}",
+				"AcceptGift_(O)MNF.MoreNewFish_void_algae": "{{i18n:Gunnar.GiftReaction.MNF.void_algae}}",
+				"AcceptGift_(O)MNF.MoreNewFish_dumbo_octopus": "{{i18n:Gunnar.GiftReaction.MNF.dumbo_octopus}}"
+			}
+		},
+		//daily
+		{
+			"LogName": "Dialogue - 0-4",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue04.{{Random:{{Range: 1, 30}}}}}}"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Dialogue - 0-4 - Seasonal",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue04.{{season}}.{{Random:{{Range: 1, 5}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Query: {{Random: {{Range: 1, 15}}|key=GunnarSeasonA}} = 1": true
+			}
+		},
+		{
+			"LogName": "Dialogue - 6-10 Platonic",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue610.{{Random:{{Range: 1, 60}}}}}}"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Hearts:MadDog.HashtagBearFam.Gunnar": "{{Range: 5, 10}}"
+			}
+		},
+		{
+			"LogName": "Dialogue - 6 - 10 Seasonal Platonic - Seasonal",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue610.{{season}}.{{Random:{{Range: 1, 5}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Query: {{Random: {{Range: 1, 15}}|key=GunnarSeasonB}} = 1": true,
+				"Hearts:MadDog.HashtagBearFam.Gunnar": "{{Range: 5, 10}}"
+			}
+		},
+		{
+			"LogName": "Dialogue - Bonus Override",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:Gunnar.AboutZuzu.{{Random:{{Range: 1, 15}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Query: {{Random:{{Range: 1, 50}}|key=GunnarAboutZuzu}} = 1": true
+			}
+		},
+		//////////////////////////////////////////////////////////////////////////////////////
+		{
+			"LogName": "Dialogue - 8-10 Romantic", //GunnarRomance decided in my config.json and established in my content.json
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue810R.{{GunnarRomanceDialogueType}}.{{Random:{{Range: 1, 25}}|key={{Time}}}}{{GunnarSpousePetName}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Relationship:MadDog.HashtagBearFam.Gunnar": "Dating, Engaged, Married",
+				//"Hearts:MadDog.HashtagBearFam.Gunnar": "{{Range: 8, 14}}",
+				"Query: {{Random: {{Range: 1, 6}}|key=RomanceGunnar}} = 1": true
+			}
+		},
+		{
+			"LogName": "Dialogue - Bonus Override",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:Gunnar.RomanticHints.{{Random:{{Range: 1, 15}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"Query: {{Random: {{Range: 1, 7}}|key=GunPotentialRomance}} = 1": true,
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=GunnarFlirtsBack": true,
+				"HasFlag |contains=GunnarDating": false
+			}
+		},
+
+
+
+		{
+			"LogName": "Bouquet - Gunnar - No",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"RejectItem_(O)458": "{{i18n:Gunnar.GiftReaction.Bouquet.NotYet}}"
+			},
+			"When": {
+				"HasFlag |contains=GunnarDateable": false
+
+			}
+		},
+		{
+			"LogName": "Bouquet - Gunnar - Yes",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"AcceptBouquet": "{{i18n:Gunnar.GiftReaction.Bouquet.Ready}}#$action AddMail Current GunnarDating"
+			},
+			"When": {
+				"HasFlag |contains=GunnarDateable": true
+			}
+		},
+		{
+			"LogName": "Pendant - Gunnar - No",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"RejectItem_(O)460": "{{i18n:Gunnar.GiftReaction.Pendant.NotYet}}"
+			},
+			"When": {
+				"HasFlag |contains=GunnarMarriable": false,
+				"HasConversationTopic |contains=GunnarCollisionDate": false
+
+			}
+		},
+		{
+			"LogName": "Pendant - Gunnar - No",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"RejectItem_(O)460": "{{i18n:Gunnar.GiftReaction.Pendant.NotYet}}"
+			},
+			"When": {
+				"HasFlag |contains=GunnarMarriable": true,
+				"HasConversationTopic |contains=GunnarCollisionDate": true
+
+			}
+		},
+		{
+			"LogName": "Pendant - Gunnar - Yes",
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"RejectItem_(O)460": "{{i18n:Gunnar.GiftReaction.Pendant.Ready}}#$action spacechase0.SpaceCore_PlayEvent MadDog.BearFam.GunnarProposalEvent false"
+			},
+			"When": {
+				"HasFlag |contains=GunnarMarriable": true,
+				"HasConversationTopic |contains=GunnarCollisionDate": false
+			}
+		},
+		{
+			"LogName": "Engagement Dialogue - Gunnar",
+			"Action": "EditData",
+			"Target": "Data/EngagementDialogue",
+			"Entries": {
+
+				"MadDog.HashtagBearFam.Gunnar0": "{{i18n:Gunnar.Dialogue.Engagement.First}}",
+				"MadDog.HashtagBearFam.Gunnar1": "{{i18n:Gunnar.Dialogue.Engagement.Second}}",
+				"MadDog.HashtagBearFam.Gunnar2": "{{i18n:Gunnar.Dialogue.Engagement.Third}}"
+			},
+			"When": {
+				"Relationship:MadDog.HashtagBearFam.Gunnar": "Engaged, Married"
+			}
+		},
+		{
+			"LogName": "Wedding Strings - Gunnar",
+			"Action": "EditData",
+			"Target": "Strings/StringsFromCSFiles",
+			"Entries": {
+				"MadDog.HashtagBearFam.Gunnar_Engaged": "{{i18n:GunnarEngaged}}",
+				"MadDog.HashtagBearFam.Gunnar_AfterWedding": "{{i18n:GunnarAfterWedding}}"
+			},
+			"When": {
+				"Relationship:MadDog.HashtagBearFam.Gunnar": "Engaged, Married"
+			}
+		},
+		{
+			"LogName": "Wedding Ceremony Strings - Gunnar",
+			"Action": "EditData",
+			"Target": "Strings/StringsFromCSFiles",
+			"Entries": {
+				"Utility.cs.5367": "{{i18n:Gunnar.Dialogue.Marriage.1}}",
+				"Utility.cs.5369": "{{i18n:Gunnar.Dialogue.Marriage.1}}",
+				"Utility.cs.5371": "{{i18n:Gunnar.Dialogue.Marriage.2}}",
+				"Utility.cs.5373": "{{i18n:Gunnar.Dialogue.Marriage.2}}",
+				"Utility.cs.5375": "{{i18n:Gunnar.Dialogue.Marriage.2}}",
+				"Utility.cs.5377": "{{i18n:Gunnar.Dialogue.Marriage.2}}"
+			},
+			"When": {
+				"Relationship:MadDog.HashtagBearFam.Gunnar": "Engaged"
+			}
+		},
+
+		/*{
+			"LogName": "Dialogue - 8-10 Romantic - Both, Both is Good", //GunnarRomance decided in my config.json and established in my content.json
+			"Action": "EditData",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogue810R.{{Random:Chaste, Spicy}}.{{Random:{{Range: 1, 25}}|key={{Time}}}}{{GunnarSpousePetName}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			//"Condition": "PLAYER_NPC_RELATIONSHIP current MadDog.HashtagBearFam.Gunnar Dating Engaged Married",
+			"When": {
+				"GunnarRomanceAll": true,
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Relationship:MadDog.HashtagBearFam.Gunnar": "Dating, Engaged, Married",
+				"Hearts:MadDog.HashtagBearFam.Gunnar": "{{Range: 8, 10}}",
+				"Query: {{Random: {{Range: 1, 12}}|key=RomanceGunnar}} = 1": true
+			}
+		},
+		*/
+
+		//crossover dialogue
+		//////////////////////////////////////////////////////////////////////////////////////
+		//Birthday Zone
+		{
+			"LogName": "Gunnar Birthday Commentary - ED",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"winter_5_{{ThisYear}}": "{{i18n:Gunnar.Birthday.ED.Eli}}",
+				"fall_17_{{ThisYear}}": "{{i18n:Gunnar.Birthday.ED.Dylan}}"
+			},
+			"When": {
+				"HasMod |contains=TenebrousNova.EliDylan.CP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - Rodney",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"summer_2_{{ThisYear}}": "{{i18n:Gunnar.Birthday.ROB.Rodney{{BearFamGlobalToken}}}}"
+			},
+			"When": {
+				"HasMod |contains=TheFrenchDodo.RodneyOBrien": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - Nora",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"fall_3_{{ThisYear}}": "{{i18n:Gunnar.Birthday.NtH.Nora}}"
+			},
+			"When": {
+				"HasMod |contains=Bagi.Nora.CP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - DiTR",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"spring_11_{{ThisYear}}": "{{i18n:Gunnar.Birthday.DiTR.Eve}}",
+				"fall_7_{{ThisYear}}": "{{i18n:Gunnar.Birthday.DiTR.Trace}}"
+			},
+			"When": {
+				"HasMod |contains=7thAxis.DitR.CP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - SnS",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"fall_24_{{ThisYear}}": "{{i18n:Gunnar.Birthday.SnS.Mateo.{{HasSeenEvent |contains=SnS.Ch1.Mateo.0}}}}",
+				"summer_17_{{ThisYear}}": "{{i18n:Gunnar.Birthday.SnS.Cirrus.{{HasSeenEvent |contains=SnS.Ch3.Cirrus.1}}}}"
+			},
+			"When": {
+				"HasMod |contains=DN.SnS": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - MGC",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"winter_10_{{ThisYear}}": "{{i18n:Gunnar.Birthday.MGC.Cambria}}"
+			},
+			"When": {
+				"HasMod |contains=Squeaks.MGC.CP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - SVE",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"winter_18_{{ThisYear}}": "{{i18n:Gunnar.Birthday.SVE.Marlon{{BearFamGlobalToken}}}}"
+			},
+			"When": {
+				"HasMod |contains=FlashShifter.StardewValleyExpandedCP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		{
+			"LogName": "Gunnar Birthday Commentary - RSV",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"spring_16_{{ThisYear}}": "{{i18n:Gunnar.Birthday.RSV.Philip}}"
+			},
+			"When": {
+				"HasMod |contains=Rafseazz.RSVCP": true,
+				"HasFlag |contains=BearFamExtraMembers": true
+			}
+		},
+		//////////////////////////////////////////////////////////////////////////////////////
+		//Eli and Dylan
+		{
+			"LogName": "Gunnar ED Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueED.{{Random:{{Range: 1, 10}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=TenebrousNova.EliDylan.CP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=EDgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Rodney O'Brien (later include Edwina, Meredith)
+		{
+			"LogName": "Gunnar Rodney O'Brien Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueROB.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=TheFrenchDodo.RodneyOBrien": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=ROBgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Nora the Herpetologist
+		{
+			"LogName": "Gunnar Nora Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueNtH.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Bagi.Nora.CP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=NtHgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Diamond in the Rough
+		{
+			"LogName": "Gunnar DitR Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueLotV.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=7thAxis.DitR.CP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=DitRgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Sword and Sorcery
+		{
+			"LogName": "Gunnar SnS Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueSnS.{{Random:{{Range: 1, 3}}|key={{Time}}{{GunnarRandomTokens}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=DN.SnS": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=SnSgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Plum Forrest + Family
+		{
+			"LogName": "Gunnar Plum Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialoguePFAF.{{Random:{{Range: 1, 3}}|key={{Time}}{{GunnarRandomTokens}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=AgentPhoenixCupcake.cp.PlumForrest": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=PFAFgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Metalcore Goes Cottagecore
+		{
+			"LogName": "Gunnar MGC Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueMGC.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Squeaks.MGC.CP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=MGCgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Clown Cinematic Universe Zone
+		//Traveling Dreamer - A New Dream
+		/*{
+			"LogName": "Gunnar Barron & John Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueFCAND.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Fellowclown.AND": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=FCTDgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Passerby Cemetary now contains Settling Waters, Magical Family, The Wanderer.
+		{
+			"LogName": "Gunnar Passerby Cemetary Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueFCPC.{{Random:{{Range: 1, 3}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Fellowclown.PC": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=FCPCgun}} = 1": true //key needs differentiating per mod
+			}
+		},*/
+		//Andrew 'Verse
+		{
+			"LogName": "Gunnar A Pelican Town Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueAPT.{{Random:{{Range: 1, 3}}|key={{Time}}}}{{BearFamGlobalToken}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=AndrewJC.APelicanTown": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=APTgun}} = 1": true //key needs differentiating per mod    //Abbreviation for key here
+			}
+		},
+		{
+			"LogName": "Gunnar Coalpoint Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueCPF.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=AndrewJC.CoalPointFarm": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=CPFgun}} = 1": true //key needs differentiating per mod    //Abbreviation for key here
+			}
+		},
+		//Standalone NPCs
+		/*{
+			"LogName": "Gunnar YtA Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueYtA.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=yri.yri": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=YtAGun}} = 1": true //key needs differentiating per mod
+			}
+		},*/
+		{
+			"LogName": "Gunnar ARV Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueARV.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasMod |contains=Himetarts.ARV.CP": true,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=ARVGun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		{
+			"LogName": "Gunnar Lucikiel Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueLuc.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Arknir.Lucikiel": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=LucGun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		{
+			"LogName": "Gunnar Lavril Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueLav.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Arknir27.Lavril": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=LavGun}} = 1": true //key needs differentiating per mod
+			}
+		},
+
+		//standalone NPCs - TBD as 1.6 mods are made available
+		/* place holder template
+     {
+      "LogName": "Gunnar XXXXX Commentary", //mod name here
+      "Action": "EditData",
+      "Priority": "Late",
+		"Update": "OnLocationChange",
+      "Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+      "Entries": {
+        "{{WeekDay}}": "{{i18n:GunnarDialogueXXXXXXXXXX.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+      },
+      "When": { 
+		"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+		"HasFlag |contains=BearFamExtraMembers": true,
+        "HasMod |contains=X": true, //MOD ID HERE
+        "Query: {{Random: {{Range: 1, 50}}|key=XXXXXgun}} = 1": true //key needs differentiating per mod    //Abbreviation for key here
+      }
+    }
+     */
+
+		//expansions
+		//DTZ
+		{
+			"LogName": "Gunnar DTZ Commentary", //mod name here
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueDTZ.{{Random:{{Range: 1, 5}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=DTZ.DowntownZuzuCP": true, //MOD ID HERE
+				"Query: {{Random: {{Range: 1, 50}}|key=DTZgun}} = 1": true //key needs differentiating per mod    //Abbreviation for key here
+			}
+		},
+		//Stardew Valley Expanded
+		{
+			"LogName": "Gunnar SVE Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueSVE.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=FlashShifter.StardewValleyExpandedCP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=SVEgun}} = 1": true //key needs differentiating per mod
+			}
+		},
+		//Ridgeside Village
+		{
+			"LogName": "Gunnar RSV Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueRSV.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Rafseazz.RSVCP": true,
+				"Query: {{Random: {{Range: 1, 50}}|key=RSVgun}} = 1": true //key needs differentiating per mod
+			}
+		}
+		/*
+		//Visit Mount Vapius VMV
+		{
+			"LogName": "Gunnar VMV Commentary",
+			"Action": "EditData",
+			"Priority": "Late",
+			"Update": "OnLocationChange",
+			"Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+			"Entries": {
+				"{{WeekDay}}": "{{i18n:GunnarDialogueVMV.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+			},
+			"When": {
+				"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+				"HasFlag |contains=BearFamExtraMembers": true,
+				"HasMod |contains=Lumisteria.MtVapius": true, //(no public alpha or release yet!!!!!!!!!!!!)
+				"Query: {{Random: {{Range: 1, 50}}|key=VMVgun}} = 1": true //key needs differentiating per mod   
+			}
+		}
+		*/
+		//Sunberry Village SBV
+		/* {
+      "LogName": "Gunnar SBV Commentary", 
+      "Action": "EditData",
+      "Priority": "Late",
+		"Update": "OnLocationChange",
+      "Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+      "Entries": {
+        "{{WeekDay}}": "{{i18n:GunnarDialogueSBV.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+      },
+      "When": { 
+		"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+		"HasFlag |contains=BearFamExtraMembers": true,
+        "HasMod |contains=skellady.SBVCP": true, //MOD ID HERE - TBD (no public alpha or release yet!!!!!!!!!!!!)
+        "Query: {{Random: {{Range: 1, 50}}|key=SBVgun}} = 1": true //key needs differentiating per mod    
+      }
+    }
+    */
+		//TBD Expansions depending on 1.6 - Cape Stardew, Adventurer Guild Expanded, Defense Division, Boarding House
+		/* place holder template
+     {
+      "LogName": "Gunnar XXXXX Commentary", //mod name here
+      "Action": "EditData",
+      "Priority": "Late",
+		"Update": "OnLocationChange",
+      "Target": "Characters/Dialogue/MadDog.HashtagBearFam.Gunnar",
+      "Entries": {
+        "{{WeekDay}}": "{{i18n:GunnarDialogueXXXXXXXXXX.{{Random:{{Range: 1, 3}}|key={{Time}}}}}}#$action AddMail Current MadDogGunnar_OverrideSeenToday received"
+      },
+      "When": { 
+		"HasFlag |contains=MadDogGunnar_OverrideSeenToday": false,
+		"HasFlag |contains=BearFamExtraMembers": true,
+        "HasMod |contains=X": true, //MOD ID HERE
+        "Query: {{Random: {{Range: 1, 50}}|key=XXXXXgun}} = 1": true //key needs differentiating per mod    //Abbreviation for key here
+      }
+    }
+     */
+	]
+}
+

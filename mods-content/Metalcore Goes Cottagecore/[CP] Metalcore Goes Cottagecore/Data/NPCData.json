@@ -1,0 +1,185 @@
+{
+  "Changes": [
+    {
+      "LogName": "NPC Manifestation",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "Otter.Cambria": {
+          "DisplayName": "{{i18n:Name.Cambria}}",
+          "Gender": "Female",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Shy",
+          "Optimism": "Neutral",
+          "BirthSeason": "Winter",
+          "BirthDay": 11,
+          "HomeRegion": "Town",
+          "CanBeRomanced": "{{CambriaRomance}}",
+          "ExcludeFromPerfectionScore": false,
+          "EndSlideShow": "Hidden",
+          "DumpsterDiveFriendshipEffect": 1,
+          "DumpsterDiveEmote": 7,
+          "SpawnIfMissing": true,
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "{{ModID}}_CCHouse",
+              "Tile": {
+                "X": 4,
+                "Y": 14
+              },
+              "Direction": "Down"
+            }
+          ],
+          "Appearance": [
+            {
+              "ID": "Spring",
+              "Season": "Spring",
+              "Indoors": true,
+              "Portrait": "Portraits/spring_Otter.Cambria",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/spring.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Summer",
+              "Season": "Summer",
+              "Indoors": true,
+              "Portrait": "Portraits/summer_Otter.Cambria",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/summer.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Fall",
+              "Season": "Fall",
+              "Indoors": true,
+              "Portrait": "Portraits/fall_Otter.Cambria",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/fall.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Winter",
+              "Season": "Winter",
+              "Indoors": true,
+              "Portrait": "Portraits/winter_Otter.Cambria",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/winter.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Island",
+              "Portrait": "Portraits/Otter.Cambria_beach",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/island.png}}",
+              "IsIslandAttire": true,
+              "Precedence": -10,
+              "Weight": 1
+            },
+            {
+              "ID": "Spirit's Eve",
+              "Condition": "Any \"LOCATION_NAME Target EastScarp_VillageInn_SpiritEve, SEASON_DAY fall 27\"",
+              "Portrait": "Portraits/spiritseve_Otter.Cambria",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/spiritseve.png}}",
+              "Precedence": -20
+            }
+          ]
+        },
+        "Otter.Orchid": {
+          "DisplayName": "{{i18n:Name.Orchid}}",
+          "Gender": "Female",
+          "Age": "Child",
+          "Manner": "Rude",
+          "SocialAnxiety": "Neutral",
+          "Optimism": "Neutral",
+          "BirthSeason": "Fall",
+          "BirthDay": 28,
+          "HomeRegion": "Town",
+          "SocialTab": "HiddenAlways",
+          "CanSocialize": "FALSE",
+          "IntroductionsQuest": false,
+          "ExcludeFromPerfectionScore": true,
+          "EndSlideShow": "Hidden",
+          "SpawnIfMissing": true,
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "EastScarp_LoresCove",
+              "Tile": {
+                "X": 34,
+                "Y": 16
+              },
+              "Direction": "Down"
+            }
+          ],
+          "Appearance": [
+            {
+              "ID": "Spring",
+              "Season": "Spring",
+              "Indoors": true,
+              "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/spring.png}}",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/spring.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Summer",
+              "Season": "Summer",
+              "Indoors": true,
+              "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/summer.png}}",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/summer.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Fall",
+              "Season": "Fall",
+              "Indoors": true,
+              "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/fall.png}}",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/fall.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            },
+            {
+              "ID": "Winter",
+              "Season": "Winter",
+              "Indoors": true,
+              "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/winter.png}}",
+              "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/winter.png}}",
+              "Precedence": 0,
+              "Weight": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Gift Tastes Empty Data",
+      "Action": "EditData",
+      "Target": "Data/NPCGiftTastes",
+      "Entries": {
+        "Otter.Cambria": "//////////"
+      }
+    },
+    {
+      "LogName": "Gift Tastes",
+      "Action": "EditData",
+      "Target": "Data/NPCGiftTastes",
+      "Fields": {
+        "Otter.Cambria": {
+          "0": "{{i18n:gifts.Cambria.love}}",
+          "1": "{{i18n:ext.patch.npcgifttastes.otter-cambria.1.f34766}}",
+          "2": "{{i18n:gifts.Cambria.like}}",
+          "3": "{{i18n:ext.patch.npcgifttastes.otter-cambria.3.46b87d}}",
+          "4": "{{i18n:gifts.Cambria.dislike}}",
+          "5": "{{i18n:ext.patch.npcgifttastes.otter-cambria.5.fc0992}}",
+          "6": "{{i18n:gifts.Cambria.hate}}",
+          "7": "{{i18n:ext.patch.npcgifttastes.otter-cambria.7.0c4705}}",
+          "8": "{{i18n:gifts.Cambria.neutral}}",
+          "9": "{{i18n:ext.patch.npcgifttastes.otter-cambria.9.e3d019}}"
+        }
+      }
+    }
+  ]
+}

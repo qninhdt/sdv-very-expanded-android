@@ -17,7 +17,7 @@ namespace StardewModdingAPI.Mobile.Adb;
 /// file and feeds each new line into the normal SMAPI console queue:
 /// </para>
 /// <code>
-/// adb shell "echo 'play_ogg FallInRidgeside' &gt;&gt; /storage/emulated/0/Android/data/abc.smapi.gameloader/files/adb-commands.txt"
+/// adb shell "echo 'play_ogg FallInRidgeside' &gt;&gt; /storage/emulated/0/Android/data/com.qninhdt.svve/files/adb-commands.txt"
 /// </code>
 /// <para>Use <c>scripts/smapi-adb.sh</c> / <c>scripts/smapi-adb.ps1</c> to avoid typing the path.</para>
 /// </summary>

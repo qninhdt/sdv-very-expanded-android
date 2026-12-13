@@ -12,7 +12,7 @@ using System.Xml.Linq;
 
 namespace Launcher.UI;
 
-/// <summary>อ่าน/import/export save ใน Android/data/abc.smapi.gameloader/files/Saves</summary>
+/// <summary>อ่าน/import/export save ใน Android/data/com.qninhdt.svve/files/Saves</summary>
 internal static class SaveManagerTool
 {
     const string SavesDirName = "Saves";

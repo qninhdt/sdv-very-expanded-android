@@ -103,10 +103,12 @@ def parse_smapi_json(text: str):
             else:
                 out.append(c)
                 i += 1
-    cleaned = re.sub(r",\s*([}\]])", r"\1", "".join(out))
-    # Quote bare numeric object keys used by some SMAPI JSON5 files (e.g. Data/Quests Fields { 2: "..." })
-    cleaned = re.sub(r'([{,\s])(\d+)\s*:', r'\1"\2":', cleaned)
-    return json.loads(cleaned)
+    parts = re.split(r'("(?:[^"\\]|\\.)*")', "".join(out))
+    # Rewrite JSON syntax between quoted strings so numbers in dialogue stay intact.
+    for index in range(0, len(parts), 2):
+        part = re.sub(r",\s*([}\]])", r"\1", parts[index])
+        parts[index] = re.sub(r'([{,\s])(\d+)\s*:', r'\1"\2":', part)
+    return json.loads("".join(parts))
 
 
 def write_strict_json(path: Path, data: dict, sort_keys: bool = True):
@@ -1237,7 +1239,8 @@ def _strip_gender_split_for_len(raw_vi: str, raw_en: str) -> tuple[str, str]:
 
 def _strip_sdv_tokens(val: str) -> str:
     """Strip Stardew/SMAPI formatting, dialogue conditions, and tags for prose analysis."""
-    s = _RE_QUERY.sub(" ", val)
+    s = re.sub(r"\\(?:pause +\d+|emote +[^\s\\]+ +\d+(?: +true)?)(?=\s|\\|$)", " ", val)
+    s = _RE_QUERY.sub(" ", s)
     s = _RE_CP_TOK.sub(" ", s)
     s = _RE_GENDER_TOK.sub(" X ", s)
     s = _RE_BRACE_TOK.sub(" X ", s)

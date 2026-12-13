@@ -8,9 +8,11 @@ ANDROID_SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
 JAVA_SDK="${JAVA_HOME:-$HOME/Android/jdk}"
 
 echo "=== [1/3] Building SMAPI Android 4.5.2.1 (AnyCPU Android Release) ==="
+# Rebuilding unchanged sources must not force a runtime download.
+BUILD_ID=$(python3 "$ROOT/tools/release_inputs.py" smapi)
 dotnet build "$ROOT/smapi/src/SMAPI/SMAPI.csproj" \
     -c "Android Release" \
-    -p:Platform=AnyCPU \
+    -p:SmapiBuildCode="$BUILD_ID" -p:IncludeSourceRevisionInInformationalVersion=false -p:Platform=AnyCPU \
     -p:CopyToGameFolder=false \
     -p:AndroidSdkDirectory="$ANDROID_SDK" \
     -p:JavaSdkDirectory="$JAVA_SDK"

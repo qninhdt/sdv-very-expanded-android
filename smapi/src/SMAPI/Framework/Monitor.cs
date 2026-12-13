@@ -191,10 +191,6 @@ internal partial class Monitor : IMonitor
             this.LogFile.WriteLine(fullMessage);
 #if SMAPI_FOR_ANDROID
             AndroidLogger.Log(fullMessage);
-            lock (Monitor.AndroidLogLock)
-            {
-                Monitor.AndroidLogCallback?.Invoke(level, fullMessage);
-            }
 #endif
         }
     }

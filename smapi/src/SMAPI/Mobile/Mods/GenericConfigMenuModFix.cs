@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using HarmonyLib;
 using StardewModdingAPI.Events;
 using StardewModdingAPI.Framework;
+using StardewValley;
+using StardewValley.Menus;
 
 namespace StardewModdingAPI.Mobile.Mods;
 
@@ -40,7 +42,9 @@ internal static class GenericConfigMenuModFix
 
     private static void SCore_OnRenderedStepEvent(StardewValley.Mods.RenderSteps step, Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch, Microsoft.Xna.Framework.Graphics.RenderTarget2D? renderTarget)
     {
-        if (SModHooks.CurrentRenderedStep == StardewValley.Mods.RenderSteps.Overlays)
+        // The bundled GMCM only draws its title button here.
+        if (step == StardewValley.Mods.RenderSteps.Overlays
+            && Game1.activeClickableMenu is TitleMenu && TitleMenu.subMenu == null)
         {
             IModMetadata modAPI = SCore.Instance.GetModRegistry().Get("spacechase0.GenericModConfigMenu");
             ModEntry_OnRendered_MethodInfo.Invoke(modAPI.Mod, [null, new RenderedEventArgs()]);

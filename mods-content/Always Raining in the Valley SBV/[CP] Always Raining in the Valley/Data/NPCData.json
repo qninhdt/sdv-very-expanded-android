@@ -1,0 +1,205 @@
+{
+  "Changes": [
+    {
+      "LogName": "Sterling NPC Dispositions",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "Sterling": {
+          "DisplayName": "{{i18n:ext.field.characters.sterling.displayname.875811}}",
+          "Gender": "Male",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Outgoing",
+          "Optimism": "Positive",
+          "BirthSeason": "Summer",
+          "BirthDay": 15,
+          "HomeRegion": "Town",
+          "CanBeRomanced": "true",
+          "LoveInterest": null,
+          "SocializeConditions": true,
+          "ExcludeFromIntroductionsQuest": false,
+          "ExcludeFromPerfectionScore": false,
+          "EndSlideShow": "MainGroup",
+          "SpawnIfMissing": true,
+          "SocialTab": "UnknownUntilMet",
+          "Calendar": "HiddenUntilMet",
+          "ShakePortraits": [
+            24,
+            25
+          ],
+          "SpouseRoom": {
+            "MapAsset": "ARVSpouseRooms"
+          },
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "Custom_ARVHouse",
+              "Tile": {
+                "X": "29",
+                "Y": "8"
+              },
+              "Direction": "Down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Mia NPC Dispositions",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "Mia": {
+          "DisplayName": "{{i18n:ext.field.characters.mia.displayname.32b640}}",
+          "Gender": "Female",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Outgoing",
+          "Optimism": "Positive",
+          "BirthSeason": "Spring",
+          "BirthDay": 8,
+          "HomeRegion": "Town",
+          "CanBeRomanced": false,
+          "CanSocialize": false,
+          "LoveInterest": null,
+          "SocializeConditions": false,
+          "IntroductionsQuest": false,
+          "PerfectionScore": false,
+          "EndSlideShow": "MainGroup",
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "Custom_ARVHouse",
+              "Tile": {
+                "X": "17",
+                "Y": "4"
+              },
+              "Direction": "Down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Henry NPC Dispositions",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "Henry": {
+          "DisplayName": "{{i18n:ext.field.characters.henry.displayname.43057d}}",
+          "Gender": "Male",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Neutral",
+          "Optimism": "Negative",
+          "BirthSeason": "Fall",
+          "BirthDay": 23,
+          "HomeRegion": "Town",
+          "CanBeRomanced": false,
+          "CanSocialize": false,
+          "LoveInterest": null,
+          "SocializeConditions": false,
+          "IntroductionsQuest": false,
+          "PerfectionScore": false,
+          "EndSlideShow": "MainGroup",
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "Custom_ARVHouse",
+              "Tile": {
+                "X": "5",
+                "Y": "4"
+              },
+              "Direction": "Down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Muffin NPC Dispositions",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "When": {
+        "ChildGenders": "Female",
+        "Relationship:Sterling": "Married"
+      },
+      "Entries": {
+        "ARVMuffin": {
+          "DisplayName": "{{ChildNames|valueAt=0}}",
+          "Gender": "Female",
+          "Age": "Child",
+          "Manner": "Polite",
+          "SocialAnxiety": "Neutral",
+          "Optimism": "Positive",
+          "HomeRegion": "Other",
+          "CanBeRomanced": false,
+          "CanSocialize": false,
+          "LoveInterest": null,
+          "SocializeConditions": false,
+          "IntroductionsQuest": false,
+          "PerfectionScore": false,
+          "EndSlideShow": "MainGroup",
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "Custom_SBV_SunberryWarpRoom",
+              "Tile": {
+                "X": "800",
+                "Y": "800"
+              },
+              "Direction": "Down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Cookie NPC Dispositions",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "When": {
+        "ChildGenders": "Male",
+        "Relationship:Sterling": "Married"
+      },
+      "Entries": {
+        "ARVCookie": {
+          "DisplayName": "{{ChildNames|valueAt=1}}",
+          "Gender": "Male",
+          "Age": "Child",
+          "Manner": "Polite",
+          "SocialAnxiety": "Neutral",
+          "Optimism": "Positive",
+          "HomeRegion": "Other",
+          "CanBeRomanced": false,
+          "CanSocialize": false,
+          "LoveInterest": null,
+          "SocializeConditions": false,
+          "IntroductionsQuest": false,
+          "PerfectionScore": false,
+          "EndSlideShow": "MainGroup",
+          "Home": [
+            {
+              "ID": "Default",
+              "Location": "Custom_SBV_SunberryWarpRoom",
+              "Tile": {
+                "X": "801",
+                "Y": "801"
+              },
+              "Direction": "Down"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "LogName": "Gift tastes",
+      "Action": "EditData",
+      "Target": "Data/NPCGiftTastes",
+      "Entries": {
+        "Sterling": "{{i18n: Sterling.love}}/203 211 403 421 234 200/{{i18n: Sterling.like}}/-80 376 346 410 459 239 597 595 591 593/{{i18n: Sterling.dislike}}/723 272 213/{{i18n: Sterling.hate}} /612 238 493 118 282/{{i18n: Sterling.neutral}}/167 171/."
+      }
+    }
+  ]
+}

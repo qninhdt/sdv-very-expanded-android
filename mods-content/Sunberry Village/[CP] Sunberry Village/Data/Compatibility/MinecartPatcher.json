@@ -1,0 +1,49 @@
+{
+  "Changes": [
+    {
+      "LogName": "Minecart Patcher SBV Village",
+      "Action": "EditData",
+      "Target": "MinecartPatcher.Minecarts",
+      "Entries": {
+        "minecartpatcher.sunberryvillage": {
+          "LocationName": "Custom_SBV_SunberryVillage",
+          "DisplayName": "{{i18n:ext.field.minecartpatcher-mine.minecartpatcher-sunb.displayname.14db30}}",
+          "LandingPointX": 19,
+          "LandingPointY": 11,
+          "LandingPointDirection": 2,
+          "IsUnderground": false
+        }
+      }
+    },
+    {
+      "LogName": "Minecart Patcher SBV Mountain",
+      "Action": "EditData",
+      "Target": "MinecartPatcher.Minecarts",
+      "Entries": {
+        "minecartpatcher.sunberrymountain": {
+          "LocationName": "Custom_SBV_SunberryMountain",
+          "DisplayName": "{{i18n:ext.field.minecartpatcher-mine.minecartpatcher-sunb.displayname.60c5f9}}",
+          "LandingPointX": 38,
+          "LandingPointY": 10,
+          "LandingPointDirection": 2,
+          "IsUnderground": false
+        }
+      }
+    },
+    {
+      "LogName": "Minecart Patcher SBV Forest",
+      "Action": "EditData",
+      "Target": "MinecartPatcher.Minecarts",
+      "Entries": {
+        "minecartpatcher.sunberryforest": {
+          "LocationName": "Custom_SBV_SunberryForest",
+          "DisplayName": "{{i18n:ext.field.minecartpatcher-mine.minecartpatcher-sunb.displayname.0f6101}}",
+          "LandingPointX": 15,
+          "LandingPointY": 40,
+          "LandingPointDirection": 2,
+          "IsUnderground": false
+        }
+      }
+    }
+  ]
+}

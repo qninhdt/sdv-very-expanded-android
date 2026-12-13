@@ -80,7 +80,7 @@ internal static class AndroidSModHooks
         // continuously for up to 150ms per frame instead of sleeping 16.67ms VSync per GL call.
         // Every ~150ms we still return so MonoGame renders a loading frame (no ANR).
         double budgetMs = hasBgTasks ? 150.0 : 32.0;
-        var frameStopwatch = Stopwatch.StartNew();
+        long started = Stopwatch.GetTimestamp();
         int idleSpins = 0;
 
         while (true)
@@ -110,7 +110,7 @@ internal static class AndroidSModHooks
                     task.task.RunSynchronously();
                 }
 
-                if (frameStopwatch.Elapsed.TotalMilliseconds > budgetMs)
+                if (Stopwatch.GetElapsedTime(started).TotalMilliseconds > budgetMs)
                     break;
             }
 
@@ -120,7 +120,7 @@ internal static class AndroidSModHooks
                 markSkipGameUpdating = true;
             }
 
-            if (frameStopwatch.Elapsed.TotalMilliseconds >= budgetMs)
+            if (Stopwatch.GetElapsedTime(started).TotalMilliseconds >= budgetMs)
                 break;
 
             if (!HasActiveBackgroundTasks)

@@ -47,5 +47,12 @@
 		<item name="android:windowLightStatusBar">false</item>
 		<item name="android:windowLightNavigationBar">false</item>
 	</style>
+
+	<style name="Theme.SMAPILauncher.UpdateDialog" parent="Theme.SMAPILauncher">
+		<item name="android:textColorPrimary">?attr/colorOnSurface</item>
+		<item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+		<item name="colorPrimary">?attr/colorSecondary</item>
+		<item name="colorOnPrimary">?attr/colorOnSecondary</item>
+	</style>
 	
 </resources>

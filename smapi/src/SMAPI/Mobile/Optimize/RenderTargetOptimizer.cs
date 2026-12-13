@@ -15,13 +15,11 @@ using XnaRect = Microsoft.Xna.Framework.Rectangle;
 namespace StardewModdingAPI.Mobile.Optimizer;
 
 /// <summary>
-/// Wave 2 E1: RenderTarget &amp; UI Pipeline Optimizer (cuts RT switches from 15 -> 3/frame on sunny daytime frames!):
+/// Wave 2 E1: RenderTarget &amp; UI Pipeline Optimizer:
 /// 1. Defers initial <c>Game1.Draw</c> <c>uiScreen</c> bind + clear until the first <c>PushUIMode()</c> (-2 RT switches/f).
 /// 2. Zero-allocation <c>PushUIMode</c> / <c>PopUIMode</c> reading <c>GraphicsDevice._currentRenderTargetBindings</c>
 ///    directly (eliminates 3 <c>RenderTargetBinding[]</c> allocations per UI phase!).
-/// 3. Coalesces contiguous UI phases (<c>HUD -> GlobalFade -> DialogueBox -> OverlaySprites -> Menu -> Overlays</c>)
-///    so <c>uiScreen</c> stays continuously bound until <c>renderScreenBuffer</c> binds <c>null</c> (-8 RT switches/f).
-/// 4. Eliminates <c>Game1.drawMouseCursor()</c>'s redundant 0-draw <c>uiScreen -> screen -> uiScreen</c> RT ping-pong
+/// 3. Eliminates <c>Game1.drawMouseCursor()</c>'s redundant 0-draw <c>uiScreen -> screen -> uiScreen</c> RT ping-pong
 ///    and 2 unnecessary <c>SpriteBatch.End()/Begin()</c> splits on Android (-2 RT switches &amp; -2 DrawBatch/f).
 /// </summary>
 internal static class RenderTargetOptimizer
@@ -30,7 +28,6 @@ internal static class RenderTargetOptimizer
     private static FieldInfo? LastDrewMouseCursorField;
 
     private static bool UiScreenNeedsClear;
-    private static bool DeferUiPop;
 
     public static void Apply(Harmony harmony)
     {
@@ -66,7 +63,7 @@ internal static class RenderTargetOptimizer
                 );
             }
 
-            // 2. Replace PushUIMode & PopUIMode with zero-alloc + coalesced UI RT versions
+            // 2. Replace PushUIMode & PopUIMode with zero-alloc versions
             MethodInfo? pushUi = AccessTools.Method(typeof(Game1), nameof(Game1.PushUIMode));
             MethodInfo? popUi = AccessTools.Method(typeof(Game1), nameof(Game1.PopUIMode));
             if (pushUi != null && popUi != null && GetBindingsArrayDelegate != null)
@@ -75,14 +72,10 @@ internal static class RenderTargetOptimizer
                 harmony.Patch(original: popUi, prefix: new HarmonyMethod(typeof(RenderTargetOptimizer), nameof(Prefix_PopUIMode)));
             }
 
-            // 3. Enable coalesced UI mode right after DrawWorld, flush cleanly before renderScreenBuffer
-            MethodInfo? drawWorld = AccessTools.Method(typeof(Game1), "DrawWorld", new[] { typeof(GameTime), typeof(RenderTarget2D) });
+            // 3. Clear the UI render target before compositing if no UI pass has used it
             MethodInfo? renderBuf = AccessTools.Method(typeof(Game1), "renderScreenBuffer", new[] { typeof(RenderTarget2D) });
-            if (drawWorld != null && renderBuf != null)
-            {
-                harmony.Patch(original: drawWorld, postfix: new HarmonyMethod(typeof(RenderTargetOptimizer), nameof(Postfix_DrawWorld)));
+            if (renderBuf != null)
                 harmony.Patch(original: renderBuf, prefix: new HarmonyMethod(typeof(RenderTargetOptimizer), nameof(Prefix_RenderScreenBuffer)));
-            }
 
             // 4. Eliminate 0-draw uiScreen <-> screen ping-pong inside drawMouseCursor on Android
             MethodInfo? drawCursor = AccessTools.Method(typeof(Game1), nameof(Game1.drawMouseCursor));
@@ -91,7 +84,7 @@ internal static class RenderTargetOptimizer
                 harmony.Patch(original: drawCursor, prefix: new HarmonyMethod(typeof(RenderTargetOptimizer), nameof(Prefix_DrawMouseCursor)));
             }
 
-            monitor.Log("RenderTargetOptimizer: enabled Wave 2 E1 (deferred uiScreen clear, zero-alloc coalesced Push/PopUIMode, zero-switch drawMouseCursor).");
+            monitor.Log("RenderTargetOptimizer: enabled Wave 2 E1 (deferred uiScreen clear, zero-alloc Push/PopUIMode, zero-switch drawMouseCursor).");
         }
         catch (Exception ex)
         {
@@ -111,7 +104,6 @@ internal static class RenderTargetOptimizer
     public static void MarkUiScreenNeedsClear()
     {
         UiScreenNeedsClear = true;
-        DeferUiPop = false;
     }
 
     private static IEnumerable<CodeInstruction> Transpile_Game1_Draw(IEnumerable<CodeInstruction> instructions)
@@ -234,11 +226,12 @@ internal static class RenderTargetOptimizer
             {
                 Game1.SetRenderTarget(null);
             }
-            else if (!DeferUiPop)
+            else
             {
+                // DrawGreenPlacementBounds and mod overlays can draw world tiles between HUD passes.
                 GraphicsDevice gd = Game1.graphics.GraphicsDevice;
                 RenderTarget2D? current = GetCurrentBoundRt(gd);
-                if (ReferenceEquals(current, game1.uiScreen))
+                if (current != null && ReferenceEquals(current, game1.uiScreen))
                 {
                     if (Game1.nonUIRenderTarget != null && !Game1.nonUIRenderTarget.IsDisposed)
                         Game1.SetRenderTarget(Game1.nonUIRenderTarget);
@@ -248,25 +241,13 @@ internal static class RenderTargetOptimizer
             }
         }
 
-        if (!DeferUiPop)
-            Game1.nonUIRenderTarget = null;
+        Game1.nonUIRenderTarget = null;
         Game1.uiMode = false;
         return false;
     }
 
-    private static void Postfix_DrawWorld()
-    {
-        Game1? game1 = Game1.game1;
-        DeferUiPop = game1 != null
-            && game1.uiScreen != null
-            && !game1.uiScreen.IsDisposed
-            && Game1.farmEvent == null
-            && !game1.takingMapScreenshot;
-    }
-
     private static void Prefix_RenderScreenBuffer()
     {
-        DeferUiPop = false;
         Game1.nonUIRenderTarget = null;
 
         // Edge case: if a frame drew zero UI passes, ensure uiScreen is cleared before compositing

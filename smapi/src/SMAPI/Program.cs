@@ -27,6 +27,30 @@ internal class Program
     /// <summary>The assembly paths in the search folders indexed by assembly name.</summary>
     private static Dictionary<string, string>? AssemblyPathsByName;
 
+#if SMAPI_FOR_ANDROID
+    // The launcher prepares patches off the UI thread, then starts MonoGame on the resumed activity.
+    public static Action PrepareAndroid(Action<View> attach, Action<int> reportProgress)
+    {
+        AndroidModLoaderManager.ReportProgress = reportProgress;
+        AndroidPatcher.Setup();
+        AppDomain.CurrentDomain.AssemblyResolve += Program.CurrentDomain_AssemblyResolve;
+        SCore core = PrepareCore();
+        return () =>
+        {
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+            core.RunInteractively(attach);
+        };
+    }
+
+    private static SCore PrepareCore()
+    {
+        Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+        SCore core = new(EarlyConstants.AndroidModsPath, false, true);
+        AndroidPatcher.OnBeforeSCoreRun();
+        return core;
+    }
+#endif
+
     /*********
     ** Public methods
     *********/
@@ -261,13 +285,7 @@ internal class Program
 
         // load SMAPI
 #if SMAPI_FOR_ANDROID
-        developerMode = true;
-        writeToConsole = false;
-        modsPath = Path.Combine(EarlyConstants.ExternalFilesDir, "Mods");
-        SCore core = new(modsPath, writeToConsole, developerMode);
-        //before run game you should apply Harmony Patch
-        AndroidPatcher.OnBeforeSCoreRun();
-        core.RunInteractively();
+        PrepareCore().RunInteractively();
 #endif
     }
 

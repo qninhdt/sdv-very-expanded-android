@@ -7,29 +7,24 @@ export PATH="$DOTNET_ROOT:$PATH"
 ANDROID_SDK="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
 JAVA_SDK="${JAVA_HOME:-$HOME/Android/jdk}"
 CONFIG="${1:-Release}"
+SVVE_VERSION="${SVVE_VERSION:-1.0.0}"
+SVVE_CONTENT_VERSION="${SVVE_CONTENT_VERSION:-1}"
+SVVE_MIN_APP_CODE="${SVVE_MIN_APP_CODE:-1}"
+SVVE_PUBLIC_KEY="${SVVE_UPDATE_PUBLIC_KEY:-$ROOT/signing/update-public.pem}"
 ARCH="${2:-arm64}"
 
-case "$ARCH" in
-    arm64)
-        RID="android-arm64"
-        ABI="arm64-v8a"
-        LATEST_LINK="SDV-VeryExpanded-latest.apk"
-        ;;
-    x64|x86_64)
-        RID="android-x64"
-        ABI="x86_64"
-        ARCH="x64"
-        LATEST_LINK="SDV-VeryExpanded-latest-x64.apk"
-        ;;
-    *)
-        echo "ERROR: Unsupported arch '$ARCH'. Use 'arm64' or 'x64'."
-        exit 1
-        ;;
-esac
+if [ "$ARCH" != arm64 ]; then
+    echo "ERROR: SVVE supports ARM64 only." >&2
+    exit 1
+fi
+ABI="arm64-v8a"
+LATEST_LINK="SDV-VeryExpanded-latest.apk"
 
 BUNDLE_SRC="$ROOT/build/bundle"
-ASSETS_BUNDLE="$ROOT/launcher/Launcher/Assets/bundle"
-ASSETS_I18N="$ROOT/launcher/Launcher/Assets/i18n"
+ASSETS_ROOT="$ROOT/launcher/Launcher/Assets"
+ASSETS_BUNDLE="$ASSETS_ROOT/bundle"
+ASSETS_I18N="$ASSETS_ROOT/i18n"
+GAME_APK_DIR="${SVVE_GAME_APK_DIR:-$ROOT/game-refs/official-apk}"
 
 if [ ! -f "$BUNDLE_SRC/smapi.zip" ] || [ ! -f "$BUNDLE_SRC/modpack.zip" ] || [ ! -f "$BUNDLE_SRC/i18n.zip" ] || [ ! -f "$BUNDLE_SRC/bundle-manifest.json" ]; then
     echo "ERROR: build/bundle/ incomplete. Run 'make bundle' first."
@@ -42,11 +37,9 @@ if [ ! -f "$ROOT/launcher/SharedLibs/native/$ABI/libmm_exhelper.so" ]; then
 fi
 
 echo "=== [1/3] Staging Assets/bundle/ and Assets/i18n/ into Launcher ==="
-rm -rf "$ASSETS_BUNDLE" "$ASSETS_I18N"
+rm -rf "$ASSETS_BUNDLE" "$ASSETS_I18N" "$ASSETS_ROOT/Content"
 mkdir -p "$ASSETS_BUNDLE" "$ASSETS_I18N"
 ln "$BUNDLE_SRC/smapi.zip" "$ASSETS_BUNDLE/smapi.zip" 2>/dev/null || cp "$BUNDLE_SRC/smapi.zip" "$ASSETS_BUNDLE/smapi.zip"
-ln "$BUNDLE_SRC/modpack.zip" "$ASSETS_BUNDLE/modpack.zip" 2>/dev/null || cp "$BUNDLE_SRC/modpack.zip" "$ASSETS_BUNDLE/modpack.zip"
-ln "$BUNDLE_SRC/i18n.zip" "$ASSETS_BUNDLE/i18n.zip" 2>/dev/null || cp "$BUNDLE_SRC/i18n.zip" "$ASSETS_BUNDLE/i18n.zip"
 ln "$BUNDLE_SRC/bundle-manifest.json" "$ASSETS_BUNDLE/bundle-manifest.json" 2>/dev/null || cp "$BUNDLE_SRC/bundle-manifest.json" "$ASSETS_BUNDLE/bundle-manifest.json"
 for loc_file in "$ROOT"/i18n/*/_launcher.json; do
     [ -f "$loc_file" ] || continue
@@ -55,7 +48,17 @@ for loc_file in "$ROOT"/i18n/*/_launcher.json; do
     cp "$loc_file" "$ASSETS_I18N/$loc/_launcher.json"
 done
 
-echo "=== [2/3] Building Launcher APK ($CONFIG, $RID / $ABI, abc.smapi.gameloader) ==="
+python3 "$ROOT/tools/stage-game-assets.py" "$GAME_APK_DIR" "$ASSETS_ROOT"
+python3 "$ROOT/tools/stage-mod-assets.py" "$BUNDLE_SRC" "$ASSETS_BUNDLE" "$SVVE_CONTENT_VERSION" "$SVVE_MIN_APP_CODE"
+python3 "$ROOT/tools/release_inputs.py" "$ASSETS_BUNDLE"
+if [ -f "$SVVE_PUBLIC_KEY" ]; then
+    cp "$SVVE_PUBLIC_KEY" "$ASSETS_BUNDLE/update-public.pem"
+fi
+if [ -n "${SVVE_QA_RELEASE_URL:-}" ]; then
+    cp "${SVVE_QA_RELEASE_URL}" "$ASSETS_BUNDLE/qa-release-url.txt"
+fi
+
+echo "=== [2/3] Building SVVE APK ($CONFIG, $ABI, com.qninhdt.svve) ==="
 SIGN_ARGS=()
 if [ -f "$ROOT/signing/ve-release.keystore" ] && [ -f "$ROOT/signing/keystore.env" ]; then
     # shellcheck disable=SC1091
@@ -69,17 +72,18 @@ if [ -f "$ROOT/signing/ve-release.keystore" ] && [ -f "$ROOT/signing/keystore.en
     )
     echo "Using custom release keystore: signing/ve-release.keystore"
 else
-    echo "Using launcher/Launcher/debug.keystore (matches upstream SMAPI Launcher signature)"
+    echo "Using the development Android signing key"
 fi
 
 dotnet build "$ROOT/launcher/Launcher/Launcher.csproj" \
     -c "$CONFIG" \
-    -p:LauncherRid="$RID" \
+    -p:ApplicationDisplayVersion="$SVVE_VERSION" \
+    ${SVVE_VERSION_CODE:+-p:ApplicationVersion="$SVVE_VERSION_CODE"} \
     -p:AndroidSdkDirectory="$ANDROID_SDK" \
     -p:JavaSdkDirectory="$JAVA_SDK" \
     "${SIGN_ARGS[@]}"
 
-SIGNED_APK="$ROOT/launcher/Launcher/bin/$CONFIG/net11.0-android/abc.smapi.gameloader-Signed.apk"
+SIGNED_APK="$ROOT/launcher/Launcher/bin/$CONFIG/net11.0-android/com.qninhdt.svve-Signed.apk"
 if [ ! -f "$SIGNED_APK" ]; then
     echo "ERROR: Expected signed APK not found at $SIGNED_APK"
     exit 1
@@ -88,17 +92,29 @@ fi
 echo "=== [3/3] Publishing single APK to dist/ ==="
 mkdir -p "$ROOT/dist"
 BUNDLE_ID=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bundleId"])' "$BUNDLE_SRC/bundle-manifest.json")
-OUT_APK="$ROOT/dist/SDV-VeryExpanded-${BUNDLE_ID}-${CONFIG}-${ARCH}.apk"
+if [ -n "${SVVE_QA_RELEASE_URL:-}" ]; then
+    OUT_APK="$ROOT/dist/SVVE-${SVVE_VERSION}-${BUNDLE_ID}-QA-${ARCH}.apk"
+    LATEST_LINK="SVVE-QA-latest-${ARCH}.apk"
+else
+    OUT_APK="$ROOT/dist/SVVE-${SVVE_VERSION}-${BUNDLE_ID}-${CONFIG}-${ARCH}.apk"
+fi
 cp "$SIGNED_APK" "$OUT_APK"
-ln -sf "$(basename "$OUT_APK")" "$ROOT/dist/$LATEST_LINK"
 
 # Verify CoreCLR runtime (libcoreclr.so, libclrjit.so) and libmm_exhelper.so inside APK
 python3 - "$OUT_APK" "$ABI" "$ROOT/launcher/SharedLibs/native/$ABI/libmm_exhelper.so" <<'PY'
-import hashlib, sys, zipfile
+import hashlib, json, sys, zipfile
 apk, abi, expected_so = sys.argv[1], sys.argv[2], sys.argv[3]
 exp = hashlib.sha256(open(expected_so, "rb").read()).hexdigest()
 with zipfile.ZipFile(apk) as z:
     names = set(z.namelist())
+    assert names.isdisjoint(("assets/bundle/modpack.zip", "assets/bundle/i18n.zip"))
+    layout = json.loads(z.read("assets/bundle/content-layout.json"))
+    for entry in layout["files"].values():
+        info = z.getinfo("assets/bundle/" + entry["name"])
+        if entry["streamed"] and info.filename.endswith((".png", ".ogg", ".wav")):
+            assert info.compress_type == zipfile.ZIP_STORED, f"Asset must be seekable: {info.filename}"
+    for req in ("assets/bundle/game-assemblies.zip", "assets/bundle/content-index.json", "assets/Content/Minigames/TitleButtons.xnb"):
+        assert req in names, f"Missing embedded game asset: {req}"
     for req in (f"lib/{abi}/libcoreclr.so", f"lib/{abi}/libclrjit.so", f"lib/{abi}/libassembly-store.so"):
         assert req in names, f"Missing CoreCLR runtime artifact: {req}"
     got = hashlib.sha256(z.read(f"lib/{abi}/libmm_exhelper.so")).hexdigest()
@@ -106,5 +122,6 @@ assert got == exp, f"libmm_exhelper.so mismatch for {abi}: got {got}, expected {
 print(f"Verified .NET 11 CoreCLR (libcoreclr.so + libclrjit.so + libassembly-store.so) & lib/{abi}/libmm_exhelper.so SHA256 = {got[:16]}...")
 PY
 
+ln -sf "$(basename "$OUT_APK")" "$ROOT/dist/$LATEST_LINK"
 ls -lh "$OUT_APK"
 echo "=== SINGLE APK READY: $OUT_APK ==="

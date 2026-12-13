@@ -11,6 +11,7 @@ public sealed class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         var harmony = new Harmony(this.ModManifest.UniqueID);
+        PortraitSettings.Register(helper.ModRegistry, harmony);
         harmony.Patch(AccessTools.Method(typeof(SpriteBatch), nameof(SpriteBatch.Draw),
             [typeof(Texture2D), typeof(Vector2), typeof(Rectangle?), typeof(Color), typeof(float),
              typeof(Vector2), typeof(Vector2), typeof(SpriteEffects), typeof(float)]),

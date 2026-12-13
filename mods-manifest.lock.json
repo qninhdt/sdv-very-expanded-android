@@ -1,8 +1,8 @@
 {
   "sourcePack": "Stardew Valley Very Expanded.zip",
   "summary": {
-    "contentPacks": 65,
-    "prebuiltCSharp": 50,
+    "contentPacks": 77,
+    "prebuiltCSharp": 51,
     "sourceBuilt": 1,
     "disabled": 9
   },
@@ -80,6 +80,16 @@
       "ContentPackFor": "Pathoschild.ContentPatcher",
       "Path": "mods-content/Lurking in the Dark",
       "Archive": "Lurking in the Dark (ESR)-10770-3-0-11-1762323807"
+    },
+    {
+      "UniqueID": "Arknir.Jonghyuk",
+      "Name": "Sunberry NPC - Jonghyuk & Spanner",
+      "Version": "1.2.3",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] Jonghyuk",
+      "Archive": "Jonghyuk and Spanner - SBV Add-on NPCs-12000-1-2-3-1764548912"
     },
     {
       "UniqueID": "Bagi.Nora.CP",
@@ -322,6 +332,26 @@
       "Archive": "Animated Slime Eggs and Loot-5642-2-2-0-1735767864"
     },
     {
+      "UniqueID": "Himetarts.ARV.CP",
+      "Name": "Always Raining in the Valley",
+      "Version": "1.5.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley",
+      "Archive": "Always Raining in the Valley SBV-9999-1-5-1-1745279382"
+    },
+    {
+      "UniqueID": "Himetarts.ARVCC",
+      "Name": "ARV- Maximum",
+      "Version": "1.5.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "PeacefulEnd.CustomCompanions",
+      "Path": "mods-content/Always Raining in the Valley SBV/[CC] Maximum",
+      "Archive": "Always Raining in the Valley SBV-9999-1-5-1-1745279382"
+    },
+    {
       "UniqueID": "hxw.tilesheets",
       "Name": "HxW Tilesheets",
       "Version": "2.0.0",
@@ -512,6 +542,16 @@
       "Archive": "Lumisteria Tilesheets - Outdoor-10448-1-4-0-1710966924"
     },
     {
+      "UniqueID": "MadDog.HashtagBearFam",
+      "Name": "Bear Family - Custom NPCs",
+      "Version": "1.1.1",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Bear Family Custom NPCs",
+      "Archive": "BearFam-16197-1-1-1-1762614251"
+    },
+    {
       "UniqueID": "mistyspring.GiEXredux",
       "Name": "GI Extra locations - ContentPatcher",
       "Version": "1.5.1",
@@ -530,6 +570,16 @@
       "ContentPackFor": "Esca.FarmTypeManager",
       "Path": "mods-content/GI Extra Locations - Redux/[FTM] Extra GI Maps redux",
       "Archive": "Ginger Island Extra Locations - Redux-42648-1-5-1-1772362265"
+    },
+    {
+      "UniqueID": "PC.Tilesheets",
+      "Name": "PlatinumCats' Tilesheets",
+      "Version": "1.1.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/[CP] PC's Tilesheets",
+      "Archive": "PC's Tilesheets-38116-1-1-0-1768632413"
     },
     {
       "UniqueID": "Poltergeister.SeasonalCuteCharacters",
@@ -622,6 +672,36 @@
       "Archive": "Remapping 29049 1.6.1 2026-06-29T16-27Z 86fcHSMZ9"
     },
     {
+      "UniqueID": "skellady.SBVCC",
+      "Name": "Sunberry Village - Custom Companions",
+      "Version": "1.1.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "PeacefulEnd.CustomCompanions",
+      "Path": "mods-content/Sunberry Village/[CC] Sunberry Village",
+      "Archive": "Sunberry Village-11111-1-1-2-1764681571"
+    },
+    {
+      "UniqueID": "skellady.SBVCP",
+      "Name": "Sunberry Village - Content Patcher",
+      "Version": "1.1.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Sunberry Village/[CP] Sunberry Village",
+      "Archive": "Sunberry Village-11111-1-1-2-1764681571"
+    },
+    {
+      "UniqueID": "skellady.SBVFTM",
+      "Name": "Sunberry Village - Farm Type Manager",
+      "Version": "1.1.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Sunberry Village/[FTM] Sunberry Village",
+      "Archive": "Sunberry Village-11111-1-1-2-1764681571"
+    },
+    {
       "UniqueID": "SoftPandaBoi.ClintReforged",
       "Name": "[CP] Clint Reforged",
       "Version": "1.2.1",
@@ -630,6 +710,26 @@
       "ContentPackFor": "Pathoschild.ContentPatcher",
       "Path": "mods-content/[CP] Clint Reforged",
       "Archive": "Clint Reforged 1.2.1-18345-1-2-1-1713152768"
+    },
+    {
+      "UniqueID": "Squeaks.MGC.CP",
+      "Name": "Metalcore Goes Cottagecore",
+      "Version": "1.1.2",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore",
+      "Archive": "Metalcore Goes Cottagecore-29995-1-1-2-1768284295"
+    },
+    {
+      "UniqueID": "Squeaks.MGCCC",
+      "Name": "MGC - Pets",
+      "Version": "1.0.0",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "PeacefulEnd.CustomCompanions",
+      "Path": "mods-content/Metalcore Goes Cottagecore/[CC] Jupiter",
+      "Archive": "Metalcore Goes Cottagecore-29995-1-1-2-1768284295"
     },
     {
       "UniqueID": "TenebrousNova.EliDylan.CP",
@@ -690,6 +790,26 @@
       "ContentPackFor": "Pathoschild.ContentPatcher",
       "Path": "mods-content/[CP-SC] AnimatedGemstones",
       "Archive": "Animated Gemstones 1.1.8 SpaceCore conversion-4986-1-1-8-1737582404"
+    },
+    {
+      "UniqueID": "Wildflour.SASS",
+      "Name": "Rose and the Alchemist - NPCs for Sunberry Village",
+      "Version": "2.0.4",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Pathoschild.ContentPatcher",
+      "Path": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist",
+      "Archive": "Rose and The Alchemist-32385-2-0-4-1773762107"
+    },
+    {
+      "UniqueID": "Wildflour.SASS.FTM",
+      "Name": "[FTM] Rose and the Alchemist",
+      "Version": "2.0.3",
+      "Type": "content-pack",
+      "EntryDll": null,
+      "ContentPackFor": "Esca.FarmTypeManager",
+      "Path": "mods-content/Rose and the Alchemist/[FTM] Rose and the Alchemist",
+      "Archive": "Rose and The Alchemist-32385-2-0-4-1773762107"
     },
     {
       "UniqueID": "Yagisan.NPCMapLocationsForNPCs",
@@ -1190,6 +1310,16 @@
       "ContentPackFor": null,
       "Path": "mods-prebuilt/BETAS",
       "Archive": "Button's Extra Trigger Action Stuff 27100 3.5.2 2026-09-11T21-46Z KAEi8aXDI"
+    },
+    {
+      "UniqueID": "SunberryTeam.SBVSMAPI",
+      "Name": "[C#] Sunberry Village",
+      "Version": "1.1.2",
+      "Type": "prebuilt-csharp",
+      "EntryDll": "SunberryVillage.dll",
+      "ContentPackFor": null,
+      "Path": "mods-prebuilt/Sunberry Village/[C#] Sunberry Village",
+      "Archive": "Sunberry Village-11111-1-1-2-1764681571"
     },
     {
       "UniqueID": "TheMightyAmondee.EventLimiter",

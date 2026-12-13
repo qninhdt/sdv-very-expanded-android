@@ -5,11 +5,14 @@ using Android.OS;
 using Android.Text;
 using Android.Util;
 using Android.Views;
+using Android.Widget;
 using HarmonyLib;
 using Java.Util;
 using Microsoft.Xna.Framework;
 using Launcher.Game;
 using Launcher.Tool;
+using Launcher.Provisioning;
+using System.Threading.Tasks;
 using StardewValley;
 using System;
 using System.Collections.Generic;
@@ -19,11 +22,13 @@ using System.Reflection;
 namespace Launcher;
 
 [Activity(
-    Label = "Stardew Valley",
+    Label = "@string/app_name",
     Icon = "@drawable/smapi_icon",
     Theme = "@style/Theme.Splash",
-    TaskAffinity = "abc.smapi.gameloader.game",
-    Exported = false,
+    // Preserve the launcher component pinned by Android before the activities were merged.
+    Name = "crc64bc962a41db35e910.EntryActivity",
+    MainLauncher = true,
+    Exported = true,
     AlwaysRetainTaskState = true,
     LaunchMode = LaunchMode.SingleTask,
     ScreenOrientation = ScreenOrientation.SensorLandscape,
@@ -38,10 +43,15 @@ public class SMAPIActivity : AndroidGameActivity
     /// <summary>Optional hook registered by SMAPI to run background mid-day backup on the game worker thread right before pausing.</summary>
     public static Action OnWorkerThreadPausing;
 
-    Bundle currentBundle;
-    protected override void OnCreate(Bundle bundle)
+    FrameLayout root;
+    FrameLayout loading;
+    ProgressBar progress;
+    Action runGame;
+    bool resumed;
+
+    protected override async void OnCreate(Bundle bundle)
     {
-        base.OnCreate(currentBundle);
+        base.OnCreate(null);
         Console.WriteLine("SMAPIActivity.OnCreate()");
 
         //activity ถูกสร้างซ้ำใน process ที่ init เกมไปแล้ว (เช่น "Don't keep activities")
@@ -53,39 +63,111 @@ public class SMAPIActivity : AndroidGameActivity
             return;
         }
 
-        //init sdk
         Instance = this;
-        currentBundle = bundle;
+        root = new FrameLayout(this);
+        loading = new FrameLayout(this) { Clickable = true };
+        loading.SetBackgroundResource(Resource.Drawable.splash_screen);
+        progress = new ProgressBar(this, null, Android.Resource.Attribute.ProgressBarStyleHorizontal)
+        {
+            Indeterminate = true
+        };
+        loading.AddView(progress, new FrameLayout.LayoutParams(-1, -2, GravityFlags.Bottom)
+        {
+            BottomMargin = (int)(16 * Resources.DisplayMetrics.Density)
+        });
+        root.AddView(loading);
+        SetContentView(root);
         ActivityTool.Init(this);
-        GameKeepAliveService.Start(this);
+        L10nTool.Init();
+        try
+        {
+            runGame = await Task.Run(PrepareGame);
+        }
+        catch (Exception error)
+        {
+            Console.WriteLine(error);
+            if (!IsFinishing && !IsDestroyed)
+                new AlertDialog.Builder(this).SetTitle(L10nTool.T("Failed")).SetMessage(error.Message)
+                    .SetCancelable(false).SetPositiveButton(L10nTool.T("Close"), (_, _) => Finish()).Show();
+            return;
+        }
 
-        //ready
+        LaunchIfReady();
+    }
+
+    Action PrepareGame()
+    {
+        if (BundleProvisioner.TryReadBundledManifest(this) is null)
+            throw new InvalidDataException("The embedded SVVE bundle is missing.");
+
+        BundleProvisioner.Runtime.BeginLaunch();
+        BundleProvisioner.ContentStore.Recover();
+        try
+        {
+            if (BundleProvisioner.ContentStore.PendingVersion.HasValue)
+                BundleProvisioner.ContentStore.ApplyPending(ApkTool.LauncherBuildCode);
+        }
+        catch (System.Exception error) when (error is IOException or System.UnauthorizedAccessException)
+        {
+            // ApplyPending rolls back. A recovery failure stops launch rather than loading a partial pack.
+            BundleProvisioner.ContentStore.Recover();
+            System.Console.WriteLine($"SVVE content update: {error}");
+        }
+
+        if (BundleProvisioner.NeedsProvisioning(this))
+            BundleProvisioner.ProvisionInsideTask(this);
+
+        ReleaseUpdater.CleanInstalledApks();
+        UI.GameCloner.Setup();
+
+        // Bootstrap MonoMod.Core 1.4+ / Harmony 3 on .NET 11 CoreCLR for Android (Bionic)
+        AndroidCoreClrHarmonyInit.EnsureInitialized();
+
+        GameAssemblyManager.LoadAssembly(GameAssemblyManager.StardewDllName);
+
+        var harmony = new Harmony("Launcher");
+        harmony.PatchAll(typeof(SMAPIActivity).Assembly);
+        Console.WriteLine("harmony.PatchAll()");
+
+        //setup Activity
+        Console.WriteLine("try integrate main activity");
+        IntegrateStardewMainActivity();
+        Log.Setup();
+        var smapi = Assembly.LoadFrom(GetSMAPIFilePath);
+        var prepare = smapi.GetType("StardewModdingAPI.Program", true)
+            .GetMethod("PrepareAndroid", BindingFlags.Static | BindingFlags.Public);
+        Action<View> attach = view => root.AddView(view, 0);
+        return (Action)prepare.Invoke(null, new object[] { attach, (Action<int>)ShowProgress });
+    }
+
+    void ShowProgress(int value)
+    {
+        RunOnUiThread(() =>
+        {
+            if (IsDestroyed || IsFinishing)
+                return;
+            loading.Visibility = value < 0 ? ViewStates.Gone : ViewStates.Visible;
+            progress.Indeterminate = value == 0;
+            if (value > 0)
+                progress.Progress = value;
+        });
+    }
+
+    void LaunchIfReady()
+    {
+        if (runGame == null || !resumed || IsFinishing || IsDestroyed || GameSession.HasStarted)
+            return;
+
+        GameKeepAliveService.Start(this);
         LaunchGame();
     }
+
     void LaunchGame()
     {
         Console.WriteLine("try launch game");
         GameSession.HasStarted = true;
         try
         {
-            // Bootstrap MonoMod.Core 1.4+ / Harmony 3 on .NET 11 CoreCLR for Android (Bionic)
-            AndroidCoreClrHarmonyInit.EnsureInitialized();
-
-            //ready to use all assemblies & references
-            var harmony = new Harmony("Launcher");
-            harmony.PatchAll(typeof(SMAPIActivity).Assembly);
-            Console.WriteLine("harmony.PatchAll()");
-
-            //Prepare Assemblies && fix bug
-            GameAssemblyManager.LoadAssembly(GameAssemblyManager.StardewDllName);
-
-            //setup Activity
-            Console.WriteLine("try integrate main activity");
-            IntegrateStardewMainActivity();
-
-            //ready
-            Console.WriteLine("Stardew Activity Ready");
-            //fix load lib
             NativeLibManager.Loads();
 
             Stardew_OnCreate();
@@ -109,7 +191,6 @@ public class SMAPIActivity : AndroidGameActivity
     void Stardew_OnCreate()
     {
         Log.It("MainActivity.OnCreate");
-        RequestWindowFeature(WindowFeatures.NoTitle);
         if (Build.VERSION.SdkInt >= BuildVersionCodes.P)
         {
             Window.Attributes.LayoutInDisplayCutoutMode = LayoutInDisplayCutoutMode.ShortEdges;
@@ -126,21 +207,30 @@ public class SMAPIActivity : AndroidGameActivity
         SetupDisplaySettings();
         SetPaddingForMenus();
 
-        var err = StartGameWithSMAPI();
-        if (err != null)
-        {
-            ToastNotifyTool.Notify("error try run SMAPI: " + err.ToString());
-            ErrorDialogTool.Show(err);
-        }
+        RenderOnUIThread = false;
+        runGame();
     }
 
-    Game1 _game1 => Game1.game1;
+    // Keep Stardew references out of lifecycle methods until its patched assembly is loaded.
+    static void ResumeGame() => Game1.game1?.OnAppResume();
+
+    static void PauseGame()
+    {
+        if (Game1.game1 is null)
+            return;
+        Game1.game1.OnAppPause();
+        Game1.emergencyBackup();
+    }
+
     protected override void OnResume()
     {
         Log.It("MainActivity.OnResume");
         base.OnResume();
-        if (_game1 != null)
-            _game1.OnAppResume();
+        resumed = true;
+        if (GameSession.HasStarted)
+            ResumeGame();
+        else
+            LaunchIfReady();
 
         RequestedOrientation = ScreenOrientation.SensorLandscape;
         SetImmersive();
@@ -148,10 +238,9 @@ public class SMAPIActivity : AndroidGameActivity
     protected override void OnPause()
     {
         Log.It("MainActivity.OnPause");
-        if (_game1 != null)
-            _game1.OnAppPause();
-
-        Game1.emergencyBackup();
+        resumed = false;
+        if (GameSession.HasStarted)
+            PauseGame();
         base.OnPause();
     }
     protected override void OnDestroy()
@@ -164,7 +253,7 @@ public class SMAPIActivity : AndroidGameActivity
 
             // Exit the finished game process BEFORE base.OnDestroy(): AndroidGameActivity.OnDestroy()
             // invokes MonoGameAndroidGameView.Stop(), which blocks the UI thread indefinitely waiting on
-            // the worker thread and deadlocks Recents/EntryActivity across the whole app.
+            // the worker thread and deadlocks Recents across the whole app.
             if (IsFinishing || GameSession.HasStarted)
             {
                 Console.WriteLine("SMAPIActivity.OnDestroy(): exiting finished game process cleanly");
@@ -174,6 +263,14 @@ public class SMAPIActivity : AndroidGameActivity
         }
         base.OnDestroy();
     }
+    public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)
+    {
+        base.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == UI.UpdateDialog.NotificationPermissionRequest && grantResults.Length > 0
+            && grantResults[0] == Permission.Granted)
+            ReleaseUpdater.NotifyIfAvailable();
+    }
+
     public override void OnWindowFocusChanged(bool hasFocus)
     {
         base.OnWindowFocusChanged(hasFocus);
@@ -352,37 +449,6 @@ public class SMAPIActivity : AndroidGameActivity
     }
 
     static string GetSMAPIFilePath => Path.Combine(GameAssemblyManager.AssembliesDirPath, "StardewModdingAPI.dll");
-    public Exception StartGameWithSMAPI()
-    {
-        // Keep the Android looper free to acknowledge input while the game loads.
-        RenderOnUIThread = false;
-        Exception exOut = null;
-        try
-        {
-            //setup patch game vanilla
-            Log.Setup();
-
-            var smapiFilePath = GetSMAPIFilePath;
-            if (File.Exists(smapiFilePath) == false)
-            {
-                Console.WriteLine("error StardewModdingAPI.dll file not found");
-                exOut = new Exception(string.Format("Error file: {0} not found", smapiFilePath));
-            }
-
-            var smapi = Assembly.LoadFrom(smapiFilePath);
-            var programType = smapi.GetType("StardewModdingAPI.Program");
-            var mainMethod = programType.GetMethod("Main", BindingFlags.Static | BindingFlags.Public);
-            var args = new object[] { new string[] { } };
-            mainMethod.Invoke(null, args);
-        }
-        catch (Exception err)
-        {
-            Console.WriteLine("failed start SMAPI");
-            Console.WriteLine(err);
-            exOut = err;
-        }
-        return exOut;
-    }
     public void StartGameVanilla()
     {
         Console.WriteLine("try start game with vanilla");

@@ -10,7 +10,7 @@ internal static class AdbExtraTool
     public static Intent CreateStartGameIntent(Context context)
     {
         // ShortcutInfo.Builder.SetIntent บังคับ action ไม่ null ("intent's action must be set")
-        return new Intent(Intent.ActionMain, null, context, typeof(Launcher.UI.LauncherActivity))
+        return new Intent(Intent.ActionMain, null, context, typeof(SMAPIActivity))
             .PutExtra(EZ_IsClickStartGame, true);
     }
 

@@ -1,6 +1,6 @@
 ﻿using Android.App;
 using MonoGame.Framework.Utilities;
-using Launcher.Game;
+using Launcher.Provisioning;
 using Launcher.UI;
 using System;
 using System.IO;
@@ -14,7 +14,7 @@ namespace Launcher;
 internal class GameAssemblyManager
 {
     public const string AssembliesDirName = "Stardew Assemblies";
-    public static string AssembliesDirPath => Path.Combine(FileTool.ExternalFilesDir, AssembliesDirName);
+    public static string AssembliesDirPath => Path.Combine(BundleProvisioner.Runtime.DirectoryPath ?? FileTool.ExternalFilesDir, AssembliesDirName);
     public const string StardewDllName = "StardewValley.dll";
     public const string MonoGameDLLFileName = "MonoGame.Framework.dll";
     public static string StardewValleyFilePath => Path.Combine(AssembliesDirPath, StardewDllName);
@@ -26,13 +26,11 @@ internal class GameAssemblyManager
 
         {
             Console.WriteLine("try clone stardew assemblies");
-            //clone dlls Stardew Valley - try base APK first, then arm64 split APK for .NET 9+
-            var store = new AssemblyStoreExplorer(GameApkTool.BaseApkPath, keepStoreInMemory: true);
-            if (store.Assemblies.Count == 0 && GameApkTool.Arm64ApkPath != null)
-            {
-                Console.WriteLine("No assemblies in base APK, trying arm64 split APK");
-                store = new AssemblyStoreExplorer(GameApkTool.Arm64ApkPath, keepStoreInMemory: true);
-            }
+            using var asset = BundleProvisioner.OpenRuntime("game-assemblies.zip");
+            using var archive = new ZipArchive(asset, ZipArchiveMode.Read);
+            var store = new AssemblyStoreExplorer(archive, "assemblies/assemblies.", keepStoreInMemory: true);
+            if (store.Assemblies.Count == 0)
+                throw new InvalidDataException("The embedded Stardew Valley assembly store is empty.");
             foreach (var asm in store.Assemblies)
             {
                 asm.ExtractImage(assembliesOutputDirPath);

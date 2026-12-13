@@ -21,9 +21,11 @@
 
   </PropertyGroup>
 
-  <!--SMAPI Android Build-->
+  <PropertyGroup>
+    <SmapiBuildCode Condition="'$(SmapiBuildCode)' == ''">$([System.DateTimeOffset]::Now.ToUnixTimeSeconds())</SmapiBuildCode>
+  </PropertyGroup>
   <ItemGroup>
-    <Constant Include="SMAPIAndroidBuild.BuildCode" Value="$([System.DateTimeOffset]::Now.ToUnixTimeSeconds())" />
+    <Constant Include="SMAPIAndroidBuild.BuildCode" Value="$(SmapiBuildCode)" />
   </ItemGroup>
 
 

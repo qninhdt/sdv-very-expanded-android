@@ -6,17 +6,15 @@
 		<!-- ชื่อ assembly ต้องคงเป็น SMAPIGameLoader: เปลี่ยนเป็นชื่ออื่น (เช่น Launcher) แล้วแอป abort ตอน start
 		     ด้วย "Encountered infinite recursion while looking up resource 'IO_FileName_Name' in System.Private.CoreLib" -->
 		<AssemblyName>SMAPIGameLoader</AssemblyName>
-		<ApplicationId>com.companyname.SMAPIGameLoader</ApplicationId>
+		<ApplicationId>com.qninhdt.svve</ApplicationId>
 		<SupportedOSPlatformVersion>28.0</SupportedOSPlatformVersion>
-		<!-- Default arm64 for real phones; pass -p:LauncherRid=android-x64 for native x86_64 KVM emulator -->
-		<LauncherRid Condition="'$(LauncherRid)' == ''">android-arm64</LauncherRid>
-		<RuntimeIdentifiers>$(LauncherRid)</RuntimeIdentifiers>
+		<RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
 		<AndroidSigningKeyStore>debug.keystore</AndroidSigningKeyStore>
 		<PackageIcon>smapi_icon.png</PackageIcon>
 		<Version></Version>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>2.3.0</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
 		<ApplicationVersion>$([System.DateTimeOffset]::Now.ToUnixTimeSeconds())</ApplicationVersion>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
@@ -31,8 +29,8 @@
 		<TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
 		<TieredPGO>false</TieredPGO>
 
-		<!-- Store bundled SMAPI & modpack zips uncompressed inside APK for fast streaming extraction -->
-		<AndroidStoreUncompressedFileExtensions>.zip</AndroidStoreUncompressedFileExtensions>
+		<!-- Stored media entries allow random access without copying the asset. -->
+		<AndroidStoreUncompressedFileExtensions>.zip;.png;.ogg;.wav</AndroidStoreUncompressedFileExtensions>
 	</PropertyGroup>
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="true" />
@@ -106,16 +104,10 @@
 			<Private>False</Private>
 		</Reference>
 	</ItemGroup>
-	<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-arm64'))">
+	<ItemGroup>
 		<AndroidNativeLibrary Include="..\SharedLibs\native\arm64-v8a\libmm_exhelper.so">
 			<Abi>arm64-v8a</Abi>
 			<Link>lib\arm64-v8a\libmm_exhelper.so</Link>
-		</AndroidNativeLibrary>
-	</ItemGroup>
-	<ItemGroup Condition="$(RuntimeIdentifiers.Contains('android-x64'))">
-		<AndroidNativeLibrary Include="..\SharedLibs\native\x86_64\libmm_exhelper.so">
-			<Abi>x86_64</Abi>
-			<Link>lib\x86_64\libmm_exhelper.so</Link>
 		</AndroidNativeLibrary>
 	</ItemGroup>
 	<ItemGroup>

@@ -73,7 +73,6 @@ internal static class AndroidGameLoopManager
         }
     }
 
-    static System.Reflection.FieldInfo? _accumulatedElapsedTime_Field;
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Game1), nameof(Game1.IsOnMainThread))]
@@ -92,26 +91,6 @@ internal static class AndroidGameLoopManager
 
         SMAPIActivityTool.MainActivity.RunOnUiThread(() => __originalMethod.Invoke(__instance, null));
         return false;
-    }
-
-    //fix game update freeze on GameTick & IsFixedTimeStep
-    [HarmonyPostfix]
-    [HarmonyPatch(typeof(Game), "DoUpdate")]
-    static void Postfix_DoUpdate(GameTime gameTime)
-    {
-        var game = SGameRunner.instance as Game;
-        if (game == null)
-            return;
-
-        _accumulatedElapsedTime_Field ??= AccessTools.Field(game.GetType(), "_accumulatedElapsedTime");
-        var accumulatedElapsedTime = (TimeSpan)_accumulatedElapsedTime_Field.GetValue(game);
-
-        if (accumulatedElapsedTime.TotalSeconds > 0.15f)
-        {
-            accumulatedElapsedTime = TimeSpan.FromSeconds(0f);
-            _accumulatedElapsedTime_Field.SetValue(game, accumulatedElapsedTime);
-            //release freeze loop Game.DoUpdate()
-        }
     }
 
     static Stopwatch TimerLogMemory = Stopwatch.StartNew();

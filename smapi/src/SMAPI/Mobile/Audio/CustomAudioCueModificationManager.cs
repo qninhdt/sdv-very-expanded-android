@@ -142,7 +142,6 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
     int settledCueCount;
     int completionHandled;
     Stopwatch? loadStopwatch;
-    bool loggerToScreenActive;
     readonly HashSet<string> settledKeys = new();
 
     void Settle(string key, int generation)
@@ -167,11 +166,6 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
             return;
 
         AndroidGameLoopManager.UnregisterOnGameUpdating(this.OnGameUpdating);
-        if (this.loggerToScreenActive)
-        {
-            this.loggerToScreenActive = false;
-            AndroidModLoaderManager.StopLoggerToScreen();
-        }
         this.loadStage = LoadStage.Loaded;
 
         this.loadStopwatch?.Stop();
@@ -385,9 +379,10 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
                 if (slot.StreamedVorbis)
                 {
                     // streaming only reads the OGG headers, no audio hardware involved
-                    slot.Ready = OggStreamSoundEffect.CreateOggStreamFromFileName(slot.FilePath);
+                    var effect = OggStreamSoundEffect.CreateOggStreamFromFileName(slot.FilePath);
+                    slot.Ready = effect;
                     mode = "stream";
-                    detail = $"{new FileInfo(slot.FilePath).Length / 1024} KB";
+                    detail = $"{effect.StreamDuration.TotalSeconds:F1}s";
                 }
                 else
                 {
@@ -449,7 +444,7 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
                             continue;
                         }
 
-                        sound_effect = SoundEffect.FromFile(slot.FilePath);
+                        sound_effect = LoadSoundFile(slot.FilePath);
                     }
 
                     effects.Add(sound_effect);
@@ -545,7 +540,7 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
                         //general file such as .wav
                         else
                         {
-                            sound_effect = SoundEffect.FromFile(file_path);
+                            sound_effect = LoadSoundFile(file_path);
                         }
 
                         effects[i - invalid_sounds] = sound_effect;
@@ -578,5 +573,10 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
         {
             this.monitor.Log(ex.ToString(), LogLevel.Error);
         }
+    }
+    private static SoundEffect LoadSoundFile(string path)
+    {
+        using Stream stream = ApkContent.OpenRead(path);
+        return SoundEffect.FromStream(stream);
     }
 }

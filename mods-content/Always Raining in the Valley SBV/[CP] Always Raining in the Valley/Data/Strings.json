@@ -1,0 +1,180 @@
+{
+  "Changes": [
+    {
+      "LogName": "Sterling Strings",
+      "Action": "EditData",
+      "Target": "Strings/schedules/Sterling",
+      "Entries": {
+        "sterling.garage.000": "{{i18n:ARV.sterling.garage.00{{Random:1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}}}",
+        "halloween.001": "{{i18n:ARV.halloween.00{{Random:1,2}} }}",
+        "halloween.002": "{{i18n:ext.string.sterling.halloween-002.958a4b}}",
+        "halloween.003": "{{i18n:ARV.halloween.married.00{{Random:1,2,3}}}}",
+        "married.000": "{{i18n:ARV.married.000}}",
+        "married.001": "{{i18n:MarriedPierreChat.married.00{{Random:1,2,3,4}}}}",
+        "married.002": "{{i18n:MarriedSterlingOutsideDialogue.married.00{{Random:1,2,3,4,5.6}}}}",
+        "married.003": "{{i18n:SundaySaloonDialogueSterling.married.00{{Random:1,2,3,4,5,6}}}}",
+        "married.004": "{{i18n:MarriedSterlingShopping.married.00{{Random:1,2,3,4,5,6,7,8}}}}",
+        "married.005": "{{i18n:MarriedSterlingBeach.married.00{{Random:1,2,3,4,5,6,7}}}}",
+        "married.006": "{{i18n:MarriedSterlingARVHouse.married.00{{Random:1,2,3}}}}",
+        "married.007": "{{i18n:MarriedSterling.HenryHelp.married.00{{Random:1,2,3,4}}}}",
+        "married.008": "{{i18n:HelpHenryHome.married.00{{Random:1,2}}}}"
+      }
+    },
+    {
+      "LogName": "Mia Strings",
+      "Action": "EditData",
+      "Target": "Strings/schedules/Mia",
+      "Entries": {
+        "halloween.000": "{{i18n:ext.string.mia.halloween-000.ec0d66}}",
+        "halloween.001": "{{Random: .|inputSeparator=++}}",
+        "halloween.002": ".",
+        "halloween.003": ""
+      }
+    },
+    {
+      "LogName": "Map Strings",
+      "Action": "EditData",
+      "Target": "Strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary}}",
+        "SterlingPlant": "{{i18n:ARV.SterlingPlant}}",
+        "SterlingShoes.1": "{{i18n:ARV.SterlingShoes.1}}",
+        "SterlingShoes.2": "{{i18n:ARV.SterlingShoes.2}}",
+        "SterlingMove.1": "{{i18n:ARV.SterlingMove.1}}",
+        "SterlingMove.2": "{{i18n:ARV.SterlingMove.2}}",
+        "SterlingMove.3": "{{i18n:ARV.SterlingMove.3}}",
+        "SterlingFridge": "{{i18n:ARV.SterlingFridge}}",
+        "SterlingNote": "{{i18n:ARV.SterlingNote}}",
+        "MiaVanity": "{{i18n:ARV.MiaVanity}}",
+        "MiaSmell": "{{i18n:ARV.MiaSmell}}",
+        "MiaSnoop": "{{i18n:ARV.MiaSnoop}}",
+        "MiaBottle": "{{i18n:ARV.MiaBottle}}",
+        "MiaClothes": "{{i18n:ARV.MiaClothes}}",
+        "MiaWallpaper": "{{i18n:ARV.MiaWallpaper}}",
+        "MiaNote": "{{i18n:ARV.MiaNote}}",
+        "MiaFlower": "{{i18n:ARV.MiaFlower}}",
+        "HenryNote": "{{i18n:ARV.HenryNote}}",
+        "HenryBoots": "{{i18n:ARV.HenryBoots}}",
+        "HenryStand": "{{i18n:ARV.HenryStand}}",
+        "HenryClothes": "{{i18n:ARV.HenryClothes}}",
+        "MaxBed": "{{i18n:ARV.MaxBed}}",
+        "HenryBookshelf.1": "{{i18n:ARV.HenryBookshelf.1}}",
+        "HenryBookshelf.2": "{{i18n:ARV.HenryBookshelf.2}}",
+        "HenryBookshelf.3": "{{i18n:ARV.HenryBookshelf.3}}",
+        "HenryBookshelf.4": "{{i18n:ARV.HenryBookshelf.4}}",
+        "HenryTie": "{{i18n:ARV.HenryTie}}",
+        "MaxMedals": "{{i18n:ARV.MaxMedals}}",
+        "ARVFrame.1": "{{i18n:ARV.ARVFrame.1}}",
+        "ARVFrame.2": "{{i18n:ARV.ARVFrame.2}}",
+        "ARVFrame.3": "{{i18n:ARV.ARVFrame.3}}",
+        "ARVNotebook": "{{i18n:ARV.ARVNotebook}}",
+        "ARVBookshelf.1": "{{i18n:ARV.ARVBookshelf.1}}",
+        "ARVBookshelf.2": "{{i18n:ARV.ARVBookshelf.2}}",
+        "ARVBookshelf.3": "{{i18n:ARV.ARVBookshelf.3}}",
+        "ARVBookshelf.4": "{{i18n:ARV.ARVBookshelf.4}}",
+        "ARVTrash": "{{i18n:ARV.ARVTrash}}",
+        "ARVShoes": "{{i18n:ARV.ARVShoes}}",
+        "ARVFridge.1": "{{i18n:ARV.ARVFridge.1}}",
+        "ARVFridge.2": "{{i18n:ARV.ARVFridge.2}}",
+        "ARVFridge.3": "{{i18n:ARV.ARVFridge.3}}",
+        "MiaPie": "{{i18n:ext.string.stringsfrommaps.miapie.e905c5 | p0={{Random:Blueberry, Raspberry, Strawberry, Apricot, Sheppard's, Melon, Bean...?}}}}",
+        "MaxBowl.1": "{{i18n:ARV.MaxBowl.1}}",
+        "MaxBowl.2": "{{i18n:ARV.MaxBowl.2}}",
+        "SterlingConsole": "{{i18n:ARV.SterlingConsole}}",
+        "SterlingControllers": "{{i18n:ARV.SterlingControllers}}",
+        "SterlingTherapyPlant": "{{i18n:ARV.SterlingTherapyPlant}}",
+        "SterlingPhotographs": "{{i18n:ARV.SterlingPhotographs}}",
+        "RoomSterlingShoes.1": "{{i18n:ARV.RoomSterlingShoes.1}}",
+        "RoomSterlingShoes.2": "{{i18n:ARV.RoomSterlingShoes.2}}",
+        "RoomSterlingFlowerVase": "{{i18n:ARV.RoomSterlingFlowerVase}}",
+        "RoomSterlingDiary": "{{i18n:ARV.RoomSterlingDiary}}",
+        "RoomSterlingTV.1": "{{i18n:ARV.RoomSterlingTV.1}}",
+        "RoomSterlingTV.2": "You carefully sort through the movies and settle on {{Random:Wumbus 2: Electric Wubaloo++It's Always Hailing in the Valley++Eternal Whine of a Useless Mind++Attack of the Killer Tomatoes!++Wee Movie|inputSeparator=++}} for movie night tonight.",
+        "RoomSterlingTV.3": "{{i18n:ARV.RoomSterlingTV.3}}",
+        "RoomSterlingFridge": "{{i18n:ARV.RoomSterlingFridge}}",
+        "RoomSterlingPlant": "{{i18n:ARV.RoomSterlingPlant}}"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.1}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180005"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.2}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180006"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.3}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180007",
+        "Hearts:Sterling": "5,6"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.4}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180008"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.5}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180009"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:ARV.SterlingDiary.6}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180009",
+        "Relationship:Sterling": "Dating"
+      }
+    },
+    {
+      "LogName": "Diary",
+      "Action": "EditData",
+      "Target": "strings/StringsFromMaps",
+      "Entries": {
+        "SterlingDiary": "{{i18n:Sober.SterlingDiary}}",
+        "SterlingFridge": "{{i18n:Sober.SterlingFridge}}",
+        "SterlingShoes.1": "{{i18n:Sober.SterlingShoes.1}}"
+      },
+      "When": {
+        "HasSeenEvent": "40180010"
+      }
+    }
+  ]
+}

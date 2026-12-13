@@ -2,7 +2,6 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
-using Launcher.UI;
 using System;
 
 namespace Launcher.Game;
@@ -14,7 +13,7 @@ namespace Launcher.Game;
 /// briefly switches to Chrome, Messenger, or Recents.
 /// </summary>
 [Service(
-    Name = "abc.smapi.gameloader.GameKeepAliveService",
+    Name = "com.qninhdt.svve.GameKeepAliveService",
     Exported = false,
     ForegroundServiceType = ForegroundService.TypeSpecialUse)]
 public sealed class GameKeepAliveService : Service
@@ -59,7 +58,7 @@ public sealed class GameKeepAliveService : Service
         {
             EnsureChannel();
 
-            var tapIntent = new Intent(this, typeof(EntryActivity));
+            var tapIntent = new Intent(this, typeof(SMAPIActivity));
             tapIntent.AddFlags(ActivityFlags.NewTask);
             var pendingFlags = PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable;
             var pendingIntent = PendingIntent.GetActivity(this, 0, tapIntent, pendingFlags);
@@ -69,7 +68,7 @@ public sealed class GameKeepAliveService : Service
                 : new Notification.Builder(this);
 
             var notification = builder
-                .SetContentTitle("Stardew Valley")
+                .SetContentTitle(GetString(Resource.String.app_name))
                 .SetContentText("Game session running - tap to resume")
                 .SetSmallIcon(Resource.Drawable.smapi_icon)
                 .SetOngoing(true)

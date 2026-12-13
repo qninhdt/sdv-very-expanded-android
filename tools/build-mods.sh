@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
+export IncludeSourceRevisionInInformationalVersion=false
 export PATH="$DOTNET_ROOT:$PATH"
 
 SDK_DIR="$ROOT/build/game-sdk"
