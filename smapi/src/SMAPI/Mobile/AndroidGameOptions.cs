@@ -11,6 +11,7 @@ using StardewValley.Menus;
 
 namespace StardewModdingAPI.Mobile;
 
+[HarmonyPatch]
 internal static class AndroidGameOptions
 {
     static bool showFps;
@@ -87,13 +88,14 @@ internal static class AndroidGameOptions
         if (enabled)
         {
             sampleStart = 0;
-            SGameRunner.RegisterOnDraw(DrawFps);
+            fps = "";
+            SGameRunner.RegisterOnDraw(SampleFps);
         }
         else
-            SGameRunner.UnregisterOnDraw(DrawFps);
+            SGameRunner.UnregisterOnDraw(SampleFps);
     }
 
-    static void DrawFps(GameTime time)
+    static void SampleFps(GameTime time)
     {
         if (!Context.IsWorldReady)
         {
@@ -117,19 +119,22 @@ internal static class AndroidGameOptions
             sampleStart = now;
             frames = 0;
         }
-        if (fps.Length == 0)
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(DayTimeMoneyBox), nameof(DayTimeMoneyBox.draw), new[] { typeof(SpriteBatch) })]
+    static void DrawFps(SpriteBatch __0)
+    {
+        if (!showFps || fps.Length == 0 || !Context.IsWorldReady)
             return;
 
-        var batch = Game1.spriteBatch;
         var position = new Vector2(8, 8);
         if (Game1.options.verticalToolbar)
-            position.X += MathF.Ceiling(Toolbar.toolbarWidth * Game1.options.uiScale);
+            position.X += Toolbar.toolbarWidth;
         else if (Toolbar.Instance?.alignTop == true)
-            position.Y += MathF.Ceiling(Toolbar.Instance.yPositionOnScreen * Game1.options.uiScale);
+            position.Y += Toolbar.Instance.yPositionOnScreen;
 
-        batch.Begin();
-        batch.DrawString(Game1.smallFont, fps, position + new Vector2(2), Color.Black, 0, Vector2.Zero, FpsScale, SpriteEffects.None, 0);
-        batch.DrawString(Game1.smallFont, fps, position, Color.White, 0, Vector2.Zero, FpsScale, SpriteEffects.None, 0);
-        batch.End();
+        __0.DrawString(Game1.smallFont, fps, position + new Vector2(2), Color.Black, 0, Vector2.Zero, FpsScale, SpriteEffects.None, 0);
+        __0.DrawString(Game1.smallFont, fps, position, Color.White, 0, Vector2.Zero, FpsScale, SpriteEffects.None, 0);
     }
 }
