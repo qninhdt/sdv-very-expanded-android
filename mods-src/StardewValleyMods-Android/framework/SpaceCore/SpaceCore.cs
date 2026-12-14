@@ -470,6 +470,8 @@ namespace SpaceCore
             [
                 typeof(FarmerAddNetFieldsPatch),
                 typeof(FarmerTeamDeepestDungeonLevelsNetFieldInjectionPatch),
+                typeof(VanillaAssetExpansion.FarmerAddVirtualCurrenciesPatch),
+                typeof(VanillaAssetExpansion.FarmerTeamAddVirtualCurrenciesPatch),
                 typeof(RedirectGetSerializerForNonWindowsPatch1),
                 typeof(RedirectGetSerializerForNonWindowsPatch2)
             ];

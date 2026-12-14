@@ -71,6 +71,8 @@ internal static class UnlockableBundlesModFix
             return;
 
         var inventoryPage = __instance.pages[0] as InventoryPage;
+        if (inventoryPage?.inventory == null)
+            return;
         var menu = inventoryPage.inventory;
 
         //prepare state

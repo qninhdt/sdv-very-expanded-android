@@ -17,6 +17,12 @@ internal static class DeferredHarmonyBootManager
 {
     private static readonly FieldInfo? InstanceField = AccessTools.Field(typeof(PatchProcessor), "instance");
     private static readonly FieldInfo? OriginalField = AccessTools.Field(typeof(PatchProcessor), "original");
+    private static readonly FieldInfo? PrefixField = AccessTools.Field(typeof(PatchProcessor), "prefix");
+    private static readonly FieldInfo? PostfixField = AccessTools.Field(typeof(PatchProcessor), "postfix");
+    private static readonly FieldInfo? TranspilerField = AccessTools.Field(typeof(PatchProcessor), "transpiler");
+    private static readonly FieldInfo? FinalizerField = AccessTools.Field(typeof(PatchProcessor), "finalizer");
+    private static readonly FieldInfo? InnerPrefixField = AccessTools.Field(typeof(PatchProcessor), "innerprefix");
+    private static readonly FieldInfo? InnerPostfixField = AccessTools.Field(typeof(PatchProcessor), "innerpostfix");
 
     private static readonly object QueueLock = new();
     private static readonly Queue<PatchProcessor> DeferredQueue = new();
@@ -28,6 +34,7 @@ internal static class DeferredHarmonyBootManager
 
     private static int DeferredCount;
     private static int AppliedCount;
+    private static int CancelledCount;
 
     private static readonly HashSet<string> StrictlyInGameMenuTypes = new(StringComparer.Ordinal)
     {
@@ -129,6 +136,25 @@ internal static class DeferredHarmonyBootManager
 
             IsDeferring = false;
             harmony.Patch(patchMethod, prefix: new HarmonyMethod(prefix));
+
+            // Also intercept Harmony unpatch calls while deferred patches exist in the queue so
+            // mod fixes (e.g. UnlockableBundlesModFix) or mods unpatching a deferred patch don't
+            // have it silently re-applied after Title Screen.
+            MethodInfo? unpatchByMethod = AccessTools.Method(typeof(PatchProcessor), nameof(PatchProcessor.Unpatch), [typeof(MethodInfo)]);
+            MethodInfo? unpatchByMethodPrefix = AccessTools.Method(typeof(DeferredHarmonyBootManager), nameof(Prefix_PatchProcessor_UnpatchMethod));
+            if (unpatchByMethod != null && unpatchByMethodPrefix != null)
+                harmony.Patch(unpatchByMethod, prefix: new HarmonyMethod(unpatchByMethodPrefix));
+
+            MethodInfo? unpatchByType = AccessTools.Method(typeof(PatchProcessor), nameof(PatchProcessor.Unpatch), [typeof(HarmonyPatchType), typeof(string)]);
+            MethodInfo? unpatchByTypePrefix = AccessTools.Method(typeof(DeferredHarmonyBootManager), nameof(Prefix_PatchProcessor_UnpatchType));
+            if (unpatchByType != null && unpatchByTypePrefix != null)
+                harmony.Patch(unpatchByType, prefix: new HarmonyMethod(unpatchByTypePrefix));
+
+            MethodInfo? unpatchAll = AccessTools.Method(typeof(Harmony), nameof(Harmony.UnpatchAll), [typeof(string)]);
+            MethodInfo? unpatchAllPrefix = AccessTools.Method(typeof(DeferredHarmonyBootManager), nameof(Prefix_Harmony_UnpatchAll));
+            if (unpatchAll != null && unpatchAllPrefix != null)
+                harmony.Patch(unpatchAll, prefix: new HarmonyMethod(unpatchAllPrefix));
+
             IsInstalled = true;
             IsDeferring = true;
         }
@@ -144,7 +170,7 @@ internal static class DeferredHarmonyBootManager
         if (!IsDeferring)
             return;
         IsDeferring = false;
-        SCore.Instance?.SMAPIMonitor.Log($"DeferredHarmonyBootManager: deferred {DeferredCount} purely in-game Harmony patch(es) past Title Screen.", LogLevel.Trace);
+        SCore.Instance?.SMAPIMonitor.Log($"DeferredHarmonyBootManager: deferred {DeferredCount} purely in-game Harmony patch(es) past Title Screen (cancelled={CancelledCount}).", LogLevel.Trace);
     }
 
     /// <summary>Apply up to <paramref name="maxPerFrame"/> deferred patches on the Title Screen without hitching.</summary>
@@ -231,6 +257,155 @@ internal static class DeferredHarmonyBootManager
         catch
         {
             return true;
+        }
+    }
+
+    private static void Prefix_PatchProcessor_UnpatchMethod(PatchProcessor __instance, MethodInfo patch)
+    {
+        if (patch == null)
+            return;
+
+        MethodBase? original = OriginalField?.GetValue(__instance) as MethodBase;
+        if (original == null)
+            return;
+
+        CancelDeferredByMethod(original, patch);
+    }
+
+    private static void Prefix_PatchProcessor_UnpatchType(PatchProcessor __instance, HarmonyPatchType type, string harmonyID)
+    {
+        MethodBase? original = OriginalField?.GetValue(__instance) as MethodBase;
+        if (original == null)
+            return;
+
+        CancelDeferredByType(original, type, harmonyID);
+    }
+
+    private static void Prefix_Harmony_UnpatchAll(string? harmonyID)
+    {
+        CancelDeferredById(harmonyID);
+    }
+
+    private static bool ClearFieldIfMatches(PatchProcessor proc, FieldInfo? field, MethodInfo target)
+    {
+        if (field?.GetValue(proc) is HarmonyMethod hm && hm.method == target)
+        {
+            field.SetValue(proc, null);
+            return true;
+        }
+        return false;
+    }
+
+    private static bool HasAnyPatch(PatchProcessor proc)
+    {
+        return PrefixField?.GetValue(proc) != null
+            || PostfixField?.GetValue(proc) != null
+            || TranspilerField?.GetValue(proc) != null
+            || FinalizerField?.GetValue(proc) != null
+            || InnerPrefixField?.GetValue(proc) != null
+            || InnerPostfixField?.GetValue(proc) != null;
+    }
+
+    internal static void CancelDeferredByMethod(MethodBase original, MethodInfo patch)
+    {
+        lock (QueueLock)
+        {
+            int count = DeferredQueue.Count;
+            if (count == 0)
+                return;
+
+            for (int i = 0; i < count; i++)
+            {
+                PatchProcessor proc = DeferredQueue.Dequeue();
+                MethodBase? procOrig = OriginalField?.GetValue(proc) as MethodBase;
+                if (procOrig == original)
+                {
+                    bool removed = false;
+                    removed |= ClearFieldIfMatches(proc, PrefixField, patch);
+                    removed |= ClearFieldIfMatches(proc, PostfixField, patch);
+                    removed |= ClearFieldIfMatches(proc, TranspilerField, patch);
+                    removed |= ClearFieldIfMatches(proc, FinalizerField, patch);
+                    removed |= ClearFieldIfMatches(proc, InnerPrefixField, patch);
+                    removed |= ClearFieldIfMatches(proc, InnerPostfixField, patch);
+                    if (removed)
+                    {
+                        CancelledCount++;
+                        if (!HasAnyPatch(proc))
+                            continue;
+                    }
+                }
+                DeferredQueue.Enqueue(proc);
+            }
+        }
+    }
+
+    internal static void CancelDeferredByType(MethodBase original, HarmonyPatchType type, string? harmonyID)
+    {
+        bool matchAllIds = string.IsNullOrEmpty(harmonyID) || harmonyID == "*";
+        lock (QueueLock)
+        {
+            int count = DeferredQueue.Count;
+            if (count == 0)
+                return;
+
+            for (int i = 0; i < count; i++)
+            {
+                PatchProcessor proc = DeferredQueue.Dequeue();
+                MethodBase? procOrig = OriginalField?.GetValue(proc) as MethodBase;
+                Harmony? owner = InstanceField?.GetValue(proc) as Harmony;
+                if (procOrig == original && (matchAllIds || string.Equals(owner?.Id, harmonyID, StringComparison.Ordinal)))
+                {
+                    bool removed = false;
+                    if (type is HarmonyPatchType.All or HarmonyPatchType.Prefix)
+                    {
+                        if (PrefixField?.GetValue(proc) != null) { PrefixField.SetValue(proc, null); removed = true; }
+                        if (InnerPrefixField?.GetValue(proc) != null) { InnerPrefixField.SetValue(proc, null); removed = true; }
+                    }
+                    if (type is HarmonyPatchType.All or HarmonyPatchType.Postfix)
+                    {
+                        if (PostfixField?.GetValue(proc) != null) { PostfixField.SetValue(proc, null); removed = true; }
+                        if (InnerPostfixField?.GetValue(proc) != null) { InnerPostfixField.SetValue(proc, null); removed = true; }
+                    }
+                    if (type is HarmonyPatchType.All or HarmonyPatchType.Transpiler)
+                    {
+                        if (TranspilerField?.GetValue(proc) != null) { TranspilerField.SetValue(proc, null); removed = true; }
+                    }
+                    if (type is HarmonyPatchType.All or HarmonyPatchType.Finalizer)
+                    {
+                        if (FinalizerField?.GetValue(proc) != null) { FinalizerField.SetValue(proc, null); removed = true; }
+                    }
+                    if (removed)
+                    {
+                        CancelledCount++;
+                        if (!HasAnyPatch(proc))
+                            continue;
+                    }
+                }
+                DeferredQueue.Enqueue(proc);
+            }
+        }
+    }
+
+    internal static void CancelDeferredById(string? harmonyID)
+    {
+        bool matchAllIds = string.IsNullOrEmpty(harmonyID) || harmonyID == "*";
+        lock (QueueLock)
+        {
+            int count = DeferredQueue.Count;
+            if (count == 0)
+                return;
+
+            for (int i = 0; i < count; i++)
+            {
+                PatchProcessor proc = DeferredQueue.Dequeue();
+                Harmony? owner = InstanceField?.GetValue(proc) as Harmony;
+                if (matchAllIds || string.Equals(owner?.Id, harmonyID, StringComparison.Ordinal))
+                {
+                    CancelledCount++;
+                    continue;
+                }
+                DeferredQueue.Enqueue(proc);
+            }
         }
     }
 
