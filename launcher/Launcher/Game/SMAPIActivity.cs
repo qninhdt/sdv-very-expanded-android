@@ -44,8 +44,7 @@ public class SMAPIActivity : AndroidGameActivity
     public static Action OnWorkerThreadPausing;
 
     FrameLayout root;
-    FrameLayout loading;
-    ProgressBar progress;
+    UI.StardewLoadingOverlay loadingOverlay;
     Action runGame;
     bool resumed;
     readonly System.Diagnostics.Stopwatch launchTime = new();
@@ -67,21 +66,15 @@ public class SMAPIActivity : AndroidGameActivity
         }
 
         Instance = this;
-        root = new FrameLayout(this);
-        loading = new FrameLayout(this) { Clickable = true };
-        loading.SetBackgroundResource(Resource.Drawable.splash_screen);
-        progress = new ProgressBar(this, null, Android.Resource.Attribute.ProgressBarStyleHorizontal)
-        {
-            Indeterminate = true
-        };
-        loading.AddView(progress, new FrameLayout.LayoutParams(-1, -2, GravityFlags.Bottom)
-        {
-            BottomMargin = (int)(16 * Resources.DisplayMetrics.Density)
-        });
-        root.AddView(loading);
-        SetContentView(root);
         ActivityTool.Init(this);
         L10nTool.Init();
+
+        root = new FrameLayout(this);
+        loadingOverlay = new UI.StardewLoadingOverlay(this);
+        root.AddView(loadingOverlay, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MatchParent,
+            ViewGroup.LayoutParams.MatchParent));
+        SetContentView(root);
         try
         {
             runGame = await Task.Run(PrepareGame);
@@ -169,25 +162,7 @@ public class SMAPIActivity : AndroidGameActivity
         {
             if (IsDestroyed || IsFinishing)
                 return;
-            if (value < 0)
-            {
-                loading.Visibility = ViewStates.Gone;
-                progress.Indeterminate = false;
-                progress.Progress = 0;
-                return;
-            }
-
-            loading.Visibility = ViewStates.Visible;
-            if (value == 0)
-            {
-                progress.Progress = 0;
-                progress.Indeterminate = true;
-            }
-            else
-            {
-                progress.Indeterminate = false;
-                progress.Progress = Math.Clamp(value, 1, 100);
-            }
+            loadingOverlay?.SetProgressState(value);
         });
     }
 
