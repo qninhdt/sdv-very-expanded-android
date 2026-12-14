@@ -28,16 +28,43 @@ public sealed class ModEntry : Mod
             prefix: new HarmonyMethod(typeof(ModEntry), nameof(ScaleSimplePositionDraw)));
     }
 
+    // 1-entry ReferenceEquals + dimension cache so repeated 64x64 sprite draws skip string prefix checks in O(1)
+    // while staying safe against in-place Texture2DRewriter.TrySwapTextureHandle dimension swaps
+    private static Texture2D? LastCheckedTexture;
+    private static int LastCheckedWidth;
+    private static int LastCheckedHeight;
+    private static int LastCheckedTileSize; // 0 = not HD portrait, >0 = portrait tileSize
+
     private static int ScaleSource(Texture2D texture, ref Rectangle? sourceRectangle)
     {
-        if (sourceRectangle is not { Width: 64, Height: 64 } source || texture.Width < 256 || texture.Width % 128 != 0)
+        if (sourceRectangle is not { Width: 64, Height: 64 } source || texture.Width < 256 || (texture.Width & 127) != 0)
             return 1;
 
-        int tileSize = texture.Width / 2;
-        if (texture.Height % tileSize != 0 || texture.Name is not { } name
-            || !(name.StartsWith("Portraits/", StringComparison.OrdinalIgnoreCase)
-                || name.StartsWith("Portraits\\", StringComparison.OrdinalIgnoreCase)))
-            return 1;
+        int tileSize;
+        if (ReferenceEquals(texture, LastCheckedTexture) && texture.Width == LastCheckedWidth && texture.Height == LastCheckedHeight)
+        {
+            tileSize = LastCheckedTileSize;
+            if (tileSize == 0)
+                return 1;
+        }
+        else
+        {
+            tileSize = texture.Width / 2;
+            if (texture.Height % tileSize != 0 || texture.Name is not { } name
+                || !(name.StartsWith("Portraits/", StringComparison.OrdinalIgnoreCase)
+                    || name.StartsWith("Portraits\\", StringComparison.OrdinalIgnoreCase)))
+            {
+                LastCheckedTexture = texture;
+                LastCheckedWidth = texture.Width;
+                LastCheckedHeight = texture.Height;
+                LastCheckedTileSize = 0;
+                return 1;
+            }
+            LastCheckedTexture = texture;
+            LastCheckedWidth = texture.Width;
+            LastCheckedHeight = texture.Height;
+            LastCheckedTileSize = tileSize;
+        }
 
         // Vanilla computes the emotion index using the physical sheet width and 64px tiles.
         int index = source.Y / 64 * (texture.Width / 64) + source.X / 64;

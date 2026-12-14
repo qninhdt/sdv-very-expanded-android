@@ -114,6 +114,10 @@ internal class ScreenManager
             }
 
             this.CustomLocationManager.EnforceUniqueNames();
+
+            // R7: Release root ContentConfig JSON/JToken trees now that all patches & custom locations are loaded
+            for (int i = 0; i < contentPacks.Length; i++)
+                contentPacks[i].ClearRawContent();
         }
 
         // Patches and modContexts were already context-updated during LoadPatchesInParallel;

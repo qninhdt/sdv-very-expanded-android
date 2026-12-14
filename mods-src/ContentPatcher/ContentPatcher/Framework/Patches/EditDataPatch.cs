@@ -31,8 +31,8 @@ internal class EditDataPatch : Patch
     /// <summary>Encapsulates monitoring and logging.</summary>
     private readonly IMonitor Monitor;
 
-    /// <summary>Constructs key/value editors for arbitrary data.</summary>
-    private readonly KeyValueEditorFactory EditorFactory = new();
+    /// <summary>Constructs key/value editors for arbitrary data (shared stateless instance).</summary>
+    private static readonly KeyValueEditorFactory EditorFactory = new();
 
     /// <summary>The field within the data asset to which edits should be applied, or empty to apply to the root asset.</summary>
     private readonly IManagedTokenString[] TargetField;
@@ -190,6 +190,7 @@ internal class EditDataPatch : Patch
             this.Contextuals.UpdateContext(context);
             this.IsReady = this.IsReady && this.Contextuals.IsReady;
             this.TokensUsedCache = null;
+            this.UsesPatchFieldTokensState = 0;
 
             return this.MarkUpdated();
         }
@@ -210,7 +211,7 @@ internal class EditDataPatch : Patch
     public void Edit<T>(IAssetData asset, Action<string, IMonitor>? onWarning)
     {
         // get editor
-        if (!this.EditorFactory.TryGetEditorFor(asset.Data, out IKeyValueEditor? editor))
+        if (!EditDataPatch.EditorFactory.TryGetEditorFor(asset.Data, out IKeyValueEditor? editor))
         {
             this.WarnForPatch(this.GetEditorNotCompatibleError("the target asset", asset.Data, entryExists: true), onWarning);
             return;
@@ -245,7 +246,7 @@ internal class EditDataPatch : Patch
                     }
                 }
 
-                if (!this.EditorFactory.TryGetEditorFor(data, out editor))
+                if (!EditDataPatch.EditorFactory.TryGetEditorFor(data, out editor))
                 {
                     this.WarnForPatch(this.GetEditorNotCompatibleError($"the field '{string.Join("' > '", path)}'", data, entryExists: parentEditor.HasEntry(key)), onWarning);
                     return;
@@ -633,7 +634,7 @@ internal class EditDataPatch : Patch
                             return this.Fail($"record '{rawEntryKey}' has no value, so field '{rawFieldKey}' can't be modified using text operations.", out error);
 
                         // get entry editor
-                        if (!this.EditorFactory.TryGetEditorFor(entry, out entryEditor))
+                        if (!EditDataPatch.EditorFactory.TryGetEditorFor(entry, out entryEditor))
                         {
                             if (entryType == typeof(string))
                                 entryEditor = new DelimitedStringKeyValueEditor(editor, key, fieldDelimiter);

@@ -387,7 +387,8 @@ internal static class PathfindingOptimizer
         if (bTile != null && bTile.TileIndex != -1)
         {
             string? action = null;
-            if (!bTile.TileIndexProperties.TryGetValue("Action", out var prop) && !bTile.Properties.TryGetValue("Action", out prop))
+            if (!bTile.TileIndexProperties.TryGetValue("Action", out var prop)
+                && !(FastMapCache.TryGetNonEmptyProperties(bTile, out var tileProps) && tileProps!.TryGetValue("Action", out prop)))
                 action = null;
             else
                 action = prop;

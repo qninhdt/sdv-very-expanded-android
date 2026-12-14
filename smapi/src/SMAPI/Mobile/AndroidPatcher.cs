@@ -58,6 +58,7 @@ internal static class AndroidPatcher
             ];
             foreach (Type patchType in bootPatchTypes)
                 harmony!.CreateClassProcessor(patchType).Patch();
+            Optimizer.FastMapCache.EnableLazyTileProperties(harmony!);
 
             monitor.Log($"Done explicit boot Harmony patches ({bootPatchTypes.Length} classes).");
         }

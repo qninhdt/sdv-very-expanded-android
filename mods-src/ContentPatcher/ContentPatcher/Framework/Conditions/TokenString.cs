@@ -22,8 +22,11 @@ internal class TokenString : IManagedTokenString
     /// <summary>The token names used in the string.</summary>
     private readonly IInvariantSet TokensUsed = InvariantSets.Empty;
 
+    /// <summary>Diagnostic info about the contextual instance (allocated lazily only on errors/unready state).</summary>
+    private ContextualState? StateImpl;
+
     /// <summary>Diagnostic info about the contextual instance.</summary>
-    private readonly ContextualState State = new();
+    private ContextualState State => this.StateImpl ??= new ContextualState();
 
     /// <summary>Metadata for each lexical token in the string.</summary>
     private readonly TokenStringPart[] Parts;
@@ -60,7 +63,7 @@ internal class TokenString : IManagedTokenString
     public string? Value { get; private set; }
 
     /// <inheritdoc />
-    public bool IsReady => this.State.IsReady;
+    public bool IsReady => this.StateImpl == null || this.StateImpl.IsReady;
 
     /// <inheritdoc />
     public string Path => this.CachedPath ??= this.PathBuilder.ToString();
@@ -195,7 +198,7 @@ internal class TokenString : IManagedTokenString
         this.IsSingleTokenOnly = TokenString.GetIsSingleTokenOnly(this.Parts);
 
         // set initial context
-        if (this.State.IsReady)
+        if (this.IsReady)
             this.UpdateContext(context, forceUpdate: true);
     }
 
@@ -213,7 +216,7 @@ internal class TokenString : IManagedTokenString
             return false;
 
         // skip if we know it's still broken
-        if (!this.State.IsValid)
+        if (this.StateImpl != null && !this.StateImpl.IsValid)
             return false;
 
         // otherwise try to update
@@ -258,7 +261,7 @@ internal class TokenString : IManagedTokenString
     /// <inheritdoc />
     public IContextualState GetDiagnosticState()
     {
-        return this.State.Clone();
+        return this.StateImpl != null ? this.StateImpl.Clone() : new ContextualState();
     }
 
     /// <inheritdoc />
@@ -284,8 +287,8 @@ internal class TokenString : IManagedTokenString
 
         // reset
         string? wasValue = this.Value;
-        bool wasReady = this.State.IsReady;
-        this.State.Reset();
+        bool wasReady = this.IsReady;
+        this.StateImpl?.Reset();
 
         // update value
         if (this.Parts is [{ LexToken: LexTokenLiteral literal }])
@@ -293,8 +296,8 @@ internal class TokenString : IManagedTokenString
         else if (this.Parts.Length == 1)
         {
             TokenStringPart part = this.Parts[0];
-            bool ok = this.TryGetTokenText(context, part, this.State, out string? text);
-            this.Value = this.State.IsReady
+            bool ok = this.TryGetTokenText(context, part, out string? text);
+            this.Value = this.IsReady
                 ? (ok ? text! : part.LexToken.ToString() ?? string.Empty).Trim()
                 : null;
         }
@@ -304,10 +307,10 @@ internal class TokenString : IManagedTokenString
             for (int i = 0; i < this.Parts.Length; i++)
             {
                 TokenStringPart part = this.Parts[i];
-                str.Append(this.TryGetTokenText(context, part, this.State, out string? text) ? text : part.LexToken.ToString());
+                str.Append(this.TryGetTokenText(context, part, out string? text) ? text : part.LexToken.ToString());
             }
 
-            this.Value = this.State.IsReady
+            this.Value = this.IsReady
                 ? str.ToString().Trim()
                 : null;
 
@@ -318,12 +321,12 @@ internal class TokenString : IManagedTokenString
         }
 
         // sanity check (should never happen)
-        if (this.Value == null && this.State.IsReady)
+        if (this.Value == null && this.IsReady)
             throw new InvalidOperationException($"Could not apply tokens to string '{this.Raw}', but no invalid tokens or errors were reported.");
 
         return
             this.Value != wasValue
-            || this.State.IsReady != wasReady;
+            || this.IsReady != wasReady;
     }
 
     /// <summary>Recursively get the token placeholders from the given lexical tokens.</summary>
@@ -366,7 +369,7 @@ internal class TokenString : IManagedTokenString
     /// <param name="state">The context state to update with errors, unavailable tokens, etc.</param>
     /// <param name="text">The text representation, if available.</param>
     /// <returns>Returns true if the token is ready and <paramref name="text"/> was set, else false.</returns>
-    private bool TryGetTokenText(IContext context, TokenStringPart part, ContextualState state, [NotNullWhen(true)] out string? text)
+    private bool TryGetTokenText(IContext context, TokenStringPart part, [NotNullWhen(true)] out string? text)
     {
         switch (part.LexToken)
         {
@@ -376,7 +379,7 @@ internal class TokenString : IManagedTokenString
                     IToken? token = context.GetToken(lexToken.Name, enforceContext: false);
                     if (token == null)
                     {
-                        state.AddInvalidToken(lexToken.Name);
+                        this.State.AddInvalidToken(lexToken.Name);
                         text = null;
                         return false;
                     }
@@ -393,7 +396,7 @@ internal class TokenString : IManagedTokenString
                         part.Input.UpdateContext(context);
                         if (!part.Input.IsReady)
                         {
-                            state.MergeFrom(part.Input.GetDiagnosticState());
+                            this.State.MergeFrom(part.Input.GetDiagnosticState());
                             text = null;
                             return false;
                         }
@@ -402,7 +405,7 @@ internal class TokenString : IManagedTokenString
                     // validate input
                     if (!token.TryValidateInput(part.InputArgs, out string? error))
                     {
-                        state.AddError(error);
+                        this.State.AddError(error);
                         text = null;
                         return false;
                     }

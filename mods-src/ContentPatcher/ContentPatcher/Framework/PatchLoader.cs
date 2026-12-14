@@ -508,7 +508,7 @@ internal class PatchLoader
             bool enabled = true;
             if (entry.Enabled != null)
             {
-                bool isEnabledAllowed = rawContentPack.Content.Format!.IsOlderThan("1.25.0");
+                bool isEnabledAllowed = rawContentPack.Format!.IsOlderThan("1.25.0");
                 if (!isEnabledAllowed)
                 {
                     if (!bool.TryParse(entry.Enabled, out bool raw) || !raw) // special case: if it's just the literal value "true", ignore it instead of breaking the content pack
@@ -606,7 +606,7 @@ internal class PatchLoader
                 case PatchType.EditData:
                     {
                         // validate
-                        bool fromFileAllowed = rawContentPack.Content.Format!.IsOlderThan("1.18.0");
+                        bool fromFileAllowed = rawContentPack.Format!.IsOlderThan("1.18.0");
                         bool missingRequiredFields = !entry.Entries.Any() && !entry.Fields.Any() && !entry.MoveEntries.Any() && !entry.TextOperations.Any();
                         if (fromFileAllowed)
                         {

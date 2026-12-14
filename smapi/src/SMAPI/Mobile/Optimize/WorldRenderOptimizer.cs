@@ -437,8 +437,8 @@ internal static class WorldRenderOptimizer
                 Tile? tile = rmTiles[cellIdx];
 
                 // Let the display device apply Tiled transforms ONLY when @Flip or @Rotation is actually non-zero.
-                // (99.3% of raw TMX tiles carry no-op @Flip=0 / @Rotation=0 properties.)
-                if (tile?.Properties is { Count: > 0 } properties && HasNonZeroTileTransform(properties))
+                // Read m_propertyCollection directly via FastMapCache to avoid triggering lazy allocation on empty tiles!
+                if (FastMapCache.TryGetNonEmptyProperties(tile, out var properties) && HasNonZeroTileTransform(properties!))
                 {
                     displayDevice.DrawTile(tile, new Location((int)posX, (int)posY), layerDepth);
                 }

@@ -39,6 +39,9 @@ internal class IncludePatch : Patch
     /// <summary>The patches that were loaded by the latest update, if any. This is cleared on the next update if no new patches were loaded.</summary>
     public IEnumerable<IPatch>? PatchesJustLoaded { get; private set; }
 
+    /// <summary>Clear <see cref="PatchesJustLoaded"/> once the caller has consumed it so the temporary list isn't retained in Gen2.</summary>
+    public void ClearPatchesJustLoaded() => this.PatchesJustLoaded = null;
+
 
     /*********
     ** Public methods

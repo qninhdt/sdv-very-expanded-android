@@ -32,6 +32,12 @@ internal class RawContentPack
     /// <summary>The root breadcrumb path for the content pack.</summary>
     public LogPathBuilder LogPath { get; }
 
+    /// <summary>The format version from <c>content.json</c> (cached so <see cref="ContentImpl"/> can be freed after boot).</summary>
+    public ISemanticVersion? Format { get; private set; }
+
+    /// <summary>Release the parsed root <see cref="ContentConfig"/> after initial loading to free managed RAM.</summary>
+    public void ClearRawContent() => this.ContentImpl = null;
+
     /// <summary>The raw content configuration for this content pack.</summary>
     public ContentConfig Content => this.ContentImpl ?? throw new InvalidOperationException($"Must call {nameof(RawContentPack)}.{nameof(this.TryReloadContent)} before accessing the {nameof(this.Content)} field.");
 
@@ -65,7 +71,8 @@ internal class RawContentPack
     public RawContentPack(RawContentPack copyFrom)
         : this(copyFrom.ContentPack, copyFrom.Index, copyFrom.GetMigrations)
     {
-        this.ContentImpl = copyFrom.Content;
+        this.ContentImpl = copyFrom.ContentImpl;
+        this.Format = copyFrom.Format;
         this.MigratorImpl = copyFrom.Migrator;
     }
 
@@ -104,6 +111,7 @@ internal class RawContentPack
 
         // load content
         this.ContentImpl = content;
+        this.Format = content.Format;
         this.MigratorImpl = migrator;
         error = null;
         return true;

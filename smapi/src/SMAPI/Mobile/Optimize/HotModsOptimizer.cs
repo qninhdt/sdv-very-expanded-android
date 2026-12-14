@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using StardewModdingAPI.Events;
@@ -25,33 +26,75 @@ namespace StardewModdingAPI.Mobile.Optimizer;
 /// </summary>
 internal static class HotModsOptimizer
 {
-    // --- M4: NPCMapLocations ---
-    private static FieldInfo? NpcmlIsModMapOpenField;
-    private static FieldInfo? NpcmlShowMinimapField;
-    private static FieldInfo? NpcmlMinimapField;
+    // --- M4: NPCMapLocations (compiled zero-alloc delegates) ---
+    private static Func<object, PerScreen<bool>?>? NpcmlGetIsModMapOpen;
+    private static Func<object, PerScreen<bool>?>? NpcmlGetShowMinimap;
+    private static Func<object, object?>? NpcmlGetMinimapPerScreen;
+    private static Func<object, object?>? NpcmlGetMinimapValue;
     private static bool NpcmlInDayStarted;
 
-    // --- M6: UIInfoSuite2Alt ---
-    private static FieldInfo? UiisAreaCurrentField;
-    private static FieldInfo? UiisAreaOtherField;
-    private static FieldInfo? UiisAreaIntersectionField;
+    // --- M6: UIInfoSuite2Alt (compiled zero-alloc delegates) ---
+    private static Func<object, PerScreen<List<Point>>?>? UiisGetAreaCurrent;
+    private static Func<object, PerScreen<HashSet<Point>>?>? UiisGetAreaOther;
+    private static Func<object, PerScreen<HashSet<Point>>?>? UiisGetAreaIntersection;
 
-    // --- M7: SwordAndSorcerySMAPI ---
-    private static PropertyInfo? SnsStateProp;
-    private static PropertyInfo? SnsConfigProp;
-    private static PropertyInfo? SnsDoFinaleProp;
-    private static PropertyInfo? SnsFinaleBossProp;
-    private static PropertyInfo? SnsMyThrownProp;
-    private static PropertyInfo? SnsThrowCooldownProp;
-    private static PropertyInfo? SnsBlockCooldownProp;
-    private static PropertyInfo? SnsLltkAnimProp;
-    private static MethodInfo? SnsLltkUpdateMethod;
-    private static MethodInfo? SnsGetFarmerExtDataMethod;
-    private static PropertyInfo? SnsInShadowsProp;
-    private static FieldInfo? SnsInShadowsField;
-    private static PropertyInfo? SnsToggleAdvBarProp;
-    private static PropertyInfo? SnsConfigAdvBarProp;
-    private static PropertyInfo? SnsLltkKeybindProp;
+    // --- M7: SwordAndSorcerySMAPI (compiled zero-alloc delegates, 0 reflection/boxing at 60 Hz!) ---
+    private static Func<object?, object?>? SnsGetState;
+    private static Func<object?, object?>? SnsGetConfig;
+    private static Func<object, bool>? SnsGetDoFinale;
+    private static Func<object, object?>? SnsGetFinaleBoss;
+    private static Func<object, ICollection?>? SnsGetMyThrown;
+    private static Func<object, float>? SnsGetThrowCooldown;
+    private static Func<object, float>? SnsGetBlockCooldown;
+    private static Func<object, object?>? SnsGetLltkAnim;
+    private static Action<object, GameTime>? SnsUpdateLltkAnim;
+    private static Func<Farmer, object?>? SnsGetFarmerExtData;
+    private static Func<object, Netcode.NetBool?>? SnsGetInShadows;
+    private static Func<object, KeybindList?>? SnsGetToggleAdvBar;
+    private static Func<object, KeybindList?>? SnsGetConfigAdvBar;
+    private static Func<object, KeybindList?>? SnsGetLltkKeybind;
+
+    private static Func<object, T?> BuildFieldGetter<T>(FieldInfo field) where T : class
+    {
+        var dm = new DynamicMethod($"HM_Fld_{field.DeclaringType?.Name}_{field.Name}", typeof(T), [typeof(object)], field.DeclaringType!, skipVisibility: true);
+        var il = dm.GetILGenerator();
+        il.Emit(OpCodes.Ldarg_0);
+        il.Emit(OpCodes.Castclass, field.DeclaringType!);
+        il.Emit(OpCodes.Ldfld, field);
+        if (field.FieldType != typeof(T))
+            il.Emit(OpCodes.Castclass, typeof(T));
+        il.Emit(OpCodes.Ret);
+        return dm.CreateDelegate<Func<object, T?>>();
+    }
+
+    private static Func<object?, object?> BuildPropGetterObj(PropertyInfo prop)
+    {
+        MethodInfo getter = prop.GetGetMethod(nonPublic: true)!;
+        var dm = new DynamicMethod($"HM_PropObj_{prop.DeclaringType?.Name}_{prop.Name}", typeof(object), [typeof(object)], prop.DeclaringType!, skipVisibility: true);
+        var il = dm.GetILGenerator();
+        if (!getter.IsStatic)
+        {
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Castclass, prop.DeclaringType!);
+        }
+        il.Emit(getter.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, getter);
+        if (prop.PropertyType.IsValueType)
+            il.Emit(OpCodes.Box, prop.PropertyType);
+        il.Emit(OpCodes.Ret);
+        return dm.CreateDelegate<Func<object?, object?>>();
+    }
+
+    private static Func<object, T> BuildPropGetterVal<T>(PropertyInfo prop)
+    {
+        MethodInfo getter = prop.GetGetMethod(nonPublic: true)!;
+        var dm = new DynamicMethod($"HM_PropVal_{prop.DeclaringType?.Name}_{prop.Name}", typeof(T), [typeof(object)], prop.DeclaringType!, skipVisibility: true);
+        var il = dm.GetILGenerator();
+        il.Emit(OpCodes.Ldarg_0);
+        il.Emit(OpCodes.Castclass, prop.DeclaringType!);
+        il.Emit(getter.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, getter);
+        il.Emit(OpCodes.Ret);
+        return dm.CreateDelegate<Func<object, T>>();
+    }
 
     // --- W3: EastScarp ---
     private static PropertyInfo? EastScarpAssetDataProp;
@@ -80,15 +123,22 @@ internal static class HotModsOptimizer
             if (modEntry == null)
                 return;
 
-            NpcmlIsModMapOpenField = modEntry.GetField("IsModMapOpen", BindingFlags.NonPublic | BindingFlags.Instance);
-            NpcmlShowMinimapField = modEntry.GetField("ShowMinimap", BindingFlags.NonPublic | BindingFlags.Instance);
-            NpcmlMinimapField = modEntry.GetField("Minimap", BindingFlags.NonPublic | BindingFlags.Instance);
+            FieldInfo? isModMapOpenField = modEntry.GetField("IsModMapOpen", BindingFlags.NonPublic | BindingFlags.Instance);
+            FieldInfo? showMinimapField = modEntry.GetField("ShowMinimap", BindingFlags.NonPublic | BindingFlags.Instance);
+            FieldInfo? minimapField = modEntry.GetField("Minimap", BindingFlags.NonPublic | BindingFlags.Instance);
 
             MethodInfo? updateMarkers = modEntry.GetMethod("UpdateMarkers", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
             MethodInfo? onDayStarted = modEntry.GetMethod("OnDayStarted", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            if (updateMarkers == null || NpcmlIsModMapOpenField == null || NpcmlShowMinimapField == null || NpcmlMinimapField == null)
+            if (updateMarkers == null || isModMapOpenField == null || showMinimapField == null || minimapField == null)
                 return;
+
+            NpcmlGetIsModMapOpen = BuildFieldGetter<PerScreen<bool>>(isModMapOpenField);
+            NpcmlGetShowMinimap = BuildFieldGetter<PerScreen<bool>>(showMinimapField);
+            NpcmlGetMinimapPerScreen = BuildFieldGetter<object>(minimapField);
+            PropertyInfo? miniValProp = minimapField.FieldType.GetProperty("Value");
+            if (miniValProp != null)
+                NpcmlGetMinimapValue = BuildPropGetterObj(miniValProp);
 
             AndroidPatcher.harmony!.Patch(
                 original: updateMarkers,
@@ -118,16 +168,13 @@ internal static class HotModsOptimizer
         if (NpcmlInDayStarted || Context.IsMultiplayer)
             return true;
 
-        bool mapOpen = NpcmlIsModMapOpenField?.GetValue(__instance) is PerScreen<bool> psMap && psMap.Value;
-        if (mapOpen)
+        if (NpcmlGetIsModMapOpen!(__instance) is { Value: true })
             return true;
 
-        bool showMini = NpcmlShowMinimapField?.GetValue(__instance) is PerScreen<bool> psShow && psShow.Value;
-        if (showMini)
+        if (NpcmlGetShowMinimap!(__instance) is { Value: true })
         {
-            object? miniPerScreen = NpcmlMinimapField?.GetValue(__instance);
-            object? miniVal = miniPerScreen?.GetType().GetProperty("Value")?.GetValue(miniPerScreen);
-            if (miniVal != null)
+            object? miniPerScreen = NpcmlGetMinimapPerScreen!(__instance);
+            if (miniPerScreen != null && NpcmlGetMinimapValue?.Invoke(miniPerScreen) != null)
                 return true;
         }
 
@@ -148,13 +195,16 @@ internal static class HotModsOptimizer
             Type? effectRangesType = asm.GetType("UIInfoSuite2Alt.UIElements.ShowItemEffectRanges");
             if (effectRangesType != null)
             {
-                UiisAreaCurrentField = effectRangesType.GetField("_effectiveAreaCurrent", BindingFlags.NonPublic | BindingFlags.Instance);
-                UiisAreaOtherField = effectRangesType.GetField("_effectiveAreaOther", BindingFlags.NonPublic | BindingFlags.Instance);
-                UiisAreaIntersectionField = effectRangesType.GetField("_effectiveAreaIntersection", BindingFlags.NonPublic | BindingFlags.Instance);
+                FieldInfo? fCur = effectRangesType.GetField("_effectiveAreaCurrent", BindingFlags.NonPublic | BindingFlags.Instance);
+                FieldInfo? fOther = effectRangesType.GetField("_effectiveAreaOther", BindingFlags.NonPublic | BindingFlags.Instance);
+                FieldInfo? fInter = effectRangesType.GetField("_effectiveAreaIntersection", BindingFlags.NonPublic | BindingFlags.Instance);
                 MethodInfo? onRenderingHud = effectRangesType.GetMethod("OnRenderingHud", BindingFlags.NonPublic | BindingFlags.Instance);
 
-                if (onRenderingHud != null && UiisAreaCurrentField != null && UiisAreaOtherField != null && UiisAreaIntersectionField != null)
+                if (onRenderingHud != null && fCur != null && fOther != null && fInter != null)
                 {
+                    UiisGetAreaCurrent = BuildFieldGetter<PerScreen<List<Point>>>(fCur);
+                    UiisGetAreaOther = BuildFieldGetter<PerScreen<HashSet<Point>>>(fOther);
+                    UiisGetAreaIntersection = BuildFieldGetter<PerScreen<HashSet<Point>>>(fInter);
                     AndroidPatcher.harmony!.Patch(
                         original: onRenderingHud,
                         prefix: new HarmonyMethod(typeof(HotModsOptimizer), nameof(Prefix_Uiis_ShowItemEffectRanges_OnRenderingHud))
@@ -189,11 +239,11 @@ internal static class HotModsOptimizer
 
     private static bool Prefix_Uiis_ShowItemEffectRanges_OnRenderingHud(object __instance)
     {
-        if (UiisAreaCurrentField?.GetValue(__instance) is PerScreen<List<Point>> cur && cur.Value.Count > 0)
+        if (UiisGetAreaCurrent!(__instance)?.Value.Count > 0)
             return true;
-        if (UiisAreaOtherField?.GetValue(__instance) is PerScreen<HashSet<Point>> other && other.Value.Count > 0)
+        if (UiisGetAreaOther!(__instance)?.Value.Count > 0)
             return true;
-        if (UiisAreaIntersectionField?.GetValue(__instance) is PerScreen<HashSet<Point>> inter && inter.Value.Count > 0)
+        if (UiisGetAreaIntersection!(__instance)?.Value.Count > 0)
             return true;
 
         return false; // all 3 effective-area collections empty -> skip 3 boxed HashSet<Point>.Enumerator draws!
@@ -231,48 +281,82 @@ internal static class HotModsOptimizer
                 return;
 
             MethodInfo? updateTicking = modSns.GetMethod("GameLoop_UpdateTicking", BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsStateProp = modSns.GetProperty("State", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
-            SnsConfigProp = modSns.GetProperty("Config", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+            PropertyInfo? stateProp = modSns.GetProperty("State", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+            PropertyInfo? configProp = modSns.GetProperty("Config", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
 
-            if (updateTicking == null || SnsStateProp == null || SnsConfigProp == null)
+            if (updateTicking == null || stateProp == null || configProp == null)
                 return;
 
-            Type stateType = SnsStateProp.PropertyType;
-            SnsDoFinaleProp = stateType.GetProperty("DoFinale", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsFinaleBossProp = stateType.GetProperty("FinaleBoss", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsMyThrownProp = stateType.GetProperty("MyThrown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsThrowCooldownProp = stateType.GetProperty("ThrowCooldown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsBlockCooldownProp = stateType.GetProperty("BlockCooldown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsLltkAnimProp = stateType.GetProperty("LltkAnim", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-            SnsLltkUpdateMethod = SnsLltkAnimProp?.PropertyType.GetMethod("Update", BindingFlags.Public | BindingFlags.Instance, null, new[] { typeof(GameTime) }, null);
+            Type stateType = stateProp.PropertyType;
+            PropertyInfo? doFinaleProp = stateType.GetProperty("DoFinale", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            PropertyInfo? finaleBossProp = stateType.GetProperty("FinaleBoss", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            PropertyInfo? myThrownProp = stateType.GetProperty("MyThrown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            PropertyInfo? throwCooldownProp = stateType.GetProperty("ThrowCooldown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            PropertyInfo? blockCooldownProp = stateType.GetProperty("BlockCooldown", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            PropertyInfo? lltkAnimProp = stateType.GetProperty("LltkAnim", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            MethodInfo? lltkUpdateMethod = lltkAnimProp?.PropertyType.GetMethod("Update", BindingFlags.Public | BindingFlags.Instance, null, new[] { typeof(GameTime) }, null);
 
-            Type configType = SnsConfigProp.PropertyType;
-            SnsToggleAdvBarProp = configType.GetProperty("ToggleAdventureBar", BindingFlags.Public | BindingFlags.Instance);
-            SnsConfigAdvBarProp = configType.GetProperty("ConfigureAdventureBar", BindingFlags.Public | BindingFlags.Instance);
-            SnsLltkKeybindProp = configType.GetProperty("LltkToggleKeybind", BindingFlags.Public | BindingFlags.Instance);
+            if (doFinaleProp == null || finaleBossProp == null || myThrownProp == null
+                || throwCooldownProp == null || blockCooldownProp == null)
+                return;
 
-            // Locate GetFarmerExtData extension method for inShadows check
+            SnsGetState = BuildPropGetterObj(stateProp);
+            SnsGetConfig = BuildPropGetterObj(configProp);
+            SnsGetDoFinale = BuildPropGetterVal<bool>(doFinaleProp);
+            SnsGetFinaleBoss = BuildPropGetterObj(finaleBossProp);
+            SnsGetMyThrown = BuildPropGetterVal<ICollection?>(myThrownProp);
+            SnsGetThrowCooldown = BuildPropGetterVal<float>(throwCooldownProp);
+            SnsGetBlockCooldown = BuildPropGetterVal<float>(blockCooldownProp);
+
+            if (lltkAnimProp != null && lltkUpdateMethod != null)
+            {
+                SnsGetLltkAnim = BuildPropGetterObj(lltkAnimProp);
+                var dmUpd = new DynamicMethod("HM_Sns_LltkUpdate", typeof(void), [typeof(object), typeof(GameTime)], lltkAnimProp.PropertyType, skipVisibility: true);
+                var il = dmUpd.GetILGenerator();
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Castclass, lltkAnimProp.PropertyType);
+                il.Emit(OpCodes.Ldarg_1);
+                il.Emit(lltkUpdateMethod.IsVirtual ? OpCodes.Callvirt : OpCodes.Call, lltkUpdateMethod);
+                il.Emit(OpCodes.Ret);
+                SnsUpdateLltkAnim = dmUpd.CreateDelegate<Action<object, GameTime>>();
+            }
+
+            Type configType = configProp.PropertyType;
+            PropertyInfo? toggleAdvBarProp = configType.GetProperty("ToggleAdventureBar", BindingFlags.Public | BindingFlags.Instance);
+            PropertyInfo? configAdvBarProp = configType.GetProperty("ConfigureAdventureBar", BindingFlags.Public | BindingFlags.Instance);
+            PropertyInfo? lltkKeybindProp = configType.GetProperty("LltkToggleKeybind", BindingFlags.Public | BindingFlags.Instance);
+            if (toggleAdvBarProp != null) SnsGetToggleAdvBar = BuildPropGetterVal<KeybindList?>(toggleAdvBarProp);
+            if (configAdvBarProp != null) SnsGetConfigAdvBar = BuildPropGetterVal<KeybindList?>(configAdvBarProp);
+            if (lltkKeybindProp != null) SnsGetLltkKeybind = BuildPropGetterVal<KeybindList?>(lltkKeybindProp);
+
+            // Locate GetFarmerExtData extension method for inShadows check (compiled zero-alloc delegate!)
             foreach (Type t in asm.GetTypes())
             {
                 MethodInfo? m = t.GetMethod("GetFarmerExtData", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(Farmer) }, null);
                 if (m != null)
                 {
-                    SnsGetFarmerExtDataMethod = m;
-                    SnsInShadowsField = m.ReturnType.GetField("inShadows", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-                    SnsInShadowsProp = m.ReturnType.GetProperty("inShadows", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                    var dmExt = new DynamicMethod("HM_Sns_GetFarmerExt", typeof(object), [typeof(Farmer)], t, skipVisibility: true);
+                    var il = dmExt.GetILGenerator();
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Call, m);
+                    il.Emit(OpCodes.Ret);
+                    SnsGetFarmerExtData = dmExt.CreateDelegate<Func<Farmer, object?>>();
+
+                    FieldInfo? inShadowsField = m.ReturnType.GetField("inShadows", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                    PropertyInfo? inShadowsProp = m.ReturnType.GetProperty("inShadows", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                    if (inShadowsField != null)
+                        SnsGetInShadows = BuildFieldGetter<Netcode.NetBool>(inShadowsField);
+                    else if (inShadowsProp != null)
+                        SnsGetInShadows = BuildPropGetterVal<Netcode.NetBool?>(inShadowsProp);
                     break;
                 }
             }
-
-            if (SnsDoFinaleProp == null || SnsFinaleBossProp == null || SnsMyThrownProp == null
-                || SnsThrowCooldownProp == null || SnsBlockCooldownProp == null)
-                return;
 
             AndroidPatcher.harmony!.Patch(
                 original: updateTicking,
                 prefix: new HarmonyMethod(typeof(HotModsOptimizer), nameof(Prefix_Sns_UpdateTicking))
             );
-            monitor.Log("HotModsOptimizer: patched SwordAndSorcerySMAPI ModSnS.GameLoop_UpdateTicking (eliminates 60 Hz GetApi/eventsSeen/skill scans when idle).");
+            monitor.Log("HotModsOptimizer: patched SwordAndSorcerySMAPI ModSnS.GameLoop_UpdateTicking (zero-alloc compiled delegates).");
         }
         catch (Exception ex)
         {
@@ -293,48 +377,47 @@ internal static class HotModsOptimizer
         if (Game1.currentLocation?.Name == "EastScarp_DuskspireBehemoth")
             return true;
 
-        object? state = SnsStateProp!.GetValue(SnsStateProp.GetMethod!.IsStatic ? null : __instance);
+        object? state = SnsGetState!(__instance);
         if (state == null)
             return true;
 
-        if ((bool)SnsDoFinaleProp!.GetValue(state)!)
+        if (SnsGetDoFinale!(state))
             return true;
-        if (SnsFinaleBossProp!.GetValue(state) != null)
+        if (SnsGetFinaleBoss!(state) != null)
             return true;
-        if (SnsMyThrownProp!.GetValue(state) is ICollection thrown && thrown.Count > 0)
+        if (SnsGetMyThrown!(state) is { Count: > 0 })
             return true;
-        if ((float)SnsThrowCooldownProp!.GetValue(state)! > 0f)
+        if (SnsGetThrowCooldown!(state) > 0f)
             return true;
-        if ((float)SnsBlockCooldownProp!.GetValue(state)! > 0f)
+        if (SnsGetBlockCooldown!(state) > 0f)
             return true;
 
-        // Check inShadows NetBool
-        if (SnsGetFarmerExtDataMethod != null && (SnsInShadowsField != null || SnsInShadowsProp != null))
+        // Check inShadows NetBool (zero-alloc!)
+        if (SnsGetFarmerExtData != null && SnsGetInShadows != null)
         {
-            object? extData = SnsGetFarmerExtDataMethod.Invoke(null, new object[] { Game1.player });
-            object? rawInShadows = extData != null ? (SnsInShadowsField != null ? SnsInShadowsField.GetValue(extData) : SnsInShadowsProp!.GetValue(extData)) : null;
-            if (rawInShadows is Netcode.NetBool inShadows && inShadows.Value)
+            object? extData = SnsGetFarmerExtData(Game1.player);
+            if (extData != null && SnsGetInShadows(extData) is { Value: true })
                 return true;
         }
 
         // Check keybinds (zero-alloc on Android when no keys pressed)
-        object? config = SnsConfigProp!.GetValue(SnsConfigProp.GetMethod!.IsStatic ? null : __instance);
+        object? config = SnsGetConfig!(__instance);
         if (config != null)
         {
-            if (SnsToggleAdvBarProp?.GetValue(config) is KeybindList kb1 && kb1.JustPressed())
+            if (SnsGetToggleAdvBar?.Invoke(config)?.JustPressed() == true)
                 return true;
-            if (SnsConfigAdvBarProp?.GetValue(config) is KeybindList kb2 && kb2.JustPressed())
+            if (SnsGetConfigAdvBar?.Invoke(config)?.JustPressed() == true)
                 return true;
-            if (SnsLltkKeybindProp?.GetValue(config) is KeybindList kb3 && kb3.JustPressed())
+            if (SnsGetLltkKeybind?.Invoke(config)?.JustPressed() == true)
                 return true;
         }
 
-        // Keep LltkAnim ticking smoothly on idle frames
-        if (SnsLltkAnimProp != null && SnsLltkUpdateMethod != null)
+        // Keep LltkAnim ticking smoothly on idle frames (zero-alloc!)
+        if (SnsGetLltkAnim != null && SnsUpdateLltkAnim != null)
         {
-            object? anim = SnsLltkAnimProp.GetValue(state);
+            object? anim = SnsGetLltkAnim(state);
             if (anim != null)
-                SnsLltkUpdateMethod.Invoke(anim, new object[] { Game1.currentGameTime });
+                SnsUpdateLltkAnim(anim, Game1.currentGameTime);
         }
 
         return false;

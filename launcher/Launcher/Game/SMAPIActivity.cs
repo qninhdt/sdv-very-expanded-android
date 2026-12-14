@@ -285,6 +285,39 @@ public class SMAPIActivity : AndroidGameActivity
             ReleaseUpdater.NotifyIfAvailable();
     }
 
+    static Action? cachedRequestEmergencyTrim;
+
+    public override void OnTrimMemory(TrimMemory level)
+    {
+        base.OnTrimMemory(level);
+        // Ignore TrimMemory.UiHidden (20) & Background (40) which fire on every normal app-switch;
+        // only trigger emergency trim under genuine OS memory pressure.
+        if (level == TrimMemory.RunningLow
+            || level == TrimMemory.RunningCritical
+            || level >= TrimMemory.Moderate)
+        {
+            try
+            {
+                if (cachedRequestEmergencyTrim == null)
+                {
+                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        if (asm.GetName().Name == "StardewModdingAPI")
+                        {
+                            var m = asm.GetType("StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager")
+                                ?.GetMethod("RequestEmergencyTrim", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+                            if (m != null)
+                                cachedRequestEmergencyTrim = m.CreateDelegate<Action>();
+                            break;
+                        }
+                    }
+                }
+                cachedRequestEmergencyTrim?.Invoke();
+            }
+            catch { }
+        }
+    }
+
     public override void OnWindowFocusChanged(bool hasFocus)
     {
         base.OnWindowFocusChanged(hasFocus);

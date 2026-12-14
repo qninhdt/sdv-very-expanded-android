@@ -55,12 +55,57 @@ internal static partial class FastMapCache
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_value")]
     private static extern ref object? GetPropertyValueObject(PropertyValue value);
 
+    /// <summary>
+    /// When enabled (after Harmony patches <see cref="Component.Properties"/> getter on Android), empty-property tiles
+    /// keep <c>m_propertyCollection == null</c> until first accessed, saving ~90 MiB across 440 maps without breaking mods.
+    /// </summary>
+    internal static bool LazyTilePropertiesEnabled;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static StaticTile CreateStaticTileFast(Layer layer, TileSheet sheet, BlendMode blend, int tileIndex)
+    internal static bool TryGetNonEmptyProperties(Component? component, out PropertyCollection? props)
+    {
+        if (component == null)
+        {
+            props = null;
+            return false;
+        }
+        props = GetComponentProperties(component);
+        return props != null && props.Count > 0;
+    }
+
+#if SMAPI_FOR_ANDROID
+    internal static void EnableLazyTileProperties(HarmonyLib.Harmony harmony)
+    {
+        if (LazyTilePropertiesEnabled)
+            return;
+
+        var getter = typeof(Component).GetProperty(nameof(Component.Properties))?.GetGetMethod();
+        if (getter != null)
+        {
+            harmony.Patch(
+                original: getter,
+                prefix: new HarmonyLib.HarmonyMethod(typeof(FastMapCache), nameof(Prefix_Component_GetProperties))
+            );
+            LazyTilePropertiesEnabled = true;
+        }
+    }
+
+    private static bool Prefix_Component_GetProperties(Component __instance, ref IPropertyCollection __result)
+    {
+        ref PropertyCollection props = ref GetComponentProperties(__instance);
+        if (props == null)
+            Interlocked.CompareExchange(ref props!, new PropertyCollection(), null);
+        __result = props!;
+        return false;
+    }
+#endif
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static StaticTile CreateStaticTileFast(Layer layer, TileSheet sheet, BlendMode blend, int tileIndex, PropertyCollection? props = null)
     {
         var tile = (StaticTile)RuntimeHelpers.GetUninitializedObject(typeof(StaticTile));
         GetComponentId(tile) = string.Empty;
-        GetComponentProperties(tile) = new PropertyCollection();
+        GetComponentProperties(tile) = props ?? (LazyTilePropertiesEnabled ? null! : new PropertyCollection());
         GetTileLayer(tile) = layer;
         GetStaticTileBlendMode(tile) = blend;
         GetStaticTileSheet(tile) = sheet;
@@ -69,19 +114,54 @@ internal static partial class FastMapCache
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static AnimatedTile CreateAnimatedTileFast(Layer layer, StaticTile[] frames, long frameInterval)
+    private static AnimatedTile CreateAnimatedTileFast(Layer layer, StaticTile[] frames, long frameInterval, PropertyCollection? props = null)
     {
         if (frameInterval <= 0)
             throw new InvalidDataException("Frame interval must be strictly positive.");
 
         var tile = (AnimatedTile)RuntimeHelpers.GetUninitializedObject(typeof(AnimatedTile));
         GetComponentId(tile) = string.Empty;
-        GetComponentProperties(tile) = new PropertyCollection();
+        GetComponentProperties(tile) = props ?? (LazyTilePropertiesEnabled ? null! : new PropertyCollection());
         GetTileLayer(tile) = layer;
         GetAnimatedTileFrames(tile) = frames;
         GetAnimatedTileFrameInterval(tile) = frameInterval;
         GetAnimatedTileAnimationInterval(tile) = frameInterval * frames.Length;
         return tile;
+    }
+
+    private readonly struct AnimFrameArrayKey : IEquatable<AnimFrameArrayKey>
+    {
+        public readonly StaticTile[] Frames;
+        public readonly int Length;
+        public readonly int Hash;
+
+        public AnimFrameArrayKey(StaticTile[] frames, int length)
+        {
+            this.Frames = frames;
+            this.Length = length;
+            unchecked
+            {
+                int h = 17;
+                for (int i = 0; i < length; i++)
+                    h = (h * 31) + RuntimeHelpers.GetHashCode(frames[i]);
+                this.Hash = h;
+            }
+        }
+
+        public bool Equals(AnimFrameArrayKey other)
+        {
+            if (this.Hash != other.Hash || this.Length != other.Length)
+                return false;
+            for (int i = 0; i < this.Length; i++)
+            {
+                if (!ReferenceEquals(this.Frames[i], other.Frames[i]))
+                    return false;
+            }
+            return true;
+        }
+
+        public override bool Equals(object? obj) => obj is AnimFrameArrayKey other && this.Equals(other);
+        public override int GetHashCode() => this.Hash;
     }
 
     internal static byte[] ReadStreamPooled(Stream input, out int length)
@@ -450,6 +530,9 @@ internal static partial class FastMapCache
             int x = 0;
             int y = 0;
             int lastDirtyRow = -1;
+            Dictionary<(short SheetIdx, int TileIdx, byte Blend), StaticTile>? animFramePool = null;
+            Dictionary<AnimFrameArrayKey, StaticTile[]>? animArrayPool = null;
+            StaticTile[]? scratchFrames = null;
             while (pos < total)
             {
                 byte tag = r.ReadByte();
@@ -478,27 +561,61 @@ internal static partial class FastMapCache
                     short sIdx = r.ReadInt16();
                     int tIdx = r.ReadInt32();
                     var blend = (BlendMode)r.ReadByte();
-                    var st = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
-                    ReadTilePropertiesFast(ref r, st.Properties, strings);
-                    tile = st;
+                    PropertyCollection? tileProps = ReadTilePropertiesLazy(ref r, strings);
+                    tile = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx, tileProps);
                 }
                 else if (tag == TileTagAnimated)
                 {
                     long interval = r.ReadInt64();
                     short frameCount = r.ReadInt16();
-                    var frames = new StaticTile[frameCount];
+                    animFramePool ??= new Dictionary<(short, int, byte), StaticTile>(16);
+                    animArrayPool ??= new Dictionary<AnimFrameArrayKey, StaticTile[]>(8);
+                    if (scratchFrames == null || scratchFrames.Length < frameCount)
+                        scratchFrames = new StaticTile[Math.Max((int)frameCount, 16)];
+
+                    bool allEmptyFrameProps = true;
                     for (int f = 0; f < frameCount; f++)
                     {
                         short sIdx = r.ReadInt16();
                         int tIdx = r.ReadInt32();
-                        var blend = (BlendMode)r.ReadByte();
-                        var ft = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
-                        ReadTilePropertiesFast(ref r, ft.Properties, strings);
-                        frames[f] = ft;
+                        byte blendByte = r.ReadByte();
+                        PropertyCollection? frameProps = ReadTilePropertiesLazy(ref r, strings);
+                        if (frameProps == null)
+                        {
+                            var fKey = (sIdx, tIdx, blendByte);
+                            if (!animFramePool.TryGetValue(fKey, out StaticTile? sharedFrame))
+                            {
+                                sharedFrame = CreateStaticTileFast(layer, sheets[sIdx], (BlendMode)blendByte, tIdx);
+                                animFramePool[fKey] = sharedFrame;
+                            }
+                            scratchFrames[f] = sharedFrame;
+                        }
+                        else
+                        {
+                            allEmptyFrameProps = false;
+                            scratchFrames[f] = CreateStaticTileFast(layer, sheets[sIdx], (BlendMode)blendByte, tIdx, frameProps);
+                        }
                     }
-                    var at = CreateAnimatedTileFast(layer, frames, interval);
-                    ReadTilePropertiesFast(ref r, at.Properties, strings);
-                    tile = at;
+
+                    StaticTile[] frames;
+                    if (allEmptyFrameProps)
+                    {
+                        var lookupKey = new AnimFrameArrayKey(scratchFrames, frameCount);
+                        if (!animArrayPool.TryGetValue(lookupKey, out frames!))
+                        {
+                            frames = new StaticTile[frameCount];
+                            Array.Copy(scratchFrames, frames, frameCount);
+                            animArrayPool[new AnimFrameArrayKey(frames, frameCount)] = frames;
+                        }
+                    }
+                    else
+                    {
+                        frames = new StaticTile[frameCount];
+                        Array.Copy(scratchFrames, frames, frameCount);
+                    }
+
+                    PropertyCollection? animProps = ReadTilePropertiesLazy(ref r, strings);
+                    tile = CreateAnimatedTileFast(layer, frames, interval, animProps);
                 }
                 else
                 {
@@ -584,16 +701,15 @@ internal static partial class FastMapCache
         }
     }
 
-    private static void ReadTilePropertiesFast(ref SpanReader r, IPropertyCollection props, string[] strings)
+    private static PropertyCollection? ReadTilePropertiesLazy(ref SpanReader r, string[] strings)
     {
         int count = r.ReadInt32();
         if (count == 0)
-            return;
+            return null;
 
         // 99.3% of modded TMX tiles only carry no-op @Flip=0 / @Rotation=0 properties.
-        // Skipping them avoids allocating Dictionary buckets/entries + 2 PropertyValues per tile
-        // (saving >150 MB of live heap/GC churn) AND keeps WorldRenderOptimizer on its fast path!
-        bool capacityEnsured = false;
+        // Returning null avoids allocating a PropertyCollection Dictionary until a real property exists!
+        PropertyCollection? props = null;
         for (int i = 0; i < count; i++)
         {
             string key = strings[r.ReadInt32()];
@@ -628,14 +744,14 @@ internal static partial class FastMapCache
                 default:
                     throw new InvalidDataException($"Unknown property type tag: {typeTag}");
             }
-            if (!capacityEnsured)
+            if (props == null)
             {
-                capacityEnsured = true;
-                if (props is PropertyCollection dict)
-                    dict.EnsureCapacity(count - i);
+                props = new PropertyCollection();
+                props.EnsureCapacity(count - i);
             }
             props[key] = val;
         }
+        return props;
     }
 
     private static void WriteProperties(BinaryWriter w, IPropertyCollection props, Func<string?, int> intern)

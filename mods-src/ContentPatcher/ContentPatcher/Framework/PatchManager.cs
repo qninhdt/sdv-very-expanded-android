@@ -188,6 +188,9 @@ internal class PatchManager
             this.AddPatchToMasterList(patch);
             this.IndexPrecomputedPatch(patch, entry.RawTokens, entry.ResolvedTokens);
 
+            if (patch is IncludePatch includePatch)
+                includePatch.ClearPatchesJustLoaded();
+
             if (patch.IsReady)
             {
                 if (patch.TargetAsset != null)
@@ -406,6 +409,7 @@ internal class PatchManager
                             newPatches.Add(includedPatch);
                             patchQueue.Enqueue(includedPatch);
                         }
+                        include.ClearPatchesJustLoaded();
                     }
                     break;
 

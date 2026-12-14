@@ -24,29 +24,25 @@ internal abstract class Patch : IPatch
     /// <summary>Parse an asset name.</summary>
     private readonly Func<string, IAssetName> ParseAssetNameImpl;
 
+    private static readonly ObjectReferenceComparer<IContextual> RefComparer = new();
+
     /// <summary>The underlying contextual values.</summary>
     protected readonly AggregateContextual Contextuals = new();
 
-    /// <summary>The tokens that are updated manually, rather than via <see cref="Contextuals"/>.</summary>
-    private readonly HashSet<IContextual> ManuallyUpdatedTokens = new(new ObjectReferenceComparer<IContextual>());
+    /// <summary>Extra local tokens that are updated manually (null for 99% of patches without LocalTokens).</summary>
+    private HashSet<IContextual>? ManuallyUpdatedLocalTokens;
+
+    /// <summary>Diagnostic info about the instance (allocated lazily only when an error occurs).</summary>
+    private ContextualState? StateImpl;
 
     /// <summary>Diagnostic info about the instance.</summary>
-    protected readonly ContextualState State = new();
+    protected ContextualState State => this.StateImpl ??= new ContextualState();
 
-    /// <summary>The context which contains automatic patch-specific tokens like <see cref="ConditionType.Target"/>.</summary>
-    /// <remarks>
-    ///   Each patch has four layers of tokens, in order of priority:
-    ///
-    ///   <list type="number">
-    ///     <item>Local tokens defined directly on this patch (<see cref="CustomLocalTokensContext"/>). Changes to these tokens are treated as changes to the patch. These can be used in any field except <see cref="FromAsset"/> and <see cref="TargetAsset"/>.</item>
-    ///     <item>Local tokens inherited from a parent patch (<see cref="InheritedLocalTokensContext"/>). Changes to these tokens are treated as changes to the patch. These can be used in any field, including <see cref="FromAsset"/> and <see cref="TargetAsset"/>.</item>
-    ///     <item>Automatic patch tokens derived from the patch fields (<see cref="PatchFieldTokensContext"/>). For example, this includes <see cref="ConditionType.FromFile"/>.</item>
-    ///     <item>Tokens from the main context (passed in via <see cref="UpdateContext"/>).</item>
-    ///   </list>
-    ///
-    ///   These are separate to allow for the specific update order needed. For example, inherited local tokens can be used in <see cref="FromAsset"/>, which must be updated before custom local tokens can be updated.
-    /// </remarks>
-    private readonly LocalContext PatchFieldTokensContext;
+    /// <summary>Tri-state flag: 0 = unchecked, 1 = does not use patch-field tokens, 2 = uses Target/FromFile tokens.</summary>
+    protected byte UsesPatchFieldTokensState;
+
+    /// <summary>The context which contains automatic patch-specific tokens like <see cref="ConditionType.Target"/> (lazy; null for &gt;99% of patches).</summary>
+    private LocalContext? PatchFieldTokensContext;
 
     /// <summary>The context which contains custom <see cref="LocalTokens"/> defined for this patch, if applicable.</summary>
     /// <inheritdoc cref="PatchFieldTokensContext" path="/remarks" />
@@ -163,8 +159,22 @@ internal abstract class Patch : IPatch
 
         // reset
         bool wasReady = this.IsReady;
-        this.State.Reset();
+        this.StateImpl?.Reset();
         bool isReady = true;
+
+        // lazily determine whether this patch actually references Target / TargetPathOnly / TargetWithoutPath / FromFile
+        if (this.UsesPatchFieldTokensState == 0)
+        {
+            IInvariantSet used = this.GetTokensUsed();
+            bool needsFieldTokens =
+                used.Contains(nameof(ConditionType.Target))
+                || used.Contains(nameof(ConditionType.TargetPathOnly))
+                || used.Contains(nameof(ConditionType.TargetWithoutPath))
+                || used.Contains(nameof(ConditionType.FromFile));
+            this.UsesPatchFieldTokensState = needsFieldTokens ? (byte)2 : (byte)1;
+            if (needsFieldTokens)
+                this.PatchFieldTokensContext ??= new LocalContext(scope: this.ContentPack.Manifest.UniqueID);
+        }
 
         // update built-in local tokens
         // (FromFile and Target may reference each other, so they need to be updated in a
@@ -172,15 +182,25 @@ internal abstract class Patch : IPatch
         // patch is loaded.)
         bool changed = false;
         {
-            this.PatchFieldTokensContext.Update(context);
-            this.InheritedLocalTokensContext?.UpdateParentContextLinkOnly(this.PatchFieldTokensContext);
+            LocalContext? patchFieldCtx = this.PatchFieldTokensContext;
+            IContext baseContext;
+            if (patchFieldCtx != null)
+            {
+                patchFieldCtx.Update(context);
+                baseContext = patchFieldCtx;
+            }
+            else
+            {
+                baseContext = context;
+            }
 
-            LocalContext useContext = this.InheritedLocalTokensContext ?? this.PatchFieldTokensContext;
+            this.InheritedLocalTokensContext?.UpdateParentContextLinkOnly(baseContext);
+            IContext fieldUseContext = this.InheritedLocalTokensContext ?? baseContext;
 
             if (this.ManagedRawTargetAsset?.UsesTokens(InternalConstants.FromFileTokens) == true)
-                changed |= this.UpdateFromFile(useContext) | this.UpdateTargetPath(useContext);
+                changed |= this.UpdateFromFile(fieldUseContext, patchFieldCtx) | this.UpdateTargetPath(fieldUseContext, patchFieldCtx);
             else
-                changed |= this.UpdateTargetPath(useContext) | this.UpdateFromFile(useContext);
+                changed |= this.UpdateTargetPath(fieldUseContext, patchFieldCtx) | this.UpdateFromFile(fieldUseContext, patchFieldCtx);
 
             isReady &= this.RawTargetAsset?.IsReady != false && this.RawFromAsset?.IsReady != false;
         }
@@ -203,11 +223,11 @@ internal abstract class Patch : IPatch
         // update contextuals
         if (isReady)
         {
-            IContext useContext = this.CustomLocalTokensContext ?? this.PatchFieldTokensContext;
+            IContext useContext = (IContext?)this.CustomLocalTokensContext ?? (IContext?)this.PatchFieldTokensContext ?? context;
 
             changed |= this.Contextuals.UpdateContext(
                 useContext,
-                update: p => !this.ManuallyUpdatedTokens.Contains(p),
+                update: this.ShouldAutoUpdateContextual,
 
                 // This avoids propagating irrelevant changes. For example, consider this condition:
                 //    "{{Time}}": "0800"
@@ -215,7 +235,7 @@ internal abstract class Patch : IPatch
                 // Since the condition key will be different on each time change, the condition would be marked as
                 // changed which would trigger a patch update. But the patch should only update if the *result*
                 // changes, which we check below via isReady.
-                countChange: p => p is not Condition
+                countChange: Patch.IsNonConditionContextual
             );
             isReady &= this.Contextuals.IsReady && (!this.Conditions.Any() || this.Conditions.All(p => p.IsMatch));
             this.FromAssetExistsImpl = false;
@@ -270,9 +290,20 @@ internal abstract class Patch : IPatch
     /// <inheritdoc />
     public IContextualState GetDiagnosticState()
     {
-        return this.State.Clone()
+        return (this.StateImpl != null ? this.StateImpl.Clone() : new ContextualState())
             .MergeFrom(this.Contextuals.GetDiagnosticState());
     }
+
+    private bool ShouldAutoUpdateContextual(IContextual p)
+    {
+        if (ReferenceEquals(p, this.ManagedRawTargetAsset)
+            || ReferenceEquals(p, this.ManagedRawTargetLocale)
+            || ReferenceEquals(p, this.ManagedRawFromAsset))
+            return false;
+        return this.ManuallyUpdatedLocalTokens == null || !this.ManuallyUpdatedLocalTokens.Contains(p);
+    }
+
+    private static bool IsNonConditionContextual(IContextual p) => p is not Condition;
 
     /// <inheritdoc />
     public abstract IEnumerable<string> GetChangeLabels();
@@ -308,7 +339,6 @@ internal abstract class Patch : IPatch
         this.UpdateRate = updateRate;
         this.Conditions = conditions.ToArray();
         this.ParseAssetNameImpl = parseAssetName;
-        this.PatchFieldTokensContext = new LocalContext(scope: contentPack.Manifest.UniqueID);
         this.ManagedRawFromAsset = fromAsset;
         this.ContentPack = contentPack;
         this.Migrator = migrator;
@@ -319,17 +349,12 @@ internal abstract class Patch : IPatch
             .Add(assetName)
             .Add(assetLocale)
             .Add(fromAsset);
-        if (assetName != null)
-            this.ManuallyUpdatedTokens.Add(assetName);
-        if (assetLocale != null)
-            this.ManuallyUpdatedTokens.Add(assetLocale);
-        if (fromAsset != null)
-            this.ManuallyUpdatedTokens.Add(fromAsset);
 
         if (localTokens != null || inheritedLocalTokens != null)
         {
             this.LocalTokens = localTokens ?? new();
             this.LocalTokensIncludingInherited = new InvariantDictionary<IManagedTokenString>(this.LocalTokens);
+            this.ManuallyUpdatedLocalTokens = new HashSet<IContextual>(RefComparer);
 
             this.CustomLocalTokensContext = new LocalContext(scope: contentPack.Manifest.UniqueID);
             this.InheritedLocalTokensContext = new LocalContext(scope: contentPack.Manifest.UniqueID);
@@ -341,7 +366,7 @@ internal abstract class Patch : IPatch
                 {
                     this.CustomLocalTokensContext.SetLocalValue(key, value, value.IsReady);
                     this.Contextuals.Add(value);
-                    this.ManuallyUpdatedTokens.Add(value);
+                    this.ManuallyUpdatedLocalTokens.Add(value);
                 }
             }
 
@@ -352,7 +377,7 @@ internal abstract class Patch : IPatch
                     this.LocalTokensIncludingInherited.TryAdd(key, value);
                     this.InheritedLocalTokensContext.SetLocalValue(key, value, value.IsReady);
                     this.Contextuals.Add(value);
-                    this.ManuallyUpdatedTokens.Add(value);
+                    this.ManuallyUpdatedLocalTokens.Add(value);
                 }
             }
         }
@@ -395,9 +420,10 @@ internal abstract class Patch : IPatch
     }
 
     /// <summary>Update the target path, and add the relevant tokens to the patch context.</summary>
-    /// <param name="context">The local patch context (already updated from the parent context).</param>
+    /// <param name="context">The context to evaluate against.</param>
+    /// <param name="patchFieldContext">The optional patch-field local context to populate if this patch references Target tokens.</param>
     /// <returns>Returns whether the field changed.</returns>
-    private bool UpdateTargetPath(LocalContext context)
+    private bool UpdateTargetPath(IContext context, LocalContext? patchFieldContext)
     {
         if (!this.HasTargetAsset)
             return false;
@@ -413,32 +439,39 @@ internal abstract class Patch : IPatch
             this.TargetLocale = this.ManagedRawTargetLocale?.Value;
             this.TargetAssetBeforeRedirection = redirectedTo != null ? assetName : null;
 
-            context.SetLocalValue(nameof(ConditionType.Target), this.TargetAsset.Name);
-            context.SetLocalValue(nameof(ConditionType.TargetPathOnly), System.IO.Path.GetDirectoryName(this.TargetAsset.Name));
-            context.SetLocalValue(nameof(ConditionType.TargetWithoutPath), System.IO.Path.GetFileName(this.TargetAsset.Name));
+            if (patchFieldContext != null)
+            {
+                patchFieldContext.SetLocalValue(nameof(ConditionType.Target), this.TargetAsset.Name);
+                patchFieldContext.SetLocalValue(nameof(ConditionType.TargetPathOnly), System.IO.Path.GetDirectoryName(this.TargetAsset.Name));
+                patchFieldContext.SetLocalValue(nameof(ConditionType.TargetWithoutPath), System.IO.Path.GetFileName(this.TargetAsset.Name));
+            }
         }
         else
         {
             this.TargetAsset = null;
             this.TargetLocale = null;
-            context.SetLocalValue(nameof(ConditionType.Target), "", ready: false);
-            context.SetLocalValue(nameof(ConditionType.TargetPathOnly), "", ready: false);
-            context.SetLocalValue(nameof(ConditionType.TargetWithoutPath), "", ready: false);
+            if (patchFieldContext != null)
+            {
+                patchFieldContext.SetLocalValue(nameof(ConditionType.Target), "", ready: false);
+                patchFieldContext.SetLocalValue(nameof(ConditionType.TargetPathOnly), "", ready: false);
+                patchFieldContext.SetLocalValue(nameof(ConditionType.TargetWithoutPath), "", ready: false);
+            }
         }
 
         return changed;
     }
 
     /// <summary>Update the 'FromFile' value, and add the relevant tokens to the patch context.</summary>
-    /// <param name="context">The local patch context (already updated from the parent context).</param>
+    /// <param name="context">The context to evaluate against.</param>
+    /// <param name="patchFieldContext">The optional patch-field local context to populate if this patch references FromFile.</param>
     /// <returns>Returns whether the field changed.</returns>
-    private bool UpdateFromFile(LocalContext context)
+    private bool UpdateFromFile(IContext context, LocalContext? patchFieldContext)
     {
         // no value
         if (!this.HasFromAsset)
         {
             this.FromAsset = null;
-            context.SetLocalValue(nameof(ConditionType.FromFile), "");
+            patchFieldContext?.SetLocalValue(nameof(ConditionType.FromFile), "");
             return false;
         }
 
@@ -447,12 +480,12 @@ internal abstract class Patch : IPatch
         if (this.RawFromAsset.IsReady)
         {
             this.FromAsset = this.NormalizeLocalAssetPath(this.RawFromAsset.Value!, logName: $"{nameof(PatchConfig.FromFile)} field");
-            context.SetLocalValue(nameof(ConditionType.FromFile), this.FromAsset);
+            patchFieldContext?.SetLocalValue(nameof(ConditionType.FromFile), this.FromAsset);
         }
         else
         {
             this.FromAsset = null;
-            context.SetLocalValue(nameof(ConditionType.FromFile), "", ready: false);
+            patchFieldContext?.SetLocalValue(nameof(ConditionType.FromFile), "", ready: false);
         }
 
         return changed;

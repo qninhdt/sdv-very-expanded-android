@@ -39,6 +39,9 @@
 		<RuntimeHostConfigurationOption Include="System.Runtime.TieredPGO" Value="false" />
 		<!-- Allow CoreCLR to JIT-compile hot MethodBase.Invoke calls (SMAPI/Harmony/SpaceCore reflection) instead of interpreting -->
 		<RuntimeHostConfigurationOption Include="Switch.System.Reflection.ForceInterpretedInvoke" Value="false" />
+		<!-- Wave C R9: Keep CoreCLR managed heap compact on mobile unified RAM (6-8 GB) without over-triggering Gen2 during 60fps gameplay -->
+		<RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="3" />
+		<RuntimeHostConfigurationOption Include="System.GC.HeapHardLimitPercent" Value="65" />
 	</ItemGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
 		<AndroidPackageFormat>apk</AndroidPackageFormat>

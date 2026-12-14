@@ -910,6 +910,10 @@ internal partial class SCore : IDisposable
                     StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.DumpAndReset(this.Monitor, "BOOT_TO_TITLE", jp.Calls, jp.Ticks, jp.PreloadedHits);
                 }
                 StardewModdingAPI.Mobile.Optimizer.FastMapCache.StartParallelPreload(lowPriority: true);
+                // R3 + R4: Release boot-only caches (~28.4 MiB SVVE.StreamedAssets + CentralTranslationCache)
+                // now that ApkContent, ContentPatcher, and initial i18n load have completed.
+                AppContext.SetData("SVVE.StreamedAssets", null);
+                this.CentralTranslationCache.Clear();
 #endif
                 this.Toolkit.JsonHelper.ClearPreloadedJsonBytes();
             }
@@ -919,6 +923,7 @@ internal partial class SCore : IDisposable
                 // Apply at most one deferred in-game mod optimizer per frame after Title Screen is interactive.
                 AndroidModFixManager.Instance.RunNextDeferredInGameOptimizer();
             }
+            StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager.PollPendingEmergencyTrim(this.ContentCore, this.Monitor);
 #endif
             this.UpdateCrashTimer.Reset();
         }
@@ -1186,6 +1191,7 @@ internal partial class SCore : IDisposable
                 {
 #if SMAPI_FOR_ANDROID
                     try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Interactive; } catch { }
+                    StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager.Reset();
                     StardewModdingAPI.Metadata.CoreAssetPropagator.ClearDeferredMapReloads();
                     if (AndroidSaveLoaderManager.IsWaitingForDayStartedHide)
                         AndroidSaveLoaderManager.OnSaveFullyReady();
@@ -1227,8 +1233,10 @@ internal partial class SCore : IDisposable
                     // Now that SaveLoaded + DayStarted (incl. FTM/CP/mods) are complete, finish 100% and hide overlay
                     // after the first real in-game Draw() (eliminates the 0.6-3.6s frozen black screen!).
                     AndroidSaveLoaderManager.OnSaveFullyReady();
-                    // Suppress blocking STW Gen2 compactions during active gameplay to prevent random 60->40fps hitches.
-                    try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency; } catch { }
+                    // R9: Use CoreCLR Interactive (Background Concurrent Gen2 GC) instead of permanent SustainedLowLatency,
+                    // which suppressed Gen2 collections and caused +150-400 MiB RAM bloat and emergency hitch pauses.
+                    try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Interactive; } catch { }
+                    this.CentralTranslationCache.Clear();
                     if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
                     {
                         var jp = JsonHelper.ResetProfileStats();
@@ -1426,6 +1434,9 @@ internal partial class SCore : IDisposable
 
                             if (events.Warped.HasListeners)
                                 events.Warped.Raise(new WarpedEventArgs(player, playerState.Location.Old!, playerState.Location.New!));
+#if SMAPI_FOR_ANDROID
+                                StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager.OnPlayerWarped(playerState.Location.Old, playerState.Location.New, this.ContentCore, this.Monitor);
+#endif
                         }
 
                         // raise player leveled up a skill
@@ -1540,10 +1551,15 @@ internal partial class SCore : IDisposable
         LanguageCode languageCode = this.ContentCore.Language;
 
 #if SMAPI_FOR_ANDROID
-        // If we lazily skipped non-active locales at boot, load translations for the newly selected locale now.
+        // If we lazily skipped non-active locales (or pruned 'default'/'en' while 'vi' was active), reload now.
         string normalizedLocale = string.IsNullOrWhiteSpace(locale) ? "en" : locale.ToLowerInvariant().Trim();
-        if (!this.LoadedTranslationLocales.Contains(normalizedLocale))
+        if (!this.LoadedTranslationLocales.Contains(normalizedLocale)
+            || (normalizedLocale == "en" && this.DefaultLocalePruned))
+        {
+            if (normalizedLocale == "en")
+                this.DefaultLocalePruned = false;
             this.ReloadTranslations(this.ModRegistry.GetAll(), loadAllLocales: false);
+        }
 #endif
 
         // update core translations
@@ -1769,6 +1785,9 @@ internal partial class SCore : IDisposable
     protected void OnNewDayAfterFade()
     {
         this.EventManager.DayEnding.RaiseEmpty();
+#if SMAPI_FOR_ANDROID
+        StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager.OnDayEnding(this.ContentCore, this.Monitor);
+#endif
 
         this.Reflection.NewCacheInterval();
     }
@@ -2817,6 +2836,9 @@ internal partial class SCore : IDisposable
     /// <summary>The locale codes whose i18n files have been loaded (lazy locale loading skips unused languages at boot).</summary>
     private readonly HashSet<string> LoadedTranslationLocales = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Whether <c>default</c> (<c>en</c>) fallback keys were pruned because a non-English locale covered them.</summary>
+    private volatile bool DefaultLocalePruned;
+
     /// <summary>
     /// Per-(targetId, smapiLocale) cache of already-parsed centralized i18n dictionaries.
     /// Prevents OnLocaleChanged (en -&gt; vi) from re-parsing all 175 en files (9.47 MiB) a second time!
@@ -3126,6 +3148,36 @@ internal partial class SCore : IDisposable
 #endif
             }
         }
+
+#if SMAPI_FOR_ANDROID
+        // R4: When a non-English locale (e.g. 'vi') is active and loaded alongside 'default' ('en'),
+        // prune any keys from 'default' that are already defined in the active locale so we don't retain
+        // ~24+ MiB of unreachable English fallback strings in RAM for 100%-translated mods.
+        if (translations.Count > 1 && translations.TryGetValue("default", out IDictionary<string, string>? defaultDict))
+        {
+            string? activeLocale = this.ContentCore?.GetLocale();
+            if (!string.IsNullOrWhiteSpace(activeLocale)
+                && !activeLocale.Equals("en", StringComparison.OrdinalIgnoreCase)
+                && translations.TryGetValue(activeLocale, out IDictionary<string, string>? activeDict)
+                && activeDict.Count > 0)
+            {
+                Dictionary<string, string>? missingOnly = null;
+                foreach ((string key, string val) in defaultDict)
+                {
+                    if (!activeDict.ContainsKey(key))
+                    {
+                        missingOnly ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                        missingOnly[key] = val;
+                    }
+                }
+                if (missingOnly == null)
+                    translations.Remove("default");
+                else
+                    translations["default"] = missingOnly;
+                this.DefaultLocalePruned = true;
+            }
+        }
+#endif
 
         return translations;
     }
