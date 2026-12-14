@@ -2,10 +2,10 @@ using Android.Content;
 using Android.Graphics;
 using Android.OS;
 using Android.Views;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 
 namespace Launcher.UI;
 
@@ -106,21 +106,22 @@ internal sealed class StardewLoadingOverlay : View
             using var stream = context.Assets?.Open("boot_font.json");
             if (stream is null)
                 return;
-            using var reader = new StreamReader(stream);
-            var root = JObject.Parse(reader.ReadToEnd());
-            if (root["baseline"] is JToken bTok)
-                baseline = bTok.Value<int>();
-            if (root["glyphs"] is JObject glyphsObj)
+            using var doc = JsonDocument.Parse(stream);
+            var root = doc.RootElement;
+            if (root.TryGetProperty("baseline", out var bTok) && bTok.TryGetInt32(out int parsedBaseline))
+                baseline = parsedBaseline;
+            if (root.TryGetProperty("glyphs", out var glyphsObj) && glyphsObj.ValueKind == JsonValueKind.Object)
             {
-                foreach (var prop in glyphsObj.Properties())
+                foreach (var prop in glyphsObj.EnumerateObject())
                 {
-                    if (string.IsNullOrEmpty(prop.Name) || prop.Value is not JArray arr || arr.Count < 7)
+                    if (string.IsNullOrEmpty(prop.Name) || prop.Value.ValueKind != JsonValueKind.Array || prop.Value.GetArrayLength() < 7)
                         continue;
+                    var arr = prop.Value;
                     fontGlyphs[prop.Name[0]] = new Glyph(
-                        arr[0].Value<int>(), arr[1].Value<int>(),
-                        arr[2].Value<int>(), arr[3].Value<int>(),
-                        arr[4].Value<int>(), arr[5].Value<int>(),
-                        arr[6].Value<int>());
+                        arr[0].GetInt32(), arr[1].GetInt32(),
+                        arr[2].GetInt32(), arr[3].GetInt32(),
+                        arr[4].GetInt32(), arr[5].GetInt32(),
+                        arr[6].GetInt32());
                 }
             }
         }

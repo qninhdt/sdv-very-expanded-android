@@ -623,7 +623,7 @@ internal class PatchLoader
                                 return TrackSkip($"one of {nameof(PatchConfig.Entries)}, {nameof(PatchConfig.Fields)}, {nameof(PatchConfig.MoveEntries)}, or {nameof(PatchConfig.TextOperations)} must be specified for an '{action}' change");
                         }
 
-                        // parse data changes
+                        // parse data changes (defer heavy EditData entry/field tokenization for strictly in-game targets until first Edit)
                         bool TryParseFields(IContext context, PatchConfig rawFields, out List<EditDataPatchRecord> parsedEntries, out List<EditDataPatchField> parsedFields, out List<EditDataPatchMoveRecord> parsedMoveEntries, out List<IManagedTokenString> targetField, [NotNullWhen(false)] out string? setParseError)
                         {
                             return this.TryParseEditDataFields(rawFields, tokenParser, immutableRequiredModIds, path, out parsedEntries, out parsedFields, out parsedMoveEntries, out targetField, out setParseError);
@@ -632,8 +632,21 @@ internal class PatchLoader
                         List<EditDataPatchField>? fields = null;
                         List<EditDataPatchMoveRecord>? moveEntries = null;
                         List<IManagedTokenString>? targetField = null;
-                        if (fromAsset == null && !TryParseFields(tokenParser.Context, entry, out entries, out fields, out moveEntries, out targetField, out string? error))
+                        PatchConfig? deferredRawEntry = null;
+                        string? error = null;
+                        bool canDeferFields = fromAsset == null
+                            && enabled
+                            && !entry.TextOperations.Any()
+                            && (entry.Entries.Count > 0 || entry.Fields.Count > 0 || entry.MoveEntries.Count > 0)
+                            && InGameTargetClassifier.IsStrictlyInGameTarget(targetAsset!.Raw);
+                        if (canDeferFields)
+                        {
+                            deferredRawEntry = entry;
+                        }
+                        else if (fromAsset == null && !TryParseFields(tokenParser.Context, entry, out entries, out fields, out moveEntries, out targetField, out error))
+                        {
                             return TrackSkip(error);
+                        }
 
                         // parse priority
                         if (!this.TryParsePriority(entry, AssetEditPriority.Default, out AssetEditPriority priority, out error))
@@ -665,7 +678,8 @@ internal class PatchLoader
                             parentPatch: parentPatch,
                             monitor: this.Monitor,
                             parseAssetName: this.ParseAssetName,
-                            tryParseFields: TryParseFields
+                            tryParseFields: TryParseFields,
+                            deferredRawEntry: deferredRawEntry
                         );
                     }
                     break;

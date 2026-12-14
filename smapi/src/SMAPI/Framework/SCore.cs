@@ -477,11 +477,24 @@ internal partial class SCore : IDisposable
 
     private Task<EarlyModScanResult>? EarlyModScanTask;
 
+    private System.Runtime.GCLatencyMode? PreviousBootGcLatencyMode;
+
     /// <summary>Start loading ApkContent index, mod database/blacklist, and mod manifests in the background while Game.Run() initializes GL.</summary>
     private void StartEarlyModScan()
     {
         if (this.EarlyModScanTask != null)
             return;
+
+        // Wave 6E: Maximize allocation throughput during boot burst (restored to Interactive at Tick 2).
+        try
+        {
+            if (this.PreviousBootGcLatencyMode == null)
+            {
+                this.PreviousBootGcLatencyMode = System.Runtime.GCSettings.LatencyMode;
+                System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Batch;
+            }
+        }
+        catch { }
 
         _ = Task.Run(() =>
         {
@@ -904,6 +917,7 @@ internal partial class SCore : IDisposable
             {
 #if SMAPI_FOR_ANDROID
                 AndroidModLoaderManager.StopLoadingScreen();
+                StardewModdingAPI.Mobile.Optimizer.DeferredHarmonyBootManager.EndBootDeferralWindow();
                 if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
                 {
                     var jp = JsonHelper.ResetProfileStats();
@@ -914,14 +928,29 @@ internal partial class SCore : IDisposable
                 // now that ApkContent, ContentPatcher, and initial i18n load have completed.
                 AppContext.SetData("SVVE.StreamedAssets", null);
                 this.CentralTranslationCache.Clear();
+                if (this.PreviousBootGcLatencyMode is System.Runtime.GCLatencyMode prevMode)
+                {
+                    this.PreviousBootGcLatencyMode = null;
+                    try
+                    {
+                        System.Runtime.GCSettings.LatencyMode = prevMode;
+                        GC.Collect(1, GCCollectionMode.Optimized, blocking: false);
+                    }
+                    catch { }
+                }
 #endif
                 this.Toolkit.JsonHelper.ClearPreloadedJsonBytes();
             }
 #if SMAPI_FOR_ANDROID
-            else if (this.AndroidBootUpdateTicks >= 2 && AndroidModFixManager.Instance?.HasPendingDeferredOptimizers == true)
+            else if (this.AndroidBootUpdateTicks >= 2)
             {
-                // Apply at most one deferred in-game mod optimizer per frame after Title Screen is interactive.
-                AndroidModFixManager.Instance.RunNextDeferredInGameOptimizer();
+                if (StardewModdingAPI.Mobile.Optimizer.DeferredHarmonyBootManager.HasPending)
+                    StardewModdingAPI.Mobile.Optimizer.DeferredHarmonyBootManager.DrainBatch(maxPerFrame: 8);
+                if (AndroidModFixManager.Instance?.HasPendingDeferredOptimizers == true)
+                {
+                    // Apply at most one deferred in-game mod optimizer per frame after Title Screen is interactive.
+                    AndroidModFixManager.Instance.RunNextDeferredInGameOptimizer();
+                }
             }
             StardewModdingAPI.Mobile.Optimizer.AndroidMemoryTrimManager.PollPendingEmergencyTrim(this.ContentCore, this.Monitor);
 #endif
@@ -2567,8 +2596,12 @@ internal partial class SCore : IDisposable
                 this.Monitor.Log($"   {mod.DisplayName} (from {relativePath}, ID: {manifest?.UniqueID}) [content pack]...");
             else if (manifest?.EntryDll != null)
             {
+#if SMAPI_FOR_ANDROID
+                this.Monitor.Log($"   {mod.DisplayName} (from {relativePath}{Path.DirectorySeparatorChar}{manifest.EntryDll}, ID: {manifest.UniqueID})...");
+#else
                 this.TryGetAssemblyVersion(assemblyFile?.FullName, out string? assemblyVersion);
                 this.Monitor.Log($"   {mod.DisplayName} (from {relativePath}{Path.DirectorySeparatorChar}{manifest.EntryDll}, ID: {manifest.UniqueID}, assembly version: {assemblyVersion ?? "<unknown>"})..."); // don't use Path.Combine here, since EntryDLL might not be valid
+#endif
             }
             else
                 this.Monitor.Log($"   {mod.DisplayName} (from {relativePath}, ID: {manifest?.UniqueID ?? "<unknown>"})...");
@@ -2661,8 +2694,8 @@ internal partial class SCore : IDisposable
             // initialize mod
             try
             {
-                // get mod instance
-                if (!this.TryLoadModEntry(mod, modAssembly, out Mod? modEntry, out errorReasonPhrase))
+                // get mod instance (use cached EntryTypeFullName on Android to avoid DefinedTypes scan over 6,800+ types)
+                if (!this.TryLoadModEntry(mod, modAssembly, assemblyLoader, out Mod? modEntry, out errorReasonPhrase))
                 {
                     failReason = ModFailReason.LoadFailed;
                     return false;
@@ -2794,28 +2827,45 @@ internal partial class SCore : IDisposable
     /// <param name="mod">The loaded instance.</param>
     /// <param name="error">The error indicating why loading failed (if applicable).</param>
     /// <returns>Returns whether the mod entry class was successfully loaded.</returns>
-    private bool TryLoadModEntry(IModMetadata metadata, Assembly modAssembly, [NotNullWhen(true)] out Mod? mod, [NotNullWhen(false)] out string? error)
+    private bool TryLoadModEntry(IModMetadata metadata, Assembly modAssembly, AssemblyLoader assemblyLoader, [NotNullWhen(true)] out Mod? mod, [NotNullWhen(false)] out string? error)
     {
         mod = null;
 
-        // find type
-        TypeInfo[] modEntries = modAssembly.DefinedTypes.Where(type => typeof(Mod).IsAssignableFrom(type) && !type.IsAbstract).Take(2).ToArray();
-        if (modEntries.Length == 0)
+        Type? entryType = null;
+#if SMAPI_FOR_ANDROID
+        if (assemblyLoader.TryGetCachedEntryTypeName(modAssembly, out string? cachedTypeName) && !string.IsNullOrEmpty(cachedTypeName))
         {
-            error = $"its DLL has no '{nameof(Mod)}' subclass.";
-            return false;
+            Type? candidate = modAssembly.GetType(cachedTypeName, throwOnError: false);
+            if (candidate != null && typeof(Mod).IsAssignableFrom(candidate) && !candidate.IsAbstract)
+                entryType = candidate;
         }
-        if (modEntries.Length > 1)
+#endif
+        if (entryType == null)
         {
-            error = $"its DLL contains multiple '{nameof(Mod)}' subclasses.";
-            return false;
+            // find type
+            TypeInfo[] modEntries = modAssembly.DefinedTypes.Where(type => typeof(Mod).IsAssignableFrom(type) && !type.IsAbstract).Take(2).ToArray();
+            if (modEntries.Length == 0)
+            {
+                error = $"its DLL has no '{nameof(Mod)}' subclass.";
+                return false;
+            }
+            if (modEntries.Length > 1)
+            {
+                error = $"its DLL contains multiple '{nameof(Mod)}' subclasses.";
+                return false;
+            }
+            entryType = modEntries[0];
+#if SMAPI_FOR_ANDROID
+            if (entryType.FullName != null)
+                assemblyLoader.RememberEntryTypeName(modAssembly, entryType.FullName);
+#endif
         }
 
         // get implementation
         Context.HeuristicModsRunningCode.Push(metadata);
         try
         {
-            mod = (Mod?)modAssembly.CreateInstance(modEntries[0].ToString());
+            mod = (Mod?)Activator.CreateInstance(entryType);
         }
         finally
         {
@@ -2845,10 +2895,54 @@ internal partial class SCore : IDisposable
     /// </summary>
     private readonly System.Collections.Concurrent.ConcurrentDictionary<(string TargetId, string SmapiLocale), IDictionary<string, string>> CentralTranslationCache = new();
 
-    private HashSet<string> GetActiveTranslationLocales()
+    private static string? TryReadEarlyStartupLocaleHint()
+    {
+        try
+        {
+            string prefsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "startup_preferences");
+            if (!File.Exists(prefsPath))
+                return null;
+
+            string xml = File.ReadAllText(prefsPath);
+            const string openTag = "<languageCode>";
+            const string closeTag = "</languageCode>";
+            int start = xml.IndexOf(openTag, StringComparison.Ordinal);
+            if (start < 0)
+                return null;
+            start += openTag.Length;
+            int end = xml.IndexOf(closeTag, start, StringComparison.Ordinal);
+            if (end <= start)
+                return null;
+
+            string raw = xml.Substring(start, end - start).Trim();
+            if (string.IsNullOrEmpty(raw))
+                return null;
+            if (raw.Equals("ILoveFish.VietnameseTranslation", StringComparison.OrdinalIgnoreCase)
+                || raw.Equals("vi", StringComparison.OrdinalIgnoreCase))
+                return "vi";
+            if (raw.Length <= 8 && !raw.Equals("en", StringComparison.OrdinalIgnoreCase) && !raw.Equals("mod", StringComparison.OrdinalIgnoreCase))
+                return raw.ToLowerInvariant();
+        }
+        catch { }
+        return null;
+    }
+
+    private string ResolveBootActiveLocale()
     {
         string rawLocale = this.ContentCore?.GetLocale() ?? string.Empty;
         string locale = string.IsNullOrWhiteSpace(rawLocale) ? "en" : rawLocale.ToLowerInvariant().Trim();
+        if (locale == "en" && this.AndroidBootUpdateTicks == 0)
+        {
+            string? earlyHint = TryReadEarlyStartupLocaleHint();
+            if (!string.IsNullOrEmpty(earlyHint))
+                locale = earlyHint;
+        }
+        return locale;
+    }
+
+    private HashSet<string> GetActiveTranslationLocales()
+    {
+        string locale = this.ResolveBootActiveLocale();
         this.LoadedTranslationLocales.Add("default");
         this.LoadedTranslationLocales.Add(locale);
         int dash = locale.LastIndexOf('-');
@@ -2941,6 +3035,63 @@ internal partial class SCore : IDisposable
     {
 #if SMAPI_FOR_ANDROID
         HashSet<string>? allowedLocales = loadAllLocales ? null : this.GetActiveTranslationLocales();
+        string activeLocale = this.ResolveBootActiveLocale();
+
+        // Fast path: use precompiled STORED binary i18n packs (assets/bundle/i18n-<locale>.bin) with lazy per-mod loading
+        // whenever no physical override directory exists under files/i18n/ (saves 187ms -> <4ms and 133 MiB alloc at boot!).
+        string centralPhysicalRoot = Path.Combine(EarlyConstants.InternalFilesDir, "i18n");
+        bool hasPhysicalI18nOverrides = Directory.Exists(centralPhysicalRoot)
+            && Directory.EnumerateFiles(centralPhysicalRoot, "*.json", SearchOption.AllDirectories).Any();
+        if (!loadAllLocales && !hasPhysicalI18nOverrides)
+        {
+            var enBin = BinaryI18nStore.TryGetLocalePack("en");
+            var activeBin = activeLocale != "en" ? BinaryI18nStore.TryGetLocalePack(activeLocale) : enBin;
+            if (enBin != null || activeBin != null)
+            {
+                // Core SMAPI translations (small, needed eagerly for logs/UI)
+                var coreTrans = BinaryI18nStore.LoadModTranslations("_smapi", activeLocale);
+                if (coreTrans.Count == 0)
+                    coreTrans = this.ReadTranslationFiles(Path.Combine(Constants.InternalFilesPath, "i18n"), out _, allowedLocales);
+                this.Translator.SetTranslations(coreTrans);
+
+                string capturedLocale = activeLocale;
+                IModMetadata[] fastModList = mods as IModMetadata[] ?? mods.ToArray();
+                for (int i = 0; i < fastModList.Length; i++)
+                {
+                    IModMetadata metadata = fastModList[i];
+                    string uid = metadata.Manifest.UniqueID;
+                    bool inBinary = (activeBin != null && activeBin.Blocks.ContainsKey(uid))
+                        || (enBin != null && enBin.Blocks.ContainsKey(uid));
+                    if (inBinary)
+                    {
+                        metadata.Translations!.SetLazyTranslations(() => BinaryI18nStore.LoadModTranslations(uid, capturedLocale));
+                    }
+                    else
+                    {
+                        string modI18nDir = Path.Combine(metadata.DirectoryPath, "i18n");
+                        if (Directory.Exists(modI18nDir))
+                        {
+                            var localTrans = this.ReadTranslationFiles(modI18nDir, out IList<string> localErrors, allowedLocales);
+                            if (localErrors.Any())
+                            {
+                                metadata.LogAsMod("Mod couldn't load some translation files:", LogLevel.Warn);
+                                foreach (string err in localErrors)
+                                    metadata.LogAsMod($"  - {err}", LogLevel.Warn);
+                            }
+                            metadata.Translations!.SetTranslations(localTrans);
+                        }
+                        else
+                        {
+                            metadata.Translations!.SetTranslations(new Dictionary<string, IDictionary<string, string>>());
+                        }
+                    }
+
+                    foreach (ContentPack pack in metadata.GetFakeContentPacks())
+                        this.ReloadTranslationsForTemporaryContentPack(metadata, pack, allowedLocales);
+                }
+                return;
+            }
+        }
 #else
         HashSet<string>? allowedLocales = null;
 #endif

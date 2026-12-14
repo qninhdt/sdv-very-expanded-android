@@ -8,6 +8,14 @@ using System.Diagnostics;
 using HarmonyLib;
 AppDomain.CurrentDomain.AssemblyResolve += (_, e) => e.Name.StartsWith("MonoGame.Framework,") ? typeof(Microsoft.Xna.Framework.Vector2).Assembly : null;
 AppDomain.CurrentDomain.AssemblyResolve += (_, e) => e.Name.StartsWith("Mono.Cecil,") ? System.Reflection.Assembly.LoadFile(Path.GetFullPath("../../smapi/src/SMAPI/bin/Android Release/Mono.Cecil.dll")) : null;
+if (Environment.GetEnvironmentVariable("LOADING_BENCH_GAME_LIB") is { Length: > 0 } globalGameLib)
+{
+    AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+    {
+        string path = Path.Combine(globalGameLib, new AssemblyName(e.Name).Name + ".dll");
+        return File.Exists(path) ? Assembly.LoadFrom(Path.GetFullPath(path)) : null;
+    };
+}
 if (args[0] == "maps") { StardewModdingAPI.Mobile.Optimizer.FastMapCache.Replay(args[1], args[2], args.Contains("verify")); return; }
 if (args[0] == "cp") { ContentPatcherBench.Run(args); return; }
 if (args[0] is "boot" or "boot-faults") { BootBench.Run(args); return; }

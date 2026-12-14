@@ -35,7 +35,7 @@ internal class EditDataPatch : Patch
     private static readonly KeyValueEditorFactory EditorFactory = new();
 
     /// <summary>The field within the data asset to which edits should be applied, or empty to apply to the root asset.</summary>
-    private readonly IManagedTokenString[] TargetField;
+    private IManagedTokenString[] TargetField;
 
     /// <summary>The data records to edit.</summary>
     private EditDataPatchRecord[] Records;
@@ -51,6 +51,15 @@ internal class EditDataPatch : Patch
 
     /// <summary>Parse the data change fields for an <see cref="PatchType.EditData"/> patch.</summary>
     private readonly TryParseFieldsDelegate TryParseFields;
+
+    /// <summary>Deferred raw <see cref="PatchConfig"/> for strictly in-game patches whose entries/fields are tokenized lazily on first <see cref="Edit{T}(IAssetData)"/>.</summary>
+    private PatchConfig? DeferredRawEntry;
+
+    /// <summary>Last context passed to <see cref="UpdateContext"/>, used to materialize deferred fields with up-to-date token values.</summary>
+    private IContext? LastContext;
+
+    /// <summary>Whether this patch still has unparsed deferred entries/fields.</summary>
+    internal bool HasDeferredFields => this.DeferredRawEntry != null;
 
     /// <summary>The cached JSON serializer used to apply JSON structures to a model.</summary>
     private static readonly Lazy<JsonSerializer> JsonSerializer = new(EditDataPatch.CreateJsonSerializer);
@@ -99,7 +108,7 @@ internal class EditDataPatch : Patch
     /// <param name="monitor">Encapsulates monitoring and logging.</param>
     /// <param name="parseAssetName">Parse an asset name.</param>
     /// <param name="tryParseFields">Parse the data change fields for an <see cref="PatchType.EditData"/> patch.</param>
-    public EditDataPatch(int[] indexPath, LogPathBuilder path, IManagedTokenString assetName, IManagedTokenString? assetLocale, AssetEditPriority priority, IEnumerable<Condition> conditions, IManagedTokenString? fromFile, IEnumerable<EditDataPatchRecord>? records, IEnumerable<EditDataPatchField>? fields, IEnumerable<EditDataPatchMoveRecord>? moveRecords, IEnumerable<ITextOperation>? textOperations, IEnumerable<IManagedTokenString>? targetField, UpdateRate updateRate, InvariantDictionary<IManagedTokenString>? inheritedLocalTokens, InvariantDictionary<IManagedTokenString>? localTokens, IContentPack contentPack, IRuntimeMigration migrator, IPatch? parentPatch, IMonitor monitor, Func<string, IAssetName> parseAssetName, TryParseFieldsDelegate tryParseFields)
+    public EditDataPatch(int[] indexPath, LogPathBuilder path, IManagedTokenString assetName, IManagedTokenString? assetLocale, AssetEditPriority priority, IEnumerable<Condition> conditions, IManagedTokenString? fromFile, IEnumerable<EditDataPatchRecord>? records, IEnumerable<EditDataPatchField>? fields, IEnumerable<EditDataPatchMoveRecord>? moveRecords, IEnumerable<ITextOperation>? textOperations, IEnumerable<IManagedTokenString>? targetField, UpdateRate updateRate, InvariantDictionary<IManagedTokenString>? inheritedLocalTokens, InvariantDictionary<IManagedTokenString>? localTokens, IContentPack contentPack, IRuntimeMigration migrator, IPatch? parentPatch, IMonitor monitor, Func<string, IAssetName> parseAssetName, TryParseFieldsDelegate tryParseFields, PatchConfig? deferredRawEntry = null)
         : base(
             indexPath: indexPath,
             path: path,
@@ -126,6 +135,7 @@ internal class EditDataPatch : Patch
         this.TargetField = targetField?.ToArray() ?? [];
         this.Monitor = monitor;
         this.TryParseFields = tryParseFields;
+        this.DeferredRawEntry = deferredRawEntry;
 
         // track only records/fields that actually contain tokens; token-free entries are immutable and always ready
         foreach (EditDataPatchRecord record in this.Records)
@@ -148,6 +158,8 @@ internal class EditDataPatch : Patch
     /// <inheritdoc />
     public override bool UpdateContext(IContext context)
     {
+        this.LastContext = context;
+
         // need to reload data for legacy FromFile
         if (this.HasFromAsset && (this.ManagedRawFromAsset.UpdateContext(context) || !this.HasEverLoadedFromFile))
         {
@@ -205,11 +217,61 @@ internal class EditDataPatch : Patch
         this.Edit<T>(asset, onWarning: null);
     }
 
+    /// <summary>Materialize deferred <c>Entries</c>/<c>Fields</c>/<c>MoveEntries</c>/<c>TargetField</c> on first edit or diagnostic query.</summary>
+    /// <returns>Returns whether the patch is valid and ready to apply.</returns>
+    internal bool EnsureFieldsParsed(IContext? fallbackContext = null)
+    {
+        PatchConfig? raw = this.DeferredRawEntry;
+        if (raw == null)
+            return this.IsReady;
+
+        this.DeferredRawEntry = null;
+        IContext? context = this.LastContext ?? fallbackContext;
+        if (context == null)
+            return false;
+
+        if (!this.TryParseFields(context, raw, out List<EditDataPatchRecord> parsedEntries, out List<EditDataPatchField> parsedFields, out List<EditDataPatchMoveRecord> parsedMoveEntries, out List<IManagedTokenString> parsedTargetField, out string? error))
+        {
+            this.Monitor.Log($"Ignored {this.Path}: {error}", LogLevel.Warn);
+            this.IsReady = false;
+            return false;
+        }
+
+        this.Records = parsedEntries.Count > 0 ? parsedEntries.ToArray() : [];
+        this.Fields = parsedFields.Count > 0 ? parsedFields.ToArray() : [];
+        this.MoveRecords = parsedMoveEntries.Count > 0 ? parsedMoveEntries.ToArray() : [];
+        this.TargetField = parsedTargetField.Count > 0 ? parsedTargetField.ToArray() : [];
+
+        foreach (EditDataPatchRecord record in this.Records)
+        {
+            if (record.HasTokens)
+                this.Contextuals.Add(record);
+        }
+        foreach (EditDataPatchField field in this.Fields)
+        {
+            if (field.HasTokens)
+                this.Contextuals.Add(field);
+        }
+        this.Contextuals
+            .Add(this.MoveRecords)
+            .Add(this.TargetField);
+
+        this.TokensUsedCache = null;
+        this.UsesPatchFieldTokensState = 0;
+
+        // Re-evaluate full patch context so newly materialized tokens resolve with current locale/save state.
+        base.UpdateContext(context);
+        return this.IsReady;
+    }
+
     /// <inheritdoc cref="Edit{T}(IAssetData)" />
     /// <param name="asset" />
     /// <param name="onWarning">A callback to invoke before logging a warning message. The warning message is still logged after calling it.</param>
     public void Edit<T>(IAssetData asset, Action<string, IMonitor>? onWarning)
     {
+        if (this.DeferredRawEntry != null && !this.EnsureFieldsParsed())
+            return;
+
         // get editor
         if (!EditDataPatch.EditorFactory.TryGetEditorFor(asset.Data, out IKeyValueEditor? editor))
         {
@@ -262,6 +324,9 @@ internal class EditDataPatch : Patch
     /// <inheritdoc />
     public override IEnumerable<string> GetChangeLabels()
     {
+        if (this.DeferredRawEntry != null)
+            this.EnsureFieldsParsed();
+
         if (this.Records.Any(p => p.Value?.Value == null))
             yield return "deleted entries";
 

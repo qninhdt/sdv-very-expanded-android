@@ -260,7 +260,8 @@ internal class ModEntry : Mod
         this.PrepareContentPacksAndTriggerAction();
         this.AttachRuntimeEventHandlers();
         this.InitializeScreenManagerIfNeeded(this.ContentPacks!);
-        ContentConfigBinaryCache.FlushAndReleaseInBackground(this.Monitor);
+        if (!this.ScreenManager.Value.HasPendingStage2)
+            ContentConfigBinaryCache.FlushAndReleaseInBackground(this.Monitor);
         this.RegisterCommandsAndGmcm();
     }
 

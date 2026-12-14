@@ -16,30 +16,77 @@ internal static class ContentPatcherBench
 {
     public static void Run(string[] args)
     {
-        if (Environment.GetEnvironmentVariable("LOADING_BENCH_GAME_LIB") is { } gameLib)
+        string? cpDir = Path.GetDirectoryName(Path.GetFullPath(args[1]));
+        string? gameLib = Environment.GetEnvironmentVariable("LOADING_BENCH_GAME_LIB");
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
         {
-            AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+            string dll = new AssemblyName(e.Name).Name + ".dll";
+            if (!string.IsNullOrEmpty(gameLib))
             {
-                string path = Path.Combine(gameLib, new AssemblyName(e.Name).Name + ".dll");
-                return File.Exists(path) ? Assembly.LoadFrom(Path.GetFullPath(path)) : null;
-            };
-        }
-        var json = new JsonHelper();
-        var apk = new ThreadLocal<ZipArchive>(() => ZipFile.OpenRead(args[2]), trackAllValues: true);
-        if (apk.Value.GetEntry("assets/bundle/content-index.json") is { } indexEntry)
-        {
-            string indexDest = Path.Combine(Path.GetTempPath(), ".svve-content-index.json");
-            if (!File.Exists(indexDest))
-            {
-                using var src = indexEntry.Open();
-                using var dst = File.Create(indexDest);
-                src.CopyTo(dst);
+                string p1 = Path.Combine(gameLib, dll);
+                if (File.Exists(p1))
+                    return Assembly.LoadFrom(Path.GetFullPath(p1));
             }
+            if (!string.IsNullOrEmpty(cpDir))
+            {
+                string p2 = Path.Combine(cpDir, dll);
+                if (File.Exists(p2))
+                    return Assembly.LoadFrom(Path.GetFullPath(p2));
+            }
+            return null;
+        };
+        string? exportSeedPath = null;
+        string? seedBinPath = null;
+        string? cpbinDirOverride = null;
+        int prewarmMs = 0;
+        foreach (string arg in args.Skip(3))
+        {
+            if (arg.StartsWith("exportSeed=", StringComparison.Ordinal))
+                exportSeedPath = Path.GetFullPath(arg["exportSeed=".Length..]);
+            else if (arg.StartsWith("seedBin=", StringComparison.Ordinal))
+                seedBinPath = Path.GetFullPath(arg["seedBin=".Length..]);
+            else if (arg.StartsWith("cpbinDir=", StringComparison.Ordinal))
+                cpbinDirOverride = Path.GetFullPath(arg["cpbinDir=".Length..]);
+            else if (int.TryParse(arg, out int parsedMs))
+                prewarmMs = parsedMs;
         }
-        using var layout = JsonDocument.Parse(apk.Value.GetEntry("assets/bundle/content-layout.json").Open());
+        if (!string.IsNullOrEmpty(cpbinDirOverride))
+            Environment.SetEnvironmentVariable("CONTENTPATCHER_CPBIN_DIR", cpbinDirOverride);
+        if (!string.IsNullOrEmpty(seedBinPath))
+            Environment.SetEnvironmentVariable("SVVE_CPBIN_SEED_PATH", seedBinPath);
+
+        var json = new JsonHelper();
+        bool isDirectory = Directory.Exists(args[2]);
+        ThreadLocal<ZipArchive>? apk = isDirectory ? null : new ThreadLocal<ZipArchive>(() => ZipFile.OpenRead(args[2]), trackAllValues: true);
+        string indexDest = Path.Combine(Path.GetTempPath(), $"svve-bench-index-{Process.GetCurrentProcess().Id}.json");
+        if (isDirectory)
+        {
+            string srcIdx = Path.Combine(args[2], "content-index.json");
+            if (File.Exists(srcIdx))
+                File.Copy(srcIdx, indexDest, overwrite: true);
+        }
+        else if (apk!.Value.GetEntry("assets/bundle/content-index.json") is { } indexEntry)
+        {
+            using var src = indexEntry.Open();
+            using var dst = File.Create(indexDest);
+            src.CopyTo(dst);
+        }
+        if (File.Exists(indexDest))
+        {
+            Environment.SetEnvironmentVariable("SVVE_CONTENT_INDEX_PATH", indexDest);
+            Environment.SetEnvironmentVariable("SVVE_CONTENT_INDEX_ROOT", Path.GetTempPath());
+        }
+
+        using var layoutStream = isDirectory
+            ? File.OpenRead(Path.Combine(args[2], "content-layout.json"))
+            : apk!.Value.GetEntry("assets/bundle/content-layout.json")!.Open();
+        using var layout = JsonDocument.Parse(layoutStream);
         var files = layout.RootElement.GetProperty("files").EnumerateObject()
-            .ToDictionary(p => p.Name, p => "assets/bundle/" + p.Value.GetProperty("name").GetString(), StringComparer.OrdinalIgnoreCase);
-        Stream Open(string path) => apk.Value.GetEntry(files[path]).Open();
+            .ToDictionary(
+                p => p.Name,
+                p => isDirectory ? Path.Combine(args[2], p.Value.GetProperty("name").GetString()!) : "assets/bundle/" + p.Value.GetProperty("name").GetString(),
+                StringComparer.OrdinalIgnoreCase);
+        Stream Open(string path) => isDirectory ? File.OpenRead(files[path]) : apk!.Value.GetEntry(files[path])!.Open();
         var mods = files.Keys.Where(path => path.EndsWith("/manifest.json", StringComparison.OrdinalIgnoreCase))
             .Order(StringComparer.Ordinal)
             .Select(path =>
@@ -90,8 +137,8 @@ internal static class ContentPatcherBench
         var configType = GetType("ContentPatcher.Framework.ContentConfigBinaryCache");
         var prewarm = Stopwatch.StartNew();
         configType.GetMethod("StartBackgroundPreload").Invoke(null, [packs]);
-        if (args.Length > 3)
-            Thread.Sleep(int.Parse(args[3]));
+        if (prewarmMs > 0)
+            Thread.Sleep(prewarmMs);
         prewarm.Stop();
 
         long allocated = GC.GetTotalAllocatedBytes(precise: true);
@@ -102,13 +149,20 @@ internal static class ContentPatcherBench
         long packsMs = timer.ElapsedMilliseconds;
         screen.GetType().GetMethod("Initialize").Invoke(screen, [typed, installed]);
         timer.Stop();
+        var manager = screen.GetType().GetProperty("PatchManager").GetValue(screen);
+        var patches = ((IEnumerable)manager.GetType().GetMethod("GetPatches", Type.EmptyTypes).Invoke(manager, null)).Cast<object>().ToArray();
         var flushSync = configType.GetMethod("FlushAndReleaseSync", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static);
         if (flushSync != null)
             flushSync.Invoke(null, [monitor]);
         else
             configType.GetMethod("FlushAndReleaseInBackground")?.Invoke(null, [monitor]);
-        var manager = screen.GetType().GetProperty("PatchManager").GetValue(screen);
-        var patches = ((IEnumerable)manager.GetType().GetMethod("GetPatches", Type.EmptyTypes).Invoke(manager, null)).Cast<object>().ToArray();
+        if (!string.IsNullOrEmpty(exportSeedPath))
+        {
+            var exportMethod = configType.GetMethod("ExportSeedBundle", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)!;
+            int exported = (int)exportMethod.Invoke(null, [exportSeedPath])!;
+            Console.WriteLine($"cpbinSeedExported={exportSeedPath} packs={exported} bytes={new FileInfo(exportSeedPath).Length}");
+        }
+        try { if (File.Exists(indexDest)) File.Delete(indexDest); } catch { }
         var fingerprint = new StringBuilder();
         foreach (var patch in patches)
         {

@@ -42,9 +42,15 @@ internal static class AndroidModLoaderManager
 
     internal static void TickUpdate()
     {
-        // Drain queued Mod.Entry() calls in a 150ms time-budgeted loop instead of strictly 1 mod per 16.67ms frame.
+        // While the native Android StardewLoadingOverlay covers the screen (animating independently on
+        // the Android UI thread at 60 FPS), drain queued Mod.Entry() calls aggressively with a generous
+        // budget & wake wait instead of burning 16.67ms GL VSync swap frames between mods.
+        bool overlayActive = Progress >= 0;
+        double budgetMs = overlayActive ? 1500.0 : 150.0;
+        int waitMs = overlayActive ? 25 : 2;
+
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        while (sw.Elapsed.TotalMilliseconds < 150.0)
+        while (sw.Elapsed.TotalMilliseconds < budgetMs)
         {
             Task? taskModEntry;
             lock (_lock_queueTaskStartModEntry)
@@ -64,11 +70,11 @@ internal static class AndroidModLoaderManager
                 continue;
             }
 
-            // If SMAPI is still loading/launching mods on the loader thread, wait briefly for the next mod's Entry()
+            // If SMAPI is still loading/launching mods on the loader thread, wait for the next mod's Entry()
             // instead of burning a 16.67ms VSync render frame between each mod.
             if (CurrentStatus == LoadStatus.Starting)
             {
-                if (!modEntryWakeEvent.WaitOne(2))
+                if (!modEntryWakeEvent.WaitOne(waitMs))
                     break;
             }
             else

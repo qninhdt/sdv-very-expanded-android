@@ -30,7 +30,8 @@ internal static class ContentConfigBinaryCache
     ** Constants
     *********/
     private const uint Magic = 0x43504243; // "CPBC"
-    private const ushort FormatVersion = 2;
+    private const uint SeedMagic = 0x43505331; // "CPS1"
+    private const ushort FormatVersion = 3;
     private const string InstalledIndexName = ".svve-content-index.json";
 
     private const byte TokenNullRef = 0;
@@ -45,11 +46,16 @@ internal static class ContentConfigBinaryCache
 
     private static readonly Lazy<string?> CacheDir = new(InitCacheDir);
     private static readonly ConcurrentDictionary<string, PackCacheState> PackStates = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, string> KnownPackCachePaths = new(StringComparer.OrdinalIgnoreCase);
 
     private static readonly object StreamedIndexLock = new();
     private static volatile bool StreamedIndexLoaded;
     private static string? StreamedIndexRoot;
     private static Dictionary<string, (long Size, long StampA, long StampB)>? StreamedIndex;
+
+    private static readonly object SeedBundleLock = new();
+    private static volatile bool SeedBundleLoaded;
+    private static Dictionary<string, byte[]>? SeedPackArchives;
 
     private static int PreparedHits;
     private static long CacheHits;
@@ -88,16 +94,18 @@ internal static class ContentConfigBinaryCache
         public readonly long StampA;
         public readonly long StampB;
         public readonly bool IsStreamed;
+        public readonly bool IsInGameOnly;
         public readonly int IncludeWeight;
         public readonly int Offset;
         public readonly int Length;
 
-        public EntrySlice(long fileLength, long stampA, long stampB, bool isStreamed, int includeWeight, int offset, int length)
+        public EntrySlice(long fileLength, long stampA, long stampB, bool isStreamed, bool isInGameOnly, int includeWeight, int offset, int length)
         {
             this.FileLength = fileLength;
             this.StampA = stampA;
             this.StampB = stampB;
             this.IsStreamed = isStreamed;
+            this.IsInGameOnly = isInGameOnly;
             this.IncludeWeight = includeWeight;
             this.Offset = offset;
             this.Length = length;
@@ -106,9 +114,11 @@ internal static class ContentConfigBinaryCache
 
     private sealed class PackCacheState
     {
+        public readonly string UniqueId;
         public readonly string CacheFilePath;
         public readonly ConcurrentDictionary<string, ContentConfig> Prepared = new(StringComparer.OrdinalIgnoreCase);
         public readonly ConcurrentDictionary<string, int> Weights = new(StringComparer.OrdinalIgnoreCase);
+        public readonly ConcurrentDictionary<string, bool> InGameOnlyFlags = new(StringComparer.OrdinalIgnoreCase);
         public volatile bool Finished;
         public byte[]? LoadedArchiveBytes;
         public Dictionary<string, EntrySlice>? LoadedIndex;
@@ -116,8 +126,9 @@ internal static class ContentConfigBinaryCache
         public volatile bool LoadedFromDisk;
         public volatile bool HasDirtyChanges;
 
-        public PackCacheState(string cacheFilePath)
+        public PackCacheState(string uniqueId, string cacheFilePath)
         {
+            this.UniqueId = uniqueId;
             this.CacheFilePath = cacheFilePath;
         }
     }
@@ -138,7 +149,7 @@ internal static class ContentConfigBinaryCache
         {
             string key = GetPackKey(pack);
             string path = GetPackCachePath(dir, key);
-            PackStates.TryAdd(key, new PackCacheState(path));
+            PackStates.TryAdd(key, new PackCacheState(pack.Manifest.UniqueID, path));
             packList.Add((key, pack));
         }
 
@@ -173,40 +184,59 @@ internal static class ContentConfigBinaryCache
 
     // Pre-decode content.json and static Include subtrees via .cpbin (or JSON on cold miss) in the background,
     // snapshotting child paths before publishing each mutable model to a single consumer.
-    private static int PrepareIncludes(IContentPack pack, PackCacheState state, string path, HashSet<string> seen, int depth)
+    private static (int Weight, bool IsInGameOnly) PrepareIncludes(IContentPack pack, PackCacheState state, string path, HashSet<string> seen, int depth)
     {
         if (state.Finished || depth > 32 || !seen.Add(path))
-            return 0;
+            return (0, false);
         try
         {
             if (!pack.HasFile(path))
-                return 0;
+                return (0, false);
 
             var model = ReadContentConfigCore(pack, state, path);
             if (model == null)
-                return 0;
+                return (0, false);
 
             int weight = model.Changes.Length;
+            bool isInGameOnly = model.Changes.Length > 0
+                && model.CustomLocations.Length == 0
+                && model.DynamicTokens.Length == 0
+                && model.AliasTokenNames.Count == 0;
             var children = new List<string>();
             foreach (var patch in model.Changes)
             {
-                if (string.Equals(patch.Action, "Include", StringComparison.OrdinalIgnoreCase)
-                    && patch.FromFile is { Length: > 0 } from && !from.Contains("{{", StringComparison.Ordinal))
+                if (string.Equals(patch.Action, "Include", StringComparison.OrdinalIgnoreCase))
                 {
-                    foreach (string child in from.Split(','))
-                        children.Add(NormalizeRelativePath(child.Trim()));
+                    if (patch.FromFile is { Length: > 0 } from && !from.Contains("{{", StringComparison.Ordinal))
+                    {
+                        foreach (string child in from.Split(','))
+                            children.Add(NormalizeRelativePath(child.Trim()));
+                    }
+                    else
+                    {
+                        isInGameOnly = false;
+                    }
+                }
+                else if (isInGameOnly && !InGameTargetClassifier.IsStrictlyInGameTarget(patch.Target))
+                {
+                    isInGameOnly = false;
                 }
             }
             state.Prepared.TryAdd(path, model);
             foreach (string child in children)
-                weight += PrepareIncludes(pack, state, child, seen, depth + 1);
+            {
+                var (childWeight, childInGameOnly) = PrepareIncludes(pack, state, child, seen, depth + 1);
+                weight += childWeight;
+                isInGameOnly &= childInGameOnly;
+            }
             state.Weights[path] = weight;
-            return weight;
+            state.InGameOnlyFlags[path] = isInGameOnly;
+            return (weight, isInGameOnly);
         }
         catch (Exception)
         {
             // Optional or invalid includes are diagnosed by the normal loader if enabled.
-            return 0;
+            return (0, false);
         }
     }
 
@@ -222,6 +252,18 @@ internal static class ContentConfigBinaryCache
         return state.Weights.TryGetValue(NormalizeRelativePath(path), out int weight) ? weight : 0;
     }
 
+    internal static bool IsIncludeStrictlyInGame(IContentPack pack, string path)
+    {
+        string packKey = GetPackKey(pack);
+        if (!PackStates.TryGetValue(packKey, out var state))
+            return false;
+
+        if (!state.LoadedFromDisk)
+            EnsureLoaded(state);
+
+        return state.InGameOnlyFlags.TryGetValue(NormalizeRelativePath(path), out bool flag) && flag;
+    }
+
     /// <summary>
     /// Load a <see cref="ContentConfig"/> from binary cache if up-to-date, otherwise parse via
     /// <see cref="IContentPack.ReadJsonFile{TModel}"/> and queue the raw parsed model for background cache write.
@@ -234,7 +276,8 @@ internal static class ContentConfigBinaryCache
 
         string normRel = NormalizeRelativePath(relativePath);
         string packKey = GetPackKey(pack);
-        PackCacheState state = PackStates.GetOrAdd(packKey, static (k, d) => new PackCacheState(GetPackCachePath(d, k)), dir);
+        PackCacheState state = PackStates.GetOrAdd(packKey, static (k, arg) => new PackCacheState(arg.Uid, GetPackCachePath(arg.Dir, k)), (Uid: pack.Manifest.UniqueID, Dir: dir));
+        KnownPackCachePaths[pack.Manifest.UniqueID] = state.CacheFilePath;
 
         if (state.Prepared.TryRemove(normRel, out var prepared))
         {
@@ -346,6 +389,7 @@ internal static class ContentConfigBinaryCache
             state.Prepared.Clear();
         }
         PackStates.Clear();
+        SeedPackArchives = null;
         return statesSnapshot;
     }
 
@@ -520,6 +564,13 @@ internal static class ContentConfigBinaryCache
     {
         try
         {
+            string? overrideDir = Environment.GetEnvironmentVariable("CONTENTPATCHER_CPBIN_DIR");
+            if (!string.IsNullOrWhiteSpace(overrideDir))
+            {
+                string full = Path.GetFullPath(overrideDir);
+                Directory.CreateDirectory(full);
+                return full;
+            }
             string baseDir = Path.GetTempPath();
             if (string.IsNullOrEmpty(baseDir))
                 return null;
@@ -561,22 +612,30 @@ internal static class ContentConfigBinaryCache
 
             try
             {
+                byte[]? bytes = null;
                 if (File.Exists(state.CacheFilePath))
                 {
-                    byte[] bytes = File.ReadAllBytes(state.CacheFilePath);
-                    if (TryParseIndex(bytes, out Dictionary<string, EntrySlice> index))
+                    bytes = File.ReadAllBytes(state.CacheFilePath);
+                    if (!TryParseIndex(bytes, out Dictionary<string, EntrySlice> diskIndex))
                     {
-                        state.LoadedArchiveBytes = bytes;
-                        state.LoadedIndex = index;
-                        foreach (var kv in index)
-                        {
-                            if (kv.Value.IncludeWeight > 0)
-                                state.Weights.TryAdd(kv.Key, kv.Value.IncludeWeight);
-                        }
+                        try { File.Delete(state.CacheFilePath); } catch { }
+                        bytes = null;
                     }
                     else
                     {
-                        try { File.Delete(state.CacheFilePath); } catch { }
+                        ApplyLoadedArchive(state, bytes, diskIndex);
+                    }
+                }
+
+                // Fallback to pre-built APK seed bundle on fresh install / post-update (0 JSON misses!)
+                if (bytes == null)
+                {
+                    EnsureSeedBundleLoaded();
+                    if (SeedPackArchives != null
+                        && SeedPackArchives.TryGetValue(state.UniqueId, out byte[]? seedBytes)
+                        && TryParseIndex(seedBytes, out Dictionary<string, EntrySlice> seedIndex))
+                    {
+                        ApplyLoadedArchive(state, seedBytes, seedIndex);
                     }
                 }
             }
@@ -589,6 +648,106 @@ internal static class ContentConfigBinaryCache
                 state.LoadedFromDisk = true;
             }
         }
+    }
+
+    private static void ApplyLoadedArchive(PackCacheState state, byte[] bytes, Dictionary<string, EntrySlice> index)
+    {
+        state.LoadedArchiveBytes = bytes;
+        state.LoadedIndex = index;
+        foreach (var kv in index)
+        {
+            if (kv.Value.IncludeWeight > 0)
+                state.Weights.TryAdd(kv.Key, kv.Value.IncludeWeight);
+            state.InGameOnlyFlags.TryAdd(kv.Key, kv.Value.IsInGameOnly);
+        }
+    }
+
+    private static void EnsureSeedBundleLoaded()
+    {
+        if (SeedBundleLoaded)
+            return;
+        lock (SeedBundleLock)
+        {
+            if (SeedBundleLoaded)
+                return;
+            try
+            {
+                Stream? stream = null;
+                if (AppContext.GetData("SVVE.CpbinSeedOpener") is Func<Stream?> opener)
+                    stream = opener();
+                else if (Environment.GetEnvironmentVariable("SVVE_CPBIN_SEED_PATH") is { Length: > 0 } seedPath && File.Exists(seedPath))
+                    stream = File.OpenRead(seedPath);
+
+                if (stream != null)
+                {
+                    using (stream)
+                    using (var br = new BinaryReader(stream, Encoding.UTF8, leaveOpen: false))
+                    {
+                        if (br.ReadUInt32() == SeedMagic && br.ReadUInt16() == FormatVersion)
+                        {
+                            int packCount = br.ReadInt32();
+                            if (packCount > 0 && packCount <= 10_000)
+                            {
+                                var map = new Dictionary<string, byte[]>(packCount, StringComparer.OrdinalIgnoreCase);
+                                for (int i = 0; i < packCount; i++)
+                                {
+                                    string uid = br.ReadString();
+                                    int len = br.ReadInt32();
+                                    if (len <= 0 || len > 32 * 1024 * 1024)
+                                        break;
+                                    map[uid] = br.ReadBytes(len);
+                                }
+                                SeedPackArchives = map;
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Non-fatal: fall back cleanly to normal JSON parsing
+            }
+            finally
+            {
+                SeedBundleLoaded = true;
+            }
+        }
+    }
+
+    /// <summary>Export all active pack caches into a single portable seed bundle keyed by UniqueID.</summary>
+    internal static int ExportSeedBundle(string outputPath)
+    {
+        foreach (var state in PackStates.Values)
+        {
+            if (state.HasDirtyChanges && !state.DirtyEntries.IsEmpty)
+                WriteMergedArchiveAtomic(state);
+        }
+        var entries = new List<(string UniqueId, byte[] Bytes)>();
+        foreach (var (uid, cachePath) in KnownPackCachePaths)
+        {
+            if (File.Exists(cachePath))
+                entries.Add((uid, File.ReadAllBytes(cachePath)));
+        }
+        entries.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.UniqueId, b.UniqueId));
+        string? dir = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+        if (!string.IsNullOrEmpty(dir))
+            Directory.CreateDirectory(dir);
+        string tmp = outputPath + ".tmp";
+        using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None, 65536))
+        using (var bw = new BinaryWriter(fs, Encoding.UTF8, leaveOpen: false))
+        {
+            bw.Write(SeedMagic);
+            bw.Write(FormatVersion);
+            bw.Write(entries.Count);
+            foreach (var (uid, data) in entries)
+            {
+                bw.Write(uid);
+                bw.Write(data.Length);
+                bw.Write(data);
+            }
+        }
+        File.Move(tmp, outputPath, overwrite: true);
+        return entries.Count;
     }
 
     private static bool TryParseIndex(byte[] bytes, out Dictionary<string, EntrySlice> index)
@@ -613,13 +772,15 @@ internal static class ContentConfigBinaryCache
             long fileLen = br.ReadInt64();
             long stampA = br.ReadInt64();
             long stampB = br.ReadInt64();
-            bool isStreamed = br.ReadByte() != 0;
+            byte flags = br.ReadByte();
+            bool isStreamed = (flags & 1) != 0;
+            bool isInGameOnly = (flags & 2) != 0;
             int includeWeight = br.ReadInt32();
             int offset = br.ReadInt32();
             int length = br.ReadInt32();
             if (offset < 0 || length < 0 || offset + length > bytes.Length)
                 return false;
-            index[relPath] = new EntrySlice(fileLen, stampA, stampB, isStreamed, includeWeight, offset, length);
+            index[relPath] = new EntrySlice(fileLen, stampA, stampB, isStreamed, isInGameOnly, includeWeight, offset, length);
         }
 
         return true;
@@ -683,7 +844,9 @@ internal static class ContentConfigBinaryCache
                 bw.Write(item.Identity.FileLength);
                 bw.Write(item.Identity.StampA);
                 bw.Write(item.Identity.StampB);
-                bw.Write((byte)(item.Identity.IsStreamed ? 1 : 0));
+                bool isInGameOnly = state.InGameOnlyFlags.TryGetValue(item.Key, out bool ig) && ig;
+                byte flags = (byte)((item.Identity.IsStreamed ? 1 : 0) | (isInGameOnly ? 2 : 0));
+                bw.Write(flags);
                 bw.Write(item.Weight);
                 bw.Write(curOffset);
                 bw.Write(item.Payload.Length);

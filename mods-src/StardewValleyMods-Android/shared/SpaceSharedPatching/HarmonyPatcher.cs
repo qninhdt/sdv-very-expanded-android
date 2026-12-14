@@ -15,8 +15,14 @@ namespace Spacechase.Shared.Patching
         /// <param name="patchers">The patchers to apply.</param>
         public static Harmony Apply(Mod mod, params IPatcher[] patchers)
         {
+            return Apply(mod, patchAll: true, patchers);
+        }
+
+        public static Harmony Apply(Mod mod, bool patchAll, params IPatcher[] patchers)
+        {
             Harmony harmony = new(mod.ModManifest.UniqueID);
-            harmony.PatchAll();
+            if (patchAll)
+                harmony.PatchAll();
 
             foreach (IPatcher patcher in patchers)
             {

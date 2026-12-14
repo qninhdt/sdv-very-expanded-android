@@ -128,7 +128,7 @@ internal class AndroidModFixManager
         get
         {
             lock (this.DeferredQueueLock)
-                return this.DeferredCoreActions.Count > 0 || this.DeferredInGameQueue.Count > 0;
+                return this.DeferredCoreActions.Count > 0 || this.DeferredInGameQueue.Count > 0 || Optimizer.DeferredHarmonyBootManager.HasPending;
         }
     }
 
@@ -164,6 +164,7 @@ internal class AndroidModFixManager
     /// <summary>Synchronously apply all remaining deferred in-game optimizers (called before save load if any remain).</summary>
     internal void EnsureDeferredInGameOptimizersApplied()
     {
+        Optimizer.DeferredHarmonyBootManager.EnsureAllApplied();
         while (this.RunNextDeferredInGameOptimizer())
         {
         }

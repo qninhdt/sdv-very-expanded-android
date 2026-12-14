@@ -39,14 +39,20 @@ internal static class AndroidContentLoaderManager
 
         var currentLoaderEnumerator = SGame.LoadContentEnumerator;
         bool isLoadContentFinish = false;
+        // While the native Android loading overlay renders at 60 FPS on the UI thread, finish all 70
+        // GetLoadContentEnumerator steps without stopping every 100ms for hidden GL VSync swaps.
+        double budgetMs = AndroidModLoaderManager.Progress >= 0 ? 1500.0 : 100.0;
         var sw = System.Diagnostics.Stopwatch.StartNew();
-        while (sw.Elapsed.TotalMilliseconds < 100.0)
+        int stepCount = 0;
+        while (sw.Elapsed.TotalMilliseconds < budgetMs)
         {
             if (currentLoaderEnumerator.MoveNext() is false)
             {
                 isLoadContentFinish = true;
                 break;
             }
+            if ((++stepCount & 7) == 0)
+                AndroidModLoaderManager.AdvanceProgress(62 + Math.Min(currentLoaderEnumerator.Current, 70) * 4 / 70);
         }
         // The bundled Game1.GetLoadContentEnumerator yields 70 numbered steps (~3% of total boot time -> 62..66%).
         AndroidModLoaderManager.AdvanceProgress(isLoadContentFinish ? 66 : 62 + Math.Min(currentLoaderEnumerator.Current, 70) * 4 / 70);

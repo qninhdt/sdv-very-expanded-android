@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using StardewValley;
 
 namespace StardewModdingAPI.Framework.ModHelpers;
@@ -11,6 +13,12 @@ internal class TranslationHelper : BaseHelper, ITranslationHelper
     *********/
     /// <summary>The underlying translation manager.</summary>
     private readonly Translator Translator;
+
+    /// <summary>Optional deferred translation loader invoked on first translation access.</summary>
+    private Func<IDictionary<string, IDictionary<string, string>>>? LazyLoader;
+
+    /// <summary>Lock guarding one-time lazy translation materialization.</summary>
+    private readonly object LazyLock = new();
 
 
     /*********
@@ -37,39 +45,60 @@ internal class TranslationHelper : BaseHelper, ITranslationHelper
         this.Translator.SetLocale(locale, languageCode);
     }
 
+    private void EnsureLoaded()
+    {
+        if (Volatile.Read(ref this.LazyLoader) == null)
+            return;
+
+        lock (this.LazyLock)
+        {
+            Func<IDictionary<string, IDictionary<string, string>>>? loader = this.LazyLoader;
+            if (loader == null)
+                return;
+            this.LazyLoader = null;
+            this.Translator.SetTranslations(loader());
+        }
+    }
+
     /// <inheritdoc />
     public bool ContainsKey(string key)
     {
+        this.EnsureLoaded();
         return this.Translator.ContainsKey(key);
     }
 
     /// <inheritdoc />
     public IEnumerable<string> GetKeys()
     {
+        this.EnsureLoaded();
         return this.Translator.GetKeys();
     }
 
     /// <inheritdoc />
     public IEnumerable<Translation> GetTranslations()
     {
+        this.EnsureLoaded();
         return this.Translator.GetTranslations();
     }
 
     /// <inheritdoc />
     public Translation Get(string key)
     {
+        this.EnsureLoaded();
         return this.Translator.Get(key);
     }
 
     /// <inheritdoc />
     public Translation Get(string key, object? tokens)
     {
+        this.EnsureLoaded();
         return this.Translator.Get(key, tokens);
     }
 
     /// <inheritdoc />
     public IDictionary<string, Translation> GetInAllLocales(string key, bool withFallback = false)
     {
+        this.EnsureLoaded();
         return this.Translator.GetInAllLocales(key, withFallback);
     }
 
@@ -77,7 +106,17 @@ internal class TranslationHelper : BaseHelper, ITranslationHelper
     /// <param name="translations">The translations to use.</param>
     internal TranslationHelper SetTranslations(IDictionary<string, IDictionary<string, string>> translations)
     {
+        lock (this.LazyLock)
+            this.LazyLoader = null;
         this.Translator.SetTranslations(translations);
+        return this;
+    }
+
+    /// <summary>Configure a lazy loader invoked on first translation lookup (skips eager boot-time decoding).</summary>
+    internal TranslationHelper SetLazyTranslations(Func<IDictionary<string, IDictionary<string, string>>> loader)
+    {
+        lock (this.LazyLock)
+            this.LazyLoader = loader;
         return this;
     }
 

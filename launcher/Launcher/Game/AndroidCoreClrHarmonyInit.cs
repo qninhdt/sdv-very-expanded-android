@@ -318,12 +318,22 @@ internal static class AndroidCoreClrHarmonyInit
                 throw new InvalidOperationException("IArchitecture not initialized on AndroidBionicSystem");
 
             string? nativeLibDir = Application.Context?.ApplicationInfo?.NativeLibraryDir;
-            string libPath = !string.IsNullOrEmpty(nativeLibDir)
+            string? extractedPath = !string.IsNullOrEmpty(nativeLibDir)
                 ? Path.Combine(nativeLibDir, "libmm_exhelper.so")
+                : null;
+            string libPath = !string.IsNullOrEmpty(extractedPath) && File.Exists(extractedPath)
+                ? extractedPath
                 : "libmm_exhelper.so";
 
             Console.WriteLine($"[CoreCLR] Loading MonoMod exhelper from: {libPath}");
-            nint handle = NativeLibrary.Load(libPath);
+            if (!NativeLibrary.TryLoad(libPath, out nint handle))
+            {
+                string? apkPath = Application.Context?.ApplicationInfo?.SourceDir;
+                string abi = _arch.Target == ArchitectureKind.Arm64 ? "arm64-v8a" : "x86_64";
+                string apkLib = !string.IsNullOrEmpty(apkPath) ? $"{apkPath}!/lib/{abi}/libmm_exhelper.so" : "libmm_exhelper.so";
+                Console.WriteLine($"[CoreCLR] Fallback loading MonoMod exhelper from: {apkLib}");
+                handle = NativeLibrary.Load(apkLib);
+            }
             try
             {
                 nint getExPtr = NativeLibrary.GetExport(handle, "eh_get_exception_ptr");

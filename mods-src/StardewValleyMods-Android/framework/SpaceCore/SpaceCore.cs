@@ -456,14 +456,26 @@ namespace SpaceCore
 
             var serializerManager = new SerializerManager(helper.ModRegistry);
 
-            // Apply boot/menu/save-critical patchers eagerly; defer 13 purely in-game patchers until
-            // after Title Screen appears (or flush immediately before SaveGame.Load / SaveCreating).
-            this.Harmony = HarmonyPatcher.Apply(this,
+            // Apply ONLY boot/menu/save-critical patchers & attribute patches eagerly;
+            // defer 13 in-game IPatchers + ~79 in-game [HarmonyPatch] classes (no Assembly.GetTypes() scan during boot!)
+            // until after Title Screen appears (or flush immediately before SaveGame.Load / SaveCreating / LoadStageChanged).
+            this.Harmony = HarmonyPatcher.Apply(this, patchAll: false,
                 new Game1Patcher(),
                 new LoadGameMenuPatcher(serializerManager),
                 new SaveGamePatcher(serializerManager),
                 new SerializationPatcher()
             );
+
+            Type[] eagerAttrPatchTypes =
+            [
+                typeof(FarmerAddNetFieldsPatch),
+                typeof(FarmerTeamDeepestDungeonLevelsNetFieldInjectionPatch),
+                typeof(RedirectGetSerializerForNonWindowsPatch1),
+                typeof(RedirectGetSerializerForNonWindowsPatch2)
+            ];
+            foreach (Type attrType in eagerAttrPatchTypes)
+                this.Harmony.CreateClassProcessor(attrType).Patch();
+            this.EagerAttrPatchTypes = new HashSet<Type>(eagerAttrPatchTypes);
 
             this.DeferredInGamePatchers = new Queue<IPatcher>(new IPatcher[]
             {
@@ -481,33 +493,79 @@ namespace SpaceCore
                 new SpriteBatchPatcher(),
                 new ToolDataDefinitionPatcher()
             });
+            this.DeferredAttrPatchPending = true;
             helper.Events.GameLoop.UpdateTicked += this.OnUpdateTickedApplyDeferredPatchers;
+            helper.Events.Specialized.LoadStageChanged += (_, e) =>
+            {
+                if (e.NewStage is not (StardewModdingAPI.Enums.LoadStage.None or StardewModdingAPI.Enums.LoadStage.ReturningToTitle))
+                    this.FlushDeferredInGamePatchers();
+            };
             helper.Events.GameLoop.SaveCreating += (_, _) => this.FlushDeferredInGamePatchers();
             helper.Events.GameLoop.SaveLoaded += (_, _) => this.FlushDeferredInGamePatchers();
         }
 
         private Queue<IPatcher>? DeferredInGamePatchers;
+        private HashSet<Type>? EagerAttrPatchTypes;
+        private Queue<Type>? DeferredAttrPatchTypes;
+        private bool DeferredAttrPatchPending;
+
+        private void EnsureDeferredAttrTypesDiscovered()
+        {
+            if (!this.DeferredAttrPatchPending)
+                return;
+            this.DeferredAttrPatchPending = false;
+            var queue = new Queue<Type>();
+            foreach (Type type in AccessTools.GetTypesFromAssembly(typeof(SpaceCore).Assembly))
+            {
+                if (this.EagerAttrPatchTypes != null && this.EagerAttrPatchTypes.Contains(type))
+                    continue;
+                if (type.GetCustomAttributes(typeof(HarmonyPatch), inherit: false).Length > 0)
+                    queue.Enqueue(type);
+            }
+            this.DeferredAttrPatchTypes = queue;
+            this.EagerAttrPatchTypes = null;
+        }
 
         internal void FlushDeferredInGamePatchers()
         {
-            var queue = this.DeferredInGamePatchers;
-            if (queue == null)
-                return;
+            this.EnsureDeferredAttrTypesDiscovered();
 
-            while (queue.Count > 0)
+            var attrQueue = this.DeferredAttrPatchTypes;
+            if (attrQueue != null)
             {
-                IPatcher patcher = queue.Dequeue();
-                try
+                while (attrQueue.Count > 0)
                 {
-                    patcher.Apply(this.Harmony, this.Monitor);
+                    Type type = attrQueue.Dequeue();
+                    try
+                    {
+                        this.Harmony.CreateClassProcessor(type).Patch();
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Monitor.Log($"Failed to apply deferred Harmony attribute patch '{type.FullName}':\n{ex}", LogLevel.Error);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    this.Monitor.Log($"Failed to apply deferred '{patcher.GetType().FullName}' patcher:\n{ex}", LogLevel.Error);
-                }
+                this.DeferredAttrPatchTypes = null;
             }
 
-            this.DeferredInGamePatchers = null;
+            var queue = this.DeferredInGamePatchers;
+            if (queue != null)
+            {
+                while (queue.Count > 0)
+                {
+                    IPatcher patcher = queue.Dequeue();
+                    try
+                    {
+                        patcher.Apply(this.Harmony, this.Monitor);
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Monitor.Log($"Failed to apply deferred '{patcher.GetType().FullName}' patcher:\n{ex}", LogLevel.Error);
+                    }
+                }
+                this.DeferredInGamePatchers = null;
+            }
+
             this.Helper.Events.GameLoop.UpdateTicked -= this.OnUpdateTickedApplyDeferredPatchers;
         }
 
@@ -515,6 +573,29 @@ namespace SpaceCore
         {
             if (Game1.ticks < 3)
                 return;
+
+            this.EnsureDeferredAttrTypesDiscovered();
+
+            if (this.DeferredAttrPatchTypes is { Count: > 0 } attrQueue)
+            {
+                int batch = 0;
+                while (attrQueue.Count > 0 && batch < 8)
+                {
+                    Type type = attrQueue.Dequeue();
+                    try
+                    {
+                        this.Harmony.CreateClassProcessor(type).Patch();
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Monitor.Log($"Failed to apply deferred Harmony attribute patch '{type.FullName}':\n{ex}", LogLevel.Error);
+                    }
+                    batch++;
+                }
+                if (attrQueue.Count == 0)
+                    this.DeferredAttrPatchTypes = null;
+                return;
+            }
 
             var queue = this.DeferredInGamePatchers;
             if (queue == null || queue.Count == 0)

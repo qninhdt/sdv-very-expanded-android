@@ -13,12 +13,23 @@ SVVE_MIN_APP_CODE="${SVVE_MIN_APP_CODE:-1}"
 SVVE_PUBLIC_KEY="${SVVE_UPDATE_PUBLIC_KEY:-$ROOT/signing/update-public.pem}"
 ARCH="${2:-arm64}"
 
-if [ "$ARCH" != arm64 ]; then
-    echo "ERROR: SVVE supports ARM64 only." >&2
-    exit 1
-fi
-ABI="arm64-v8a"
-LATEST_LINK="SDV-VeryExpanded-latest.apk"
+case "$ARCH" in
+    arm64)
+        RID="android-arm64"
+        ABI="arm64-v8a"
+        LATEST_LINK="SDV-VeryExpanded-latest.apk"
+        ;;
+    x64|x86_64)
+        ARCH="x64"
+        RID="android-x64"
+        ABI="x86_64"
+        LATEST_LINK="SDV-VeryExpanded-latest-x64.apk"
+        ;;
+    *)
+        echo "ERROR: Unsupported arch '$ARCH'. Use 'arm64' (default) or 'x64' (KVM emulator)." >&2
+        exit 1
+        ;;
+esac
 
 BUNDLE_SRC="$ROOT/build/bundle"
 ASSETS_ROOT="$ROOT/launcher/Launcher/Assets"
@@ -50,6 +61,27 @@ done
 
 python3 "$ROOT/tools/stage-game-assets.py" "$GAME_APK_DIR" "$ASSETS_ROOT"
 python3 "$ROOT/tools/stage-mod-assets.py" "$BUNDLE_SRC" "$ASSETS_BUNDLE" "$SVVE_CONTENT_VERSION" "$SVVE_MIN_APP_CODE"
+
+# Generate portable cold-boot seeds (boot-seed.zip for SMAPI Cecil rewrite cache + cpbin-seed.bin for ContentPatcher v3)
+if [ -d "$ROOT/build/staging/Mods" ] && [ -f "$ROOT/build/staging/Mods/ContentPatcher/ContentPatcher.dll" ]; then
+    echo "=== [1b/3] Generating boot-seed.zip & cpbin-seed.bin ==="
+    dotnet build "$ROOT/tools/loading-bench/bench.csproj" -c Release -v minimal >/dev/null
+    BENCH_DLL="$ROOT/tools/loading-bench/bin/Release/net11.0/bench.dll"
+    SEED_TMP="$(mktemp -d)"
+    trap 'rm -rf "$SEED_TMP"' EXIT
+    BENCH_GAME_LIB="$ROOT/build/game-sdk"
+    [ -d "$ROOT/build/lat/lib" ] && BENCH_GAME_LIB="$ROOT/build/lat/lib"
+    LOADING_BENCH_GAME_LIB="$BENCH_GAME_LIB" dotnet "$BENCH_DLL" boot \
+        "$ROOT/build/staging/Mods" "$SEED_TMP/rewrite-cache" \
+        createSeed="$ASSETS_BUNDLE/boot-seed.zip"
+    LOADING_BENCH_GAME_LIB="$BENCH_GAME_LIB" dotnet "$BENCH_DLL" cp \
+        "$ROOT/build/staging/Mods/ContentPatcher/ContentPatcher.dll" \
+        "$ASSETS_BUNDLE" 0 \
+        cpbinDir="$SEED_TMP/cpbin-cache" \
+        exportSeed="$ASSETS_BUNDLE/cpbin-seed.bin"
+    rm -rf "$SEED_TMP"
+fi
+
 python3 "$ROOT/tools/release_inputs.py" "$ASSETS_BUNDLE"
 if [ -f "$SVVE_PUBLIC_KEY" ]; then
     cp "$SVVE_PUBLIC_KEY" "$ASSETS_BUNDLE/update-public.pem"
@@ -77,6 +109,7 @@ fi
 
 dotnet build "$ROOT/launcher/Launcher/Launcher.csproj" \
     -c "$CONFIG" \
+    -p:LauncherRid="$RID" \
     -p:ApplicationDisplayVersion="$SVVE_VERSION" \
     ${SVVE_VERSION_CODE:+-p:ApplicationVersion="$SVVE_VERSION_CODE"} \
     -p:AndroidSdkDirectory="$ANDROID_SDK" \
@@ -113,8 +146,24 @@ with zipfile.ZipFile(apk) as z:
         info = z.getinfo("assets/bundle/" + entry["name"])
         if entry["streamed"] and info.filename.endswith((".png", ".ogg", ".wav")):
             assert info.compress_type == zipfile.ZIP_STORED, f"Asset must be seekable: {info.filename}"
-    for req in ("assets/bundle/game-assemblies.zip", "assets/bundle/content-index.json", "assets/Content/Minigames/TitleButtons.xnb"):
+    for req in (
+        "assets/bundle/game-assemblies.zip",
+        "assets/bundle/content-index.json",
+        "assets/bundle/content-layout.bin",
+        "assets/bundle/i18n-en.bin",
+        "assets/bundle/i18n-vi.bin",
+        "assets/bundle/boot-seed.zip",
+        "assets/bundle/cpbin-seed.bin",
+        "assets/Content/Minigames/TitleButtons.xnb",
+    ):
         assert req in names, f"Missing embedded game asset: {req}"
+    for stored_req in (
+        "assets/bundle/content-layout.bin",
+        "assets/bundle/i18n-en.bin",
+        "assets/bundle/i18n-vi.bin",
+        "assets/bundle/cpbin-seed.bin",
+    ):
+        assert z.getinfo(stored_req).compress_type == zipfile.ZIP_STORED, f"Binary pack must be STORED: {stored_req}"
     for req in (f"lib/{abi}/libcoreclr.so", f"lib/{abi}/libclrjit.so", f"lib/{abi}/libassembly-store.so"):
         assert req in names, f"Missing CoreCLR runtime artifact: {req}"
     got = hashlib.sha256(z.read(f"lib/{abi}/libmm_exhelper.so")).hexdigest()

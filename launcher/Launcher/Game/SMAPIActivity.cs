@@ -69,6 +69,10 @@ public class SMAPIActivity : AndroidGameActivity
         ActivityTool.Init(this);
         L10nTool.Init();
 
+        // Start PrepareGame() immediately on a worker thread BEFORE decoding splash bitmaps on the UI
+        // thread so bundle/manifest/assembly/Harmony preparation overlaps with StardewLoadingOverlay init.
+        var prepareTask = Task.Run(PrepareGame);
+
         root = new FrameLayout(this);
         loadingOverlay = new UI.StardewLoadingOverlay(this);
         root.AddView(loadingOverlay, new FrameLayout.LayoutParams(
@@ -77,7 +81,7 @@ public class SMAPIActivity : AndroidGameActivity
         SetContentView(root);
         try
         {
-            runGame = await Task.Run(PrepareGame);
+            runGame = await prepareTask;
             MarkLaunch("PrepareGame continuation");
         }
         catch (Exception error)
@@ -131,6 +135,7 @@ public class SMAPIActivity : AndroidGameActivity
         MarkLaunch("Harmony init");
 
         GameAssemblyManager.LoadAssembly(GameAssemblyManager.StardewDllName);
+        NativeLibManager.Loads();
         MarkLaunch("game assembly");
         ShowProgress(7);
 
@@ -182,8 +187,6 @@ public class SMAPIActivity : AndroidGameActivity
         GameSession.HasStarted = true;
         try
         {
-            NativeLibManager.Loads();
-
             Stardew_OnCreate();
         }
         catch (Exception ex)

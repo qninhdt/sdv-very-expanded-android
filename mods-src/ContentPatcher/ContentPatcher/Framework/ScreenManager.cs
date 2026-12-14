@@ -36,6 +36,29 @@ internal class ScreenManager
     /// <summary>Whether the next tick is the first one for the current screen.</summary>
     private bool IsFirstTick = true;
 
+    /// <summary>Pending Stage 2 (strictly in-game) parallel patch loading state running in background after Title Screen.</summary>
+    private Stage2LoadState? PendingStage2;
+
+    private sealed class Stage2LoadState
+    {
+        public readonly LoadedContentPack[] Packs;
+        public readonly ModTokenContext[] ModContexts;
+        public readonly PatchConfig[][] PreparedRootPatches;
+        public readonly List<(int PackIndex, int Start, int Count, int Weight)> Items;
+        public readonly PatchManager.ParallelLoadBatch?[] Batches;
+        public System.Threading.Tasks.Task ParseTask = null!;
+        public int NextCommitIndex;
+
+        public Stage2LoadState(LoadedContentPack[] packs, ModTokenContext[] modContexts, PatchConfig[][] preparedRootPatches, List<(int PackIndex, int Start, int Count, int Weight)> items)
+        {
+            this.Packs = packs;
+            this.ModContexts = modContexts;
+            this.PreparedRootPatches = preparedRootPatches;
+            this.Items = items;
+            this.Batches = new PatchManager.ParallelLoadBatch?[items.Count];
+        }
+    }
+
 
     /*********
     ** Accessors
@@ -72,6 +95,7 @@ internal class ScreenManager
         this.Monitor = monitor;
         this.TokenManager = new TokenManager(helper.GameContent, installedMods, modTokens);
         this.PatchManager = new PatchManager(this.Monitor, this.TokenManager, assetValidators, profiler, helper.GameContent);
+        this.PatchManager.EnsureStage2CompleteCallback = this.EnsureStage2Complete;
         this.PatchLoader = new PatchLoader(this.PatchManager, this.TokenManager, this.Monitor, installedMods, helper.GameContent.ParseAssetName);
         this.CustomLocationManager = new CustomLocationManager(this.Monitor, helper.GameContent);
     }
@@ -115,9 +139,13 @@ internal class ScreenManager
 
             this.CustomLocationManager.EnforceUniqueNames();
 
-            // R7: Release root ContentConfig JSON/JToken trees now that all patches & custom locations are loaded
-            for (int i = 0; i < contentPacks.Length; i++)
-                contentPacks[i].ClearRawContent();
+            // R7: Release root ContentConfig JSON/JToken trees now if Stage 2 is not pending;
+            // otherwise release them once Stage 2 finishes committing.
+            if (this.PendingStage2 == null)
+            {
+                for (int i = 0; i < contentPacks.Length; i++)
+                    contentPacks[i].ClearRawContent();
+            }
         }
 
         // Patches and modContexts were already context-updated during LoadPatchesInParallel;
@@ -127,9 +155,49 @@ internal class ScreenManager
         this.PatchManager.UpdateContext(this.Helper.GameContent, InvariantSets.Empty, ContextUpdateType.All);
     }
 
+    /// <summary>Whether Stage 2 (deferred in-game patches) has finished loading and committing.</summary>
+    public bool HasPendingStage2 => this.PendingStage2 != null;
+
+    /// <summary>Synchronously wait for and commit all deferred Stage 2 in-game patches.</summary>
+    public void EnsureStage2Complete()
+    {
+        Stage2LoadState? stage2 = this.PendingStage2;
+        if (stage2 == null)
+            return;
+
+        stage2.ParseTask.GetAwaiter().GetResult();
+        this.CommitStage2Range(stage2, maxItems: int.MaxValue);
+    }
+
+    private void CommitStage2Range(Stage2LoadState stage2, int maxItems)
+    {
+        int committed = 0;
+        while (stage2.NextCommitIndex < stage2.Items.Count && committed < maxItems)
+        {
+            int idx = stage2.NextCommitIndex++;
+            if (stage2.Batches[idx] is { } batch)
+            {
+                this.PatchManager.CommitParallelBatch(batch, stage2.ModContexts[stage2.Items[idx].PackIndex]);
+                stage2.Batches[idx] = null;
+            }
+            committed++;
+        }
+
+        if (stage2.NextCommitIndex >= stage2.Items.Count)
+        {
+            this.PendingStage2 = null;
+            for (int i = 0; i < stage2.Packs.Length; i++)
+                stage2.Packs[i].ClearRawContent();
+            this.PatchManager.UpdateContext(this.Helper.GameContent, InvariantSets.Empty, ContextUpdateType.All);
+            ContentConfigBinaryCache.FlushAndReleaseInBackground(this.Monitor);
+        }
+    }
+
     /// <inheritdoc cref="IContentEvents.AssetRequested" />
     public void OnAssetRequested(AssetRequestedEventArgs e)
     {
+        if (this.PendingStage2 != null && InGameTargetClassifier.IsStrictlyInGameTarget(e.NameWithoutLocale.Name))
+            this.EnsureStage2Complete();
         bool ignoreLoads = this.CustomLocationManager.OnAssetRequested(e);
         this.PatchManager.OnAssetRequested(e, ignoreLoads);
     }
@@ -139,6 +207,9 @@ internal class ScreenManager
     /// <param name="newStage">The new load stage.</param>
     public void OnLoadStageChanged(LoadStage oldStage, LoadStage newStage)
     {
+        if (this.PendingStage2 != null && newStage is not (LoadStage.None or LoadStage.ReturningToTitle))
+            this.EnsureStage2Complete();
+
         // add locations
         if (newStage is LoadStage.CreatedInitialLocations or LoadStage.SaveAddedLocations)
             this.CustomLocationManager.AddTmxlLocations(saveLocations: SaveGame.loaded?.locations, gameLocations: Game1.locations);
@@ -213,6 +284,10 @@ internal class ScreenManager
     {
         this.IsFirstTick = false;
 
+        // Incrementally commit completed Stage 2 batches on Home without causing frame hitches
+        if (this.PendingStage2 is { } stage2 && Game1.ticks >= 2 && stage2.ParseTask.IsCompleted)
+            this.CommitStage2Range(stage2, maxItems: 24);
+
         if (this.QueuedForConfigUpdates.Any())
         {
             foreach (var contentPack in this.QueuedForConfigUpdates)
@@ -227,7 +302,10 @@ internal class ScreenManager
     {
         // update if locale changes after initialization
         if (!this.IsFirstTick)
+        {
+            this.EnsureStage2Complete();
             this.UpdateContext(ContextUpdateType.All);
+        }
     }
 
     /// <summary>Raised after a content pack's configuration changed.</summary>
@@ -377,9 +455,10 @@ internal class ScreenManager
         );
 
         long prepareMs = timer.ElapsedMilliseconds;
-        // Step 3: Build flat chunked work items across ALL packs. Isolate top-level Include patches into single-item
-        // high-weight tasks so big nested Include files (SVE, RSV, East Scarp) fan out across all CPU cores evenly.
-        var workItems = new List<(int PackIndex, int Start, int Count, int Weight)>(packs.Length * 4);
+        // Step 3: Build flat chunked work items across ALL packs, splitting Title-critical (Stage 1)
+        // from strictly in-game-only subtrees/patches (Stage 2, parsed in background right after Tick 1).
+        var stage1Items = new List<(int PackIndex, int Start, int Count, int Weight)>(packs.Length * 4);
+        var stage2Items = new List<(int PackIndex, int Start, int Count, int Weight)>(packs.Length * 4);
         for (int i = 0; i < packs.Length; i++)
         {
             PatchConfig[] prepared = preparedRootPatches[i];
@@ -388,22 +467,42 @@ internal class ScreenManager
 
             const int chunkSize = 8;
             int runStart = -1;
+            bool runIsStage2 = false;
+            void FlushRun(int endExclusive)
+            {
+                if (runStart < 0)
+                    return;
+                int len = endExclusive - runStart;
+                if (len > 0)
+                    (runIsStage2 ? stage2Items : stage1Items).Add((i, runStart, len, len));
+                runStart = -1;
+            }
+
             for (int idx = 0; idx < prepared.Length; idx++)
             {
                 if (string.Equals(prepared[idx].Action, "Include", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (runStart >= 0)
-                    {
-                        workItems.Add((i, runStart, idx - runStart, idx - runStart));
-                        runStart = -1;
-                    }
+                    FlushRun(idx);
                     int weight = 500;
+                    bool isInGameOnly = false;
                     string? rawFrom = prepared[idx].FromFile;
                     if (!string.IsNullOrEmpty(rawFrom) && !rawFrom.Contains("{{", StringComparison.Ordinal))
                     {
                         try
                         {
-                            string firstPath = rawFrom.Split(',')[0].Trim();
+                            string[] parts = rawFrom.Split(',');
+                            bool allPartsInGame = parts.Length > 0;
+                            foreach (string part in parts)
+                            {
+                                string trimmed = part.Trim();
+                                if (trimmed.Length == 0)
+                                    continue;
+                                if (!ContentConfigBinaryCache.IsIncludeStrictlyInGame(packs[i].ContentPack, trimmed))
+                                    allPartsInGame = false;
+                            }
+                            isInGameOnly = allPartsInGame;
+
+                            string firstPath = parts[0].Trim();
                             int changes = ContentConfigBinaryCache.GetIncludeWeight(packs[i].ContentPack, firstPath);
                             if (changes > 0)
                                 weight += changes;
@@ -416,97 +515,150 @@ internal class ScreenManager
                         }
                         catch { }
                     }
-                    workItems.Add((i, idx, 1, weight));
+                    (isInGameOnly ? stage2Items : stage1Items).Add((i, idx, 1, weight));
                     continue;
                 }
 
+                bool itemIsStage2 = InGameTargetClassifier.IsStrictlyInGameTarget(prepared[idx].Target);
+                if (runStart >= 0 && runIsStage2 != itemIsStage2)
+                    FlushRun(idx);
+
                 if (runStart < 0)
-                    runStart = idx;
-                if (idx - runStart + 1 >= chunkSize)
                 {
-                    workItems.Add((i, runStart, chunkSize, chunkSize));
-                    runStart = -1;
+                    runStart = idx;
+                    runIsStage2 = itemIsStage2;
                 }
+                if (idx - runStart + 1 >= chunkSize)
+                    FlushRun(idx + 1);
             }
-            if (runStart >= 0)
-                workItems.Add((i, runStart, prepared.Length - runStart, prepared.Length - runStart));
+            FlushRun(prepared.Length);
         }
 
-        var chunkBatches = new PatchManager.ParallelLoadBatch?[workItems.Count];
-        int[] scheduleOrder = Enumerable.Range(0, workItems.Count)
-            .OrderByDescending(idx => workItems[idx].Weight)
+        var chunkBatches = new PatchManager.ParallelLoadBatch?[stage1Items.Count];
+        int[] scheduleOrder = Enumerable.Range(0, stage1Items.Count)
+            .OrderByDescending(idx => stage1Items[idx].Weight)
             .ToArray();
 
-        var timings = this.Monitor.IsVerbose ? new (long Start, long End, long Commit)[workItems.Count] : null;
+        var timings = this.Monitor.IsVerbose ? new (long Start, long End, long Commit)[stage1Items.Count] : null;
         long scheduleMs = timer.ElapsedMilliseconds;
         var progressCallback = AppContext.GetData("SVVE.ContentPatcherProgress") as Action<int, int>;
         int totalWeight = 0;
-        for (int i = 0; i < workItems.Count; i++)
-            totalWeight += Math.Max(1, workItems[i].Weight);
+        for (int i = 0; i < stage1Items.Count; i++)
+            totalWeight += Math.Max(1, stage1Items[i].Weight);
         int completedWeight = 0;
         // Parallel.For partitions ranges. Hand out expensive subtrees first even on slower cores.
         int next = -1;
-        System.Threading.Tasks.Parallel.For(
-            0,
-            scheduleOrder.Length,
-            new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = workers },
-            _ =>
-            {
-                int workIdx = scheduleOrder[System.Threading.Interlocked.Increment(ref next)];
-                if (timings != null)
-                    timings[workIdx].Start = timer.ElapsedMilliseconds;
-                var item = workItems[workIdx];
-                LoadedContentPack current = packs[item.PackIndex];
-                PatchManager.ParallelLoadBatch batch = this.PatchManager.BeginParallelBatch();
-                try
+        if (scheduleOrder.Length > 0)
+        {
+            System.Threading.Tasks.Parallel.For(
+                0,
+                scheduleOrder.Length,
+                new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = workers },
+                _ =>
                 {
-                    this.PatchLoader.LoadPreparedPatchesRange(
-                        contentPack: current,
-                        preparedPatches: preparedRootPatches[item.PackIndex],
-                        startIndex: item.Start,
-                        count: item.Count,
-                        rootIndexPath: [current.Index],
-                        path: current.LogPath
-                    );
-                    chunkBatches[workIdx] = batch;
-                }
-                catch (Exception ex)
-                {
-                    this.Monitor.Log($"Error loading content pack '{current.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
-                }
-                finally
-                {
-                    this.PatchManager.EndParallelBatch();
+                    int workIdx = scheduleOrder[System.Threading.Interlocked.Increment(ref next)];
                     if (timings != null)
-                        timings[workIdx].End = timer.ElapsedMilliseconds;
-                    if (progressCallback != null)
+                        timings[workIdx].Start = timer.ElapsedMilliseconds;
+                    var item = stage1Items[workIdx];
+                    LoadedContentPack current = packs[item.PackIndex];
+                    PatchManager.ParallelLoadBatch batch = this.PatchManager.BeginParallelBatch();
+                    try
                     {
-                        int done = System.Threading.Interlocked.Add(ref completedWeight, Math.Max(1, item.Weight));
-                        progressCallback(done, totalWeight);
+                        this.PatchLoader.LoadPreparedPatchesRange(
+                            contentPack: current,
+                            preparedPatches: preparedRootPatches[item.PackIndex],
+                            startIndex: item.Start,
+                            count: item.Count,
+                            rootIndexPath: [current.Index],
+                            path: current.LogPath
+                        );
+                        chunkBatches[workIdx] = batch;
+                    }
+                    catch (Exception ex)
+                    {
+                        this.Monitor.Log($"Error loading content pack '{current.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
+                    }
+                    finally
+                    {
+                        this.PatchManager.EndParallelBatch();
+                        if (timings != null)
+                            timings[workIdx].End = timer.ElapsedMilliseconds;
+                        if (progressCallback != null)
+                        {
+                            int done = System.Threading.Interlocked.Add(ref completedWeight, Math.Max(1, item.Weight));
+                            progressCallback(done, totalWeight);
+                        }
                     }
                 }
-            }
-        );
+            );
+        }
         long parsedMs = timer.ElapsedMilliseconds;
-        for (int i = 0; i < workItems.Count; i++)
+        for (int i = 0; i < stage1Items.Count; i++)
         {
             long committing = timings != null ? timer.ElapsedMilliseconds : 0;
             if (chunkBatches[i] is { } batch)
-                this.PatchManager.CommitParallelBatch(batch, modContexts[workItems[i].PackIndex]);
+                this.PatchManager.CommitParallelBatch(batch, modContexts[stage1Items[i].PackIndex]);
             if (timings != null)
                 timings[i].Commit = timer.ElapsedMilliseconds - committing;
         }
-        this.Monitor.Log($"Patch load (ms) prepare={prepareMs} schedule={scheduleMs - prepareMs} parse={parsedMs - scheduleMs} commit={timer.ElapsedMilliseconds - parsedMs}", LogLevel.Trace);
-        if (timings != null)
+        this.Monitor.Log($"Patch load (ms) prepare={prepareMs} schedule={scheduleMs - prepareMs} parse={parsedMs - scheduleMs} commit={timer.ElapsedMilliseconds - parsedMs} stage1={stage1Items.Count} stage2={stage2Items.Count}", LogLevel.Trace);
+        if (timings != null && scheduleOrder.Length > 0)
         {
             // Include the last worker even when its task was short but started late.
             var slowest = scheduleOrder.OrderByDescending(i => timings[i].End - timings[i].Start + timings[i].Commit).Take(10);
             foreach (int i in slowest.Union(scheduleOrder.OrderByDescending(i => timings[i].End).Take(1)))
             {
-                var item = workItems[i];
+                var item = stage1Items[i];
                 var timing = timings[i];
                 this.Monitor.VerboseLog($"Patch load {packs[item.PackIndex].Manifest.UniqueID} root={item.Start} count={item.Count} start={timing.Start}ms end={timing.End}ms commit={timing.Commit}ms");
             }
+        }
+
+        // Launch Stage 2 (strictly in-game patches) on background workers so Title Screen renders immediately!
+        if (stage2Items.Count > 0)
+        {
+            var stage2 = new Stage2LoadState(packs, modContexts, preparedRootPatches, stage2Items);
+            int bgWorkers = Math.Clamp(Environment.ProcessorCount / 2, 2, 4);
+            int[] bgOrder = Enumerable.Range(0, stage2Items.Count)
+                .OrderByDescending(idx => stage2Items[idx].Weight)
+                .ToArray();
+            stage2.ParseTask = System.Threading.Tasks.Task.Run(() =>
+            {
+                int bgNext = -1;
+                System.Threading.Tasks.Parallel.For(
+                    0,
+                    bgOrder.Length,
+                    new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = bgWorkers },
+                    _ =>
+                    {
+                        int workIdx = bgOrder[System.Threading.Interlocked.Increment(ref bgNext)];
+                        var item = stage2.Items[workIdx];
+                        LoadedContentPack current = stage2.Packs[item.PackIndex];
+                        PatchManager.ParallelLoadBatch batch = this.PatchManager.BeginParallelBatch();
+                        try
+                        {
+                            this.PatchLoader.LoadPreparedPatchesRange(
+                                contentPack: current,
+                                preparedPatches: stage2.PreparedRootPatches[item.PackIndex],
+                                startIndex: item.Start,
+                                count: item.Count,
+                                rootIndexPath: [current.Index],
+                                path: current.LogPath
+                            );
+                            stage2.Batches[workIdx] = batch;
+                        }
+                        catch (Exception ex)
+                        {
+                            this.Monitor.Log($"Error loading deferred content pack '{current.Manifest.Name}'. Technical details:\n{ex}", LogLevel.Error);
+                        }
+                        finally
+                        {
+                            this.PatchManager.EndParallelBatch();
+                        }
+                    }
+                );
+            });
+            this.PendingStage2 = stage2;
         }
     }
 
@@ -514,6 +666,7 @@ internal class ScreenManager
     /// <param name="contentPack">The content pack to reapply.</param>
     private void ApplyNewConfig(LoadedContentPack contentPack)
     {
+        this.EnsureStage2Complete();
         // reset config tokens
         ModTokenContext modContext = this.TokenManager.TrackLocalTokens(contentPack.ContentPack);
         foreach (var token in contentPack.Config)

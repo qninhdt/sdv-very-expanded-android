@@ -79,9 +79,34 @@ internal class AssemblyLoader : IDisposable
     private int RewriteCacheMisses;
     private long TotalRewriteElapsedMs;
     private readonly Dictionary<string, int> RewriteCacheMissReasons = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (long Length, long Ticks, string Sha256)> WarmStatCache = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> CachedEntryTypeNames = new(StringComparer.OrdinalIgnoreCase);
+    private bool WarmStatDirty;
+    private bool EntryTypesDirty;
 
     internal string CurrentRewriteCacheStamp => this.RewriteCacheStamp;
     internal string? CurrentRewriteCacheDir => this.RewriteCacheDir;
+
+    internal bool TryGetCachedEntryTypeName(Assembly assembly, out string? typeName)
+    {
+        string? name = assembly.GetName().Name;
+        if (name != null && this.CachedEntryTypeNames.TryGetValue(name, out typeName))
+            return true;
+        typeName = null;
+        return false;
+    }
+
+    internal void RememberEntryTypeName(Assembly assembly, string typeName)
+    {
+        string? name = assembly.GetName().Name;
+        if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(typeName))
+            return;
+        if (!this.CachedEntryTypeNames.TryGetValue(name, out string? existing) || !string.Equals(existing, typeName, StringComparison.Ordinal))
+        {
+            this.CachedEntryTypeNames[name] = typeName;
+            this.EntryTypesDirty = true;
+        }
+    }
 #endif
 
 
@@ -108,22 +133,14 @@ internal class AssemblyLoader : IDisposable
 
 #if SMAPI_FOR_ANDROID
         string? resolvedCacheDir = null;
-        try
+        string? overrideDir = Environment.GetEnvironmentVariable("SMAPI_REWRITE_CACHE_DIR");
+        if (!string.IsNullOrWhiteSpace(overrideDir))
         {
-            string? cacheBase = Android.App.Application.Context?.CacheDir?.AbsolutePath;
-            if (!string.IsNullOrEmpty(cacheBase))
-                resolvedCacheDir = Path.Combine(cacheBase, "smapi-rewritten-v1");
+            resolvedCacheDir = Path.GetFullPath(overrideDir);
         }
-        catch
+        else
         {
-            // Non-Android desktop test host without an Android Context.
-        }
-
-        if (string.IsNullOrEmpty(resolvedCacheDir))
-        {
-            string? overrideDir = Environment.GetEnvironmentVariable("SMAPI_REWRITE_CACHE_DIR");
-            if (!string.IsNullOrWhiteSpace(overrideDir))
-                resolvedCacheDir = Path.GetFullPath(overrideDir);
+            resolvedCacheDir = TryGetAndroidCacheDir();
         }
 
         if (!string.IsNullOrEmpty(resolvedCacheDir))
@@ -140,7 +157,13 @@ internal class AssemblyLoader : IDisposable
             }
         }
 
-        this.RewriteCacheStamp = $"{RewriteEngineVersion}|{Constants.ApiVersionForAndroid}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}|{RuntimeAssemblyFingerprint.Value}";
+        this.RewriteCacheStamp = $"{RewriteEngineVersion}|{Constants.ApiVersionForAndroid}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}|{ComputeRuntimeAssemblyFingerprintCached(this.RewriteCacheDir)}";
+
+        if (this.RewriteCacheDir != null)
+        {
+            this.TryInstallBundledSeedIfEmpty();
+            this.LoadWarmStatAndEntryTypeCaches();
+        }
 #else
         this.EnsureCecilInitialized();
 #endif
@@ -482,20 +505,247 @@ internal class AssemblyLoader : IDisposable
         return modified;
     }
 
+    private static string ResolveGameDataAssemblyPath()
+    {
+        string path = typeof(StardewValley.GameData.Objects.ObjectData).Assembly.Location;
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            path = Path.Combine(EarlyConstants.GamePath, "StardewValley.GameData.dll");
+        return path;
+    }
+
+    private static string ComputeRuntimeAssemblyFingerprintCached(string? cacheDir)
+    {
+        // Hash StardewValley.GameData.dll (never rewritten by GameCloner, byte-identical between
+        // build machine and Android devices) + StardewModdingAPI.dll + Game1 assembly version so
+        // prebuilt boot-seed.zip matches every Android device 100% deterministically.
+        string gameDataPath = ResolveGameDataAssemblyPath();
+        string smapiPath = typeof(AssemblyLoader).Assembly.Location;
+        string gameVer = typeof(StardewValley.Game1).Assembly.GetName().Version?.ToString() ?? "0";
+
+        if (!string.IsNullOrEmpty(cacheDir) && !string.IsNullOrEmpty(gameDataPath) && File.Exists(gameDataPath)
+            && !string.IsNullOrEmpty(smapiPath) && File.Exists(smapiPath))
+        {
+            try
+            {
+                var gfi = new FileInfo(gameDataPath);
+                var sfi = new FileInfo(smapiPath);
+                string stampFile = Path.Combine(cacheDir, "runtime-fingerprint-v2.txt");
+                if (File.Exists(stampFile))
+                {
+                    string[] p = File.ReadAllText(stampFile).Trim().Split('|');
+                    if (p.Length == 7
+                        && p[0] == gameVer
+                        && long.TryParse(p[1], out long gl) && gl == gfi.Length
+                        && long.TryParse(p[2], out long gt) && gt == gfi.LastWriteTimeUtc.Ticks
+                        && long.TryParse(p[3], out long sl) && sl == sfi.Length
+                        && long.TryParse(p[4], out long st) && st == sfi.LastWriteTimeUtc.Ticks
+                        && p[5].Length == 64 && p[6].Length == 64)
+                    {
+                        return $"{gameVer}|{p[5]}|{p[6]}";
+                    }
+                }
+
+                string gHash = ComputeFullSha256(gameDataPath);
+                string sHash = ComputeFullSha256(smapiPath);
+                try
+                {
+                    File.WriteAllText(stampFile + ".tmp", $"{gameVer}|{gfi.Length}|{gfi.LastWriteTimeUtc.Ticks}|{sfi.Length}|{sfi.LastWriteTimeUtc.Ticks}|{gHash}|{sHash}");
+                    File.Move(stampFile + ".tmp", stampFile, overwrite: true);
+                }
+                catch { }
+                return $"{gameVer}|{gHash}|{sHash}";
+            }
+            catch { }
+        }
+
+        return RuntimeAssemblyFingerprint.Value;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static string? TryGetAndroidCacheDir()
+    {
+        try
+        {
+            string? cacheBase = Android.App.Application.Context?.CacheDir?.AbsolutePath;
+            if (!string.IsNullOrEmpty(cacheBase))
+                return Path.Combine(cacheBase, "smapi-rewritten-v1");
+        }
+        catch { }
+        return null;
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static Stream? TryOpenBundledSeedAsset()
+    {
+        try
+        {
+            return Android.App.Application.Context?.Assets?.Open("bundle/boot-seed.zip");
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private void TryInstallBundledSeedIfEmpty()
+    {
+        if (this.RewriteCacheDir == null)
+            return;
+        if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SMAPI_REWRITE_CACHE_DIR")))
+            return;
+
+        try
+        {
+            // Only attempt bundled seed installation when cache has no matching .meta files (fresh install / post-update).
+            bool hasCurrentMeta = false;
+            foreach (string metaFile in Directory.EnumerateFiles(this.RewriteCacheDir, "*.meta"))
+            {
+                using var sr = new StreamReader(metaFile);
+                if (string.Equals(sr.ReadLine(), this.RewriteCacheStamp, StringComparison.Ordinal))
+                {
+                    hasCurrentMeta = true;
+                    break;
+                }
+            }
+            if (hasCurrentMeta)
+                return;
+
+            string tmpZip = Path.Combine(this.RewriteCacheDir, ".bundled-boot-seed.zip");
+            try
+            {
+                using Stream? seedStream = TryOpenBundledSeedAsset();
+                if (seedStream == null)
+                    return;
+                using (var fs = new FileStream(tmpZip, FileMode.Create, FileAccess.Write, FileShare.None, 65536))
+                    seedStream.CopyTo(fs);
+
+                if (TryInstallSeedArchive(tmpZip, this.RewriteCacheDir, EarlyConstants.AndroidModsPath, this.RewriteCacheStamp, this.Monitor, out string reason))
+                    this.Monitor.Log("[RewriteCache] Installed bundled boot-seed.zip (verified full SHA-256).", LogLevel.Trace);
+                else
+                    this.Monitor.Log($"[RewriteCache] Skipped bundled boot-seed.zip ({reason}).", LogLevel.Trace);
+            }
+            catch
+            {
+                // Asset may not exist in Dev builds; fall back cleanly to normal Cecil rewrite
+            }
+            finally
+            {
+                try { if (File.Exists(tmpZip)) File.Delete(tmpZip); } catch { }
+            }
+        }
+        catch { }
+    }
+
+    private void LoadWarmStatAndEntryTypeCaches()
+    {
+        if (this.RewriteCacheDir == null)
+            return;
+
+        try
+        {
+            string statPath = Path.Combine(this.RewriteCacheDir, "warm-stat-v1.txt");
+            if (File.Exists(statPath))
+            {
+                string[] lines = File.ReadAllLines(statPath);
+                if (lines.Length > 1 && string.Equals(lines[0], this.RewriteCacheStamp, StringComparison.Ordinal))
+                {
+                    for (int i = 1; i < lines.Length; i++)
+                    {
+                        string[] p = lines[i].Split('|');
+                        if (p.Length == 4 && long.TryParse(p[1], out long len) && long.TryParse(p[2], out long ticks) && p[3].Length == 64)
+                            this.WarmStatCache[p[0]] = (len, ticks, p[3]);
+                    }
+                }
+            }
+        }
+        catch { }
+
+        try
+        {
+            string entryPath = Path.Combine(this.RewriteCacheDir, "entry-types-v1.txt");
+            if (File.Exists(entryPath))
+            {
+                string[] lines = File.ReadAllLines(entryPath);
+                if (lines.Length > 1 && string.Equals(lines[0], this.RewriteCacheStamp, StringComparison.Ordinal))
+                {
+                    for (int i = 1; i < lines.Length; i++)
+                    {
+                        int bar = lines[i].IndexOf('|');
+                        if (bar > 0 && bar + 1 < lines[i].Length)
+                            this.CachedEntryTypeNames[lines[i][..bar]] = lines[i][(bar + 1)..];
+                    }
+                }
+            }
+        }
+        catch { }
+    }
+
+    private void SaveWarmStatAndEntryTypeCaches()
+    {
+        if (this.RewriteCacheDir == null)
+            return;
+
+        if (this.WarmStatDirty && this.WarmStatCache.Count > 0)
+        {
+            try
+            {
+                string statPath = Path.Combine(this.RewriteCacheDir, "warm-stat-v1.txt");
+                var lines = new List<string>(this.WarmStatCache.Count + 1) { this.RewriteCacheStamp };
+                foreach (var kv in this.WarmStatCache)
+                    lines.Add($"{kv.Key}|{kv.Value.Length}|{kv.Value.Ticks}|{kv.Value.Sha256}");
+                File.WriteAllLines(statPath + ".tmp", lines);
+                File.Move(statPath + ".tmp", statPath, overwrite: true);
+                this.WarmStatDirty = false;
+            }
+            catch { }
+        }
+
+        if (this.EntryTypesDirty && this.CachedEntryTypeNames.Count > 0)
+        {
+            try
+            {
+                string entryPath = Path.Combine(this.RewriteCacheDir, "entry-types-v1.txt");
+                var lines = new List<string>(this.CachedEntryTypeNames.Count + 1) { this.RewriteCacheStamp };
+                foreach (var kv in this.CachedEntryTypeNames)
+                    lines.Add($"{kv.Key}|{kv.Value}");
+                File.WriteAllLines(entryPath + ".tmp", lines);
+                File.Move(entryPath + ".tmp", entryPath, overwrite: true);
+                this.EntryTypesDirty = false;
+            }
+            catch { }
+        }
+    }
+
+    private string GetOrComputeVerifiedSha256(FileInfo file)
+    {
+        string full = file.FullName;
+        long len = file.Length;
+        long ticks = file.LastWriteTimeUtc.Ticks;
+        if (this.WarmStatCache.TryGetValue(full, out var entry)
+            && entry.Length == len && entry.Ticks == ticks)
+        {
+            return entry.Sha256;
+        }
+
+        string sha = ComputeFullSha256(full);
+        this.WarmStatCache[full] = (len, ticks, sha);
+        this.WarmStatDirty = true;
+        return sha;
+    }
+
     private static string ComputeRuntimeAssemblyFingerprint()
     {
-        string gamePath = typeof(StardewValley.Game1).Assembly.Location;
-        if (string.IsNullOrEmpty(gamePath) || !File.Exists(gamePath))
-            gamePath = Path.Combine(EarlyConstants.GamePath, "StardewValley.dll");
+        string gameDataPath = ResolveGameDataAssemblyPath();
         string smapiPath = typeof(AssemblyLoader).Assembly.Location;
+        string gameVer = typeof(StardewValley.Game1).Assembly.GetName().Version?.ToString() ?? "0";
 
-        string gameHash = !string.IsNullOrEmpty(gamePath) && File.Exists(gamePath)
-            ? ComputeFullSha256(gamePath)
+        string gameHash = !string.IsNullOrEmpty(gameDataPath) && File.Exists(gameDataPath)
+            ? ComputeFullSha256(gameDataPath)
             : "unknown-game";
         string smapiHash = !string.IsNullOrEmpty(smapiPath) && File.Exists(smapiPath)
             ? ComputeFullSha256(smapiPath)
             : "unknown-smapi";
-        return $"{gameHash}|{smapiHash}";
+        return $"{gameVer}|{gameHash}|{smapiHash}";
     }
 
     internal static string ComputeFullSha256(string filePath)
@@ -734,7 +984,7 @@ internal class AssemblyLoader : IDisposable
                     missReason = "source-size-mismatch";
                     return false;
                 }
-                if (!string.Equals(ComputeFullSha256(src.FullName), parts[2], StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(this.GetOrComputeVerifiedSha256(src), parts[2], StringComparison.OrdinalIgnoreCase))
                 {
                     missReason = "source-hash-mismatch";
                     return false;
@@ -758,7 +1008,8 @@ internal class AssemblyLoader : IDisposable
                         missReason = "cached-dll-missing";
                         return false;
                     }
-                    if (!string.Equals(ComputeFullSha256(resolvedCached), expectedCachedSha, StringComparison.OrdinalIgnoreCase))
+                    var cachedFi = new FileInfo(resolvedCached);
+                    if (!string.Equals(this.GetOrComputeVerifiedSha256(cachedFi), expectedCachedSha, StringComparison.OrdinalIgnoreCase))
                     {
                         missReason = "cached-dll-hash-mismatch";
                         return false;
@@ -1178,6 +1429,7 @@ internal class AssemblyLoader : IDisposable
     public void Dispose()
     {
 #if SMAPI_FOR_ANDROID
+        this.SaveWarmStatAndEntryTypeCaches();
         if (this.RewriteCacheHits > 0 || this.RewriteCacheMisses > 0)
         {
             string reasons = this.RewriteCacheMissReasons.Count > 0

@@ -59,6 +59,11 @@ namespace SpaceCore.VanillaAssetExpansion
             SpaceCore.Instance.Helper.Events.GameLoop.GameLaunched += GameLoop_GameLaunched;
             SpaceCore.Instance.Helper.Events.GameLoop.Saving += GameLoop_Saving;
             SpaceCore.Instance.Helper.Events.GameLoop.SaveLoaded += GameLoop_SaveLoaded;
+            SpaceCore.Instance.Helper.Events.Specialized.LoadStageChanged += (_, e) =>
+            {
+                if (e.NewStage is not (StardewModdingAPI.Enums.LoadStage.None or StardewModdingAPI.Enums.LoadStage.ReturningToTitle))
+                    EnsureAssetsLoadedOnce();
+            };
             SpaceCore.Instance.Helper.Events.GameLoop.TimeChanged += GameLoop_TimeChanged;
 
             SpaceEvents.BeforeGiftGiven += SpaceEvents_BeforeGiftGiven;
@@ -137,6 +142,7 @@ namespace SpaceCore.VanillaAssetExpansion
 
         private static void GameLoop_SaveLoaded(object sender, SaveLoadedEventArgs e)
         {
+            EnsureAssetsLoadedOnce();
             if (!Game1.IsMasterGame) return;
 
             foreach (var currency in virtualCurrencies)
@@ -180,22 +186,34 @@ namespace SpaceCore.VanillaAssetExpansion
             }
         }
 
-        private static void GameLoop_GameLaunched(object sender, GameLaunchedEventArgs e)
+        private static bool assetsInitializedOnce;
+
+        private static void EnsureAssetsLoadedOnce()
         {
+            if (assetsInitializedOnce)
+                return;
+            assetsInitializedOnce = true;
             SetupTriggerActionCache();
             SetupTextureOverrides();
             SetupRecipes();
             virtualCurrencies = Game1.content.Load<Dictionary<string, VirtualCurrencyData>>("spacechase0.SpaceCore/VirtualCurrencyData");
             wearables = Game1.content.Load<Dictionary<string, WearableData>>("spacechase0.SpaceCore/WearableData");
             SetupTimedTriggerActions();
+        }
 
+        private static void GameLoop_GameLaunched(object sender, GameLaunchedEventArgs e)
+        {
+            // Keep custom property registration eager (needed for save serialization),
+            // but defer loading the 5 in-game SpaceCore data assets until after ContentPatcher Tick 1 / save load
+            // to eliminate double-loading them before AND right after ContentPatcher invalidates them.
             var sc = SpaceCore.Instance.Helper.ModRegistry.GetApi<ISpaceCoreApi>("spacechase0.SpaceCore");
             sc.RegisterCustomProperty(typeof(Farmer), "SpaceCore_PersonalCurrencies", typeof(NetStringDictionary<int, NetIntDelta>), AccessTools.Method(typeof(VirtualCurrencyExtensions), nameof(VirtualCurrencyExtensions.get_PersonalCurrencies)), AccessTools.Method(typeof(VirtualCurrencyExtensions), nameof(VirtualCurrencyExtensions.set_PersonalCurrencies)));
         }
 
         private static void GameLoop_LocaleChanged(object sender, LocaleChangedEventArgs e)
         {
-            SetupTextureOverrides();
+            if (assetsInitializedOnce)
+                SetupTextureOverrides();
         }
 
         private static readonly Dictionary<string, Texture2D> CachedFrameTextures = new(StringComparer.OrdinalIgnoreCase);
@@ -208,6 +226,8 @@ namespace SpaceCore.VanillaAssetExpansion
         {
             if (CachedFrameTextures.Count > 0)
                 CachedFrameTextures.Clear();
+            if (!assetsInitializedOnce)
+                return;
             //Console.WriteLine("meow:" + string.Concat(e.NamesWithoutLocale.Select(an => an.ToString())));
             if (e.NamesWithoutLocale.Any(an => an.IsEquivalentTo("Data/TriggerActions")))
             {
@@ -345,7 +365,7 @@ namespace SpaceCore.VanillaAssetExpansion
 
         private static void GameLoop_UpdateTicking(object sender, UpdateTickingEventArgs e)
         {
-            if (manualTriggerActionsDirty)
+            if (assetsInitializedOnce && manualTriggerActionsDirty)
             {
                 SetupTriggerActionCache();
             }

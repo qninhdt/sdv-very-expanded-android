@@ -7,6 +7,7 @@ using StardewModdingAPI.Mobile.Mods;
 using StardewModdingAPI.Mobile.Vectors;
 using StardewValley;
 using StardewValley.Menus;
+using StardewValley.SaveSerialization;
 
 namespace StardewModdingAPI.Mobile;
 
@@ -98,6 +99,7 @@ internal static class AndroidPatcher
         ApplyHarmonyPatchAll();
         VectorTypeConverterFix.ApplyPatch(harmony);
         MobileFarmChooserPatcher.Patch(harmony);
+        Optimizer.DeferredHarmonyBootManager.InstallAndBeginDeferral(harmony!);
 
         // Defer purely in-game / save-load Harmony patches past Title Screen (flushed automatically
         // before SaveGame.Load / loadForNewGame so save-load & gameplay always get every optimizer!).
@@ -111,6 +113,25 @@ internal static class AndroidPatcher
         modFix.RegisterDeferredCoreAction(() => LetterViewerMenuRewriter.ApplyPatch(harmony));
         modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(MenuWithInventoryPatcher)).Patch());
         modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(OptionsPageFacade)).Patch());
+        modFix.RegisterDeferredCoreAction(() =>
+        {
+            if (Game1.otherFarmers != null && Game1.otherFarmers.Serializer == null)
+                Game1.otherFarmers.Serializer = SaveSerializer.GetSerializer(typeof(Farmer));
+        });
+    }
+
+    // Defer building the giant XmlSerializer(typeof(Farmer)) for otherFarmers past Title Screen:
+    // Android is single-player at boot, and StartupPreferences.serializer is the only serializer
+    // needed by AfterLoadContent() -> loadPreferences(). otherFarmers.Serializer is populated right
+    // after Title Screen (and synchronously before any save load / new game).
+    [HarmonyPatch(typeof(Game1), "InitializeSerializers")]
+    [HarmonyPrefix]
+    static bool Prefix_InitializeSerializers()
+    {
+        if (StartupPreferences.serializer == null)
+            StartupPreferences.serializer = SaveSerializer.GetSerializer(typeof(StartupPreferences));
+        AndroidContentLoaderManager.FinishedFirstInitSerializers = true;
+        return false;
     }
 
 

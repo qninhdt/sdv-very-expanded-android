@@ -585,9 +585,13 @@ internal class PatchManager
         this.PermanentlyDisabledPatches.Add(patch);
     }
 
+    /// <summary>Optional callback installed by <see cref="ScreenManager"/> to ensure deferred Stage 2 in-game patches are committed before full enumeration or in-game asset access.</summary>
+    internal Action? EnsureStage2CompleteCallback;
+
     /// <summary>Get valid patches regardless of context.</summary>
     public IEnumerable<IPatch> GetPatches()
     {
+        this.EnsureStage2CompleteCallback?.Invoke();
         if (this.PatchesNeedSort)
         {
             this.Patches.Sort(PatchIndexComparer.Instance);
@@ -600,6 +604,8 @@ internal class PatchManager
     /// <param name="assetName">The asset name for which to find patches.</param>
     public IEnumerable<IPatch> GetPatches(IAssetName assetName)
     {
+        if (this.EnsureStage2CompleteCallback != null && InGameTargetClassifier.IsStrictlyInGameTarget(assetName.Name))
+            this.EnsureStage2CompleteCallback();
         if (this.PatchesByCurrentTarget.TryGetValue(assetName, out List<IPatch>? patches))
         {
             if (this.UnsortedTargetBuckets.Remove(assetName))
@@ -612,6 +618,7 @@ internal class PatchManager
     /// <summary>Get all valid patches grouped by their current target value.</summary>
     public IEnumerable<KeyValuePair<IAssetName, IEnumerable<IPatch>>> GetPatchesByTarget()
     {
+        this.EnsureStage2CompleteCallback?.Invoke();
         foreach ((IAssetName assetName, List<IPatch> list) in this.PatchesByCurrentTarget)
         {
             if (this.UnsortedTargetBuckets.Remove(assetName))
@@ -822,6 +829,25 @@ internal class PatchManager
         }
     }
 
+    /// <summary>Update token indexes for a lazy <see cref="EditDataPatch"/> after its deferred fields are materialized.</summary>
+    private void ReindexDeferredPatchTokens(EditDataPatch patch)
+    {
+        ModTokenContext modContext = this.TokenManager.TrackLocalTokens(patch.ContentPack);
+        IInvariantSet rawTokens = patch.GetTokensUsed();
+        IInvariantSet resolvedTokens = this.ResolveTokensUsed(rawTokens, modContext);
+
+        if (this.IndexedPatchValues.TryGetValue(patch, out IndexedPatchValues? indexed))
+        {
+            foreach (string tokenName in resolvedTokens)
+            {
+                if (!indexed.ResolvedTokens.Contains(tokenName))
+                    this.GetPatchesAffectedByToken(tokenName).Add(patch);
+            }
+            indexed.RawTokens = rawTokens;
+            indexed.ResolvedTokens = resolvedTokens;
+        }
+    }
+
     /// <summary>Apply edit patches to an asset.</summary>
     /// <typeparam name="T">The asset type.</typeparam>
     /// <param name="patches">The patches to apply.</param>
@@ -838,6 +864,15 @@ internal class PatchManager
 
             try
             {
+                if (patch is EditDataPatch editData && editData.HasDeferredFields)
+                {
+                    ModTokenContext modContext = this.TokenManager.TrackLocalTokens(editData.ContentPack);
+                    bool ready = editData.EnsureFieldsParsed(modContext);
+                    this.ReindexDeferredPatchTokens(editData);
+                    if (!ready)
+                        continue;
+                }
+
                 // apply runtime migration
                 if (patch.Migrator.TryApplyEditPatch<T>(patch, asset, out string? error))
                     patch.IsApplied = true;
