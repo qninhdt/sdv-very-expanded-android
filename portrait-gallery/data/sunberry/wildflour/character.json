@@ -1,0 +1,344 @@
+{
+  "id": "wildflour",
+  "name": "Wildflour — nhà giả kim",
+  "group": "sunberry",
+  "mod": "Rose and the Alchemist",
+  "age": "Unknown",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "WildflourSASS",
+  "sourceModId": "Wildflour.SASS",
+  "designSpec": {
+    "persona": "Nhà giả kim ở atelier. Giúp anh em Rose và Cori sau chuyện với Morris, làm cầu nối để Rose gặp người làng.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Natural expression from the source and character-specific temperament.",
+    "hair": "A fantasy alchemist with an exceptionally broad warm cream-pink floral hat, rosy-brown hair and layered botanical details. Use the palette and hat placement in her source portrait.",
+    "bodyAndFace": "A fantasy alchemist with an exceptionally broad warm cream-pink floral hat, rosy-brown hair and layered botanical details. Use the palette and hat placement in her source portrait.",
+    "pose": "Show a three-quarter face under the hat, chin slightly down with eyes clear of the shadow. Crop close enough to read the face while preserving the hat brim.",
+    "expressions": [
+      "Assured explanation, gentle mischief, absorbed research, subdued empathy."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/wildflour_tile0_128.png"
+    ],
+    "ageBracket": "Unknown",
+    "framing": "Use a square head-and-shoulders dialogue portrait. Keep the source clothing, face and proportions.",
+    "anatomy": "Retain the apparent age and natural proportions in the original reference."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/Assets/Portraits/WildflourSASS/WildflourSASS.png",
+      "label": "Default",
+      "outfit": "Match the clothing or markings, fabric layers, neckline, accessories and colors in the reference tile.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show a three-quarter face under the hat, chin slightly down with eyes clear of the shadow. Crop close enough to read the face while preserving the hat brim.",
+      "expression": "Assured explanation, gentle mischief, absorbed research, subdued empathy.",
+      "originalMeta": {
+        "width": 128,
+        "height": 512,
+        "columns": 2,
+        "rows": 8,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/Assets/Portraits/WildflourSASS/WildflourSASS.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from WildflourSASS.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show a three-quarter face under the hat, chin slightly down with eyes clear of the shadow. Crop close enough to read the face while preserving the hat brim.",
+      "expression": "Assured explanation, gentle mischief, absorbed research, subdued empathy.",
+      "originalMeta": {
+        "width": 128,
+        "height": 512,
+        "columns": 2,
+        "rows": 8,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "sprout": {
+      "sourceSheet": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/Assets/Portraits/WildflourSASS/WildflourSASS_Sprout.png",
+      "label": "Sprout",
+      "outfit": "Match tile 0 from WildflourSASS_Sprout.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show a three-quarter face under the hat, chin slightly down with eyes clear of the shadow. Crop close enough to read the face while preserving the hat brim.",
+      "expression": "Assured explanation, gentle mischief, absorbed research, subdued empathy.",
+      "originalMeta": {
+        "width": 128,
+        "height": 512,
+        "columns": 2,
+        "rows": 8,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Natural expression from the source and character-specific temperament.",
+    "slots": {
+      "0": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Match the lowered hat brim and the visible hand in flowers near the face."
+      },
+      "1": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Match the lifted head and smile in the source pose, retaining the hat decorations."
+      },
+      "2": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Use the more subdued mouth past the brim on the hand-free base."
+      },
+      "3": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Build the hand-near-mouth pose with the finger silhouettes first."
+      },
+      "4": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Use the source flower-and-hand silhouette and the small perturbed mouth."
+      },
+      "5": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Use the hand-free pose with a smaller resting mouth and the original tilt."
+      },
+      "6": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 6 in the exact outfit sheet before rendering."
+      },
+      "7": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 7 in the exact outfit sheet before rendering."
+      },
+      "8": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 8 in the exact outfit sheet before rendering."
+      },
+      "9": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 9 in the exact outfit sheet before rendering."
+      },
+      "10": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 10 in the exact outfit sheet before rendering."
+      },
+      "11": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 11 in the exact outfit sheet before rendering."
+      },
+      "12": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 12 in the exact outfit sheet before rendering."
+      },
+      "13": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 13 in the exact outfit sheet before rendering."
+      },
+      "14": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 14 in the exact outfit sheet before rendering."
+      },
+      "15": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 15 in the exact outfit sheet before rendering."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/wildflour.md",
+    "registry": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/Data/NPC/Dispositions.json",
+    "disposition": {
+      "DisplayName": "{{i18n:Name.Wildflour}}",
+      "BirthSeason": "fall",
+      "BirthDay": 22,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanVisitIsland": false,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "UnknownUntilMet",
+      "ExcludeFromIntroductionsQuest": false,
+      "ExcludeFromPerfectionScore": false,
+      "EndSlideShow": "MainGroup",
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "{{ModId}}_Atelier",
+          "Tile": {
+            "X": 7,
+            "Y": 7
+          },
+          "Direction": "down"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/content.json",
+        "LogName": "Sprites and Portraits",
+        "Action": "Load",
+        "Target": "Portraits/WildflourSASS, Portraits/RoseSASS, Characters/WildflourSASS, Characters/RoseSASS",
+        "FromFile": "Assets/{{Target}}/{{TargetWithoutPath}}.png"
+      },
+      {
+        "file": "mods-content/Rose and the Alchemist/[CP] Rose and the Alchemist/content.json",
+        "LogName": "Add Sprout Version of Portraits",
+        "Action": "EditImage",
+        "Target": "Portraits/WildflourSASS",
+        "FromFile": "Assets/{{Target}}/WildflourSASS_Sprout.png",
+        "When": {
+          "HasSeenEvent": "{{ModId}}_SproutMoonDrops"
+        }
+      }
+    ],
+    "bio": "Nhà giả kim ở atelier. Giúp anh em Rose và Cori sau chuyện với Morris, làm cầu nối để Rose gặp người làng.",
+    "appearance": "Mũ rộng màu kem hồng có hoa lá, tóc hồng nâu, khuôn mặt nghiêng dưới bóng mũ, vệt sáng san hô.",
+    "pose": "Ba phần tư, cằm hơi chếch xuống và mắt đọc rõ dưới vành. Lùi khung vừa đủ cho vành lớn, giữ đầu vai đọc tốt.",
+    "expressions": "Tự tin giải thích, cười tinh quái, lắng lại khi kể chuyện khó, tập trung soi vật. Khóa bóng vành và lớp hoa lá.",
+    "outfitNotes": "Default và Sprout cùng bảng màu. Sprout là EditImage theo event, kiểm vùng ảnh và thứ tự patch khi xuất HD.",
+    "dialogueEvidence": "SASS_AwkwardAtelier.04, SASS_AwkwardAtelier.07, SASS_PartyPlanning.04",
+    "vietnameseVoice": "Tôi – cậu, tươi nhưng chuyển điềm khi giải thích. Nhà giả kim làm danh xưng chung.",
+    "assetRouting": [
+      "`Portraits/WildflourSASS` qua content.json.",
+      "Default và Sprout dùng cùng target. Kiểm thứ tự Content Patcher, vùng ảnh gắn thêm và cảnh trước/sau nhận Sprout."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create a single dialogue portrait of Wildflour — nhà giả kim from Stardew Valley for the VeryExpanded portrait pack.\n\nCharacter identity. A fantasy alchemist with an exceptionally broad warm cream-pink floral hat, rosy-brown hair and layered botanical details. Use the palette and hat placement in her source portrait.\nPose and baseline expression. Show a three-quarter face under the hat, chin slightly down with eyes clear of the shadow. Crop close enough to read the face while preserving the hat brim.\nAge and anatomy. Use an age-appropriate head-and-shoulders composition and the clothes visible on the reference. Retain character-specific proportions and neckline.\nStyle and framing. Make one isolated square dialogue portrait, delivered at 128×128 logical pixels after reduction. Leave a narrow clean margin above the silhouette and use empty alpha-zero background. Follow the identity reference for hair, skin or fur tones, eyes, costume construction and accessories. Use the Oho Davi 1.6.7 style samples for material-colored outlines, three-to-four tone pixel clusters and readable highlights. Use crisp pixel edges, restrained highlights and a single image with no text or extra props.",
+      "layer2": "Revise the approved Wildflour — nhà giả kim master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Wildflour — nhà giả kim. Expression degrees for this character. Assured explanation, gentle mischief, absorbed research, subdued empathy.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

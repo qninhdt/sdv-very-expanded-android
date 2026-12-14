@@ -1,0 +1,696 @@
+{
+  "id": "aicha",
+  "name": "Aicha",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "AichaSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Nhân vật HomeRegion Other. Hay hỏi nhầm đông tây và có cảnh táo lạ cùng gấu mèo, Alchemist.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Impish horned pin-up with a bright side-glance and a teasing roll of the shoulders.",
+    "hair": "Short rose-red curls framing two dark horns with open room beneath both tips.",
+    "bodyAndFace": "Warm complexion, mature cheeks, softly tapered jaw and expressive dark eyes framed by short rose curls. Keep both source-visible horns and the dark choker.",
+    "pose": "Angle the purple top away from the viewer, lower the nearer shoulder and look straight back beneath the space between both horns.",
+    "expressions": [
+      "Use a warm, sideways smile with a slightly arched eyebrow and a bright catchlight on the side where her curls lift."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/aicha_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Rounded medium fullness. Soft mauve knit follows the upper curve and opens smoothly beneath the dark choker.",
+    "bustSize": "Rounded medium fullness."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV_spring.png",
+      "label": "Default",
+      "outfit": "Close plum-mauve knit top with a low rounded neckline, a short diagonal shoulder fold and a dark choker framed by bare collarbones.",
+      "accessories": "Keep the dark choker and distinct upward silhouette of both horns.",
+      "hairStyle": "Short rose-red curls framing two dark horns with open room beneath both tips.",
+      "bodyPose": "Angle the purple top away from the viewer, lower the nearer shoulder and look straight back beneath the space between both horns.",
+      "expression": "Use a warm, sideways smile with a slightly arched eyebrow and a bright catchlight on the side where her curls lift.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "handPose": "Lift two fingertips to the outer edge of her choker, leaving a clear gap between her fingers and cheek.",
+      "bust": "Rounded medium fullness. Soft mauve knit follows the upper curve and opens smoothly beneath the dark choker.",
+      "faceBbox": [
+        43,
+        33,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "15": {
+          "bbox": [
+            43,
+            32,
+            38,
+            40
+          ],
+          "sha256": "f25af6f89f1d8b5bd49781b789b7547c1f642025f36aa00d9764ca2f44dd9399"
+        }
+      }
+    },
+    "spring": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV_spring.png",
+      "label": "Spring",
+      "outfit": "Match tile 0 from AichaSBV_spring.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        43,
+        33,
+        40,
+        40
+      ],
+      "mirrorOf": "default"
+    },
+    "beach": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/BeachPortraits/AichaSBV_Beach.png",
+      "label": "Beach",
+      "outfit": "Match tile 0 from AichaSBV_Beach.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        42,
+        34,
+        44,
+        44
+      ],
+      "subBaseFaceBboxes": {
+        "15": {
+          "bbox": [
+            41,
+            32,
+            38,
+            43
+          ],
+          "sha256": "b13cb29565af55e89d5534561df0904d2816059716c838288d7a0134e699838a"
+        }
+      }
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from AichaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        43,
+        33,
+        40,
+        40
+      ],
+      "mirrorOf": "default"
+    },
+    "fall": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV_fall.png",
+      "label": "Fall",
+      "outfit": "Match tile 0 from AichaSBV_fall.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        38,
+        38,
+        44,
+        44
+      ],
+      "subBaseFaceBboxes": {
+        "15": {
+          "bbox": [
+            41,
+            32,
+            39,
+            44
+          ],
+          "sha256": "9cb08b19897007db31df2a366927d74a9fbb7773f2b7993e416a8876bbe2b77f"
+        }
+      }
+    },
+    "summer": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV_summer.png",
+      "label": "Summer",
+      "outfit": "Match tile 0 from AichaSBV_summer.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        42,
+        29,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "15": {
+          "bbox": [
+            41,
+            29,
+            40,
+            41
+          ],
+          "sha256": "241f1ae4e59181a78622ac10f2c79413039823d35eddbd7ae8744cbed5b14aeb"
+        }
+      }
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AichaSBV/AichaSBV_winter.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from AichaSBV_winter.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tilt the head as if trying to decide which direction to walk, eyes looking slightly sideward, enough margin above both horns.",
+      "expression": "Puzzled, triumphant, startled, amused at her own mistake.",
+      "originalMeta": {
+        "width": 128,
+        "height": 576,
+        "columns": 2,
+        "rows": 9,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "faceBbox": [
+        41,
+        33,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "15": {
+          "bbox": [
+            43,
+            33,
+            39,
+            37
+          ],
+          "sha256": "367009999296184362cfc56b1f1116fdae6be7ea0b88b858d6ab73733a266082"
+        }
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Impish horned pin-up with a bright side-glance and a teasing roll of the shoulders.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Look slightly to one side with relaxed brows and a small dark mouth."
+      },
+      "1": {
+        "label": "Toothy smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes open and angle the corners up around a narrow line of teeth."
+      },
+      "2": {
+        "label": "Worry",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and lower the mouth corners."
+      },
+      "3": {
+        "label": "Closed-eye grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes into smiling arcs and show teeth."
+      },
+      "4": {
+        "label": "Bashful",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Add a warm blush across both cheeks with soft eyes and a small restrained smile."
+      },
+      "5": {
+        "label": "Stern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Draw the brows down and set the dark lips firmly."
+      },
+      "6": {
+        "label": "Startled",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Widen the visible eyes and shape the lips into a small O."
+      },
+      "7": {
+        "label": "Puzzled",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Raise one brow, keep the gaze to the side and make a small round mouth."
+      },
+      "8": {
+        "label": "Reserved",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep a sideways look with steady brows and lightly parted dark lips."
+      },
+      "9": {
+        "label": "Surprise",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Pull the inner brows up and open the small mouth."
+      },
+      "10": {
+        "label": "Nervous smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Leave the eyes open under angled brows and show a tense strip of teeth."
+      },
+      "11": {
+        "label": "Embarrassed laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into smiling arcs and show a nervous toothy smile."
+      },
+      "12": {
+        "label": "Irritation",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Narrow the eyes, draw the brows inward and open the lips to show clenched teeth."
+      },
+      "13": {
+        "label": "Uneasy grimace",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the brow tilted and show a small, flat band of teeth."
+      },
+      "14": {
+        "label": "Alarm",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes very wide and make a tense toothy mouth."
+      },
+      "15": {
+        "label": "Hand over mouth",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into smiling arcs and preserve the raised fingertips at the lips."
+      },
+      "16": {
+        "label": "Pained surprise",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brow and show a short open grimace with visible teeth."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/aicha.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "AichaSBV/AichaSBV",
+      "DisplayName": "{{i18n:Name.Aicha}}",
+      "BirthSeason": "winter",
+      "BirthDay": 15,
+      "HomeRegion": "Other",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "CanVisitIsland": "PLAYER_HAS_SEEN_EVENT Any skellady.SBVCP_20031427",
+      "Calendar": "HiddenUntilMet",
+      "SocialTab": "HiddenUntilMet",
+      "IntroductionsQuest": false,
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "TrailingGroup",
+      "DumpsterDiveEmote": 32,
+      "DumpsterDiveFriendshipEffect": 10,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_SolarEssence",
+          "ItemId": "(O)768",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_VoidEssence",
+          "ItemId": "(O)769",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_AppleSapling",
+          "ItemId": "(O)633",
+          "MinStack": 1,
+          "MaxStack": 2,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_NapalmRing",
+          "ItemId": "(O)811",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Appearance": [
+        {
+          "Id": "skellady.SBV.CPAichaSpring",
+          "Condition": "LOCATION_SEASON Here Spring",
+          "Portrait": "Portraits/AichaSBV/AichaSBV_Spring",
+          "Sprite": "Characters/AichaSBV/AichaSBV_Spring",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPAichaSummer",
+          "Condition": "LOCATION_SEASON Here Summer",
+          "Portrait": "Portraits/AichaSBV/AichaSBV_Summer",
+          "Sprite": "Characters/AichaSBV/AichaSBV_Summer",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPAichaFall",
+          "Condition": "LOCATION_SEASON Here Fall",
+          "Portrait": "Portraits/AichaSBV/AichaSBV_Fall",
+          "Sprite": "Characters/AichaSBV/AichaSBV_Fall",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPAichaWinter",
+          "Condition": "LOCATION_SEASON Here Winter",
+          "Portrait": "Portraits/AichaSBV/AichaSBV_Winter",
+          "Sprite": "Characters/AichaSBV/AichaSBV_Winter",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPAichaBeach",
+          "Portrait": "Portraits/AichaSBV_Beach",
+          "Sprite": "Characters/AichaSBV_Beach",
+          "IsIslandAttire": true,
+          "Precedence": -100,
+          "Weight": 0
+        }
+      ],
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_ReiHouse",
+          "Tile": {
+            "X": 9,
+            "Y": 6
+          },
+          "Direction": "down"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Beach Portraits",
+        "Action": "Load",
+        "Target": "Portraits/AichaSBV_Beach, Portraits/DialaSBV_Beach, Portraits/DeryaSBV_Beach, Portraits/AriSBV_Beach, Portraits/EliasSBV_Beach",
+        "FromFile": "Assets/BeachPortraits/{{TargetWithoutPath}}.png"
+      }
+    ],
+    "bio": "Nhân vật HomeRegion Other. Hay hỏi nhầm đông tây và có cảnh táo lạ cùng gấu mèo, Alchemist.",
+    "appearance": "Tóc hồng đỏ ngắn xoăn, sừng tối nhô trên tóc, da ấm, vòng cổ tối, áo tím hồng.",
+    "pose": "Nghiêng theo hướng mắt nhìn lệch, nhướn mày như vừa đoán phương hướng, chừa biên trên sừng.",
+    "expressions": "Ngẫm, đắc ý, giật mình, tủm tỉm khi đoán sai. Khóa sừng, vòng cổ và góc miệng gốc.",
+    "outfitNotes": "Four seasons và beach. Giữ sừng và tóc qua mùa, so cảnh Strange Fruit cho nét tò mò.",
+    "dialogueEvidence": "Aicha.Dialogue.Wed, SASS_StrangeFruit.15",
+    "vietnameseVoice": "Tớ – cậu, nói nhanh và chân thành, có nhịp tự sửa.",
+    "assetRouting": [
+      "`Portraits/AichaSBV/AichaSBV` qua ImageLoads.json.",
+      "`Portraits/AichaSBV/AichaSBV_Fall` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/AichaSBV/AichaSBV_Spring` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/AichaSBV/AichaSBV_Summer` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/AichaSBV/AichaSBV_Winter` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/AichaSBV_Beach` qua Data/Characters Appearance, ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Aicha (Sunberry Village) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Aicha's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Aicha (Sunberry Village)\n- Body Pose: Angle the purple top away from the viewer, lower the nearer shoulder and look straight back beneath the space between both horns.\n- Arms & Hands: Lift two fingertips to the outer edge of her choker, leaving a clear gap between her fingers and cheek.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Rounded medium fullness. Soft mauve knit follows the upper curve and opens smoothly beneath the dark choker.\n- Personality feel: Nhân vật HomeRegion Other. Hay hỏi nhầm đông tây và có cảnh táo lạ cùng gấu mèo, Alchemist.\n- Archetype: Impish horned pin-up with a bright side-glance and a teasing roll of the shoulders.\n- Hairstyle: Short rose-red curls framing two dark horns with open room beneath both tips.\n- Expression: Use a warm, sideways smile with a slightly arched eyebrow and a bright catchlight on the side where her curls lift.\n- Face & Body: Warm complexion, mature cheeks, softly tapered jaw and expressive dark eyes framed by short rose curls. Keep both source-visible horns and the dark choker.\n- Outfit (Default — spritesheet-faithful colors): Close plum-mauve knit top with a low rounded neckline, a short diagonal shoulder fold and a dark choker framed by bare collarbones.\n- Accessories: Keep the dark choker and distinct upward silhouette of both horns.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Aicha master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Aicha. Expression degrees for this character. Puzzled, triumphant, startled, amused at her own mistake.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  },
+  "subBaseSet": {
+    "15": {
+      "label": "Finger at lips",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "Keep the tilt and upright silhouette of the same outfit",
+      "handPose": "Raise one bare hand from its original sleeve; rest the fingertips lightly at one corner of the lips",
+      "hairAndProp": "Keep the curled hair, horns and outfit accessories",
+      "costumeOverride": "",
+      "expression": "Close the eyes softly and curve the mouth in a mischievous smile",
+      "sensualFraming": "Preserve the approved crop, outfit silhouette and bottom edge"
+    }
+  }
+}

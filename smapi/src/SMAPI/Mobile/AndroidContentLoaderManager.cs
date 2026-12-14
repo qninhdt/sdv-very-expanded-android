@@ -48,8 +48,8 @@ internal static class AndroidContentLoaderManager
                 break;
             }
         }
-        // The bundled Game1.GetLoadContentEnumerator yields 70 numbered steps.
-        AndroidModLoaderManager.Progress = isLoadContentFinish ? 95 : 75 + Math.Min(currentLoaderEnumerator.Current, 70) * 20 / 70;
+        // The bundled Game1.GetLoadContentEnumerator yields 70 numbered steps (~3% of total boot time -> 62..66%).
+        AndroidModLoaderManager.AdvanceProgress(isLoadContentFinish ? 66 : 62 + Math.Min(currentLoaderEnumerator.Current, 70) * 4 / 70);
         if (isLoadContentFinish)
         {
             FinishedFirstLoadContent = true;

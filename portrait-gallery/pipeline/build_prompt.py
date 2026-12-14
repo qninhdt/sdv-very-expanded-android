@@ -35,7 +35,10 @@ def build_master_prompt(
     mood = ds["sexyArchetype"]
     expression = next(iter(ds.get("expressions", [])), "A natural expression fitting her personality")
 
-    if age == "teen":
+    if ds.get("framing"):
+        framing = ds["framing"]
+        composition = ds["anatomy"]
+    elif age == "teen":
         framing = "Frame head and shoulders, with clear transparent margin above the hair or hat."
         composition = "Make a wholesome head-and-shoulders portrait of a teenager in fully covered everyday clothes, with age-appropriate proportions and an ordinary non-suggestive pose."
     elif age == "elder":
@@ -105,9 +108,10 @@ def build_repose_prompt(group: str, npc_id: str, outfit: str = "default") -> str
     bust_line = out.get("bust") or bust_size
     expr_line = out.get("expression") or expression
 
-    return f"""Edit Image 1 (the existing approved 128x128 Oho Davi Korean anime pixel-art portrait of {d['name']}) to update her pose and bust silhouette while preserving her exact character identity and art style.
+    framing = ds.get("framing", "Preserve the 1:1 under-bust dialogue crop.")
+    return f"""Edit Image 1 (the existing approved 128x128 Oho Davi Korean anime pixel-art portrait of {d['name']}) to update the pose and silhouette while preserving character identity and art style.
 
-- Preserve her exact face structure, eye color, hair, complexion, outfit, and soft colored-linework pixel-art style on the same 1:1 under-bust dialogue crop.
+- Preserve the exact face structure, eye color, hair or fur, complexion, outfit, and soft colored-linework pixel-art style. {framing}
 - Body Pose: {body_pose_line}{hand_pose_line}
 - Bust & Silhouette ({age_bracket}): {bust_line} ({outfit_summary})
 - Expression: {expr_line}

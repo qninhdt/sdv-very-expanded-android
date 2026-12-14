@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from catalog import DATA_DIR, sync_all
+from catalog import DATA_DIR, GROUPS, sync_all
 from register import register_design
 from sheet_gen import call_vilao_edit
 from vilao_gen import DEFAULT_MODEL
@@ -59,6 +59,14 @@ def build_layer2_prompt(d: dict, outfit_key: str) -> str:
     age = d.get("age", "").lower()
     age_bracket = ds.get("ageBracket", d.get("age", "Adult"))
     is_creative = bool(out.get("creativeNew"))
+
+    if ds.get("framing"):
+        return "\n".join((
+            d["scout"]["plannedPrompts"]["layer2"],
+            ds["framing"],
+            ds["anatomy"],
+            f"Outfit: {label}. {out['outfit']}",
+        ))
 
     outfit_txt = out.get("outfit", "").strip() or out.get("notes", "").strip() or OUTFIT_HINTS.get(outfit_key, f"{label} outfit")
     acc_txt = out.get("accessories", "").strip()
@@ -228,7 +236,7 @@ def generate_outfit_master(
 
 def resolve_targets(targets: list[str]) -> list[tuple[str, str]]:
     if not targets or targets == ["all"]:
-        groups = ["vanilla", "sve", "rsv", "east_scarp", "others"]
+        groups = GROUPS
     else:
         groups = targets
     res: list[tuple[str, str]] = []

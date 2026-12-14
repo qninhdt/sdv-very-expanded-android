@@ -223,6 +223,19 @@ internal class CoreAssetPropagator
                         return targetNames;
                     }
 
+                    // On Android single-player during live daytime gameplay (e.g. Content Patcher TimeChanged at dusk
+                    // invalidating 14 outdoor maps simultaneously!), defer reloading off-screen maps until the
+                    // player actually enters them instead of freezing the main thread for 200-800ms!
+                    // Never defer at 6:00 AM / DayStarted so seasonal, festival, warp, and FTM spawns see fresh maps.
+#if SMAPI_FOR_ANDROID
+                    if (Context.IsWorldReady && !Context.IsMultiplayer && Game1.timeOfDay > 600 && !Game1.newDay && !ReferenceEquals(location, Game1.currentLocation))
+                    {
+                        DeferOffscreenMapReload(info);
+                        changed = true;
+                        continue;
+                    }
+#endif
+
                     var oldWarps = GetWarpSet(location);
                     this.UpdateMap(info);
                     var newWarps = GetWarpSet(location);
@@ -757,6 +770,35 @@ internal class CoreAssetPropagator
     /****
     ** Update map methods
     ****/
+#if SMAPI_FOR_ANDROID
+    private static readonly Dictionary<GameLocation, (CoreAssetPropagator Propagator, LocationInfo Info)> DeferredOffscreenMaps = new();
+
+    private void DeferOffscreenMapReload(LocationInfo info)
+    {
+        DeferredOffscreenMaps[info.Location] = (this, info);
+    }
+
+    internal static void ClearDeferredMapReloads()
+    {
+        DeferredOffscreenMaps.Clear();
+    }
+
+    internal static void TryFlushDeferredMapReload(GameLocation location)
+    {
+        if (DeferredOffscreenMaps.Count == 0 || !DeferredOffscreenMaps.Remove(location, out var entry))
+            return;
+
+        try
+        {
+            entry.Propagator.UpdateMap(entry.Info);
+        }
+        catch (Exception ex)
+        {
+            entry.Propagator.Monitor.Log($"Failed deferred map reload for '{location.NameOrUniqueName}': {ex.GetLogSummary()}", LogLevel.Warn);
+        }
+    }
+#endif
+
     /// <summary>Update the map for a location.</summary>
     /// <param name="locationInfo">The location whose map to update.</param>
     private void UpdateMap(LocationInfo locationInfo)

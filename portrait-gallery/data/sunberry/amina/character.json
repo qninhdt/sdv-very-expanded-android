@@ -1,0 +1,324 @@
+{
+  "id": "amina",
+  "name": "Amina",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Child",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "AminaSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Bé gái, con Maia và cháu Jumana. Derya phụ đạo toán. Bé tò mò về nghề trồng hoa của bà và hy vọng nhặt được nhiều trứng ở hội.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Wholesome, age-appropriate everyday portrait.",
+    "hair": "An elementary-school girl with warm brown skin, full dark wavy hair, pink clips at the temples, brown eyes, and a pink everyday top.",
+    "bodyAndFace": "An elementary-school girl with warm brown skin, full dark wavy hair, pink clips at the temples, brown eyes, and a pink everyday top.",
+    "pose": "Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.",
+    "expressions": [
+      "Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/amina_tile0_128.png"
+    ],
+    "ageBracket": "Child",
+    "framing": "Use a modest head-and-shoulders dialogue crop in fully covered everyday clothes.",
+    "anatomy": "Use age-appropriate features and preserve the age shown by the original reference."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AminaSBV/AminaSBV.png",
+      "label": "Default",
+      "outfit": "Match the clothing or markings, fabric layers, neckline, accessories and colors in the reference tile.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.",
+      "expression": "Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 192,
+        "columns": 2,
+        "rows": 3,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AminaSBV/AminaSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from AminaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.",
+      "expression": "Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 192,
+        "columns": 2,
+        "rows": 3,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "portraits_upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Compatibility/DSVFlowerQueensCrown/Portraits/AminaSBV.png",
+      "label": "Portraits Upstream Default",
+      "outfit": "Match tile 0 from AminaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.",
+      "expression": "Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 192,
+        "columns": 2,
+        "rows": 3,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/AminaSBV/AminaSBV_Winter.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from AminaSBV_Winter.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.",
+      "expression": "Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 192,
+        "columns": 2,
+        "rows": 3,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Wholesome, age-appropriate everyday portrait.",
+    "slots": {
+      "0": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Clear open eyes and a small relaxed smile."
+      },
+      "1": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes in cheerful arcs and open a childlike smile."
+      },
+      "2": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Turn the brow slightly up at the center and use a small uncertain mouth."
+      },
+      "3": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes and make a tiny round mouth."
+      },
+      "4": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the mouth into a wide smile without changing the cheek shape."
+      },
+      "5": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the lips closed and draw the mildly tense look visible in the source."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/amina.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "AminaSBV/AminaSBV",
+      "DisplayName": "{{i18n:Name.Amina}}",
+      "BirthSeason": "fall",
+      "BirthDay": 17,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Child",
+      "Manner": "Polite",
+      "SocialAnxiety": "Shy",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "UnknownUntilMet",
+      "IntroductionsQuest": true,
+      "ItemDeliveryQuests": false,
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "MainGroup",
+      "FriendsAndFamily": {
+        "MaiaSBV": "{{i18n:NPC_Relationships.AminaMom}}",
+        "JumanaSBV": "{{i18n:NPC_Relationships.AminaGrandma}}"
+      },
+      "DumpsterDiveEmote": 28,
+      "DumpsterDiveFriendshipEffect": 0,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_CheeseCauliflower",
+          "ItemId": "(O)197",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_PinkCake",
+          "ItemId": "(O)221",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_FairyRose",
+          "ItemId": "(O)595",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_StrangeDoll1",
+          "ItemId": "(O)126",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_StrangeDoll2",
+          "ItemId": "(O)127",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Appearance": [
+        {
+          "Id": "skellady.SBV.CPAminaWinter",
+          "Condition": "LOCATION_SEASON Here Winter",
+          "Portrait": "Portraits/AminaSBV/AminaSBV_Winter",
+          "Sprite": "Characters/AminaSBV/AminaSBV_Winter",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        }
+      ],
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_MaiaHouse",
+          "Tile": {
+            "X": 3,
+            "Y": 5
+          },
+          "Direction": "right"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/Compatibility/DSVFlowerQueensCrown.json",
+        "LogName": "Amina FQC Queen Art",
+        "Action": "EditImage",
+        "Target": "Portraits/AminaSBV, Characters/AminaSBV",
+        "FromFile": "Assets/Compatibility/DSVFlowerQueensCrown/{{Target}}.png",
+        "Priority": "Late",
+        "When": {
+          "HasMod": "DSV.Core",
+          "DSV.Core/FlowerQueen |contains= AminaSBV": true
+        },
+        "Update": "OnLocationChange"
+      }
+    ],
+    "bio": "Bé gái, con Maia và cháu Jumana. Derya phụ đạo toán. Bé tò mò về nghề trồng hoa của bà và hy vọng nhặt được nhiều trứng ở hội.",
+    "appearance": "Da nâu ấm, tóc đen xõa dày viền lọn cong, kẹp hồng hai bên, mắt nâu lớn, áo hồng viền cổ.",
+    "pose": "Xoay đầu nhẹ sang phải, vai thu tự nhiên, cười dè dặt; khung đầu vai trẻ em.",
+    "expressions": "Phấn khởi vì hiểu bài, bối rối nhìn xuống, ngạc nhiên mở to mắt, vui kín đáo. Khóa kẹp tóc, nét má mềm.",
+    "outfitNotes": "Áo hồng mặc định và lớp ngoài ở bản mùa đông. Vương miện hoa tùy pack tương thích gốc.",
+    "dialogueEvidence": "Amina.Dialogue.Introduction, Amina.Dialogue.Mon, NPC_Relationships.AminaGrandma",
+    "vietnameseVoice": "Cháu – @, bà ngoại với Jumana, mẹ với Maia. Câu ngắn, thích hỏi từng ý.",
+    "assetRouting": [
+      "`Portraits/AminaSBV` qua DSVFlowerQueensCrown.json.",
+      "`Portraits/AminaSBV/AminaSBV` qua ImageLoads.json.",
+      "`Portraits/AminaSBV/AminaSBV_Winter` qua Data/Characters Appearance, ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create a single dialogue portrait of Amina from Stardew Valley for the VeryExpanded portrait pack.\n\nCharacter identity. An elementary-school girl with warm brown skin, full dark wavy hair, pink clips at the temples, brown eyes, and a pink everyday top.\nPose and baseline expression. Angle her head slightly right. Use a gentle closed smile and curious attentive eyes. Keep the shoulders relaxed and the costume age-appropriate.\nAge and anatomy. Use an age-appropriate, non-suggestive head-and-shoulders portrait. Maintain youthful proportions and ordinary activity-appropriate clothing.\nStyle and framing. Make one isolated square dialogue portrait, delivered at 128×128 logical pixels after reduction. Leave a narrow clean margin above the silhouette and use empty alpha-zero background. Follow the identity reference for hair, skin or fur tones, eyes, costume construction and accessories. Use the Oho Davi 1.6.7 style samples for material-colored outlines, three-to-four tone pixel clusters and readable highlights. Use crisp pixel edges, restrained highlights and a single image with no text or extra props.",
+      "layer2": "Revise the approved Amina master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Amina. Expression degrees for this character. Quiet curiosity, pleased when she understands a lesson, shy downward glance, delighted surprise.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

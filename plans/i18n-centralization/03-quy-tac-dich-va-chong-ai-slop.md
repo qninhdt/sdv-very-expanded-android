@@ -4,6 +4,8 @@ Tài liệu này là **luật bắt buộc** cho cả 3 công việc: (1) Biên 
 
 > **Tôn chỉ cốt lõi:** Người chơi Stardew Valley phải có cảm giác đang trò chuyện với **người làng thật ở vùng nông thôn yên bình**, không phải đang đọc báo cáo hành chính, phụ đề dịch máy hay văn mẫu AI.
 
+> **LUẬT CẤM TUYỆT ĐỐI — KHÔNG DÙNG MODEL DỊCH MÁY LOCAL:** Từ ngày 14/12/2026, **CẤM TUYỆT ĐỐI tải hoặc chạy bất kỳ model dịch máy local nào (OPUS-MT, VinAI Translate, MarianMT, NLLB, Argos, Google Translate hàng loạt...)** để dịch hay tạo bản nháp vào `i18n/vi/`. Nháp dịch máy gây ảo giác từ ngữ, sai ngữ cảnh, phá token game và hoàn toàn vô nghĩa. Khóa nào chưa dịch tay thì **để trống/xóa khỏi `i18n/vi/`** để SMAPI tự fallback sang tiếng Anh gốc, và **bắt buộc dịch tay 100%** theo ngữ cảnh và hồ sơ nhân vật.
+
 ---
 
 ## 1. Bảy Nguyên tắc Vàng của Văn nói Tự nhiên (Giọng Miền Bắc)

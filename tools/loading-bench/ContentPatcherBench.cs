@@ -119,6 +119,25 @@ internal static class ContentPatcherBench
         }
         string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(fingerprint.ToString())));
         Console.WriteLine($"packs={loaded.Length}/{packs.Length} patches={patches.Length} prewarm={prewarm.ElapsedMilliseconds} packsMs={packsMs} total={timer.ElapsedMilliseconds} alloc={(GC.GetTotalAllocatedBytes() - allocated) / 1048576} peak={Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} hash={hash}");
+        if (args.Contains("timechange"))
+        {
+            var getPatchesToUpdate = manager.GetType().GetMethod("GetPatchesToUpdate", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var updateTypeEnum = getPatchesToUpdate.GetParameters()[1].ParameterType;
+            object onTimeChange = Enum.Parse(updateTypeEnum, "OnTimeChange");
+            object changedTokens = GetType("ContentPatcher.Framework.InvariantSets").GetMethod("From", [typeof(IEnumerable<string>)])!
+                .Invoke(null, [new[] { "Time", "Random", "Query", "HasFlag", "HasReadLetter", "HasSeenEvent", "HasActiveQuest", "HasConversationTopic", "Weather", "LocationName" }])!;
+            var first = getPatchesToUpdate.Invoke(manager, [changedTokens, onTimeChange])!;
+            var countProp = first.GetType().GetProperty("Count")!;
+            GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
+            long allocTc = GC.GetTotalAllocatedBytes(precise: true);
+            var swTc = Stopwatch.StartNew();
+            int matched = 0;
+            const int ticks = 1000;
+            for (int t = 0; t < ticks; t++)
+                matched = (int)countProp.GetValue(getPatchesToUpdate.Invoke(manager, [changedTokens, onTimeChange])!)!;
+            swTc.Stop();
+            Console.WriteLine($"cp-timechange ticks={ticks} matched_patches={matched} total_ms={swTc.ElapsedMilliseconds} alloc_kb={(GC.GetTotalAllocatedBytes(precise: true) - allocTc) / 1024}");
+        }
         if (args.Contains("reads"))
         {
             foreach (var pair in BenchPack.Reads.OrderByDescending(x => x.Value.Count).Take(20))

@@ -12,5 +12,6 @@
     <Reference Include="../../smapi/src/SMAPI/bin/Android Release/*.dll" />
     <Reference Include="$(AndroidAssets)/Java.Interop.dll;$(AndroidAssets)/Mono.Android.dll;$(AndroidAssets)/Mono.Android.Runtime.dll" />
     <Compile Include="../../smapi/src/SMAPI/Mobile/Optimize/FastMapCache.Codec.cs" Link="FastMapCache.Codec.cs" />
+    <Compile Include="../../smapi/src/SMAPI/Mobile/Optimize/PathfindingOptimizer.cs" Link="PathfindingOptimizer.cs" />
   </ItemGroup>
 </Project>

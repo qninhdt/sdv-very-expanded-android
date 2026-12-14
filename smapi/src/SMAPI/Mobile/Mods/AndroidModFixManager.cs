@@ -36,6 +36,7 @@ internal class AndroidModFixManager
     Dictionary<string, OnModLoadedCallbackList> OnModLoadedRegistry = new();
     Dictionary<string, OnModLoadedCallbackList> OnModLoadedDeferredRegistry = new();
     readonly Queue<(Action<Assembly> Callback, Assembly Asm)> DeferredInGameQueue = new();
+    readonly Queue<Action> DeferredCoreActions = new();
     readonly object DeferredQueueLock = new();
     public static AndroidModFixManager Instance { get; private set; }
     public IMonitor monitor;
@@ -112,29 +113,46 @@ internal class AndroidModFixManager
         cbList.AddCallback(callback);
     }
 
+    /// <summary>
+    /// Register an in-game-only SMAPI core Harmony optimizer to apply after Title Screen is visible
+    /// (staggered 1 per frame, or flushed immediately before save load / new game).
+    /// </summary>
+    internal void RegisterDeferredCoreAction(Action callback)
+    {
+        lock (this.DeferredQueueLock)
+            this.DeferredCoreActions.Enqueue(callback);
+    }
+
     internal bool HasPendingDeferredOptimizers
     {
         get
         {
             lock (this.DeferredQueueLock)
-                return this.DeferredInGameQueue.Count > 0;
+                return this.DeferredCoreActions.Count > 0 || this.DeferredInGameQueue.Count > 0;
         }
     }
 
     /// <summary>Execute at most one deferred in-game optimizer callback on the main thread.</summary>
     internal bool RunNextDeferredInGameOptimizer()
     {
-        (Action<Assembly> Callback, Assembly Asm) item;
+        Action? coreAction = null;
+        (Action<Assembly> Callback, Assembly Asm) item = default;
         lock (this.DeferredQueueLock)
         {
-            if (this.DeferredInGameQueue.Count == 0)
+            if (this.DeferredCoreActions.Count > 0)
+                coreAction = this.DeferredCoreActions.Dequeue();
+            else if (this.DeferredInGameQueue.Count > 0)
+                item = this.DeferredInGameQueue.Dequeue();
+            else
                 return false;
-            item = this.DeferredInGameQueue.Dequeue();
         }
 
         try
         {
-            item.Callback(item.Asm);
+            if (coreAction != null)
+                coreAction();
+            else
+                item.Callback(item.Asm);
         }
         catch (Exception ex)
         {

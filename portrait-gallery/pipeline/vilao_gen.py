@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 from build_prompt import build_master_prompt, build_repose_prompt
-from catalog import DATA_DIR, sync_all
+from catalog import DATA_DIR, ROOT, sync_all
 from register import register_design
 
 ENV_PATH = Path("/home/qninh/projects/openlet/.env")
@@ -50,7 +50,7 @@ def generate_one(
         refs = [design_dst]
         prompt = build_repose_prompt(group, npc_id, outfit)
     else:
-        all_refs = [Path(r) for r in d["designSpec"].get("styleRefs", []) if Path(r).is_file()]
+        all_refs = [ROOT / r for r in d["designSpec"].get("styleRefs", []) if (ROOT / r).is_file()]
         anchors_dir = DATA_DIR / "_style_refs" / "_anchors"
         anchor_adult = anchors_dir / "style_board_adult.png"
         anchor_elder = anchors_dir / "style_board_elder.png"
@@ -63,7 +63,9 @@ def generate_one(
                     if oho_cand.is_file():
                         own_ref = oho_cand
                 refs.append(own_ref)
-            style_anchor = anchor_elder if d.get("age", "").lower() in {"elder", "teen"} else anchor_adult
+            style_anchor = anchor_elder if d.get("age", "").lower() in {"elder", "teen", "child"} else anchor_adult
+            if d["designSpec"].get("framing") and d.get("age") != "Adult":
+                style_anchor = anchor_elder
             if refs and style_anchor.is_file() and style_anchor not in refs:
                 refs.insert(0, style_anchor)
         else:

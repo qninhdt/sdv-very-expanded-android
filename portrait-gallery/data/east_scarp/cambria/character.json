@@ -1,0 +1,777 @@
+{
+  "id": "cambria",
+  "name": "Cambria",
+  "group": "east_scarp",
+  "mod": "Metalcore Goes Cottagecore",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "Otter.Cambria",
+  "sourceModId": "Squeaks.MGC.CP",
+  "designSpec": {
+    "persona": "32 tuổi, từng làm nhà kính Love & Peace Floral. Tóc theo ảnh cha, có hình xăm, khuyên và sẹo sét trên lưng. Jupiter là chó hỗ trợ đã nghỉ.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Restless metalcore glamour with a crooked dare of a smile and cool blue eyes.",
+    "hair": "Sweep the dark copper-red forelock low over one brow and hold the far side short and tidy. Keep the farther ear and its source-visible piercings exposed.",
+    "bodyAndFace": "Fair adult skin, cool blue eyes with crisp upper lashes, and the distinctive swept red fringe. Keep visible facial and ear piercings in their source positions and the lightning scar on her back.",
+    "pose": "Draw the jacket shoulder away while her face turns sharply back, chin lowered a fraction and the swept copper forelock exposing one eye.",
+    "expressions": [
+      "Use direct cool-blue eye contact from below one lowered lid, with a crooked smile and a hint of parted lips."
+    ],
+    "styleRefs": [
+      "data/_style_refs/east_scarp/cambria_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Medium-full natural curves. The black diagonal neckline frames their upper arc against the loose olive jacket.",
+    "bustSize": "Medium-full natural curves."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/spring_Otter.Cambria.png",
+      "label": "Default",
+      "outfit": "Fitted charcoal-olive jacket slides low on one shoulder over a dark angular neckline, with source-visible metal hardware and copper hair contrast.",
+      "accessories": "Preserve source-visible silver piercings and hardware. Show a tattoo only where its placement and visibility are established by the reference.",
+      "hairStyle": "Sweep the dark copper-red forelock low over one brow and hold the far side short and tidy. Keep the farther ear and its source-visible piercings exposed.",
+      "bodyPose": "Draw the jacket shoulder away while her face turns sharply back, chin lowered a fraction and the swept copper forelock exposing one eye.",
+      "expression": "Use direct cool-blue eye contact from below one lowered lid, with a crooked smile and a hint of parted lips.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "generationModel": "reli/gpt-image-2",
+      "handPose": "Catch the far lapel between two fingers at the lower frame edge, leaving the near shoulder and dark neckline clear.",
+      "bust": "Medium-full natural curves. The black diagonal neckline frames their upper arc against the loose olive jacket.",
+      "faceBbox": [
+        46,
+        27,
+        44,
+        44
+      ]
+    },
+    "spring": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/spring_Otter.Cambria.png",
+      "label": "Spring",
+      "outfit": "Match tile 0 from spring_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        46,
+        27,
+        44,
+        44
+      ],
+      "mirrorOf": "default"
+    },
+    "ninthecactus_beach": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/Otter.Cambria_beach.png",
+      "label": "Ninthecactus Beach",
+      "outfit": "Match tile 0 from Otter.Cambria_beach.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_fall": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/fall_Otter.Cambria.png",
+      "label": "Ninthecactus Fall",
+      "outfit": "Match tile 0 from fall_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_flower_dance": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/flowerdance_Otter.Cambria.png",
+      "label": "Ninthecactus Flower Dance",
+      "outfit": "Match tile 0 from flowerdance_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_spirits_eve": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/spiritseve_Otter.Cambria.png",
+      "label": "Ninthecactus Spirits Eve",
+      "outfit": "Match tile 0 from spiritseve_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_spring": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/spring_Otter.Cambria.png",
+      "label": "Ninthecactus Spring",
+      "outfit": "Match tile 0 from spring_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_summer": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/summer_Otter.Cambria.png",
+      "label": "Ninthecactus Summer",
+      "outfit": "Match tile 0 from summer_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "ninthecactus_winter": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/NinTheCactus/winter_Otter.Cambria.png",
+      "label": "Ninthecactus Winter",
+      "outfit": "Match tile 0 from winter_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "beach": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/Otter.Cambria_beach.png",
+      "label": "Beach",
+      "outfit": "Match tile 0 from Otter.Cambria_beach.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        43,
+        25,
+        44,
+        44
+      ]
+    },
+    "fall": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/fall_Otter.Cambria.png",
+      "label": "Fall",
+      "outfit": "Match tile 0 from fall_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        48,
+        25,
+        44,
+        44
+      ]
+    },
+    "spirits_eve": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/spiritseve_Otter.Cambria.png",
+      "label": "Spirits Eve",
+      "outfit": "Match tile 0 from spiritseve_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        46,
+        21,
+        43,
+        46
+      ]
+    },
+    "summer": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/summer_Otter.Cambria.png",
+      "label": "Summer",
+      "outfit": "Match tile 0 from summer_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        44,
+        23,
+        40,
+        44
+      ]
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Cambria/Original/winter_Otter.Cambria.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from winter_Otter.Cambria.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her shoulders away and glance back toward the viewer. Keep the asymmetrical sweep of copper-red hair and the short side readable.",
+      "expression": "A crooked, quietly flirtatious half smile and a steady side glance. Retain the original facial details.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        46,
+        27,
+        44,
+        44
+      ]
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Restless metalcore glamour with a crooked dare of a smile and cool blue eyes.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Level gaze and relaxed, closed lips."
+      },
+      "1": {
+        "label": "Faint smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift one mouth corner with the eyes still open."
+      },
+      "2": {
+        "label": "Concern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and pull the mouth down slightly."
+      },
+      "3": {
+        "label": "Asymmetric grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes gently and lift the corners of the mouth unevenly."
+      },
+      "4": {
+        "label": "Warm grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Raise both cheeks and show a light, narrow band of teeth."
+      },
+      "5": {
+        "label": "Distant look",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the eyelids into a weary stare and flatten the mouth."
+      },
+      "6": {
+        "label": "Stunned",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Widen the eyes, lift the inner brows and let the lips fall into a small uncertain opening."
+      },
+      "7": {
+        "label": "Startled",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes wide and tighten the small horizontal mouth."
+      },
+      "8": {
+        "label": "Bright smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the cheeks evenly and show the upper teeth."
+      },
+      "9": {
+        "label": "Disoriented",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Let the pupils sit high under heavy lids and leave the lips slack."
+      },
+      "10": {
+        "label": "Questioning stare",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Bring the gaze forward with a slight brow lift and narrowly parted lips."
+      },
+      "11": {
+        "label": "Uneasy grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into tense arcs and leave a small off-center smile."
+      },
+      "12": {
+        "label": "Quiet worry",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the open eyes soft and the small lips barely parted."
+      },
+      "13": {
+        "label": "Reserved look",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Angle the gaze under lowered brows and keep the lips in a short line."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/cambria.md",
+    "registry": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/NPCData.json",
+    "disposition": {
+      "DisplayName": "{{i18n:Name.Cambria}}",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Shy",
+      "Optimism": "Neutral",
+      "BirthSeason": "Winter",
+      "BirthDay": 11,
+      "HomeRegion": "Town",
+      "CanBeRomanced": "{{CambriaRomance}}",
+      "ExcludeFromPerfectionScore": false,
+      "EndSlideShow": "Hidden",
+      "DumpsterDiveFriendshipEffect": 1,
+      "DumpsterDiveEmote": 7,
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "ID": "Default",
+          "Location": "{{ModID}}_CCHouse",
+          "Tile": {
+            "X": 4,
+            "Y": 14
+          },
+          "Direction": "Down"
+        }
+      ],
+      "Appearance": [
+        {
+          "ID": "Spring",
+          "Season": "Spring",
+          "Indoors": true,
+          "Portrait": "Portraits/spring_Otter.Cambria",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/spring.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Summer",
+          "Season": "Summer",
+          "Indoors": true,
+          "Portrait": "Portraits/summer_Otter.Cambria",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/summer.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Fall",
+          "Season": "Fall",
+          "Indoors": true,
+          "Portrait": "Portraits/fall_Otter.Cambria",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/fall.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Winter",
+          "Season": "Winter",
+          "Indoors": true,
+          "Portrait": "Portraits/winter_Otter.Cambria",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/winter.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Island",
+          "Portrait": "Portraits/Otter.Cambria_beach",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/island.png}}",
+          "IsIslandAttire": true,
+          "Precedence": -10,
+          "Weight": 1
+        },
+        {
+          "ID": "Spirit's Eve",
+          "Condition": "Any \"LOCATION_NAME Target EastScarp_VillageInn_SpiritEve, SEASON_DAY fall 27\"",
+          "Portrait": "Portraits/spiritseve_Otter.Cambria",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Cambria/spiritseve.png}}",
+          "Precedence": -20
+        }
+      ]
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/AppearanceData.json",
+        "LogName": "Default Cambria Portraits",
+        "Action": "Load",
+        "Target": "Portraits/Otter.Cambria",
+        "FromFile": "Assets/{{Target}}/{{Portrait Style}}/spring_Otter.Cambria.png"
+      },
+      {
+        "file": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/AppearanceData.json",
+        "LogName": "Cambria Seasonal Portraits",
+        "Action": "Load",
+        "Target": "Portraits/spring_Otter.Cambria, Portraits/summer_Otter.Cambria, Portraits/fall_Otter.Cambria, Portraits/winter_Otter.Cambria, Portraits/spiritseve_Otter.Cambria",
+        "FromFile": "Assets/Portraits/Otter.Cambria/{{Portrait Style}}/{{TargetWithoutPath}}.png"
+      },
+      {
+        "file": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/AppearanceData.json",
+        "LogName": "Cambria Beach Portraits",
+        "Action": "Load",
+        "Target": "Portraits/Otter.Cambria_beach",
+        "FromFile": "Assets/Portraits/Otter.Cambria/{{Portrait Style}}/{{TargetWithoutPath}}.png"
+      }
+    ],
+    "bio": "32 tuổi, từng làm nhà kính Love & Peace Floral. Tóc theo ảnh cha, có hình xăm, khuyên và sẹo sét trên lưng. Jupiter là chó hỗ trợ đã nghỉ.",
+    "appearance": "Tóc đỏ sẫm quét lệch một bên, mắt xanh, da sáng, áo olive tối, vị trí khuyên hoặc hình xăm theo phần nhìn được của nguồn.",
+    "pose": "Ba phần tư, mắt dưới mái lệch, nụ cười nhỏ như vừa quen. Bóng vai tối tương phản tóc đỏ.",
+    "expressions": "Thận trọng, cười kín, xúc động, trầm khi kể chuyện cũ, vui ở cảnh thân. Khóa mái lệch và tông mắt qua hai style nguồn.",
+    "outfitNotes": "Original làm mốc. Bốn mùa, biển, Spirit's Eve; NinTheCactus có flowerdance riêng cần xác minh. Giữ scar ở lưng và kiểm nickname sau event Dating_Cambria.",
+    "dialogueEvidence": "Character Profiles.txt, content.json CambriaRomance, Cambria.CT.CamieEvelynTalk",
+    "vietnameseVoice": "Tôi – cậu khi mới quen, mình – cậu khi thân, nickname lấy giá trị tùy chỉnh qua token.",
+    "assetRouting": [
+      "`Portraits/Otter.Cambria` qua AppearanceData.json.",
+      "`Portraits/Otter.Cambria_beach` qua AppearanceData.json, Data/Characters Appearance.",
+      "`Portraits/fall_Otter.Cambria` qua AppearanceData.json, Data/Characters Appearance.",
+      "`Portraits/spiritseve_Otter.Cambria` qua AppearanceData.json, Data/Characters Appearance.",
+      "`Portraits/spring_Otter.Cambria` qua AppearanceData.json, Data/Characters Appearance.",
+      "`Portraits/summer_Otter.Cambria` qua AppearanceData.json, Data/Characters Appearance.",
+      "`Portraits/winter_Otter.Cambria` qua AppearanceData.json, Data/Characters Appearance."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Cambria (Metalcore Goes Cottagecore) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Cambria's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Cambria (Metalcore Goes Cottagecore)\n- Body Pose: Draw the jacket shoulder away while her face turns sharply back, chin lowered a fraction and the swept copper forelock exposing one eye.\n- Arms & Hands: Catch the far lapel between two fingers at the lower frame edge, leaving the near shoulder and dark neckline clear.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Medium-full natural curves. The black diagonal neckline frames their upper arc against the loose olive jacket.\n- Personality feel: 32 tuổi, từng làm nhà kính Love & Peace Floral. Tóc theo ảnh cha, có hình xăm, khuyên và sẹo sét trên lưng. Jupiter là chó hỗ trợ đã nghỉ.\n- Archetype: Restless metalcore glamour with a crooked dare of a smile and cool blue eyes.\n- Hairstyle: Sweep the dark copper-red forelock low over one brow and hold the far side short and tidy. Keep the farther ear and its source-visible piercings exposed.\n- Expression: Use direct cool-blue eye contact from below one lowered lid, with a crooked smile and a hint of parted lips.\n- Face & Body: Fair adult skin, cool blue eyes with crisp upper lashes, and the distinctive swept red fringe. Keep visible facial and ear piercings in their source positions and the lightning scar on her back.\n- Outfit (Default — spritesheet-faithful colors): Fitted charcoal-olive jacket slides low on one shoulder over a dark angular neckline, with source-visible metal hardware and copper hair contrast.\n- Accessories: Preserve source-visible silver piercings and hardware. Show a tattoo only where its placement and visibility are established by the reference.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Cambria master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Cambria. Expression degrees for this character. Cautious greeting, slight private smile, recollected grief, grounded calm, visibly earned warmth.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

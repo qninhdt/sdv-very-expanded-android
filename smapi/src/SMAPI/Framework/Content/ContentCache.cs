@@ -31,6 +31,9 @@ internal class ContentCache
     /// <summary>The current cache keys.</summary>
     public Dictionary<string, object>.KeyCollection Keys => this.Cache.Keys;
 
+    /// <summary>The number of cached entries.</summary>
+    public int Count => this.Cache.Count;
+
 
     /*********
     ** Public methods

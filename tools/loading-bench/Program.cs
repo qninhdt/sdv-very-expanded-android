@@ -12,6 +12,7 @@ if (args[0] == "maps") { StardewModdingAPI.Mobile.Optimizer.FastMapCache.Replay(
 if (args[0] == "cp") { ContentPatcherBench.Run(args); return; }
 if (args[0] is "boot" or "boot-faults") { BootBench.Run(args); return; }
 if (args[0] == "audio") { AudioBench.Run(args); return; }
+if (args[0].StartsWith("perf-", StringComparison.Ordinal)) { PerfBench.Run(args); return; }
 var h = new Harmony("desktop");
 void Skip(string target) => h.Patch(AccessTools.Method(target), prefix: new HarmonyMethod(typeof(Stub), "Skip"));
 Skip("StardewValley.BellsAndWhistles.PlayerStatusList:AddSpriteDefinition");
@@ -34,6 +35,11 @@ asm.GetType("SpaceShared.Log").GetField("Monitor").SetValue(null, DispatchProxy.
 var api = Activator.CreateInstance(asm.GetType("SpaceCore.Api"));
 api.GetType().GetMethod("RegisterSerializerType").Invoke(api, [asm.GetType("SpaceCore.Dungeons.SetPieceNetData", true)]);
 h.Patch(AccessTools.Method(typeof(SaveSerializer), "GetSerializer"), prefix: new HarmonyMethod(patch, "Before_GetSerializer"));
+if (args.Contains("trace-ser"))
+{
+    var initSer = AccessTools.Method(asm.GetType("SpaceCore.Framework.SerializerManager", true), "InitializeSerializer", [typeof(Type), typeof(Type[]), typeof(bool), typeof(Type[])]);
+    h.Patch(initSer, prefix: new HarmonyMethod(typeof(Stub), "TraceSerPre"), postfix: new HarmonyMethod(typeof(Stub), "TraceSerPost"));
+}
 bool verify = args.Contains("verify");
 if (verify)
 {
@@ -115,6 +121,12 @@ class Stub
     public static void Set(Farmer player, int value) { if (value == 42) Count++; }
     public static void Unknown(XmlElementEventArgs __1) => Console.WriteLine("unknown " + __1.Element.Name);
     public static bool Skip() => false;
+    public static void TraceSerPre(out Stopwatch __state) => __state = Stopwatch.StartNew();
+    public static void TraceSerPost(Type baseType, Stopwatch __state)
+    {
+        if (__state.ElapsedMilliseconds >= 1)
+            Console.WriteLine($"  [InitSer] {baseType.FullName} {__state.ElapsedMilliseconds}ms");
+    }
 }
 class EmptyContent() : LocalizedContentManager(null, "") { public override T Load<T>(string name) => typeof(T) == typeof(Dictionary<string, string>) ? (T)(object)new Dictionary<string, string>() : default; }
 public class Registry : DispatchProxy

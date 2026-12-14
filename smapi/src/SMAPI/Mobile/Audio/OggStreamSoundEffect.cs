@@ -11,11 +11,13 @@ namespace StardewModdingAPI.Mobile.Facade;
 
 public class OggStreamSoundEffect : SoundEffect
 {
-    private const int BufferSize = 16384;
+    private const int BufferSize = 65536;
 
     private const int BytesPerSample = 2;
 
-    private const int BufferSamples = 8192;
+    private const int BufferSamples = 32768;
+
+    private static readonly byte[] SilenceChunk = new byte[2048];
 
     private string OggFileName;
 
@@ -25,7 +27,9 @@ public class OggStreamSoundEffect : SoundEffect
 
     private AudioChannels Channels;
 
-    private int HeaderLoaded;
+    private int FormatLoaded;
+
+    private int DurationLoaded;
 
     public OggStreamSoundEffect(byte[] buffer, int sampleRate, AudioChannels channels) : base(buffer, sampleRate, channels)
     {
@@ -37,7 +41,8 @@ public class OggStreamSoundEffect : SoundEffect
 
     /// <summary>
     /// Create a streamed OGG sound effect without scanning the file to EOF at boot.
-    /// Header metadata (sample rate, channels, total samples) is loaded lazily on first playback or property access.
+    /// Format metadata (sample rate, channels) is read from page-0 Ogg Vorbis identification header (&lt;0.1ms, no EOF seek);
+    /// total sample count is only scanned if <see cref="StreamDuration"/> is explicitly queried.
     /// </summary>
     public static OggStreamSoundEffect CreateOggStreamFromFileName(string oggFileName)
     {
@@ -46,25 +51,110 @@ public class OggStreamSoundEffect : SoundEffect
 
         var ogg = AccessTools.CreateInstance<OggStreamSoundEffect>();
         ogg.OggFileName = oggFileName;
-        ogg.HeaderLoaded = 0;
+        ogg.FormatLoaded = 0;
+        ogg.DurationLoaded = 0;
         return ogg;
     }
 
-    private void EnsureHeaderLoaded()
+    /// <summary>
+    /// Parse Ogg Vorbis identification header directly from the first page (&lt;256 bytes, ZERO EOF seek!).
+    /// Eliminates the 40-238ms main-thread stall caused by NVorbis <c>TotalSamples</c> EOF scanning on first playback.
+    /// </summary>
+    internal static bool TryReadVorbisFormatFast(Stream stream, out int sampleRate, out AudioChannels channels)
     {
-        if (Volatile.Read(ref this.HeaderLoaded) != 0)
+        sampleRate = 0;
+        channels = AudioChannels.Stereo;
+
+        Span<byte> buf = stackalloc byte[384];
+        int totalRead = 0;
+        while (totalRead < buf.Length)
+        {
+            int n = stream.Read(buf.Slice(totalRead));
+            if (n <= 0)
+                break;
+            totalRead += n;
+        }
+
+        if (totalRead < 58)
+            return false;
+
+        // Ogg capture pattern "OggS"
+        if (buf[0] != (byte)'O' || buf[1] != (byte)'g' || buf[2] != (byte)'g' || buf[3] != (byte)'S')
+            return false;
+
+        int pageSegments = buf[26];
+        int headerStart = 27 + pageSegments;
+        if (headerStart + 16 > totalRead)
+            return false;
+
+        // Vorbis identification packet: 0x01 "vorbis"
+        if (buf[headerStart] != 0x01
+            || buf[headerStart + 1] != (byte)'v'
+            || buf[headerStart + 2] != (byte)'o'
+            || buf[headerStart + 3] != (byte)'r'
+            || buf[headerStart + 4] != (byte)'b'
+            || buf[headerStart + 5] != (byte)'i'
+            || buf[headerStart + 6] != (byte)'s')
+            return false;
+
+        int ch = buf[headerStart + 11];
+        int rate = buf[headerStart + 12]
+            | (buf[headerStart + 13] << 8)
+            | (buf[headerStart + 14] << 16)
+            | (buf[headerStart + 15] << 24);
+
+        if (rate <= 0 || ch <= 0)
+            return false;
+
+        sampleRate = rate;
+        channels = ch != 2 ? AudioChannels.Mono : AudioChannels.Stereo;
+        return true;
+    }
+
+    private void EnsureFormatLoaded()
+    {
+        if (Volatile.Read(ref this.FormatLoaded) != 0)
             return;
 
         lock (this)
         {
-            if (this.HeaderLoaded != 0)
+            if (this.FormatLoaded != 0)
+                return;
+
+            using Stream stream = ApkContent.OpenRead(this.OggFileName);
+            if (TryReadVorbisFormatFast(stream, out int rate, out AudioChannels ch))
+            {
+                this.SampleRate = rate;
+                this.Channels = ch;
+                Volatile.Write(ref this.FormatLoaded, 1);
+                return;
+            }
+
+            if (stream.CanSeek)
+                stream.Position = 0;
+            using VorbisReader reader = new(stream.CanSeek ? stream : ApkContent.OpenRead(this.OggFileName), closeOnDispose: !stream.CanSeek);
+            this.SampleRate = reader.SampleRate;
+            this.Channels = (reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo;
+            Volatile.Write(ref this.FormatLoaded, 1);
+        }
+    }
+
+    private void EnsureDurationLoaded()
+    {
+        if (Volatile.Read(ref this.DurationLoaded) != 0)
+            return;
+
+        lock (this)
+        {
+            if (this.DurationLoaded != 0)
                 return;
 
             using VorbisReader reader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
             this.TotalSamplesPerChannel = reader.TotalSamples;
             this.SampleRate = reader.SampleRate;
             this.Channels = (reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo;
-            Volatile.Write(ref this.HeaderLoaded, 1);
+            Volatile.Write(ref this.FormatLoaded, 1);
+            Volatile.Write(ref this.DurationLoaded, 1);
         }
     }
 
@@ -76,7 +166,7 @@ public class OggStreamSoundEffect : SoundEffect
     {
         get
         {
-            this.EnsureHeaderLoaded();
+            this.EnsureDurationLoaded();
             return this.SampleRate > 0 ? TimeSpan.FromSeconds((double)this.TotalSamplesPerChannel / this.SampleRate) : TimeSpan.Zero;
         }
     }
@@ -86,7 +176,7 @@ public class OggStreamSoundEffect : SoundEffect
     {
         get
         {
-            this.EnsureHeaderLoaded();
+            this.EnsureFormatLoaded();
             return this.SampleRate;
         }
     }
@@ -96,77 +186,47 @@ public class OggStreamSoundEffect : SoundEffect
     {
         get
         {
-            this.EnsureHeaderLoaded();
+            this.EnsureFormatLoaded();
             return this.Channels == AudioChannels.Mono;
         }
     }
 
     public override SoundEffectInstance GetPooledInstance(bool forXAct)
     {
-        VorbisReader? preopenedReader = null;
-        if (Volatile.Read(ref this.HeaderLoaded) == 0)
-        {
-            lock (this)
-            {
-                if (this.HeaderLoaded == 0)
-                {
-                    VorbisReader reader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
-                    try
-                    {
-                        this.TotalSamplesPerChannel = reader.TotalSamples;
-                        this.SampleRate = reader.SampleRate;
-                        this.Channels = (reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo;
-                        Volatile.Write(ref this.HeaderLoaded, 1);
-                        preopenedReader = reader;
-                    }
-                    catch
-                    {
-                        reader.Dispose();
-                        throw;
-                    }
-                }
-            }
-        }
+        // Fast <0.1ms page-0 header read (NEVER opens VorbisReader or seeks to EOF on the main thread!).
+        this.EnsureFormatLoaded();
 
-        DynamicSoundEffectInstance sound;
-        try
-        {
-            sound = new DynamicSoundEffectInstance(this.SampleRate, this.Channels);
-            sound._isXAct = forXAct;
-        }
-        catch
-        {
-            preopenedReader?.Dispose();
-            throw;
-        }
+        DynamicSoundEffectInstance sound = new DynamicSoundEffectInstance(this.SampleRate, this.Channels);
+        sound._isXAct = forXAct;
 
-        ConcurrentQueue<byte[]> queue = new ConcurrentQueue<byte[]>();
+        ConcurrentQueue<(byte[] Buffer, int ByteCount)> queue = new();
         AutoResetEvent signal = new AutoResetEvent(initialState: false);
-        AutoResetEvent stop = new AutoResetEvent(initialState: false);
+        ManualResetEventSlim finished = new ManualResetEventSlim(initialState: false);
+
         sound.BufferNeeded += delegate
         {
-            byte[] result = null;
             try
             {
-                do
+                int submitted = 0;
+                while (queue.TryDequeue(out var chunk))
                 {
-                    int num5 = 0;
-                    while (queue.Count > 0)
-                    {
-                        if (queue.TryDequeue(out result))
-                        {
-                            sound.SubmitBuffer(result);
-                            num5++;
-                        }
-                    }
-                    signal.Set();
-                    if (num5 > 0)
-                    {
-                        return;
-                    }
+                    sound.SubmitBuffer(chunk.Buffer, 0, chunk.ByteCount);
+                    submitted++;
                 }
-                while (!stop.WaitOne(0));
-                sound.Stop();
+
+                signal.Set();
+                if (submitted > 0)
+                    return;
+
+                if (finished.IsSet)
+                {
+                    sound.Stop();
+                    return;
+                }
+
+                // Never busy-spin on the main thread while the decoder thread opens/decodes the first OGG packet:
+                // submit a tiny ~11ms silent buffer so playback stays alive with ZERO frame stall!
+                sound.SubmitBuffer(SilenceChunk, 0, SilenceChunk.Length);
             }
             catch (Exception)
             {
@@ -175,88 +235,76 @@ public class OggStreamSoundEffect : SoundEffect
 
         Thread streamThread = new Thread((ThreadStart)delegate
         {
-            // Reuse the reader opened on first playback to avoid opening/seeking the OGG file twice.
-            VorbisReader vorbisReader = preopenedReader ?? new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
-            long totalSamples = vorbisReader.TotalSamples;
+            VorbisReader? vorbisReader = null;
+            int loopIterationCount = 0;
+            float[] floatBuffer = new float[BufferSamples];
+            short[] shortBuffer = new short[BufferSamples];
+            int rotatingBufferIndex = 0;
 
-            // คำนวณขนาดของบัฟเฟอร์ที่เหลือจากตัวเลขคำนวณ
-            int remainingBufferSize = (int)(totalSamples * (long)this.Channels * 2 % 16384);
-
-            int loopIterationCount = 0; // จำนวนการวนซ้ำสำหรับ loop เล่นเสียง
-            float[] floatBuffer = new float[8192]; // บัฟเฟอร์สำหรับเก็บข้อมูลเสียง float
-            short[] shortBuffer = new short[8192]; // บัฟเฟอร์สำหรับแปลง float เป็น short
-            int rotatingBufferIndex = 0; // ตัวชี้สำหรับ buffer วนซ้ำ
-
-            // สร้าง buffer หมุนวนสำหรับจัดเก็บข้อมูล byte
             byte[][] rotatingByteBuffers = new byte[4][]
             {
-                new byte[16384], new byte[16384],
-                new byte[16384], new byte[16384]
+                new byte[BufferSize], new byte[BufferSize],
+                new byte[BufferSize], new byte[BufferSize]
             };
-            byte[] finalSmallBuffer = new byte[remainingBufferSize]; // บัฟเฟอร์สำหรับข้อมูลสุดท้ายที่ไม่เต็มขนาด
 
             try
             {
-                // เริ่มการอ่านจากตำแหน่งเริ่มต้น
+                vorbisReader = new VorbisReader(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
                 do
                 {
-                    vorbisReader.SeekTo(0); // รีเซ็ตตำแหน่งการอ่าน
+                    if (loopIterationCount > 0)
+                        vorbisReader.SeekTo(0);
+
                     while (!sound.IsDisposed)
                     {
-                        while (queue.Count < 3 && vorbisReader.SamplePosition < totalSamples)
+                        bool reachedEof = false;
+                        while (queue.Count < 3)
                         {
-                            // เลือกบัฟเฟอร์ที่จะใช้
-                            byte[] currentBuffer = finalSmallBuffer;
-                            int samplesToRead = Math.Min(8192, (int)((totalSamples - vorbisReader.SamplePosition) * (long)this.Channels));
-
-                            if (samplesToRead == 8192)
+                            int samplesRead = vorbisReader.ReadSamples(floatBuffer, 0, BufferSamples);
+                            if (samplesRead <= 0)
                             {
-                                currentBuffer = rotatingByteBuffers[rotatingBufferIndex];
-                                rotatingBufferIndex = (rotatingBufferIndex + 1) % 4; // หมุน index ไปยัง buffer ถัดไป
+                                reachedEof = true;
+                                break;
                             }
 
-                            // อ่าน samples จาก VorbisReader
-                            samplesToRead = vorbisReader.ReadSamples(floatBuffer, 0, samplesToRead);
+                            byte[] currentBuffer = rotatingByteBuffers[rotatingBufferIndex];
+                            rotatingBufferIndex = (rotatingBufferIndex + 1) & 3;
 
-                            // แปลงข้อมูลจาก float เป็น short และคัดลอกลงบัฟเฟอร์ byte
-                            OggStream.CastBuffer(floatBuffer, shortBuffer, samplesToRead);
-                            Buffer.BlockCopy(shortBuffer, 0, currentBuffer, 0, samplesToRead * 2);
-
-                            // ใส่ข้อมูลที่อ่านได้ลงในคิว
-                            queue.Enqueue(currentBuffer);
-
-                            if (vorbisReader.SamplePosition >= totalSamples)
-                            {
-                                goto endReadingLoop;
-                            }
+                            OggStream.CastBuffer(floatBuffer, shortBuffer, samplesRead);
+                            int byteCount = samplesRead * BytesPerSample;
+                            Buffer.BlockCopy(shortBuffer, 0, currentBuffer, 0, byteCount);
+                            queue.Enqueue((currentBuffer, byteCount));
                         }
 
-                        // รอ 1 วินาที หากไม่มีข้อมูลเพิ่ม
-                        signal.WaitOne(1000);
-                        continue;
+                        if (reachedEof)
+                            break;
 
-                    endReadingLoop:
-                        break;
+                        signal.WaitOne(250);
                     }
                 }
                 while (!sound.IsDisposed && (sound.LoopCount >= 255 || loopIterationCount++ < sound.LoopCount));
             }
+            catch (Exception)
+            {
+            }
             finally
             {
-                // Dispose VorbisReader หลังจากเสร็จสิ้นการอ่าน
-                vorbisReader.Dispose();
-                stop.Set(); // แจ้งสัญญาณว่าการอ่านหยุดแล้ว
+                vorbisReader?.Dispose();
+                finished.Set();
             }
-        });
+        })
+        {
+            IsBackground = true,
+            Priority = ThreadPriority.Normal,
+            Name = "SVVE-OggStream"
+        };
 
-        streamThread.Priority = ThreadPriority.Highest;
         try
         {
             streamThread.Start();
         }
         catch
         {
-            preopenedReader?.Dispose();
             sound.Dispose();
             throw;
         }

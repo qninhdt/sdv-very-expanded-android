@@ -741,7 +741,7 @@ internal partial class SCore : IDisposable
                 new GenericModConfigMenuIntegration(this.Monitor, this.Translator, () => this.Settings, this.ReloadSettings).Register(this.ModRegistry);
 
 #if SMAPI_FOR_ANDROID
-            AndroidModLoaderManager.Progress = 75;
+            AndroidModLoaderManager.AdvanceProgress(62);
             AndroidModLoaderManager.CurrentStatus = AndroidModLoaderManager.LoadStatus.LoadedAndNeedToConfirm;
 #endif
         }
@@ -892,7 +892,9 @@ internal partial class SCore : IDisposable
             runGameUpdate();
 #if SMAPI_FOR_ANDROID
             if (this.AndroidBootUpdateTicks == 0)
-                AndroidModLoaderManager.Progress = 100;
+                AndroidModLoaderManager.AdvanceProgress(97);
+            else if (this.AndroidBootUpdateTicks == 1)
+                AndroidModLoaderManager.AdvanceProgress(100);
 #endif
 
             /*********
@@ -1181,7 +1183,15 @@ internal partial class SCore : IDisposable
                 ** Load / return-to-title events
                 *********/
                 if (wasWorldReady && !Context.IsWorldReady)
+                {
+#if SMAPI_FOR_ANDROID
+                    try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.Interactive; } catch { }
+                    StardewModdingAPI.Metadata.CoreAssetPropagator.ClearDeferredMapReloads();
+                    if (AndroidSaveLoaderManager.IsWaitingForDayStartedHide)
+                        AndroidSaveLoaderManager.OnSaveFullyReady();
+#endif
                     this.OnLoadStageChanged(LoadStage.None);
+                }
                 else if (Context.IsWorldReady && Context.LoadStage != LoadStage.Ready)
                 {
                     //fixme
@@ -1203,11 +1213,22 @@ internal partial class SCore : IDisposable
                     // raise events
                     this.Monitor.Log("Try OnLoadStageChanged to Ready");
                     this.OnLoadStageChanged(LoadStage.Ready);
+#if SMAPI_FOR_ANDROID
+                    AndroidModLoaderManager.AdvanceProgress(96);
+#endif
                     this.Monitor.Log("Try raise SaveLoaded");
                     events.SaveLoaded.RaiseEmpty();
+#if SMAPI_FOR_ANDROID
+                    AndroidModLoaderManager.AdvanceProgress(98);
+#endif
                     this.Monitor.Log("Try raise DayStarted");
                     events.DayStarted.RaiseEmpty();
 #if SMAPI_FOR_ANDROID
+                    // Now that SaveLoaded + DayStarted (incl. FTM/CP/mods) are complete, finish 100% and hide overlay
+                    // after the first real in-game Draw() (eliminates the 0.6-3.6s frozen black screen!).
+                    AndroidSaveLoaderManager.OnSaveFullyReady();
+                    // Suppress blocking STW Gen2 compactions during active gameplay to prevent random 60->40fps hitches.
+                    try { System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency; } catch { }
                     if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
                     {
                         var jp = JsonHelper.ResetProfileStats();
@@ -1446,9 +1467,14 @@ internal partial class SCore : IDisposable
                 if (instance.IsFirstTick && !Context.IsGameLaunched)
                 {
                     Context.IsGameLaunched = true;
-
+#if SMAPI_FOR_ANDROID
+                    AndroidModLoaderManager.AdvanceProgress(67);
+#endif
                     if (events.GameLaunched.HasListeners)
                         events.GameLaunched.Raise(new GameLaunchedEventArgs());
+#if SMAPI_FOR_ANDROID
+                    AndroidModLoaderManager.AdvanceProgress(73);
+#endif
                 }
 
                 // preloaded
@@ -2323,9 +2349,14 @@ internal partial class SCore : IDisposable
             HashSet<string> suppressUpdateChecks = this.Settings.SuppressUpdateChecks;
             IInterfaceProxyFactory proxyFactory = new InterfaceProxyFactory();
 
-            // load mods
+            // load mods — weight C# DLLs (10) vs Content Packs (1) to match actual load time
 #if SMAPI_FOR_ANDROID
-            int processed = 0;
+            int totalLoadWeight = 0;
+            foreach (IModMetadata m in mods)
+                totalLoadWeight += m.IsContentPack ? 1 : 10;
+            if (totalLoadWeight <= 0) totalLoadWeight = 1;
+            int doneLoadWeight = 0;
+            AndroidModLoaderManager.AdvanceProgress(12);
 #endif
             foreach (IModMetadata mod in mods)
             {
@@ -2335,7 +2366,8 @@ internal partial class SCore : IDisposable
                     skippedMods.Add(mod);
                 }
 #if SMAPI_FOR_ANDROID
-                AndroidModLoaderManager.Progress = 5 + 35 * ++processed / mods.Length;
+                doneLoadWeight += mod.IsContentPack ? 1 : 10;
+                AndroidModLoaderManager.AdvanceProgress(12 + 14 * doneLoadWeight / totalLoadWeight);
 #endif
             }
         }
@@ -2358,7 +2390,7 @@ internal partial class SCore : IDisposable
         // threads while Mod.Entry() / Harmony runs on the main thread, hiding FUSE latency on Tick 1.
         this.StartBackgroundContentPackPrewarm(loadedContentPacks, jsonHelper);
         int launched = 0;
-        AndroidModLoaderManager.Progress = 45;
+        AndroidModLoaderManager.AdvanceProgress(30);
 #endif
 
         // initialize loaded non-content-pack mods
@@ -2418,7 +2450,7 @@ internal partial class SCore : IDisposable
             }
             Context.HeuristicModsRunningCode.TryPop(out _);
 #if SMAPI_FOR_ANDROID
-            AndroidModLoaderManager.Progress = 45 + 30 * ++launched / loadedMods.Length;
+            AndroidModLoaderManager.AdvanceProgress(30 + 32 * ++launched / Math.Max(1, loadedMods.Length));
 #endif
         }
 
@@ -2785,6 +2817,12 @@ internal partial class SCore : IDisposable
     /// <summary>The locale codes whose i18n files have been loaded (lazy locale loading skips unused languages at boot).</summary>
     private readonly HashSet<string> LoadedTranslationLocales = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// Per-(targetId, smapiLocale) cache of already-parsed centralized i18n dictionaries.
+    /// Prevents OnLocaleChanged (en -&gt; vi) from re-parsing all 175 en files (9.47 MiB) a second time!
+    /// </summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<(string TargetId, string SmapiLocale), IDictionary<string, string>> CentralTranslationCache = new();
+
     private HashSet<string> GetActiveTranslationLocales()
     {
         string rawLocale = this.ContentCore?.GetLocale() ?? string.Empty;
@@ -2796,11 +2834,81 @@ internal partial class SCore : IDisposable
             this.LoadedTranslationLocales.Add(locale.Substring(0, dash));
         return this.LoadedTranslationLocales;
     }
+
+    /// <summary>
+    /// Fast UTF-8 streaming reader for centralized strict-JSON string dictionaries (<c>i18n/&lt;locale&gt;/mods/*.json</c>).
+    /// Avoids Newtonsoft.Json reflection, StreamReader char decoding, and intermediate string allocations (~4x faster!).
+    /// Falls back to <see cref="JsonHelper"/> automatically if a user-edited file contains comments or trailing commas.
+    /// </summary>
+    internal static bool TryReadStrictStringDictionaryUtf8(Stream stream, out Dictionary<string, string>? result)
+    {
+        result = null;
+        byte[]? rented = null;
+        try
+        {
+            rented = StardewModdingAPI.Mobile.Optimizer.FastMapCache.ReadStreamPooled(stream, out int length);
+            ReadOnlySpan<byte> span = rented.AsSpan(0, length);
+            // Strip UTF-8 BOM if present
+            if (span.Length >= 3 && span[0] == 0xEF && span[1] == 0xBB && span[2] == 0xBF)
+                span = span[3..];
+
+            var reader = new System.Text.Json.Utf8JsonReader(span, new System.Text.Json.JsonReaderOptions
+            {
+                CommentHandling = System.Text.Json.JsonCommentHandling.Skip,
+                AllowTrailingCommas = true
+            });
+
+            if (!reader.Read() || reader.TokenType != System.Text.Json.JsonTokenType.StartObject)
+                return false;
+
+            var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            while (reader.Read())
+            {
+                if (reader.TokenType == System.Text.Json.JsonTokenType.EndObject)
+                {
+                    result = dict;
+                    return true;
+                }
+                if (reader.TokenType != System.Text.Json.JsonTokenType.PropertyName)
+                    return false;
+
+                string? key = reader.GetString();
+                if (!reader.Read())
+                    return false;
+
+                string? value = reader.TokenType switch
+                {
+                    System.Text.Json.JsonTokenType.String => reader.GetString(),
+                    System.Text.Json.JsonTokenType.Null => null,
+                    _ => null
+                };
+                if (reader.TokenType is not (System.Text.Json.JsonTokenType.String or System.Text.Json.JsonTokenType.Null))
+                    return false;
+
+                if (key != null && value != null)
+                    dict[key] = value;
+            }
+            return false;
+        }
+        catch
+        {
+            result = null;
+            return false;
+        }
+        finally
+        {
+            if (rented != null)
+                System.Buffers.ArrayPool<byte>.Shared.Return(rented);
+        }
+    }
 #endif
 
     /// <summary>Reload translations for all mods.</summary>
     private void ReloadTranslations()
     {
+#if SMAPI_FOR_ANDROID
+        this.CentralTranslationCache.Clear();
+#endif
         this.ReloadTranslations(this.ModRegistry.GetAll(), loadAllLocales: true);
     }
 
@@ -2955,15 +3063,32 @@ internal partial class SCore : IDisposable
 
             // Map canonical "en" to SMAPI's "default" locale so both English and fallback lookups work seamlessly.
             string smapiLocale = locale == "en" ? "default" : locale;
+
+#if SMAPI_FOR_ANDROID
+            // Reuse already-parsed locale dictionaries (e.g. when OnLocaleChanged switches en -> vi, skip re-parsing 9.47 MiB of en!).
+            var cacheKey = (targetId.ToLowerInvariant(), smapiLocale);
+            if (this.CentralTranslationCache.TryGetValue(cacheKey, out IDictionary<string, string>? cachedCombined))
+            {
+                translations[smapiLocale] = cachedCombined;
+                continue;
+            }
+#endif
+
             var combined = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (FileInfo file in files)
             {
-                Dictionary<string, string>? data;
+                Dictionary<string, string>? data = null;
                 try
                 {
 #if SMAPI_FOR_ANDROID
-                    if (!ApkContent.ReadJsonFileIfExists(jsonHelper, file.FullName, out data) || data == null)
+                    bool readOk = false;
+                    if (ApkContent.Exists(file.FullName))
+                    {
+                        using Stream utf8Stream = ApkContent.OpenRead(file.FullName);
+                        readOk = TryReadStrictStringDictionaryUtf8(utf8Stream, out data) && data != null;
+                    }
+                    if (!readOk && (!ApkContent.ReadJsonFileIfExists(jsonHelper, file.FullName, out data) || data == null))
 #else
                     if (!jsonHelper.ReadJsonFileIfExists(file.FullName, out data) || data == null)
 #endif
@@ -2978,15 +3103,28 @@ internal partial class SCore : IDisposable
                     continue;
                 }
 
-                foreach ((string key, string value) in data)
+                if (combined.Count == 0 && files.Count == 1)
                 {
-                    if (!combined.TryAdd(key, value))
-                        errors.Add($"Ignored duplicate translation key '{key}' in i18n/{locale}/{file.Name}.");
+                    combined = data!;
+                }
+                else
+                {
+                    combined.EnsureCapacity(combined.Count + data!.Count);
+                    foreach ((string key, string value) in data)
+                    {
+                        if (!combined.TryAdd(key, value))
+                            errors.Add($"Ignored duplicate translation key '{key}' in i18n/{locale}/{file.Name}.");
+                    }
                 }
             }
 
             if (combined.Count > 0)
+            {
                 translations[smapiLocale] = combined;
+#if SMAPI_FOR_ANDROID
+                this.CentralTranslationCache.TryAdd(cacheKey, combined);
+#endif
+            }
         }
 
         return translations;

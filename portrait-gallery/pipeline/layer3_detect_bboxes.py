@@ -12,12 +12,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+from catalog import GROUPS
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 QA_DIR = ROOT / "qa" / "layer3_bboxes"
 PROPOSALS_JSON = QA_DIR / "bbox_proposals.json"
 OVERRIDES_JSON = QA_DIR / "bbox_overrides.json"
-GROUPS = ("vanilla", "sve", "rsv", "east_scarp", "others")
 
 
 def detect_face_bbox_single(img_rgba: np.ndarray) -> tuple[int, int, int, int, float]:

@@ -106,6 +106,7 @@ public class SMAPIActivity : AndroidGameActivity
 
         BundleProvisioner.Runtime.BeginLaunch();
         MarkLaunch("manifest");
+        ShowProgress(2);
         BundleProvisioner.ContentStore.Recover();
         try
         {
@@ -120,13 +121,17 @@ public class SMAPIActivity : AndroidGameActivity
         }
 
         MarkLaunch("recovery and updates");
+        ShowProgress(3);
         if (BundleProvisioner.NeedsProvisioning(this))
             BundleProvisioner.ProvisionInsideTask(this);
+        BundleProvisioner.PublishSharedStreamedInventory();
         MarkLaunch("provision");
+        ShowProgress(5);
 
         ReleaseUpdater.CleanInstalledApks();
         UI.GameCloner.Setup();
         MarkLaunch("game setup");
+        ShowProgress(6);
 
         // Bootstrap MonoMod.Core 1.4+ / Harmony 3 on .NET 11 CoreCLR for Android (Bionic)
         AndroidCoreClrHarmonyInit.EnsureInitialized();
@@ -134,11 +139,15 @@ public class SMAPIActivity : AndroidGameActivity
 
         GameAssemblyManager.LoadAssembly(GameAssemblyManager.StardewDllName);
         MarkLaunch("game assembly");
+        ShowProgress(7);
 
         var harmony = new Harmony("Launcher");
-        harmony.PatchAll(typeof(SMAPIActivity).Assembly);
+        // Explicitly patch only the 2 Launcher Harmony patch classes instead of reflecting over
+        // all AndroidX / UI / Resource classes in SMAPIGameLoader.dll via PatchAll().
+        harmony.CreateClassProcessor(typeof(MonoGamePauseFix)).Patch();
+        harmony.CreateClassProcessor(typeof(TitleUpdateButton)).Patch();
         MarkLaunch("PatchAll");
-        Console.WriteLine("harmony.PatchAll()");
+        Console.WriteLine("harmony explicit patches (MonoGamePauseFix, TitleUpdateButton)");
 
         //setup Activity
         Console.WriteLine("try integrate main activity");
@@ -150,6 +159,7 @@ public class SMAPIActivity : AndroidGameActivity
         Action<View> attach = view => root.AddView(view, 0);
         var launch = (Action)prepare.Invoke(null, new object[] { attach, (Action<int>)ShowProgress });
         MarkLaunch("PrepareAndroid");
+        ShowProgress(9);
         return launch;
     }
 
@@ -159,10 +169,25 @@ public class SMAPIActivity : AndroidGameActivity
         {
             if (IsDestroyed || IsFinishing)
                 return;
-            loading.Visibility = value < 0 ? ViewStates.Gone : ViewStates.Visible;
-            progress.Indeterminate = value == 0;
-            if (value > 0)
-                progress.Progress = value;
+            if (value < 0)
+            {
+                loading.Visibility = ViewStates.Gone;
+                progress.Indeterminate = false;
+                progress.Progress = 0;
+                return;
+            }
+
+            loading.Visibility = ViewStates.Visible;
+            if (value == 0)
+            {
+                progress.Progress = 0;
+                progress.Indeterminate = true;
+            }
+            else
+            {
+                progress.Indeterminate = false;
+                progress.Progress = Math.Clamp(value, 1, 100);
+            }
         });
     }
 

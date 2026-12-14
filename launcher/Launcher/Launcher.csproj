@@ -29,8 +29,8 @@
 		<TieredCompilationQuickJitForLoops>true</TieredCompilationQuickJitForLoops>
 		<TieredPGO>false</TieredPGO>
 
-		<!-- Stored media entries allow random access without copying the asset. -->
-		<AndroidStoreUncompressedFileExtensions>.zip;.png;.ogg;.wav</AndroidStoreUncompressedFileExtensions>
+		<!-- Stored media & pre-compressed XNB/XACT entries allow direct mmap/seek without double-decompression (matches official Stardew APK). -->
+		<AndroidStoreUncompressedFileExtensions>.zip;.png;.ogg;.wav;.xnb;.xgs;.xsb</AndroidStoreUncompressedFileExtensions>
 	</PropertyGroup>
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Runtime.TieredCompilation" Value="true" />

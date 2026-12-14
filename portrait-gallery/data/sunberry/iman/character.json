@@ -1,0 +1,397 @@
+{
+  "id": "iman",
+  "name": "Iman",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "ImanSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Bạn Ezra, làm website và từng cân nhắc mua đất làm trang trại. Thẳng lời và hơi càu nhàu lúc bận.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Understated desk-side glamour with a level gaze and a private, gently amused smile.",
+    "hair": "Long straight dark-brown hair with a center part, one curtain set back behind the shoulder.",
+    "bodyAndFace": "Deep warm-brown complexion, composed dark eyes and softly structured adult cheeks. Preserve the defined center part, still gaze and rust color family.",
+    "pose": "Sit almost directly opposite the viewer with her back straight, chin level, shoulder line settled and long hair falling behind one shoulder.",
+    "expressions": [
+      "Let warm dark eyes stay still under relaxed lids while one side of her mouth lifts with quiet amusement."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/iman_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Soft medium curves. Rust ribbing gently follows the upper line and the opening frames her long neck.",
+    "bustSize": "Soft medium curves."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/ImanSBV/ImanSBV.png",
+      "label": "Default",
+      "outfit": "Fitted rust-red knit with a generous round collar, subtle ribbing across the upper bodice and one shoulder softened by her hair.",
+      "accessories": "Use accessories visible in the original tile and leave the rounded neckline clear.",
+      "hairStyle": "Long straight dark-brown hair with a center part, one curtain set back behind the shoulder.",
+      "bodyPose": "Sit almost directly opposite the viewer with her back straight, chin level, shoulder line settled and long hair falling behind one shoulder.",
+      "expression": "Let warm dark eyes stay still under relaxed lids while one side of her mouth lifts with quiet amusement.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "handPose": "Leave both hands and forearms outside the crop, so there is open space around the rust neckline and her straight hair.",
+      "bust": "Soft medium curves. Rust ribbing gently follows the upper line and the opening frames her long neck.",
+      "faceBbox": [
+        44,
+        27,
+        40,
+        40
+      ]
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/ImanSBV/ImanSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from ImanSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Front-facing, lowered chin and an alert direct gaze as if taking a break from working at her desk.",
+      "expression": "Skeptical, focused, slightly exasperated, then a small crooked smile for a friend.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        44,
+        27,
+        40,
+        40
+      ],
+      "mirrorOf": "default"
+    },
+    "portraits_upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Compatibility/DSVFlowerQueensCrown/Portraits/ImanSBV.png",
+      "label": "Portraits Upstream Default",
+      "outfit": "Match tile 0 from ImanSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Front-facing, lowered chin and an alert direct gaze as if taking a break from working at her desk.",
+      "expression": "Skeptical, focused, slightly exasperated, then a small crooked smile for a friend.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "faceBbox": [
+        44,
+        29,
+        40,
+        40
+      ]
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Understated desk-side glamour with a level gaze and a private, gently amused smile.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Use a resting mouth and steady gaze."
+      },
+      "1": {
+        "label": "Open smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Bring the mouth corners up and show an even strip of upper teeth."
+      },
+      "2": {
+        "label": "Concern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift both inner brows and keep the lips in a short downward line."
+      },
+      "3": {
+        "label": "Laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into arcs and show teeth in a broad smile."
+      },
+      "4": {
+        "label": "Blush",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Add a warm blush across the cheeks and keep the small smile with open eyes."
+      },
+      "5": {
+        "label": "Quiet scrutiny",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Narrow the eyes slightly and keep the mouth level."
+      },
+      "6": {
+        "label": "Small smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the gaze steady and turn the mouth corners just slightly up."
+      },
+      "7": {
+        "label": "Side-eye",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Shift the gaze to the side, with flat brows and a restrained mouth."
+      },
+      "8": {
+        "label": "Resting glance",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Leave the eyes open under level brows and keep the dark lips lightly closed."
+      },
+      "9": {
+        "label": "Stern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the brows into a firm stare and compress the mouth."
+      },
+      "10": {
+        "label": "Bright grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the cheeks and show the upper teeth with the eyes open."
+      },
+      "11": {
+        "label": "Measured look",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes open, brows steady and mouth in a short flat line."
+      },
+      "12": {
+        "label": "Worry",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Angle the inner brows up and drop the corners of the mouth."
+      },
+      "13": {
+        "label": "Nervous",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Let the brows tilt with worry and leave the lips narrowly parted."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/iman.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "ImanSBV/ImanSBV",
+      "DisplayName": "{{i18n:Name.Iman}}",
+      "BirthSeason": "spring",
+      "BirthDay": 4,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Neutral",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "UnknownUntilMet",
+      "IntroductionsQuest": true,
+      "ItemDeliveryQuests": "RANDOM 0.08",
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "MainGroup",
+      "FriendsAndFamily": {
+        "EzraSBV": "{{i18n:NPC_Relationships.ImanFriend}}"
+      },
+      "DumpsterDiveEmote": 32,
+      "DumpsterDiveFriendshipEffect": 0,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_BatteryPack",
+          "ItemId": "(O)787",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_TeaLeaves",
+          "ItemId": "(O)815",
+          "MinStack": 1,
+          "MaxStack": 3,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_IridiumBar",
+          "ItemId": "(O)337",
+          "MinStack": 1,
+          "MaxStack": 4,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_LuckyLunch",
+          "ItemId": "(O)204",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_StirFry",
+          "ItemId": "(O)606",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_ImanHouse",
+          "Tile": {
+            "X": 5,
+            "Y": 5
+          },
+          "Direction": "down"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/Compatibility/DSVFlowerQueensCrown.json",
+        "LogName": "Iman FQC Queen Art",
+        "Action": "EditImage",
+        "Target": "Portraits/ImanSBV, Characters/ImanSBV",
+        "FromFile": "Assets/Compatibility/DSVFlowerQueensCrown/{{Target}}.png",
+        "Priority": "Late",
+        "When": {
+          "HasMod": "DSV.Core",
+          "DSV.Core/FlowerQueen |contains= ImanSBV": true
+        },
+        "Update": "OnLocationChange"
+      }
+    ],
+    "bio": "Bạn Ezra, làm website và từng cân nhắc mua đất làm trang trại. Thẳng lời và hơi càu nhàu lúc bận.",
+    "appearance": "Da nâu, tóc thẳng nâu sẫm ngôi giữa dài qua vai, ánh mắt điềm, áo cổ tròn đỏ đất.",
+    "pose": "Chính diện cân, cằm hạ nhỏ, như vừa rời mắt khỏi việc đang làm.",
+    "expressions": "Hoài nghi, tập trung, bực vì yêu cầu của khách, cười lệch nhẹ với Ezra. Khóa ngôi giữa và đường chân tóc.",
+    "outfitNotes": "Áo đỏ đất ở default; vương miện chỉ khi asset tương thích được nạp.",
+    "dialogueEvidence": "Iman.Dialogue.Introduction, Iman.Dialogue.Mon, Iman.Dialogue.Fri",
+    "vietnameseVoice": "Tôi – cậu. Câu gọn, hơi khô, lời phàn nàn đúng mức.",
+    "assetRouting": [
+      "`Portraits/ImanSBV` qua DSVFlowerQueensCrown.json.",
+      "`Portraits/ImanSBV/ImanSBV` qua ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Iman (Sunberry Village) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Iman's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Iman (Sunberry Village)\n- Body Pose: Sit almost directly opposite the viewer with her back straight, chin level, shoulder line settled and long hair falling behind one shoulder.\n- Arms & Hands: Leave both hands and forearms outside the crop, so there is open space around the rust neckline and her straight hair.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Soft medium curves. Rust ribbing gently follows the upper line and the opening frames her long neck.\n- Personality feel: Bạn Ezra, làm website và từng cân nhắc mua đất làm trang trại. Thẳng lời và hơi càu nhàu lúc bận.\n- Archetype: Understated desk-side glamour with a level gaze and a private, gently amused smile.\n- Hairstyle: Long straight dark-brown hair with a center part, one curtain set back behind the shoulder.\n- Expression: Let warm dark eyes stay still under relaxed lids while one side of her mouth lifts with quiet amusement.\n- Face & Body: Deep warm-brown complexion, composed dark eyes and softly structured adult cheeks. Preserve the defined center part, still gaze and rust color family.\n- Outfit (Default — spritesheet-faithful colors): Fitted rust-red knit with a generous round collar, subtle ribbing across the upper bodice and one shoulder softened by her hair.\n- Accessories: Use accessories visible in the original tile and leave the rounded neckline clear.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Iman master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Iman. Expression degrees for this character. Skeptical, focused, slightly exasperated, then a small crooked smile for a friend.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

@@ -127,8 +127,13 @@ internal static class AndroidModLoaderManager
 
     internal static Action<int>? ReportProgress;
     static int progress = -1;
+    static int loadingSessionId;
+    static int hideAfterDrawRegistered;
+    static int hideTargetSession;
+
     internal static int Progress
     {
+        get => Volatile.Read(ref progress);
         set
         {
             if (Interlocked.Exchange(ref progress, value) != value)
@@ -136,13 +141,71 @@ internal static class AndroidModLoaderManager
         }
     }
 
-    internal static void StartLoadingScreen() => Progress = 2;
+    /// <summary>Advance progress monotonically within the active loading session (never jumps backwards).</summary>
+    internal static void AdvanceProgress(int value)
+    {
+        int clamped = Math.Clamp(value, 1, 100);
+        while (true)
+        {
+            int cur = Volatile.Read(ref progress);
+            if (cur >= clamped)
+                return;
+            if (Interlocked.CompareExchange(ref progress, clamped, cur) == cur)
+            {
+                ReportProgress?.Invoke(clamped);
+                return;
+            }
+        }
+    }
 
-    internal static void StopLoadingScreen() => SGameRunner.RegisterOnDraw(HideAfterDraw);
+    internal static void StartLoadingScreen(int initialProgress = 10)
+    {
+        Interlocked.Increment(ref loadingSessionId);
+        // Cancel any stale HideAfterDraw pending from a previous session.
+        if (Interlocked.Exchange(ref hideAfterDrawRegistered, 0) != 0)
+            SGameRunner.UnregisterOnDraw(HideAfterDraw);
+
+        AppContext.SetData("SVVE.ContentPatcherProgress", (Action<int, int>)OnContentPatcherBootProgress);
+        int clamped = Math.Clamp(initialProgress, 1, 100);
+        Interlocked.Exchange(ref progress, clamped);
+        ReportProgress?.Invoke(clamped);
+    }
+
+    internal static void StartSaveLoadingScreen()
+    {
+        Interlocked.Increment(ref loadingSessionId);
+        if (Interlocked.Exchange(ref hideAfterDrawRegistered, 0) != 0)
+            SGameRunner.UnregisterOnDraw(HideAfterDraw);
+
+        // Start cleanly at determinate 2% (never flashes stale 100% or indeterminate glitch).
+        Interlocked.Exchange(ref progress, 2);
+        ReportProgress?.Invoke(2);
+    }
+
+    internal static void StopLoadingScreen()
+    {
+        int session = Volatile.Read(ref loadingSessionId);
+        Volatile.Write(ref hideTargetSession, session);
+        if (Interlocked.Exchange(ref hideAfterDrawRegistered, 1) == 0)
+            SGameRunner.RegisterOnDraw(HideAfterDraw);
+    }
+
+    static void OnContentPatcherBootProgress(int completedWeight, int totalWeight)
+    {
+        if (totalWeight <= 0)
+            return;
+        // Map ContentPatcher's parallel patch loading cleanly into 73%..94% of the boot bar
+        // (eliminating the 6-15 second stall at 95%).
+        int pct = 73 + (int)Math.Clamp((long)completedWeight * 21 / totalWeight, 0, 21);
+        AdvanceProgress(pct);
+    }
 
     static void HideAfterDraw(GameTime time)
     {
+        Interlocked.Exchange(ref hideAfterDrawRegistered, 0);
         SGameRunner.UnregisterOnDraw(HideAfterDraw);
+        if (Volatile.Read(ref loadingSessionId) != Volatile.Read(ref hideTargetSession))
+            return;
         Progress = -1;
     }
 }

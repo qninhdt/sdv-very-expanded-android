@@ -58,6 +58,12 @@ internal class PatchManager
     /// <summary>The patches to apply, indexed by token.</summary>
     private readonly InvariantDictionary<HashSet<IPatch>> PatchesAffectedByToken = new();
 
+    /// <summary>The patches whose <see cref="IPatch.UpdateRate"/> includes <see cref="UpdateRate.OnTimeChange"/> (~90 of 22,000+ patches).</summary>
+    private readonly HashSet<IPatch> TimeChangePatches = new(new ObjectReferenceComparer<IPatch>());
+
+    /// <summary>The patches whose <see cref="IPatch.UpdateRate"/> includes <see cref="UpdateRate.OnLocationChange"/>.</summary>
+    private readonly HashSet<IPatch> LocationChangePatches = new(new ObjectReferenceComparer<IPatch>());
+
     /// <summary>The patches to apply, indexed by asset name (kept sorted by <see cref="PatchIndexComparer"/>; O(1) append when monotonic).</summary>
     private readonly Dictionary<IAssetName, List<IPatch>> PatchesByCurrentTarget = [];
 
@@ -223,6 +229,11 @@ internal class PatchManager
 
         foreach (string tokenName in resolvedTokens)
             this.GetPatchesAffectedByToken(tokenName).Add(patch);
+
+        if (patch.UpdateRate.HasFlag(UpdateRate.OnTimeChange))
+            this.TimeChangePatches.Add(patch);
+        if (patch.UpdateRate.HasFlag(UpdateRate.OnLocationChange))
+            this.LocationChangePatches.Add(patch);
     }
 
     /// <inheritdoc cref="IContentEvents.AssetRequested" />
@@ -863,13 +874,48 @@ internal class PatchManager
     {
         // add patches which depend on a changed token
         var patches = new HashSet<IPatch>(new ObjectReferenceComparer<IPatch>());
-        foreach (string tokenName in globalChangedTokens)
+        if (updateType is ContextUpdateType.OnTimeChange or ContextUpdateType.OnLocationChange)
         {
-            if (this.PatchesAffectedByToken.TryGetValue(tokenName, out HashSet<IPatch>? affectedPatches))
+            // Fast path: intersect changed tokens with the tiny subset of patches actually subscribed
+            // to this update rate (~90 OnTimeChange patches vs scanning thousands of OnDayStart patches
+            // every 7 seconds!), always looping over the smaller HashSet with zero enumerator boxing.
+            HashSet<IPatch> ratePatches = updateType == ContextUpdateType.OnTimeChange
+                ? this.TimeChangePatches
+                : this.LocationChangePatches;
+
+            if (ratePatches.Count > 0 && globalChangedTokens.Count > 0)
             {
-                foreach (IPatch patch in affectedPatches)
+                foreach (string tokenName in globalChangedTokens)
                 {
-                    if (updateType == ContextUpdateType.All || patch.UpdateRate.HasFlag((UpdateRate)updateType))
+                    if (!this.PatchesAffectedByToken.TryGetValue(tokenName, out HashSet<IPatch>? affectedPatches) || affectedPatches.Count == 0)
+                        continue;
+
+                    if (affectedPatches.Count <= ratePatches.Count)
+                    {
+                        foreach (IPatch patch in affectedPatches)
+                        {
+                            if (ratePatches.Contains(patch))
+                                patches.Add(patch);
+                        }
+                    }
+                    else
+                    {
+                        foreach (IPatch patch in ratePatches)
+                        {
+                            if (affectedPatches.Contains(patch))
+                                patches.Add(patch);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach (string tokenName in globalChangedTokens)
+            {
+                if (this.PatchesAffectedByToken.TryGetValue(tokenName, out HashSet<IPatch>? affectedPatches))
+                {
+                    foreach (IPatch patch in affectedPatches)
                         patches.Add(patch);
                 }
             }
@@ -971,6 +1017,14 @@ internal class PatchManager
                 prevValues.RawTokens = curRawTokens;
                 prevValues.ResolvedTokens = resolvedTokens;
             }
+
+            if (isNew)
+            {
+                if (patch.UpdateRate.HasFlag(UpdateRate.OnTimeChange))
+                    this.TimeChangePatches.Add(patch);
+                if (patch.UpdateRate.HasFlag(UpdateRate.OnLocationChange))
+                    this.LocationChangePatches.Add(patch);
+            }
         }
     }
 
@@ -978,6 +1032,8 @@ internal class PatchManager
     /// <param name="patch">The patch to index.</param>
     private void DeIndexPatch(IPatch patch)
     {
+        this.TimeChangePatches.Remove(patch);
+        this.LocationChangePatches.Remove(patch);
         if (this.IndexedPatchValues.Remove(patch, out IndexedPatchValues? prevValues))
         {
             if (prevValues.Target is not null)

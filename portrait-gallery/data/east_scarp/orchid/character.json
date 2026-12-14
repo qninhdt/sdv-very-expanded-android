@@ -1,0 +1,334 @@
+{
+  "id": "orchid",
+  "name": "Orchid",
+  "group": "east_scarp",
+  "mod": "Metalcore Goes Cottagecore",
+  "age": "Child",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "Otter.Orchid",
+  "sourceModId": "Squeaks.MGC.CP",
+  "designSpec": {
+    "persona": "Gà ở East Scarp, Female, Child và HiddenAlways trong Data/Characters. Nhánh tránh mưa phụ thuộc Eli & Dylan.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Natural eyes, muzzle or beak expressions for this creature.",
+    "hair": "A charcoal-purple hen with pointed plumage clusters, a red comb and wattle, a yellow-orange beak and a dark red eye.",
+    "bodyAndFace": "A charcoal-purple hen with pointed plumage clusters, a red comb and wattle, a yellow-orange beak and a dark red eye.",
+    "pose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+    "expressions": [
+      "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions."
+    ],
+    "styleRefs": [
+      "data/_style_refs/east_scarp/orchid_tile0_128.png"
+    ],
+    "ageBracket": "Child",
+    "framing": "Use an animal or creature portrait fitted to a square. Keep the full species silhouette and appendages.",
+    "anatomy": "Retain the source animal or creature anatomy, markings and proportions."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Orchid/spring.png",
+      "label": "Default",
+      "outfit": "Match the clothing or markings, fabric layers, neckline, accessories and colors in the reference tile.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+      "expression": "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "spring": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Orchid/spring.png",
+      "label": "Spring",
+      "outfit": "Match tile 0 from spring.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+      "expression": "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "fall": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Orchid/fall.png",
+      "label": "Fall",
+      "outfit": "Match tile 0 from fall.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+      "expression": "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "summer": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Orchid/summer.png",
+      "label": "Summer",
+      "outfit": "Match tile 0 from summer.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+      "expression": "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Assets/Portraits/Otter.Orchid/winter.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from winter.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.",
+      "expression": "Blink, wary stare, cocked head, open beak while calling; preserve avian proportions.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Natural eyes, muzzle or beak expressions for this creature.",
+    "slots": {
+      "0": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Right-facing hen with red eye, closed beak and visible red comb."
+      },
+      "1": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the eyelid while preserving the right-facing beak and cheek feathers."
+      },
+      "2": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the body contour and widen the red eye in the original pose."
+      },
+      "3": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Rebuild the framed full-scene illustration as its own complete tile, with the dark wing-spread silhouette in front of the blue-green figure and border. Skip the face-grid path for this cell."
+      },
+      "4": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Turn the head toward the viewer’s left and lower the eyelid, rebuilding the crest contour."
+      },
+      "5": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the right-facing outline with the dimmer, lowered eye shown in the source."
+      },
+      "6": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 6 in the exact outfit sheet before rendering."
+      },
+      "7": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 7 in the exact outfit sheet before rendering."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/orchid.md",
+    "registry": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/NPCData.json",
+    "disposition": {
+      "DisplayName": "{{i18n:Name.Orchid}}",
+      "Gender": "Female",
+      "Age": "Child",
+      "Manner": "Rude",
+      "SocialAnxiety": "Neutral",
+      "Optimism": "Neutral",
+      "BirthSeason": "Fall",
+      "BirthDay": 28,
+      "HomeRegion": "Town",
+      "SocialTab": "HiddenAlways",
+      "CanSocialize": "FALSE",
+      "IntroductionsQuest": false,
+      "ExcludeFromPerfectionScore": true,
+      "EndSlideShow": "Hidden",
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "ID": "Default",
+          "Location": "EastScarp_LoresCove",
+          "Tile": {
+            "X": 34,
+            "Y": 16
+          },
+          "Direction": "Down"
+        }
+      ],
+      "Appearance": [
+        {
+          "ID": "Spring",
+          "Season": "Spring",
+          "Indoors": true,
+          "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/spring.png}}",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/spring.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Summer",
+          "Season": "Summer",
+          "Indoors": true,
+          "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/summer.png}}",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/summer.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Fall",
+          "Season": "Fall",
+          "Indoors": true,
+          "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/fall.png}}",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/fall.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        },
+        {
+          "ID": "Winter",
+          "Season": "Winter",
+          "Indoors": true,
+          "Portrait": "{{InternalAssetKey: Assets/Portraits/Otter.Orchid/winter.png}}",
+          "Sprite": "{{InternalAssetKey: Assets/Characters/Otter.Orchid/winter.png}}",
+          "Precedence": 0,
+          "Weight": 1
+        }
+      ]
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Metalcore Goes Cottagecore/[CP] Metalcore Goes Cottagecore/Data/AppearanceData.json",
+        "LogName": "Portraits",
+        "Action": "Load",
+        "Target": "Portraits/Otter.Orchid",
+        "FromFile": "Assets/{{Target}}/spring.png"
+      }
+    ],
+    "bio": "Gà ở East Scarp, Female, Child và HiddenAlways trong Data/Characters. Nhánh tránh mưa phụ thuộc Eli & Dylan.",
+    "appearance": "Gà xám tím than, mào/tích đỏ, mỏ vàng cam, mắt đỏ sẫm, lông nhọn xếp quanh cổ.",
+    "pose": "Đầu gà ba phần tư hướng phải theo ảnh gốc, chừa biên trên cho mào, mỏ nằm vùng giữa.",
+    "expressions": "Cau mắt, chớp, nghiêng tò mò, kêu với mỏ hé. Giữ rõ mỏ, tích và lông cổ.",
+    "outfitNotes": "Bốn mùa InternalAssetKey. Lập bảng Appearance rồi đổi riêng Portrait sang asset namespaced khi được review.",
+    "dialogueEvidence": "Data/NPCData.json Otter.Orchid, content.json OrchidRain",
+    "vietnameseVoice": "Giữ tên Orchid, tiếng gà và lời kể gọn. Nhãn Child là dữ liệu game của con vật.",
+    "assetRouting": [
+      "`Portraits/Otter.Orchid` qua AppearanceData.json.",
+      "`{{InternalAssetKey: Assets/Portraits/Otter.Orchid/fall.png}}` qua Data/Characters Appearance.",
+      "`{{InternalAssetKey: Assets/Portraits/Otter.Orchid/spring.png}}` qua Data/Characters Appearance.",
+      "`{{InternalAssetKey: Assets/Portraits/Otter.Orchid/summer.png}}` qua Data/Characters Appearance.",
+      "`{{InternalAssetKey: Assets/Portraits/Otter.Orchid/winter.png}}` qua Data/Characters Appearance.",
+      "Dùng asset namespaced mỗi mùa rồi EditData trường Portrait của đúng appearance entry. Giữ sprite gốc và xác minh texture Name bắt đầu bằng Portraits/."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create a single dialogue portrait of Orchid from Stardew Valley for the VeryExpanded portrait pack.\n\nCharacter identity. A charcoal-purple hen with pointed plumage clusters, a red comb and wattle, a yellow-orange beak and a dark red eye.\nPose and baseline expression. A right-facing three-quarter bird head with the comb silhouette fully inside the square and enough neck feathers below.\nAge and anatomy. Retain the original animal or creature anatomy. Use material-colored outlines and keep the source silhouette. Scale the crop to fit the occupied shape.\nStyle and framing. Make one isolated square dialogue portrait, delivered at 128×128 logical pixels after reduction. Leave a narrow clean margin above the silhouette and use empty alpha-zero background. Follow the identity reference for hair, skin or fur tones, eyes, costume construction and accessories. Use the Oho Davi 1.6.7 style samples for material-colored outlines, three-to-four tone pixel clusters and readable highlights. Use crisp pixel edges, restrained highlights and a single image with no text or extra props.",
+      "layer2": "Revise the approved Orchid master to match the visible silhouette, markings and accessories in the supplied original cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Match each body or accessory difference that is visible in the original cell. Keep animal or creature anatomy throughout. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Orchid. Expression degrees for this character. Blink, wary stare, cocked head, open beak while calling. Preserve avian proportions.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

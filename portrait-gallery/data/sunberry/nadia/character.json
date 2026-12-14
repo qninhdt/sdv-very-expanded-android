@@ -1,0 +1,444 @@
+{
+  "id": "nadia",
+  "name": "Nadia",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "NadiaSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Chị hoặc em gái Ezra theo nhãn sister. Quen đời sống thành phố, thích hàng quán, có ảnh riêng với Airpuff.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Quiet evening glamour with a relaxed silhouette and a warmly deliberate look over her shoulder.",
+    "hair": "Wide chestnut curls with broad highlights and one curl resting behind the exposed shoulder.",
+    "bodyAndFace": "Warm brown skin, chestnut eyes, mature softly rounded cheeks and large chestnut curls. Preserve the high dark-purple collar and easy softness of her smile.",
+    "pose": "Turn the shoulders toward screen-right and let her face return gently, keeping the chin level and the nearer chestnut curl behind her shoulder.",
+    "expressions": [
+      "Give her a sidelong glance with warm brown eyes and a small, slowly rising, half-parted smile."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/nadia_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Softly full natural curves. Dark matte cloth follows the rounded bust beneath the high collar with a gentle shaped seam.",
+    "bustSize": "Softly full natural curves."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/NadiaSBV/NadiaSBV.png",
+      "label": "Default",
+      "outfit": "Fitted midnight-purple sleeveless top with a high folded collar, shaped upper seam and one clean patch of exposed shoulder beneath the wide curls.",
+      "accessories": "Let the large curls and sculpted dark collar remain the focal details.",
+      "hairStyle": "Wide chestnut curls with broad highlights and one curl resting behind the exposed shoulder.",
+      "bodyPose": "Turn the shoulders toward screen-right and let her face return gently, keeping the chin level and the nearer chestnut curl behind her shoulder.",
+      "expression": "Give her a sidelong glance with warm brown eyes and a small, slowly rising, half-parted smile.",
+      "originalMeta": {
+        "width": 128,
+        "height": 640,
+        "columns": 2,
+        "rows": 10,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      "handPose": "Leave both hands outside the crop, letting the large curl, exposed sleeve edge and high collar define the upper silhouette.",
+      "bust": "Softly full natural curves. Dark matte cloth follows the rounded bust beneath the high collar with a gentle shaped seam.",
+      "faceBbox": [
+        38,
+        29,
+        40,
+        44
+      ]
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/NadiaSBV/NadiaSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from NadiaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn the shoulders right and have the eyes look back toward the viewer. A soft smile reads as someone about to start a conversation.",
+      "expression": "Yawn, curious appraisal, past-midnight fatigue, amused excitement.",
+      "originalMeta": {
+        "width": 128,
+        "height": 640,
+        "columns": 2,
+        "rows": 10,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      "faceBbox": [
+        38,
+        29,
+        40,
+        44
+      ],
+      "mirrorOf": "default"
+    },
+    "portraits_upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Compatibility/DSVFlowerQueensCrown/Portraits/NadiaSBV.png",
+      "label": "Portraits Upstream Default",
+      "outfit": "Match tile 0 from NadiaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn the shoulders right and have the eyes look back toward the viewer. A soft smile reads as someone about to start a conversation.",
+      "expression": "Yawn, curious appraisal, past-midnight fatigue, amused excitement.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "faceBbox": [
+        38,
+        29,
+        40,
+        44
+      ]
+    },
+    "nadiasbvwithairpuff": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/NadiaSBV/NadiaSBVwithairpuff.png",
+      "label": "Nadiasbvwithairpuff",
+      "outfit": "Match tile 0 from NadiaSBVwithairpuff.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn the shoulders right and have the eyes look back toward the viewer. A soft smile reads as someone about to start a conversation.",
+      "expression": "Yawn, curious appraisal, past-midnight fatigue, amused excitement.",
+      "originalMeta": {
+        "width": 128,
+        "height": 448,
+        "columns": 2,
+        "rows": 7,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "faceBbox": [
+        38,
+        29,
+        40,
+        44
+      ]
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Quiet evening glamour with a relaxed silhouette and a warmly deliberate look over her shoulder.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the open eyes steady and rest the dark lips."
+      },
+      "1": {
+        "label": "Warm smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Raise the mouth corners and show the upper teeth."
+      },
+      "2": {
+        "label": "Worry",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Raise the inner brows and let the lower lip drop slightly."
+      },
+      "3": {
+        "label": "Alarm",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes wide under tense brows and show clenched teeth."
+      },
+      "4": {
+        "label": "Laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes, raise the cheeks and open a broad grin."
+      },
+      "5": {
+        "label": "Stern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Draw the brows down and keep the mouth dark and tight."
+      },
+      "6": {
+        "label": "Closed-eye grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes softly and show teeth in a warm smile."
+      },
+      "7": {
+        "label": "Worried smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brow and show teeth in a short uneasy smile."
+      },
+      "8": {
+        "label": "Bright grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes open and raise the corners of a toothy smile."
+      },
+      "9": {
+        "label": "Wink",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close one eye, keep the other open and show the upper teeth."
+      },
+      "10": {
+        "label": "Irritated",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the brows and keep the lips firm and slightly open."
+      },
+      "11": {
+        "label": "Concerned gaze",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and part the lips in a small frown."
+      },
+      "12": {
+        "label": "Eyes closed",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes and round the lips slightly."
+      },
+      "13": {
+        "label": "Tired look",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the eyelids far down and open the mouth a little."
+      },
+      "14": {
+        "label": "Startled",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Widen the pupils and open the mouth into a dark oval."
+      },
+      "15": {
+        "label": "Speaking in alarm",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes wide and show a narrow strip of upper teeth."
+      },
+      "16": {
+        "label": "Disbelief",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Glance up and aside with widened eyes and an open, tense mouth."
+      },
+      "17": {
+        "label": "Dazed",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the eyes upward under tense brows and keep a small open mouth."
+      },
+      "18": {
+        "label": "Distress",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Add subdued pink cheek shading and keep the lifted brows and tense, open lips."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/nadia.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "NadiaSBV/NadiaSBV",
+      "DisplayName": "{{i18n:Name.Nadia}}",
+      "BirthSeason": "summer",
+      "BirthDay": 6,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": false,
+      "CanSocialize": false,
+      "Calendar": "HiddenUntilMet",
+      "SocialTab": "HiddenUntilMet",
+      "IntroductionsQuest": false,
+      "ItemDeliveryQuests": false,
+      "PerfectionScore": false,
+      "WinterStarParticipant": false,
+      "EndSlideShow": "TrailingGroup",
+      "FriendsAndFamily": {
+        "EzraSBV": "{{i18n:NPC_Relationships.NadiaBrother}}"
+      },
+      "DumpsterDiveEmote": 32,
+      "DumpsterDiveFriendshipEffect": 10,
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_SunberryWarpRoom",
+          "Tile": {
+            "X": 8,
+            "Y": 4
+          },
+          "Direction": "down"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/Compatibility/DSVFlowerQueensCrown.json",
+        "LogName": "Nadia FQC Queen Art",
+        "Action": "EditImage",
+        "Target": "Portraits/NadiaSBV, Characters/NadiaSBV",
+        "FromFile": "Assets/Compatibility/DSVFlowerQueensCrown/{{Target}}.png",
+        "Priority": "Late",
+        "When": {
+          "HasMod": "DSV.Core",
+          "DSV.Core/FlowerQueen |contains= NadiaSBV": true
+        },
+        "Update": "OnLocationChange"
+      }
+    ],
+    "bio": "Chị hoặc em gái Ezra theo nhãn sister. Quen đời sống thành phố, thích hàng quán, có ảnh riêng với Airpuff.",
+    "appearance": "Tóc nâu hạt dẻ xoăn rộng, da nâu ấm, mắt nâu, áo tím than cổ cao.",
+    "pose": "Xoay nửa thân sang phải, mắt nhìn trở lại với cười nhỏ và vai nâng nhẹ như vừa bắt chuyện.",
+    "expressions": "Ngáp mệt, tò mò khi gặp người quen, cười háo hức, thoáng ngập ngừng. Slot có Airpuff tách bố cục.",
+    "outfitNotes": "Default. NadiaSBVwithairpuff giữ vị trí Airpuff theo slot gốc; đối chiếu vương miện tương thích riêng.",
+    "dialogueEvidence": "Nadia.Dialogue.Introduction, Nadia.Dialogue.Mon, NPC_Relationships.NadiaBrother",
+    "vietnameseVoice": "Mình – cậu, gọi Ezra khi chưa rõ thứ bậc anh em.",
+    "assetRouting": [
+      "`Portraits/NadiaSBV` qua DSVFlowerQueensCrown.json.",
+      "`Portraits/NadiaSBV/NadiaSBV` qua ImageLoads.json.",
+      "Đọc rule kích hoạt hoặc xác nhận event trong game trước khi tạo override cho PNG phụ. Để nguồn upstream cung cấp biến thể chờ duyệt."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Nadia (Sunberry Village) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Nadia's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Nadia (Sunberry Village)\n- Body Pose: Turn the shoulders toward screen-right and let her face return gently, keeping the chin level and the nearer chestnut curl behind her shoulder.\n- Arms & Hands: Leave both hands outside the crop, letting the large curl, exposed sleeve edge and high collar define the upper silhouette.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Softly full natural curves. Dark matte cloth follows the rounded bust beneath the high collar with a gentle shaped seam.\n- Personality feel: Chị hoặc em gái Ezra theo nhãn sister. Quen đời sống thành phố, thích hàng quán, có ảnh riêng với Airpuff.\n- Archetype: Quiet evening glamour with a relaxed silhouette and a warmly deliberate look over her shoulder.\n- Hairstyle: Wide chestnut curls with broad highlights and one curl resting behind the exposed shoulder.\n- Expression: Give her a sidelong glance with warm brown eyes and a small, slowly rising, half-parted smile.\n- Face & Body: Warm brown skin, chestnut eyes, mature softly rounded cheeks and large chestnut curls. Preserve the high dark-purple collar and easy softness of her smile.\n- Outfit (Default — spritesheet-faithful colors): Fitted midnight-purple sleeveless top with a high folded collar, shaped upper seam and one clean patch of exposed shoulder beneath the wide curls.\n- Accessories: Let the large curls and sculpted dark collar remain the focal details.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Nadia master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Nadia. Expression degrees for this character. Yawn, curious appraisal, past-midnight fatigue, amused excitement.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

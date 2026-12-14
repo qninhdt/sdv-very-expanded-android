@@ -223,7 +223,7 @@ internal static partial class FastMapCache
                         if (tile is StaticTile st)
                         {
                             short sIdx = sheetIndex[st.TileSheet];
-                            if (st.BlendMode == BlendMode.Alpha && st.Properties.Count == 0)
+                            if (st.BlendMode == BlendMode.Alpha && CountEffectiveTileProperties(st.Properties) == 0)
                             {
                                 pw.Write(TileTagStaticSimple);
                                 pw.Write(sIdx);
@@ -235,7 +235,7 @@ internal static partial class FastMapCache
                                 pw.Write(sIdx);
                                 pw.Write(st.TileIndex);
                                 pw.Write((byte)st.BlendMode);
-                                WriteProperties(pw, st.Properties, Intern);
+                                WriteTileProperties(pw, st.Properties, Intern);
                             }
                         }
                         else if (tile is AnimatedTile at)
@@ -250,9 +250,9 @@ internal static partial class FastMapCache
                                 pw.Write(sheetIndex[ft.TileSheet]);
                                 pw.Write(ft.TileIndex);
                                 pw.Write((byte)ft.BlendMode);
-                                WriteProperties(pw, ft.Properties, Intern);
+                                WriteTileProperties(pw, ft.Properties, Intern);
                             }
-                            WriteProperties(pw, at.Properties, Intern);
+                            WriteTileProperties(pw, at.Properties, Intern);
                         }
                         else
                         {
@@ -376,7 +376,7 @@ internal static partial class FastMapCache
         }
     }
 
-    private static Map DecodeMap(ReadOnlySpan<byte> bytes)
+    internal static Map DecodeMap(ReadOnlySpan<byte> bytes)
     {
         var r = new SpanReader(bytes);
 
@@ -479,7 +479,7 @@ internal static partial class FastMapCache
                     int tIdx = r.ReadInt32();
                     var blend = (BlendMode)r.ReadByte();
                     var st = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
-                    ReadPropertiesFast(ref r, st.Properties, strings);
+                    ReadTilePropertiesFast(ref r, st.Properties, strings);
                     tile = st;
                 }
                 else if (tag == TileTagAnimated)
@@ -493,11 +493,11 @@ internal static partial class FastMapCache
                         int tIdx = r.ReadInt32();
                         var blend = (BlendMode)r.ReadByte();
                         var ft = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
-                        ReadPropertiesFast(ref r, ft.Properties, strings);
+                        ReadTilePropertiesFast(ref r, ft.Properties, strings);
                         frames[f] = ft;
                     }
                     var at = CreateAnimatedTileFast(layer, frames, interval);
-                    ReadPropertiesFast(ref r, at.Properties, strings);
+                    ReadTilePropertiesFast(ref r, at.Properties, strings);
                     tile = at;
                 }
                 else
@@ -524,6 +524,118 @@ internal static partial class FastMapCache
         }
 
         return map;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool IsDefaultNoOpTileTransform(string key, object? raw)
+    {
+        if (key != "@Flip" && key != "@Rotation")
+            return false;
+        return raw is int iv ? iv == 0 : raw is string sv && sv == "0";
+    }
+
+    private static int CountEffectiveTileProperties(IPropertyCollection props)
+    {
+        int count = props.Count;
+        if (count == 0)
+            return 0;
+        int effective = 0;
+        foreach (KeyValuePair<string, PropertyValue> kv in props)
+        {
+            object? raw = kv.Value != null ? GetPropertyValueObject(kv.Value) : null;
+            if (!IsDefaultNoOpTileTransform(kv.Key, raw))
+                effective++;
+        }
+        return effective;
+    }
+
+    private static void WriteTileProperties(BinaryWriter w, IPropertyCollection props, Func<string?, int> intern)
+    {
+        int effective = CountEffectiveTileProperties(props);
+        w.Write(effective);
+        if (effective == 0)
+            return;
+        foreach (KeyValuePair<string, PropertyValue> kv in props)
+        {
+            object? raw = kv.Value != null ? GetPropertyValueObject(kv.Value) : null;
+            if (IsDefaultNoOpTileTransform(kv.Key, raw))
+                continue;
+            w.Write(intern(kv.Key));
+            if (raw is bool b)
+            {
+                w.Write(PropTypeBool);
+                w.Write(b);
+            }
+            else if (raw is int iv)
+            {
+                w.Write(PropTypeInt);
+                w.Write(iv);
+            }
+            else if (raw is float fv)
+            {
+                w.Write(PropTypeFloat);
+                w.Write(fv);
+            }
+            else
+            {
+                w.Write(PropTypeString);
+                w.Write(intern(raw?.ToString()));
+            }
+        }
+    }
+
+    private static void ReadTilePropertiesFast(ref SpanReader r, IPropertyCollection props, string[] strings)
+    {
+        int count = r.ReadInt32();
+        if (count == 0)
+            return;
+
+        // 99.3% of modded TMX tiles only carry no-op @Flip=0 / @Rotation=0 properties.
+        // Skipping them avoids allocating Dictionary buckets/entries + 2 PropertyValues per tile
+        // (saving >150 MB of live heap/GC churn) AND keeps WorldRenderOptimizer on its fast path!
+        bool capacityEnsured = false;
+        for (int i = 0; i < count; i++)
+        {
+            string key = strings[r.ReadInt32()];
+            byte typeTag = r.ReadByte();
+            bool isTransformKey = key.Length is 5 or 9 && (key == "@Flip" || key == "@Rotation");
+            PropertyValue val;
+            switch (typeTag)
+            {
+                case PropTypeBool:
+                    val = new PropertyValue(r.ReadBoolean());
+                    break;
+                case PropTypeInt:
+                {
+                    int iv = r.ReadInt32();
+                    if (isTransformKey && iv == 0)
+                        continue;
+                    val = new PropertyValue(iv);
+                    break;
+                }
+                case PropTypeFloat:
+                    val = new PropertyValue(r.ReadSingle());
+                    break;
+                case PropTypeString:
+                {
+                    int sIdx = r.ReadInt32();
+                    string? sv = sIdx < 0 ? null : strings[sIdx];
+                    if (isTransformKey && sv == "0")
+                        continue;
+                    val = new PropertyValue(sv);
+                    break;
+                }
+                default:
+                    throw new InvalidDataException($"Unknown property type tag: {typeTag}");
+            }
+            if (!capacityEnsured)
+            {
+                capacityEnsured = true;
+                if (props is PropertyCollection dict)
+                    dict.EnsureCapacity(count - i);
+            }
+            props[key] = val;
+        }
     }
 
     private static void WriteProperties(BinaryWriter w, IPropertyCollection props, Func<string?, int> intern)

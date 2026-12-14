@@ -32,8 +32,8 @@ internal static class SmapiAdbBridge
     /// <summary>The file that queues one console command per line.</summary>
     public const string CommandFileName = "adb-commands.txt";
 
-    /// <summary>Minimum time between queue checks, to keep per-frame file I/O negligible.</summary>
-    private const int PollIntervalMilliseconds = 100;
+    /// <summary>Minimum time between queue checks on the background timer (never runs FUSE stat() on the main thread).</summary>
+    private const int PollIntervalMilliseconds = 500;
 
     /// <summary>Whether the poller has been registered.</summary>
     private static bool IsInitialized;
@@ -41,8 +41,10 @@ internal static class SmapiAdbBridge
     /// <summary>How many bytes of the command file have already been consumed.</summary>
     private static long ReadOffset;
 
-    /// <summary>Throttles the file check.</summary>
-    private static readonly Stopwatch PollTimer = Stopwatch.StartNew();
+    /// <summary>Background timer polling the command file off the game loop thread.</summary>
+    private static System.Threading.Timer? PollTimer;
+
+    private static int PollInProgress;
 
 
     /*********
@@ -55,7 +57,7 @@ internal static class SmapiAdbBridge
     /*********
     ** Public methods
     *********/
-    /// <summary>Start watching the command file. Safe to call multiple times.</summary>
+    /// <summary>Start watching the command file on a background timer. Safe to call multiple times.</summary>
     public static void Initialize()
     {
         if (IsInitialized)
@@ -68,9 +70,9 @@ internal static class SmapiAdbBridge
             File.WriteAllText(CommandFilePath, string.Empty);
             ReadOffset = 0;
 
-            AndroidGameLoopManager.RegisterOnGameUpdating(OnGameUpdating);
-            Android.Util.Log.Info(LogTag, $"Watching '{CommandFilePath}' for console commands.");
-            SCore.Instance?.SMAPIMonitor.Log($"ADB command bridge watching '{CommandFilePath}'.", LogLevel.Trace);
+            PollTimer = new System.Threading.Timer(OnBackgroundPoll, null, PollIntervalMilliseconds, PollIntervalMilliseconds);
+            Android.Util.Log.Info(LogTag, $"Watching '{CommandFilePath}' for console commands (background timer).");
+            SCore.Instance?.SMAPIMonitor.Log($"ADB command bridge watching '{CommandFilePath}' (background).", LogLevel.Trace);
         }
         catch (Exception ex)
         {
@@ -83,17 +85,18 @@ internal static class SmapiAdbBridge
     /*********
     ** Private methods
     *********/
-    /// <summary>Called on the main thread every game tick; consumes new command lines.</summary>
-    /// <param name="gameTime">The game timing state.</param>
-    /// <returns>Always false, so the normal game update still runs.</returns>
-    private static bool OnGameUpdating(GameTime gameTime)
+    private static void OnBackgroundPoll(object? state)
     {
-        if (PollTimer.ElapsedMilliseconds < PollIntervalMilliseconds)
-            return false;
-
-        PollTimer.Restart();
-        PollCommands();
-        return false;
+        if (System.Threading.Interlocked.Exchange(ref PollInProgress, 1) != 0)
+            return;
+        try
+        {
+            PollCommands();
+        }
+        finally
+        {
+            System.Threading.Interlocked.Exchange(ref PollInProgress, 0);
+        }
     }
 
     /// <summary>Read and dispatch any complete lines appended to the command file.</summary>

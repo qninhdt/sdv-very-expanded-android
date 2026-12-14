@@ -1,0 +1,366 @@
+{
+  "id": "maia",
+  "name": "Maia",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "MaiaSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Làm cùng Silas ở lò rèn, mẹ Amina và con Jumana. Hay mệt vì việc, sẵn sàng giúp Ari bê hàng và thường nói ít.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Quiet forge glamour with a side-glance from an upright head and a softer teasing smile.",
+    "hair": "Near-black side-parted hair gathered into a low braid, resting on the screen-left shoulder by gravity.",
+    "bodyAndFace": "Warm brown skin, clear olive-green eyes, gently arched dark brows and a soft adult jaw. Keep her signature dark braid and add muted berry lips.",
+    "pose": "Sit upright with relaxed, nearly level shoulders and turn her face toward screen-right. Raise her chin gently and look back sideways.",
+    "expressions": [
+      "Glance sideways through soft lashes with olive-green eyes, one lifted eyebrow and a slow smile with barely parted lips."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/maia_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Natural medium-full curves. Emerald cloth lies smoothly and the low scoop follows a soft rounded upper arc.",
+    "bustSize": "Natural medium-full curves."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/MaiaSBV/MaiaSBV.png",
+      "label": "Default",
+      "outfit": "Fitted emerald forge top with substantial straps, a low rounded scoop and softly bound edges beneath the familiar dark braid.",
+      "accessories": "Keep source-visible details subtle and let the heavy braid carry the shoulder accent.",
+      "hairStyle": "Near-black side-parted hair gathered into a low braid, resting on the screen-left shoulder by gravity.",
+      "bodyPose": "Sit upright with relaxed, nearly level shoulders and turn her face toward screen-right. Raise her chin gently and look back sideways.",
+      "expression": "Glance sideways through soft lashes with olive-green eyes, one lifted eyebrow and a slow smile with barely parted lips.",
+      "originalMeta": {
+        "width": 128,
+        "height": 384,
+        "columns": 2,
+        "rows": 6,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "generationModel": "reli/gpt-image-2",
+      "handPose": "Keep both hands, wrists and elbows outside the crop. Let the heavy braid rest untouched against the screen-left shoulder.",
+      "bust": "Natural medium-full curves. Emerald cloth lies smoothly and the low scoop follows a soft rounded upper arc.",
+      "faceBbox": [
+        56,
+        23,
+        40,
+        44
+      ]
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/MaiaSBV/MaiaSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from MaiaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her strong shoulders a quarter turn and look directly past the nearer shoulder. Keep the low black braid clear of the chin.",
+      "expression": "Brown eyes meet the viewer under a slightly lifted brow, with a restrained, teasing half smile.",
+      "originalMeta": {
+        "width": 128,
+        "height": 384,
+        "columns": 2,
+        "rows": 6,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "faceBbox": [
+        56,
+        23,
+        40,
+        44
+      ],
+      "mirrorOf": "default"
+    },
+    "portraits_upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Compatibility/DSVFlowerQueensCrown/Portraits/MaiaSBV.png",
+      "label": "Portraits Upstream Default",
+      "outfit": "Match tile 0 from MaiaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Turn her strong shoulders a quarter turn and look directly past the nearer shoulder. Keep the low black braid clear of the chin.",
+      "expression": "Brown eyes meet the viewer under a slightly lifted brow, with a restrained, teasing half smile.",
+      "originalMeta": {
+        "width": 128,
+        "height": 384,
+        "columns": 2,
+        "rows": 6,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "faceBbox": [
+        49,
+        29,
+        40,
+        43
+      ]
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Quiet forge glamour with a side-glance from an upright head and a softer teasing smile.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Look slightly aside with level brows and a closed mouth."
+      },
+      "1": {
+        "label": "Laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes and open into a broad smile."
+      },
+      "2": {
+        "label": "Subdued",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lower the lids and keep a slight frown."
+      },
+      "3": {
+        "label": "Winking laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Leave one eye open and show teeth in a broad grin."
+      },
+      "4": {
+        "label": "Concern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and leave the small lips softly open."
+      },
+      "5": {
+        "label": "Guarded",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Narrow the sideward gaze and keep the lips pressed."
+      },
+      "6": {
+        "label": "Dry amusement",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the sideward eyes half-lidded and lift one corner of the mouth."
+      },
+      "7": {
+        "label": "Uncertain",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Shift the gaze with one brow raised and slightly part the lips."
+      },
+      "8": {
+        "label": "Uneasy",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Draw the eyebrows up and let the short mouth fall into a frown."
+      },
+      "9": {
+        "label": "Open grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the cheeks and show a full line of teeth beneath relaxed eyes."
+      },
+      "10": {
+        "label": "Tense grin",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and hold a wide, slightly strained toothy smile."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/maia.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "MaiaSBV/MaiaSBV",
+      "DisplayName": "{{i18n:Name.Maia}}",
+      "BirthSeason": "fall",
+      "BirthDay": 10,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Shy",
+      "Optimism": "Neutral",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "UnknownUntilMet",
+      "IntroductionsQuest": true,
+      "ItemDeliveryQuests": "RANDOM 0.08",
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "MainGroup",
+      "FriendsAndFamily": {
+        "AminaSBV": "{{i18n:NPC_Relationships.MaiaDaughter}}",
+        "JumanaSBV": "{{i18n:NPC_Relationships.MaiaMom}}"
+      },
+      "DumpsterDiveEmote": 40,
+      "DumpsterDiveFriendshipEffect": 0,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_IronBar",
+          "ItemId": "(O)335",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_GoldBar",
+          "ItemId": "(O)336",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_IridiumBar",
+          "ItemId": "(O)337",
+          "MinStack": 1,
+          "MaxStack": 4,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_ObsidianEdge",
+          "ItemId": "(W)8",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_SunberryGeode",
+          "ItemId": "skellady.SBVCP_SunberryGeode",
+          "MinStack": 2,
+          "MaxStack": 5,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_MaiaHouse",
+          "Tile": {
+            "X": 27,
+            "Y": 5
+          },
+          "Direction": "left"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/Compatibility/DSVFlowerQueensCrown.json",
+        "LogName": "Maia FQC Queen Art",
+        "Action": "EditImage",
+        "Target": "Portraits/MaiaSBV, Characters/MaiaSBV",
+        "FromFile": "Assets/Compatibility/DSVFlowerQueensCrown/{{Target}}.png",
+        "Priority": "Late",
+        "When": {
+          "HasMod": "DSV.Core",
+          "DSV.Core/FlowerQueen |contains= MaiaSBV": true
+        },
+        "Update": "OnLocationChange"
+      }
+    ],
+    "bio": "Làm cùng Silas ở lò rèn, mẹ Amina và con Jumana. Hay mệt vì việc, sẵn sàng giúp Ari bê hàng và thường nói ít.",
+    "appearance": "Da nâu ấm, tóc đen ngôi lệch gom thấp ở vai, mắt lục, áo xanh cổ vừa, chân mày đậm.",
+    "pose": "Ba phần tư hơi cúi cằm, vai chắc như vừa ngẩng lên khỏi bàn làm việc, khóe miệng thư giãn.",
+    "expressions": "Tỉnh táo, mỏi mắt, ít cười, nhăn mặt vì mỏi lưng. Tách mệt và buồn bằng độ mở mi và chân mày.",
+    "outfitNotes": "Default là ảnh sinh hoạt. Vương miện ngày lễ là lớp tương thích, phải đọc rule trước khi đưa vào.",
+    "dialogueEvidence": "Maia.Dialogue.Introduction, Maia.Dialogue.Fri, NPC_Relationships.MaiaDaughter",
+    "vietnameseVoice": "Tôi – cậu, mẹ – con với Amina. Câu thoại mệt gọn, cảm ơn kín đáo.",
+    "assetRouting": [
+      "`Portraits/MaiaSBV` qua DSVFlowerQueensCrown.json.",
+      "`Portraits/MaiaSBV/MaiaSBV` qua ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Maia (Sunberry Village) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Maia's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Maia (Sunberry Village)\n- Body Pose: Sit upright with relaxed, nearly level shoulders and turn her face toward screen-right. Raise her chin gently and look back sideways.\n- Arms & Hands: Keep both hands, wrists and elbows outside the crop. Let the heavy braid rest untouched against the screen-left shoulder.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Natural medium-full curves. Emerald cloth lies smoothly and the low scoop follows a soft rounded upper arc.\n- Personality feel: Làm cùng Silas ở lò rèn, mẹ Amina và con Jumana. Hay mệt vì việc, sẵn sàng giúp Ari bê hàng và thường nói ít.\n- Archetype: Quiet forge glamour with a side-glance from an upright head and a softer teasing smile.\n- Hairstyle: Near-black side-parted hair gathered into a low braid, resting on the screen-left shoulder by gravity.\n- Expression: Glance sideways through soft lashes with olive-green eyes, one lifted eyebrow and a slow smile with barely parted lips.\n- Face & Body: Warm brown skin, clear olive-green eyes, gently arched dark brows and a soft adult jaw. Keep her signature dark braid and add muted berry lips.\n- Outfit (Default — spritesheet-faithful colors): Fitted emerald forge top with substantial straps, a low rounded scoop and softly bound edges beneath the familiar dark braid.\n- Accessories: Keep source-visible details subtle and let the heavy braid carry the shoulder accent.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Maia master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Maia. Expression degrees for this character. Focused, tired lids, reserved warmth, a mild pained frown after heavy work.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

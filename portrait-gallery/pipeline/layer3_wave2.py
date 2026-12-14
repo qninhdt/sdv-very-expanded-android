@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import base64
 import concurrent.futures
+import hashlib
 import json
 import shutil
 import subprocess
@@ -348,7 +349,12 @@ def run_stage_2b_one(
         parent_img = out_root / "subbases" / f"{group}_{npc_id}_{outfit}_s{parent_slot:03d}.png"
         if not parent_img.is_file():
             return {"key": f"{sid}#p{parent_slot}", "ok": False, "error": f"missing parent subbase {parent_img}"}
-        parent_bbox = track_subbase_bbox(master_l2, parent_img, base_bbox, max_shift=10)
+        reviewed_bboxes = d["outfits"].get(outfit, {}).get("subBaseFaceBboxes", {})
+        reviewed = reviewed_bboxes.get(str(parent_slot))
+        if reviewed and hashlib.sha256(parent_img.read_bytes()).hexdigest() == reviewed["sha256"]:
+            parent_bbox = reviewed["bbox"]
+        else:
+            parent_bbox = track_subbase_bbox(master_l2, parent_img, base_bbox, max_shift=10)
 
     padded_bbox = list(expand_bbox(tuple(parent_bbox), pad_px))
     es_slots = d["expressionSet"]["slots"]

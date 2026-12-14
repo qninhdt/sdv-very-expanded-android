@@ -1,0 +1,582 @@
+{
+  "id": "jumana",
+  "name": "Jumana",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "JumanaSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Bà ngoại Amina và mẹ Maia, bán hoa ở Sunberry. Bà đi hái hoa rừng, hỏi Elias nhận cây và trông đợi làm vườn với Miyoung.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Warm mature glamour with a poised neckline and a slow smile beneath the flowers.",
+    "hair": "Short purple-gray hair shaped close at the temples and swept away from the small flower cluster.",
+    "bodyAndFace": "Honey-brown skin, gentle mature smile lines and soft eyes. Preserve her visibly mature features, silver-purple hair and the original flowers beside her temple.",
+    "pose": "Turn her plum-covered shoulder away in an upright seated pose, lift the chin just a little and bring her gaze back toward the viewer.",
+    "expressions": [
+      "Make her warm eyes narrow softly through mature smile lines and give her a small, confidently teasing smile."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/jumana_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Natural mature fullness. Plum cloth contours through the upper bust while the overlapping neckline remains softly structured.",
+    "bustSize": "Natural mature fullness."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV_spring.png",
+      "label": "Default",
+      "outfit": "Plum top with a gently dipped wrap collar and fitted upper seams, keeping the purple-gray hair and temple flowers as the focus.",
+      "accessories": "Retain the source flower cluster beside her temple and the original plum accent.",
+      "hairStyle": "Short purple-gray hair shaped close at the temples and swept away from the small flower cluster.",
+      "bodyPose": "Turn her plum-covered shoulder away in an upright seated pose, lift the chin just a little and bring her gaze back toward the viewer.",
+      "expression": "Make her warm eyes narrow softly through mature smile lines and give her a small, confidently teasing smile.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "handPose": "Rest two fingers against a folded outer edge below the flower, leaving her cheek and the neckline silhouette fully readable.",
+      "bust": "Natural mature fullness. Plum cloth contours through the upper bust while the overlapping neckline remains softly structured.",
+      "faceBbox": [
+        40,
+        31,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "6": {
+          "bbox": [
+            43,
+            31,
+            40,
+            41
+          ],
+          "sha256": "dc4127b36182b9a501f4954572e603698cb17fc5b08b1e9cecf0fef7693e99fe"
+        }
+      }
+    },
+    "spring": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV_spring.png",
+      "label": "Spring",
+      "outfit": "Match tile 0 from JumanaSBV_spring.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Near frontal with a small head tilt, looking directly at the visitor as she welcomes them to her shop. Keep the shaping and age cues around the eyes and cheeks.",
+      "expression": "Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "faceBbox": [
+        40,
+        31,
+        40,
+        40
+      ],
+      "mirrorOf": "default"
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from JumanaSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Near frontal with a small head tilt, looking directly at the visitor as she welcomes them to her shop. Keep the shaping and age cues around the eyes and cheeks.",
+      "expression": "Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "faceBbox": [
+        40,
+        31,
+        40,
+        40
+      ],
+      "mirrorOf": "default"
+    },
+    "fall": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV_fall.png",
+      "label": "Fall",
+      "outfit": "Match tile 0 from JumanaSBV_fall.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Near frontal with a small head tilt, looking directly at the visitor as she welcomes them to her shop. Keep the shaping and age cues around the eyes and cheeks.",
+      "expression": "Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "faceBbox": [
+        33,
+        31,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "6": {
+          "bbox": [
+            38,
+            31,
+            43,
+            40
+          ],
+          "sha256": "a3f1497bc7b15b13516665693fd3385d6311aa9bb4053676432a67db64650019"
+        }
+      }
+    },
+    "summer": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV_summer.png",
+      "label": "Summer",
+      "outfit": "Match tile 0 from JumanaSBV_summer.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Near frontal with a small head tilt, looking directly at the visitor as she welcomes them to her shop. Keep the shaping and age cues around the eyes and cheeks.",
+      "expression": "Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "faceBbox": [
+        35,
+        30,
+        43,
+        44
+      ],
+      "subBaseFaceBboxes": {
+        "6": {
+          "bbox": [
+            38,
+            31,
+            43,
+            40
+          ],
+          "sha256": "ce737512a07c493c6b4c025e3f5558a5ea1760da52487057694b9b3bb8ed3cf0"
+        }
+      }
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/JumanaSBV/JumanaSBV_winter.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from JumanaSBV_winter.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Near frontal with a small head tilt, looking directly at the visitor as she welcomes them to her shop. Keep the shaping and age cues around the eyes and cheeks.",
+      "expression": "Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.",
+      "originalMeta": {
+        "width": 128,
+        "height": 320,
+        "columns": 2,
+        "rows": 5,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "faceBbox": [
+        39,
+        31,
+        40,
+        40
+      ],
+      "subBaseFaceBboxes": {
+        "6": {
+          "bbox": [
+            37,
+            32,
+            43,
+            39
+          ],
+          "sha256": "eee28b52599bb5cf6744095d50f8e5a5611b47742629e82b8b37f05c833f9afc"
+        }
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Warm mature glamour with a poised neckline and a slow smile beneath the flowers.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Relax the brows and keep a soft, small closed smile."
+      },
+      "1": {
+        "label": "Closed-eye smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into a gentle smile and keep the lips closed."
+      },
+      "2": {
+        "label": "Concern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows and open the eyes with a small downturned mouth."
+      },
+      "3": {
+        "label": "Gentle laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes, raise the cheeks and curve the small mouth up."
+      },
+      "4": {
+        "label": "Tender concern",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes and raise the inner brows, with a subdued smile."
+      },
+      "5": {
+        "label": "Quiet gaze",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the open gaze level and let the lips settle into a small line."
+      },
+      "6": {
+        "label": "Covered smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes and retain the fingers gently covering the smile."
+      },
+      "7": {
+        "label": "Uneasy covered smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes closed, pull the inner brows up with concern, and preserve the fingers covering the mouth."
+      },
+      "8": {
+        "label": "Contemplation",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Shift the sideward gaze slightly and keep the short restrained mouth."
+      },
+      "9": {
+        "label": "Worried gaze",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Lift the inner brows, look aside and leave a short downturned mouth."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/jumana.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "JumanaSBV/JumanaSBV",
+      "DisplayName": "{{i18n:Name.Jumana}}",
+      "BirthSeason": "spring",
+      "BirthDay": 27,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "UnknownUntilMet",
+      "IntroductionsQuest": true,
+      "ItemDeliveryQuests": "RANDOM 0.08",
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "MainGroup",
+      "FriendsAndFamily": {
+        "MaiaSBV": "{{i18n:NPC_Relationships.JumanaDaughter}}",
+        "AminaSBV": "{{i18n:NPC_Relationships.JumanaGranddaughter}}"
+      },
+      "DumpsterDiveEmote": 28,
+      "DumpsterDiveFriendshipEffect": 0,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_Bouquet",
+          "ItemId": "(O)458",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_HyacinthSeeds",
+          "ItemId": "skellady.SBVCP_HyacinthSeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_ArfajSeeds",
+          "ItemId": "skellady.SBVCP_ArfajSeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_CyclamenSeeds",
+          "ItemId": "skellady.SBVCP_CyclamenSeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_CallaLilySeeds",
+          "ItemId": "skellady.SBVCP_CallaLilySeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_SpeedwellSeeds",
+          "ItemId": "skellady.SBVCP_SpeedwellSeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_WildMustardSeeds",
+          "ItemId": "skellady.SBVCP_WildMustardSeeds",
+          "MinStack": 5,
+          "MaxStack": 10,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_Arfaj",
+          "ItemId": "skellady.SBVCP_Arfaj",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_Hyacinth",
+          "ItemId": "skellady.SBVCP_Hyacinth",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_Sunflower",
+          "ItemId": "(O)421",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Appearance": [
+        {
+          "Id": "skellady.SBV.CPJumanaSpring",
+          "Condition": "LOCATION_SEASON Here Spring",
+          "Portrait": "Portraits/JumanaSBV/JumanaSBV_Spring",
+          "Sprite": "Characters/JumanaSBV/JumanaSBV_Spring",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPJumanaSummer",
+          "Condition": "LOCATION_SEASON Here Summer",
+          "Portrait": "Portraits/JumanaSBV/JumanaSBV_Summer",
+          "Sprite": "Characters/JumanaSBV/JumanaSBV_Summer",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPJumanaFall",
+          "Condition": "LOCATION_SEASON Here Fall",
+          "Portrait": "Portraits/JumanaSBV/JumanaSBV_Fall",
+          "Sprite": "Characters/JumanaSBV/JumanaSBV_Fall",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        },
+        {
+          "Id": "skellady.SBV.CPJumanaWinter",
+          "Condition": "LOCATION_SEASON Here Winter",
+          "Portrait": "Portraits/JumanaSBV/JumanaSBV_Winter",
+          "Sprite": "Characters/JumanaSBV/JumanaSBV_Winter",
+          "IsIslandAttire": false,
+          "Precedence": -100,
+          "Weight": 0
+        }
+      ],
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_MaiaHouse",
+          "Tile": {
+            "X": 14,
+            "Y": 6
+          },
+          "Direction": "right"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": true
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      }
+    ],
+    "bio": "Bà ngoại Amina và mẹ Maia, bán hoa ở Sunberry. Bà đi hái hoa rừng, hỏi Elias nhận cây và trông đợi làm vườn với Miyoung.",
+    "appearance": "Da nâu mật, tóc bạc tím xám gọn, chùm hoa cạnh thái dương, áo mận kín cổ, đường cười rõ.",
+    "pose": "Gần trực diện, nghiêng nhẹ sang trái, cười như lúc chào khách qua quầy; giữ tuổi trong tóc bạc và cấu trúc mặt.",
+    "expressions": "Đón khách, tự hào về cháu, cân nhắc khi nhận cây, cười nhắm mắt. Mắt nhíu theo nếp cười, giữ tuổi qua mọi frame.",
+    "outfitNotes": "Spring làm mốc. So từng cụm hoa và kiểu áo ở default, summer, fall, winter trước khi nhân biểu cảm.",
+    "dialogueEvidence": "Jumana.Dialogue.Introduction, Jumana.Dialogue.Fri, NPC_Relationships.JumanaGranddaughter",
+    "vietnameseVoice": "Bà – cháu, nói ân cần và tách ý.",
+    "assetRouting": [
+      "`Portraits/JumanaSBV/JumanaSBV` qua ImageLoads.json.",
+      "`Portraits/JumanaSBV/JumanaSBV_Fall` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/JumanaSBV/JumanaSBV_Spring` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/JumanaSBV/JumanaSBV_Summer` qua Data/Characters Appearance, ImageLoads.json.",
+      "`Portraits/JumanaSBV/JumanaSBV_Winter` qua Data/Characters Appearance, ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Jumana (Sunberry Village) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Jumana's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Jumana (Sunberry Village)\n- Body Pose: Turn her plum-covered shoulder away in an upright seated pose, lift the chin just a little and bring her gaze back toward the viewer.\n- Arms & Hands: Rest two fingers against a folded outer edge below the flower, leaving her cheek and the neckline silhouette fully readable.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Natural mature fullness. Plum cloth contours through the upper bust while the overlapping neckline remains softly structured.\n- Personality feel: Bà ngoại Amina và mẹ Maia, bán hoa ở Sunberry. Bà đi hái hoa rừng, hỏi Elias nhận cây và trông đợi làm vườn với Miyoung.\n- Archetype: Warm mature glamour with a poised neckline and a slow smile beneath the flowers.\n- Hairstyle: Short purple-gray hair shaped close at the temples and swept away from the small flower cluster.\n- Expression: Make her warm eyes narrow softly through mature smile lines and give her a small, confidently teasing smile.\n- Face & Body: Honey-brown skin, gentle mature smile lines and soft eyes. Preserve her visibly mature features, silver-purple hair and the original flowers beside her temple.\n- Outfit (Default — spritesheet-faithful colors): Plum top with a gently dipped wrap collar and fitted upper seams, keeping the purple-gray hair and temple flowers as the focus.\n- Accessories: Retain the source flower cluster beside her temple and the original plum accent.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Jumana master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Jumana. Expression degrees for this character. Welcoming, thoughtful about a flower, quietly proud, delighted enough for her eyes to crinkle.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  },
+  "subBaseSet": {
+    "6": {
+      "label": "Hand covers smile",
+      "tier": "hard",
+      "model": "reli/gpt-image-2",
+      "bodyPose": "Keep the gentle head tilt and shoulders from the current outfit",
+      "handPose": "Bring the fingers lightly across the lips with the fingertips angled toward the opposite cheek",
+      "hairAndProp": "Keep the silver-purple hair, floral cluster and earrings from the current outfit",
+      "costumeOverride": "",
+      "expression": "Close the eyes into a warm smile while the fingers partly cover the mouth",
+      "sensualFraming": "Preserve the approved crop, outfit silhouette and bottom edge"
+    }
+  }
+}

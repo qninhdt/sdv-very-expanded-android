@@ -78,11 +78,17 @@ internal static partial class FastMapCache
             {
                 string? manifest = GetManifestPath();
                 if (manifest == null || !File.Exists(manifest))
+                {
+                    Interlocked.Exchange(ref PreloadStartedFlag, 0);
                     return;
+                }
 
                 string[] lines = File.ReadAllLines(manifest);
                 if (lines.Length == 0)
+                {
+                    Interlocked.Exchange(ref PreloadStartedFlag, 0);
                     return;
+                }
 
                 int workers = Math.Clamp(Environment.ProcessorCount / 2, 1, lowPriority ? 2 : 3);
                 int nextIndex = -1;
@@ -130,20 +136,8 @@ internal static partial class FastMapCache
 
     private static Map? ReadCachedMap(string path, string key)
     {
-        if (File.Exists(key))
-        {
-            try
-            {
-                long start = DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
-                Map disk = ReadMapFast(key);
-                if (DeepLoadProfiler.Enabled)
-                    DeepLoadProfiler.RecordLoadStage("disk+decode", start);
-                return disk;
-            }
-            catch { try { File.Delete(key); } catch { } }
-        }
-
-        // TryGet checks the active inventory's SHA-256 against the APK before selecting a sidecar.
+        // Fast path: 1,526/1,527 streamed APK maps have a precompiled .v1.xmap sidecar.
+        // Check APK inventory in-memory first to avoid 556 flash File.Exists() syscalls.
         if (ApkContent.TryGet(path, out var asset))
         {
             byte[]? rented = null;
@@ -169,6 +163,20 @@ internal static partial class FastMapCache
                     System.Buffers.ArrayPool<byte>.Shared.Return(rented);
             }
         }
+
+        if (File.Exists(key))
+        {
+            try
+            {
+                long start = DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+                Map disk = ReadMapFast(key);
+                if (DeepLoadProfiler.Enabled)
+                    DeepLoadProfiler.RecordLoadStage("disk+decode", start);
+                return disk;
+            }
+            catch { try { File.Delete(key); } catch { } }
+        }
+
         return null;
     }
 

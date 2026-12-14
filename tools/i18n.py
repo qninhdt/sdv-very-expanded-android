@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1193,13 +1193,99 @@ _RE_TYPO_HASH_MOOD = re.compile(r"#(\$[0-9]+)(?!#)|#(\$[hsuael])(?=#\$[be]#)")
 _RE_MD_BOLD = re.compile(r"(?:^|\s)\*\*[^*\n]{1,60}\*\*(?=\s|[.,!?]|$)")
 _RE_STYLE_NUM_TOK = re.compile(r"(?<![\[0-9\$])\$[0-9]+(?![0-9]*(?:g|G|\s*vàng|\s*gold|[.,]\d))")
 _RE_STYLE_MOOD_TOK = re.compile(r"\$[hsuael](?![a-zA-Z0-9])")
-_RE_STYLE_AT_TOK = re.compile(r"(?<![a-zA-Z0-9_.])@(?!\w)")
+_RE_STYLE_AT_TOK = re.compile(r"(?<![a-zA-Z0-9_])@(?!\w)")
 _RE_PCT_WORD = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:percent|phần\s+trăm)\b", re.IGNORECASE)
 _RE_HUNDRED_PCT = re.compile(r"\b(?:a\s+|one\s+)?hundred\s+(?:percent|phần\s+trăm)\b", re.IGNORECASE)
 _RE_NUM_VAL = re.compile(r"(?<![a-zA-Z0-9_])\d+(?:[.,]\d+)?%?")
 _RE_LY_WORD = re.compile(r"\b([a-z]{4,}ly)\b")
 _RE_GENDER_START = re.compile(r"(?<!\$)\$\{(?!\{)")
 _RE_MISSING_DOLLAR = re.compile(r"[^\s\d\$]\d+#\$[be]#")
+_RE_TRIGGER_T = re.compile(r"(?:#)?\$t\s+[A-Za-z0-9_.-]+(?:\s+\d+)?")
+_RE_ACTION_CMD = re.compile(r"#\$action\s+[^#_'\"|]+")
+_RE_ITEM_PCT = re.compile(r"%item\s+[^%]+%%")
+_RE_GIFT_ID = re.compile(r"\[\s*(?:(?:\([A-Z]+\)[A-Za-z0-9_.-]+|\d+)(?:\s+(?:\([A-Z]+\)[A-Za-z0-9_.-]+|\d+))*)\s*\]")
+_RE_STUCK_AT = re.compile(r"(?<![A-Za-z0-9_.])@[A-Za-zÀ-ỹ]")
+_RE_DOT_DOLLAR = re.compile(r"\.\$#\$[be]#")
+_RE_STRAY_NOTE = re.compile(r"♪")
+_RE_MAIL_BARE_CARET = re.compile(r"(?<!\$\{)\b(?:anh\^chị|chị\^anh|chú\^cô|cô\^chú|cậu\^cô|cô\^cậu|ông\^bà|chàng\^nàng)\b", re.IGNORECASE)
+_RE_MIXED_EN_SPAN = re.compile(r"(?<![A-Za-zÀ-ỹ/\\._-])([A-Za-z]+(?:['’][A-Za-z]+)?(?:\s+[A-Za-z]+(?:['’][A-Za-z]+)?){3,})(?![A-Za-zÀ-ỹ/\\._-])")
+_RE_EN_STOPWORD = re.compile(
+    r"\b(?:the|you|your|you're|is|are|was|were|she|he|her|his|that|this|with|from|for|to|of|in|on|at|not|but|and|seems|looks|appears|trying|going|have|has|had|just|what|when|where|how|why|who|did|does|don't|can't|won't|didn't|i'm|it's|she's|he's)\b",
+    re.IGNORECASE,
+)
+_RE_MID_CAP_PRONOUN = re.compile(r"(?:[a-zàáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]|,)\s+(Anh|Em|Tôi|Cậu|Chị)\b")
+_RE_MID_CAP_EXCEPT = re.compile(
+    r"(?:nước|tiếng|người|chữ|xứ|văn\s+học|môn|quyền|đế\s+chế|vương\s+quốc|vườn|tượng|bồ\s+công|thạch|hoàng|trái|quả|hội|cây|hoa|ốc)\s+Anh\b|\bAnh\s+(?:Đào|Hùng|Quốc|Túc|Vũ)\b|\bCậu\s+Bé\s+Cú\b",
+    re.IGNORECASE,
+)
+_VN_UNACCENTED_LEAD = {"nghe", "cho", "xem", "phim", "trong", "ta", "khi", "cosplay", "nhung", "cac", "nhieu", "voi"}
+_EN_TITLE_CONNECTORS = {"of", "the", "and", "a", "an", "in", "on", "at", "to", "for", "from", "by", "with", "or"}
+
+
+def _is_title_case_en_span(phrase: str) -> bool:
+    """Return True if an English span is just a Title Case game/movie/book proper name."""
+    words = phrase.split()
+    while words and words[0].lower() in _VN_UNACCENTED_LEAD:
+        words.pop(0)
+    while words and words[-1].lower() in _VN_UNACCENTED_LEAD:
+        words.pop()
+    if len(words) < 3:
+        return True
+    cap_cnt = 0
+    for i, w in enumerate(words):
+        if w[0].isupper():
+            cap_cnt += 1
+        elif w.lower() in _EN_TITLE_CONNECTORS:
+            continue
+        elif w.lower() == "do" and 0 < i < len(words) - 1 and words[i - 1][0].isupper() and words[i + 1][0].isupper():
+            continue
+        else:
+            return False
+    return cap_cnt >= 2
+_RE_ANH_NON_VOC = re.compile(
+    r"\banh\s+(?:ấy|ta|trai|chàng|họ|rể|cả|hai|ba|bạn|em|hùng|đào|quốc|túc)\b|\b(?:các|mấy|những|người|đàn|ông|thằng|chàng|vườn|trái|quả|thạch|bồ\s+công|tiếng|nước|tượng)\s+anh\b",
+    re.IGNORECASE,
+)
+_RE_PEER_CAU_CO = re.compile(r"\$\{cậu\^cô\}\$", re.IGNORECASE)
+_RE_CUNG_VOC = re.compile(r"(?<!thú )(?<!vật )(?<!con )(?<!bé )(?<!thỏ )(?<!mèo )(?<!chó )(?<!chim )(?<!cá )\b(?:cục\s+cưng|cưng(?!\s+(?:bé|nó|chiều|nựng|nhất|lắm|quá|ơi)))\b", re.IGNORECASE)
+_RE_EN_CARET_SPLIT = re.compile(r"[a-zA-Z]\^[a-zA-Z]")
+_RE_GENDERED_VI = re.compile(r"\b(?:anh|chị|chồng|vợ|trai|gái|chàng|nàng|cô|chú|đẹp\s+trai|xinh)\b", re.IGNORECASE)
+_RE_MALE_HARD_PLAYER = re.compile(
+    r"\b(?:chồng\s+(?:ơi|yêu|à|ạ)|chàng\s+nông\s+dân|anh\s+(?:chàng\s+)?nông\s+dân|anh\s+bạn(?!\s+(?:nhỏ|cùng|thân|tốt|cũ|già|mới))|ông\s+bạn(?!\s+(?:già|thân|tốt|cũ|ngư\s+dân|ơi|[A-ZÀ-Ỹ])))\b",
+    re.IGNORECASE,
+)
+_RE_FEM_HARD_PLAYER = re.compile(
+    r"\b(?:vợ\s+(?:ơi|yêu|à|ạ)|cô\s+vợ|xinh\s+gái|cô\s+(?:gái\s+)?nông\s+dân|nữ\s+thần\s+của\s+anh)\b",
+    re.IGNORECASE,
+)
+_RE_CHI_NON_PLAYER = re.compile(
+    r"\bchị\s+(?:ấy|ta|gái|dâu|em|họ|cả|hai|ba|bạn|[A-ZÀ-Ỹ][a-zà-ỹ]+)\b|\b(?:các|mấy|những|người|cô|em)\s+chị\b"
+)
+_RE_CHI_VOC = re.compile(
+    r"(?:\b(?:chào|cảm\s+ơn|cám\s+ơn|xin\s+lỗi|giúp|với|cho|của|nhờ|hỏi|nghe|gặp|tặng|biếu|bảo|nhìn|thấy|nhớ)\s+chị\b|\bchị\s+(?:ơi|à|ạ|nhé|nhỉ|đấy)\b)",
+    re.IGNORECASE,
+)
+_RE_CHUCO_NON_PLAYER = re.compile(
+    r"\b(?:chú|cô)\s+(?:ấy|ta|giáo|gái|nàng|bé|nhóc|cháu|bác|mèo|cún|chó|thỏ|chim|vịt|bướm|cá|gà|bò|lợn|heo|cừu|ngựa|hề|rùa|sóc|gấu|cáo|chuột|ếch|ong|sứa|khỉ|rồng|[A-ZÀ-Ỹ][a-zà-ỹ]+)\b|\b(?:ông|bà|anh|chị|mấy|các|những|hai|ba|người|con)\s+(?:chú|cô)\b"
+)
+_RE_CHILD_HARD_CHUCO = re.compile(
+    r"(?:\b(?:chào|cảm\s+ơn|cám\s+ơn|xin\s+lỗi|giúp|với|cho|nhờ|hỏi|nhà|tặng|biếu)\s+(?:chú|cô)\b|\b(?:chú|cô)\s+(?:ơi|à|ạ|nhé|nhỉ|có|đang|đã|sẽ|muốn|biết|thấy|nghe)\b)",
+    re.IGNORECASE,
+)
+_RE_WIZ_REF = re.compile(r"\b(?:pháp\s*sư|phù\s*thủy|rasmodia|razz|raz)\b", re.IGNORECASE)
+_RE_WIZ_MALE_CONFLICT = re.compile(
+    r"\b(?:lão\s+pháp\s*sư|ông\s+pháp\s*sư|xin\s+ông|việc\s+của\s+ông|ông\s+đừng|ông\s+Rasmodius)\b",
+    re.IGNORECASE,
+)
+_RE_SQ_GAME_TAG = re.compile(
+    r"\[(?:LocalizedText|EscapedText|ItemDisplayName|AchievementName|LocationName|MonsterName|MovieName|NumberWithCommas|PositiveAdjective|SpecialOrderName|ArticleFor|CapitalizeFirstLetter|DayOfWeek|SeasonName|FarmName|CharacterName)(?:\s+[^\]]+)?\]"
+)
+_RE_MALFORMED_BREAK = re.compile(r"(?<!#)\$[be]#|\$#[be]#|#\$[be](?!#)|#\$b\$|#e#|#b#")
+_RE_DUP_GENDER_TOK = re.compile(r"\$\{[^}]+\}\$\s*\$\{[^}]+\}\$")
+_RE_MID_PCT_NARR = re.compile(r"(?<=\S)\s+%[A-ZÀ-Ỹ][a-zà-ỹ]{2,}")
+_RE_PCT_KNOWN = re.compile(r"%(?:farm|spouse|pet|kid[12]?|adj|noun|place|time|band|book|rival|favorite|secretsanta|revealtaste|firstnameletter|fork|noturn|item|end)\b", re.IGNORECASE)
+_RE_PRICE_DOLLAR = re.compile(r"(?:\d|\})\$(?=\s|[.,!?]|$)")
+_RE_DANGLING_DOLLAR = re.compile(r"\$(?:$|#\$[be]#|\s)")
 _RE_NARR_PCT = re.compile(r"%[A-Z][^\n#$]*")
 _RE_BAN_WORD = re.compile(r"\bbạn\b")
 _RE_INTIMATE_WORD = re.compile(
@@ -1211,6 +1297,16 @@ _RE_COLLAPSE_CHAR = re.compile(r"(.)\1+", re.IGNORECASE)
 _RE_DIALOGUE_SPLIT = re.compile(r"#\$[be]#")
 _RE_VI_Q_ENDING = re.compile(r"(?:\b(?:không|chưa|chứ|sao|nhỉ|à|hả|ư|nào|đâu|ai|gì|tại\s+sao|vì\s+sao|bao\s+nhiêu|bao\s+giờ|phải\s+không|đúng\s+không))\s*\.?$", re.IGNORECASE)
 _APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
+
+
+def _extract_y_underscores(s: str) -> list[int]:
+    """Count '_' separators inside each '$y ...' choice block."""
+    res = [m.group(1).count("_") for m in re.finditer(r"\$y\s*'(.+?)'(?=\s*(?:#\$[be]#|\||$))", s)]
+    if not res and re.search(r"\$y\s*'", s):
+        m2 = re.search(r"\$y\s*'([^|]+)$", s)
+        if m2:
+            res.append(m2.group(1).count("_"))
+    return res
 
 
 def _strip_gender_split_for_len(raw_vi: str, raw_en: str) -> tuple[str, str]:
@@ -1348,16 +1444,39 @@ def cmd_lint_vi(args):
     mixed_words = [re.escape(w) for w in glossary.get("mixedEnWords", [])]
     mixed_en_re = re.compile(r"\b(?:" + "|".join(mixed_words) + r")\b", re.IGNORECASE) if mixed_words else None
 
-    child_names = {c.lower() for c, info in graph.get("characters", {}).items() if info.get("ageGroup") == "child"}
+    child_names: set[str] = set()
+    teen_names: set[str] = set()
+    elder_names: set[str] = set()
+    female_rom_names: set[str] = set()
+    female_names: set[str] = set()
+    male_names: set[str] = set()
+    all_char_names: set[str] = set()
+    char_forbid: dict[str, tuple[str | None, list[re.Pattern]]] = {}
+    for c, info in graph.get("characters", {}).items():
+        names_c = [c.lower(), *(a.lower() for a in info.get("aliases", []))]
+        all_char_names.update(names_c)
+        ag = info.get("ageGroup")
+        if ag == "child":
+            child_names.update(names_c)
+        elif ag == "teen":
+            teen_names.update(names_c)
+        elif ag == "elder":
+            elder_names.update(names_c)
+        if info.get("gender") == "female":
+            female_names.update(names_c)
+            if info.get("romanceable"):
+                female_rom_names.update(names_c)
+        elif info.get("gender") == "male":
+            male_names.update(names_c)
+        if info.get("forbiddenPatterns"):
+            rule = (
+                info.get("mod", "").lower() if info.get("scopeModOnly") else None,
+                [re.compile(p, re.IGNORECASE) for p in info.get("forbiddenPatterns", [])],
+            )
+            for nc in names_c:
+                char_forbid[nc] = rule
     child_forbid = [re.compile(p, re.IGNORECASE) for p in graph.get("ageGroupRules", {}).get("child", {}).get("forbiddenSelf", [])]
-    char_forbid = {
-        c.lower(): (
-            info.get("mod", "").lower() if info.get("scopeModOnly") else None,
-            [re.compile(p, re.IGNORECASE) for p in info.get("forbiddenPatterns", [])],
-        )
-        for c, info in graph.get("characters", {}).items()
-        if info.get("forbiddenPatterns")
-    }
+    teen_forbid = [re.compile(p, re.IGNORECASE) for p in graph.get("ageGroupRules", {}).get("teen", {}).get("forbiddenSelf", [])]
 
     en_root = I18N_ROOT / "en"
     vi_root = I18N_ROOT / "vi"
@@ -1366,6 +1485,7 @@ def cmd_lint_vi(args):
     errs: list[tuple[str, str]] = []
     warn_details: dict[str, list[str]] = defaultdict(list)
     warns: dict[str, int] = defaultdict(int)
+    marr_cung_stats: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0])  # (mod, npc) -> [cung_keys, total_marr_keys]
 
     def add_err(cat: str, msg: str):
         errs.append((cat, f"[{cat}] {msg}"))
@@ -1415,18 +1535,83 @@ def cmd_lint_vi(args):
                 if pat.search(v):
                     add_err("SLASH", f"{rel}:{k} -> {v[:90]}")
 
-            # 2. Broken gender token ${...^...} & punctuation missing '$' before mood digit
+            # 2. Broken gender token ${...^...}, duplicated ${...}$${...}$, & punctuation/syntax corruption
             for start in _RE_GENDER_START.finditer(v):
                 m = _RE_GENDER_TOK.match(v, start.start())
                 if not m or not m.group(2) or "^" not in m.group(1):
                     add_err("GENDER-TOKEN", f"{rel}:{k} -> expected '${{male^female}}$': {v[start.start():start.start() + 35]}")
+            if _RE_DUP_GENDER_TOK.search(v):
+                add_err("GENDER-TOKEN", f"{rel}:{k} -> duplicated gender token '${{...}}$${{...}}$': {v[:90]}")
             if _RE_MISSING_DOLLAR.search(v) and not (en_v and _RE_MISSING_DOLLAR.search(en_v)):
                 add_err("TOKEN-CRIT", f"{rel}:{k} -> missing '$' before expression digit: {v[:90]}")
+            if _RE_MALFORMED_BREAK.search(v) and not (en_v and _RE_MALFORMED_BREAK.search(en_v)):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> malformed dialogue break (expected '#$b#'/'#$e#'): {v[:90]}")
+            if "##" in v and not (en_v and "##" in en_v):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> stray double '##' delimiter: {v[:90]}")
+            m_mid_pct = _RE_MID_PCT_NARR.search(v)
+            if m_mid_pct and not _RE_PCT_KNOWN.search(m_mid_pct.group(0)) and not (en_v and _RE_MID_PCT_NARR.search(en_v)):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> misplaced mid-sentence narration '{m_mid_pct.group(0).strip()}': {v[:90]}")
+            v_no_gd = _RE_PRICE_DOLLAR.sub(" P ", _RE_GENDER_TOK.sub(" X ", v))
+            e_no_gd = _RE_PRICE_DOLLAR.sub(" P ", _RE_GENDER_TOK.sub(" X ", en_v)) if en_v else ""
+            if _RE_DANGLING_DOLLAR.search(v_no_gd) and not _RE_DANGLING_DOLLAR.search(e_no_gd):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> dangling '$' (missing mood digit or stray '$'): {v[-90:]}")
+            if en_v and "^^" in en_v and "^" not in v:
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> dropped '^^' paragraph break: {v[:90]}")
+            if v.count("{{") != v.count("}}"):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> unbalanced '{{{{' / '}}}}' braces: {v[:90]}")
+            if en_v and en_v.count("[") == en_v.count("]") and v.count("[") != v.count("]"):
+                add_err("TOKEN-CRIT", f"{rel}:{k} -> unbalanced '[' / ']' brackets: {v[:90]}")
+            if _RE_DOT_DOLLAR.search(v) and not (en_v and _RE_DOT_DOLLAR.search(en_v)):
+                add_err("TYPO", f"{rel}:{k} -> stray '$' before '#$b#'/'#$e#': {v[:90]}")
+            if _RE_STUCK_AT.search(v) and not (en_v and _RE_STUCK_AT.search(en_v)):
+                add_err("TYPO", f"{rel}:{k} -> missing space after '@': {v[:90]}")
+            if _RE_STRAY_NOTE.search(v) and not (en_v and _RE_STRAY_NOTE.search(en_v)):
+                add_err("TYPO", f"{rel}:{k} -> stray MT symbol '♪': {v[:90]}")
+            if v.strip() == "Comment" and (not en_v or en_v.strip().lower() != "comment"):
+                add_err("TYPO", f"{rel}:{k} -> OPUS MT placeholder 'Comment' (EN='{en_v[:60]}')")
             if _RE_MD_BOLD.search(v) and not (en_v and "**" in en_v):
                 add_err("TYPO", f"{rel}:{k} -> stray markdown bold '**' in dialogue: {v[:90]}")
 
-            # 3. Structural EN-VI token parity (non-event lines)
-            if en_v and not is_ev_file and not _EVENT_CMD_RE.search(en_v):
+            # 2b. Game-mechanic token parity: [LocalizedText ...], $t/#$t, #$action, %item ... %%, gift IDs [N]/[(O)...], $y '_' count
+            if en_v:
+                esq_tags = _RE_SQ_GAME_TAG.findall(en_v)
+                if esq_tags:
+                    vsq_tags = _RE_SQ_GAME_TAG.findall(v)
+                    if Counter(esq_tags) != Counter(vsq_tags):
+                        if not ("^" in v and "^" not in en_v and all(vsq_tags.count(x) == 2 * esq_tags.count(x) for x in set(esq_tags))):
+                            add_err("TOKEN-CRIT", f"{rel}:{k} -> game token '[LocalizedText/..]' mismatch EN={esq_tags} vs VI={vsq_tags}")
+                et_t = _RE_TRIGGER_T.findall(en_v)
+                vt_t = _RE_TRIGGER_T.findall(v)
+                if et_t != vt_t:
+                    add_err("TOKEN-CRIT", f"{rel}:{k} -> trigger '$t' mismatch EN={et_t} vs VI={vt_t}")
+                ea_act = [x.strip() for x in _RE_ACTION_CMD.findall(en_v)]
+                va_act = [x.strip() for x in _RE_ACTION_CMD.findall(v)]
+                if ea_act != va_act:
+                    add_err("TOKEN-CRIT", f"{rel}:{k} -> '#$action' mismatch EN={ea_act} vs VI={va_act}")
+                ei_pct = _RE_ITEM_PCT.findall(en_v)
+                vi_pct = _RE_ITEM_PCT.findall(v)
+                if ei_pct != vi_pct:
+                    add_err("TOKEN-CRIT", f"{rel}:{k} -> '%item' reward mismatch EN={ei_pct} vs VI={vi_pct}")
+                eg_id = _RE_GIFT_ID.findall(en_v)
+                vg_id = _RE_GIFT_ID.findall(v)
+                if Counter(eg_id) != Counter(vg_id):
+                    if not ("^" in v and "^" not in en_v and all(vg_id.count(x) == 2 * eg_id.count(x) for x in set(eg_id))):
+                        add_err("TOKEN-CRIT", f"{rel}:{k} -> gift/item ID mismatch EN={eg_id} vs VI={vg_id}")
+                elif any(re.search(r"^\[\s+|\s+\]$", g) for g in vg_id) and not any(re.search(r"^\[\s+|\s+\]$", g) for g in eg_id):
+                    add_err("TOKEN-CRIT", f"{rel}:{k} -> stray spaces inside gift/item bracket ID: {vg_id}")
+                if "$y " in en_v or "$y'" in en_v:
+                    ey_u = _extract_y_underscores(en_v)
+                    vy_u = _extract_y_underscores(v)
+                    if ey_u != vy_u:
+                        if not ("^" in v and "^" not in en_v and len(vy_u) == 2 * len(ey_u)):
+                            add_err("TOKEN-CRIT", f"{rel}:{k} -> '$y' choice '_' count mismatch EN={ey_u} vs VI={vy_u}")
+
+            # 2c. Bare '^' gender-switch inside Mail (where '^' means newline)
+            if ("mail" in rel_l or "mail" in kl) and _RE_MAIL_BARE_CARET.search(v):
+                add_warn("mail_bare_caret", f"{rel}:{k} -> bare '^' pronoun split in mail (newline char): {v[:90]}")
+
+            # 3. Structural EN-VI token parity (all non-script lines, including single-line events.json entries!)
+            if en_v and not _EVENT_CMD_RE.search(en_v):
                 if _EVENT_CMD_RE.search(v):
                     add_err("TOKEN-CRIT", f"{rel}:{k} -> stray event command leaked into dialogue: {v[:90]}")
                 else:
@@ -1445,11 +1630,13 @@ def cmd_lint_vi(args):
                                 # Pick the branch closer in structure when mixed shared suffix exists after '^'
                                 vc, vs = vc_r, vs_r
                     if ec != vc:
-                        # Allow EN '#$b' typo when VI fixes it to '#$b#', and allow extra '#$b#' breaks in VI for mobile wrapping
+                        # Allow EN '#$b' or '#$I' typo when VI fixes it to '#$b#', and allow extra '#$b#' breaks in VI for mobile wrapping
                         ec_norm = dict(ec)
                         vc_norm = dict(vc)
                         if "#$b" in ec_norm and "#$b#" in vc_norm:
                             ec_norm["#$b#"] = ec_norm.get("#$b#", 0) + ec_norm.pop("#$b")
+                        if "#$I" in ec_norm and "#$b#" in vc_norm:
+                            ec_norm["#$b#"] = ec_norm.get("#$b#", 0) + ec_norm.pop("#$I")
                         # Check non-#$b# tokens match strictly, and #$b# is not dropped (vc >= ec)
                         ec_no_b = {tk: cnt for tk, cnt in ec_norm.items() if tk != "#$b#"}
                         vc_no_b = {tk: cnt for tk, cnt in vc_norm.items() if tk != "#$b#"}
@@ -1535,15 +1722,27 @@ def cmd_lint_vi(args):
                 for m in _BAD_CLUSTER_RE.finditer(vt_plain):
                     add_err("TYPO", f"{rel}:{k} -> invalid Vietnamese cluster '{m.group(0)}': {vt_plain[:80]}")
 
-            # 6. Mixed untranslated English words inside Vietnamese-translated dialogue
-            if mixed_en_re and not is_cfg_key and _VI_DIAC_RE.search(vt_plain):
-                for m in mixed_en_re.finditer(vt_plain):
-                    w = m.group(0)
-                    # Ignore if the exact quoted span exists in EN (e.g., song/movie/book title)
-                    if en_v and re.search(rf"['\"][^'\"]*{re.escape(w)}[^'\"]*['\"]", en_v, re.IGNORECASE):
+            # 6. Mixed untranslated English words & multi-word spans inside Vietnamese-translated text
+            if not is_cfg_key and _VI_DIAC_RE.search(vt_plain):
+                if mixed_en_re:
+                    for m in mixed_en_re.finditer(vt_plain):
+                        w = m.group(0)
+                        # Ignore if the exact quoted span exists in EN (e.g., song/movie/book title)
+                        if en_v and re.search(rf"['\"][^'\"]*{re.escape(w)}[^'\"]*['\"]", en_v, re.IGNORECASE):
+                            continue
+                        add_err("MIXED-EN", f"{rel}:{k} -> leftover '{w}' in: {vt_plain[:90]}")
+                        break
+                # Multi-word untranslated English span (e.g. leftover '%Nadia shows you...' or half-translated line)
+                span_src = re.sub(r"['\"][^'\"]{2,80}['\"]", " ", vt_plain)
+                for m_en in _RE_MIXED_EN_SPAN.finditer(span_src):
+                    phrase = m_en.group(1)
+                    if _is_title_case_en_span(phrase):
                         continue
-                    add_err("MIXED-EN", f"{rel}:{k} -> leftover '{w}' in: {vt_plain[:90]}")
-                    break
+                    if _RE_EN_STOPWORD.search(phrase):
+                        if en_v and re.search(rf"['\"][^'\"]*{re.escape(phrase[:25])}[^'\"]*['\"]", en_v, re.IGNORECASE):
+                            continue
+                        add_warn("mixed_en_span", f"{rel}:{k} -> '{phrase[:65]}'")
+                        break
 
             # 7. Bilingual checks (warnings, low-FP)
             if et_plain:
@@ -1607,6 +1806,106 @@ def cmd_lint_vi(args):
                     if clashed:
                         break
 
+            # 8b. Five extended pronoun/persona checks (warnings — tracked via --cat)
+            segs_k_all = [s.lower() for s in re.split(r"[._/\-]", k) if s]
+            actor_key: str | None = None
+            if not is_ev_file and segs_k_all:
+                if segs_k_all[0] in all_char_names:
+                    actor_key = segs_k_all[0]
+                elif len(segs_k_all) >= 2 and segs_k_all[1] in all_char_names and segs_k_all[0] in (
+                    "core", "dialogue", "marriage", "marriagedialogue", "gift", "gifts", "festivals", "romance",
+                    "acceptgift", "acceptstardroptea", "ct",
+                ):
+                    actor_key = segs_k_all[1]
+                # Skip guest speaker override when last segment names a different character (e.g. Claire.14hearts3.Victor)
+                if actor_key and len(segs_k_all) >= 3 and segs_k_all[-1] in all_char_names and segs_k_all[-1] != actor_key:
+                    actor_key = segs_k_all[-1]
+
+            # (i) mid_cap_pronoun: capitalized Anh/Em/Tôi/Cậu/Chị mid-sentence in prose
+            is_title_item = "items-locations" in rel_l or "guidebook" in kl or kl.endswith((".name", ".displayname", ".title"))
+            if not is_cfg_key and not is_title_item and _VI_DIAC_RE.search(vt_plain):
+                for _, spk_txt in segs_v:
+                    found_cap = False
+                    for chunk in re.split(r"#\$[be]#|\||\^", spk_txt):
+                        c_plain = _strip_sdv_tokens(chunk)
+                        cleaned_cap = _RE_MID_CAP_EXCEPT.sub(" ", c_plain)
+                        m_cap = _RE_MID_CAP_PRONOUN.search(cleaned_cap)
+                        if m_cap:
+                            add_warn("mid_cap_pronoun", f"{rel}:{k} -> '{m_cap.group(0)}': {c_plain[:85]}")
+                            found_cap = True
+                            break
+                    if found_cap:
+                        break
+
+            # (ii) female_hard_anh: female romanceable NPC saying 'em ... anh' without ${} or ^
+            if is_prose_dialogue and actor_key in female_rom_names and "${" not in v and "^" not in v:
+                no_narr_f = _strip_sdv_tokens(_RE_NARR_PCT.sub(" ", v)).lower()
+                no_narr_f = _RE_ANH_NON_VOC.sub(" ", no_narr_f)
+                if re.search(r"(?<!\w)em(?!\w)", no_narr_f) and re.search(r"(?<!\w)anh(?!\w)", no_narr_f):
+                    add_warn("female_hard_anh", f"{rel}:{k} [{actor_key}] -> hardcoded 'em - anh': {vt_plain[:85]}")
+
+            # (iii) teen_toi: teen NPC self-referring as 'tôi'
+            if is_ev_file or _EVENT_CMD_RE.search(v):
+                for actor, line in segs_v:
+                    if actor and actor.lower() in teen_names:
+                        if any(tf.search(line) for tf in teen_forbid):
+                            add_warn("teen_toi", f"{rel}:{k} [{actor}] -> teen uses 'tôi': {line[:85]}")
+                            break
+            elif is_prose_dialogue and actor_key in teen_names:
+                is_addr_teen = ".arrival." in kl or bool(re.search(rf"\b{re.escape(actor_key)}\b\s*(?:ạ|ơi|,|!|\?)", v, re.IGNORECASE))
+                if not is_addr_teen:
+                    no_narr_t = _strip_sdv_tokens(_RE_NARR_PCT.sub(" ", v))
+                    if any(tf.search(no_narr_t) for tf in teen_forbid):
+                        add_warn("teen_toi", f"{rel}:{k} [{actor_key}] -> teen uses 'tôi': {no_narr_t[:85]}")
+
+            # (iv) cung_spam: 'em ... cưng' from female NPC, 'cưng' in Bad_* fight lines, and per-NPC >25% marriage rate
+            if is_prose_dialogue and not is_cfg_key:
+                no_narr_c = _strip_sdv_tokens(_RE_NARR_PCT.sub(" ", v))
+                has_cung = bool(_RE_CUNG_VOC.search(no_narr_c))
+                if ("marriage" in kl or "spouse" in kl) and actor_key:
+                    marr_cung_stats[(mod_uid_l, actor_key)][1] += 1
+                    if has_cung:
+                        marr_cung_stats[(mod_uid_l, actor_key)][0] += 1
+                if has_cung:
+                    if ("bad_" in kl or ".bad." in kl or "_bad_" in kl):
+                        add_warn("cung_spam", f"{rel}:{k} -> 'cưng' in Bad/fight line: {no_narr_c[:85]}")
+                    elif actor_key in female_names and re.search(r"(?<!\w)em(?!\w)", no_narr_c.lower()):
+                        add_warn("cung_spam", f"{rel}:{k} [{actor_key}] -> female 'em - cưng': {no_narr_c[:85]}")
+
+            # (v) peer_cau_co: '${cậu^cô}$' used by non-elder peer NPC
+            if not is_cfg_key and _RE_PEER_CAU_CO.search(v) and actor_key not in elder_names:
+                add_warn("peer_cau_co", f"{rel}:{k} -> '${{cậu^cô}}$' peer vocative: {v[:85]}")
+
+            # (vi) player_gender_hardcode: hardcoded Male OR Female player without ${...^...}$ / ^
+            is_mail_file = ("mail" in rel_l or "quests" in rel_l)
+            if not is_cfg_key and not is_title_item:
+                has_gender_tok = ("${" in v) or ("^" in v and not is_mail_file)
+                if en_v and not is_mail_file and _RE_EN_CARET_SPLIT.search(en_v) and not has_gender_tok and _RE_GENDERED_VI.search(v):
+                    add_warn("player_gender_hardcode", f"{rel}:{k} -> dropped EN M^F gender split: {v[:85]}")
+                elif not has_gender_tok and is_prose_dialogue:
+                    v_pg = _strip_sdv_tokens(_RE_NARR_PCT.sub(" ", v))
+                    m_mhard = _RE_MALE_HARD_PLAYER.search(v_pg)
+                    m_fhard = _RE_FEM_HARD_PLAYER.search(v_pg)
+                    if m_mhard:
+                        add_warn("player_gender_hardcode", f"{rel}:{k} -> hardcoded male player '{m_mhard.group(0)}': {v_pg[:80]}")
+                    elif m_fhard:
+                        add_warn("player_gender_hardcode", f"{rel}:{k} -> hardcoded female player '{m_fhard.group(0)}': {v_pg[:80]}")
+                    elif actor_key and not is_ev_file and (actor_key in male_names or actor_key in teen_names or actor_key in child_names):
+                        v_chi = _RE_CHI_NON_PLAYER.sub(" ", v_pg)
+                        if _RE_CHI_VOC.search(v_chi) and not re.search(r"\bchị\b.{0,20}\b(?:của|nhà|ấy)\b", v_chi, re.IGNORECASE):
+                            add_warn("player_gender_hardcode", f"{rel}:{k} [{actor_key}] -> hardcoded female player 'chị' (use ${{anh^chị}}$): {v_pg[:80]}")
+                    elif actor_key in child_names and not is_ev_file:
+                        v_chuco = _RE_CHUCO_NON_PLAYER.sub(" ", v_pg)
+                        if _RE_CHILD_HARD_CHUCO.search(v_chuco):
+                            add_warn("player_gender_hardcode", f"{rel}:{k} [{actor_key}] -> child hardcodes 'chú/cô' (use ${{chú^cô}}$): {v_pg[:80]}")
+
+            # (vii) wizard_gender_conflict: RomRas (Female Wizard) conflict check
+            if not is_cfg_key and not kl.endswith((".false", "_male", "_male1", "_male2", "_male3")) and ".masc." not in kl:
+                if "rasmodia" in kl and kl.endswith(".true") and re.search(r"\bRasmodius\b", v):
+                    add_warn("wizard_gender_conflict", f"{rel}:{k} -> 'Rasmodius' inside RomRas .True branch: {v[:85]}")
+                elif (_RE_WIZ_REF.search(v) or "wizard" in kl or "rasmod" in kl) and _RE_WIZ_MALE_CONFLICT.search(v):
+                    add_warn("wizard_gender_conflict", f"{rel}:{k} -> male Wizard pronoun conflicts with RomRas: {v[:85]}")
+
             for pat in south_safe:
                 if pat.search(v):
                     add_warn("south_safe", f"{rel}:{k} -> {v[:80]}")
@@ -1619,6 +1918,10 @@ def cmd_lint_vi(args):
                 if pat.search(vt_plain):
                     add_warn("ai_slop", f"{rel}:{k} -> {vt_plain[:90]}")
                     break
+
+    for (m_uid, npc_k), (cung_cnt, tot_cnt) in sorted(marr_cung_stats.items()):
+        if tot_cnt >= 10 and (cung_cnt / tot_cnt) > 0.25:
+            add_warn("cung_spam", f"{m_uid}:{npc_k} -> marriage 'cưng' rate {cung_cnt}/{tot_cnt} ({cung_cnt*100/tot_cnt:.0f}% > 25%)")
 
     err_cats: dict[str, int] = defaultdict(int)
     for c, _ in errs:

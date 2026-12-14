@@ -384,6 +384,30 @@ internal static class ContentConfigBinaryCache
 
             try
             {
+                // Fast path: reuse the streamed inventory already published by Launcher (avoids 3rd parse of 2.96 MB JSON!).
+                if (AppContext.GetData("SVVE.StreamedAssets") is ValueTuple<string, Dictionary<string, (string AssetName, long Size, string Sha256)>> shared
+                    && !string.IsNullOrWhiteSpace(shared.Item1)
+                    && shared.Item2 is { Count: > 0 } sharedMap)
+                {
+                    var map = new Dictionary<string, (long Size, long StampA, long StampB)>(2048, StringComparer.OrdinalIgnoreCase);
+                    foreach (var (path, info) in sharedMap)
+                    {
+                        if (!path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                            continue;
+                        if (info.Sha256 is null || info.Sha256.Length < 32)
+                            continue;
+
+                        byte[] digestPrefix = Convert.FromHexString(info.Sha256.AsSpan(0, 32));
+                        long stampA = BitConverter.ToInt64(digestPrefix, 0);
+                        long stampB = BitConverter.ToInt64(digestPrefix, 8);
+                        map[path.Replace('\\', '/')] = (info.Size, stampA, stampB);
+                    }
+
+                    StreamedIndexRoot = Path.GetFullPath(shared.Item1);
+                    StreamedIndex = map;
+                    return;
+                }
+
                 string? indexPath = Environment.GetEnvironmentVariable("SVVE_CONTENT_INDEX_PATH");
                 string? rootDir = Environment.GetEnvironmentVariable("SVVE_CONTENT_INDEX_ROOT");
 

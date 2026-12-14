@@ -236,14 +236,11 @@ internal sealed partial class ModContentManager : BaseContentManager
 #if SMAPI_FOR_ANDROID
         long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
 #endif
-        IRawTextureData raw = this.LoadRawImageData(file, returnRawData);
-#if SMAPI_FOR_ANDROID
-        long t1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
-#endif
-
         if (returnRawData)
         {
+            IRawTextureData raw = this.LoadRawImageData(file, forRawData: true);
 #if SMAPI_FOR_ANDROID
+            long t1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
             if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
                 StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, 0);
 #endif
@@ -251,7 +248,47 @@ internal sealed partial class ModContentManager : BaseContentManager
         }
         else
         {
+            // Pool pixel buffer via ArrayPool<Color>.Shared to eliminate temporary >85 KB LOH allocations
+            // on every PNG >146x146 (HD portraits, tilesheets, spritesheets), preventing Gen2 STW GC pauses!
+            if (this.TryLoadPooledPixels(file, out int width, out int height, out Color[]? rentedPixels, out int pixelCount))
+            {
+                try
+                {
 #if SMAPI_FOR_ANDROID
+                    long t1 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+                    if (AndroidMainThread.IsOnBackgroundThread)
+                    {
+                        Texture2D? bgTexture = null;
+                        Color[] pixelsRef = rentedPixels!;
+                        int w = width, h = height, count = pixelCount;
+                        AndroidMainThread.InvokeOnMainThread(() =>
+                        {
+                            bgTexture = new Texture2D(Game1.graphics.GraphicsDevice, w, h).SetName(assetName);
+                            bgTexture.SetData(0, null, pixelsRef, 0, count);
+                        }, null);
+                        if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                            StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+                        return (T)(object)bgTexture!;
+                    }
+#endif
+                    Texture2D texture = new Texture2D(Game1.graphics.GraphicsDevice, width, height).SetName(assetName);
+                    texture.SetData(0, null, rentedPixels!, 0, pixelCount);
+#if SMAPI_FOR_ANDROID
+                    if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
+                        StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+#endif
+                    return (T)(object)texture;
+                }
+                finally
+                {
+                    if (rentedPixels != null)
+                        System.Buffers.ArrayPool<Color>.Shared.Return(rentedPixels);
+                }
+            }
+
+            IRawTextureData raw = this.LoadRawImageData(file, forRawData: false);
+#if SMAPI_FOR_ANDROID
+            long t1Fallback = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
             if (AndroidMainThread.IsOnBackgroundThread)
             {
                 Texture2D? bgTexture = null;
@@ -261,18 +298,64 @@ internal sealed partial class ModContentManager : BaseContentManager
                     bgTexture.SetData(raw.Data);
                 }, null);
                 if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
-                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+                    StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1Fallback - t0, Stopwatch.GetTimestamp() - t1Fallback);
                 return (T)(object)bgTexture!;
             }
 #endif
-            Texture2D texture = new Texture2D(Game1.graphics.GraphicsDevice, raw.Width, raw.Height).SetName(assetName);
-            texture.SetData(raw.Data);
+            Texture2D fallbackTex = new Texture2D(Game1.graphics.GraphicsDevice, raw.Width, raw.Height).SetName(assetName);
+            fallbackTex.SetData(raw.Data);
 #if SMAPI_FOR_ANDROID
             if (StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled)
-                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1 - t0, Stopwatch.GetTimestamp() - t1);
+                StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.RecordImageLoad(assetName.Name, t1Fallback - t0, Stopwatch.GetTimestamp() - t1Fallback);
 #endif
-            return (T)(object)texture;
+            return (T)(object)fallbackTex;
         }
+    }
+
+    private bool TryLoadPooledPixels(FileInfo file, out int width, out int height, out Color[]? rentedPixels, out int pixelCount)
+    {
+        width = 0;
+        height = 0;
+        rentedPixels = null;
+        pixelCount = 0;
+
+#if SMAPI_FOR_ANDROID
+        using Stream stream = ApkContent.OpenRead(file.FullName);
+#else
+        using Stream stream = File.OpenRead(file.FullName);
+#endif
+        using SKCodec? codec = SKCodec.Create(stream);
+        if (codec is null)
+            return false;
+
+        int fastWidth = codec.Info.Width;
+        int fastHeight = codec.Info.Height;
+        int count = checked(fastWidth * fastHeight);
+        if (count <= 0)
+            return false;
+
+        Color[] rented = System.Buffers.ArrayPool<Color>.Shared.Rent(count);
+        GCHandle handle = GCHandle.Alloc(rented, GCHandleType.Pinned);
+        try
+        {
+            var dstInfo = new SKImageInfo(fastWidth, fastHeight, SKColorType.Rgba8888, SKAlphaType.Premul);
+            SKCodecResult result = codec.GetPixels(dstInfo, handle.AddrOfPinnedObject());
+            if (result is SKCodecResult.Success or SKCodecResult.IncompleteInput)
+            {
+                width = fastWidth;
+                height = fastHeight;
+                rentedPixels = rented;
+                pixelCount = count;
+                return true;
+            }
+        }
+        finally
+        {
+            handle.Free();
+        }
+
+        System.Buffers.ArrayPool<Color>.Shared.Return(rented);
+        return false;
     }
 
     /// <summary>Load the raw image data from a file on disk.</summary>

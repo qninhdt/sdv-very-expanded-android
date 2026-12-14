@@ -44,26 +44,22 @@ internal static class AndroidPatcher
         monitor.Log("On ApplyHarmonyPatchAll()..");
         try
         {
-            // Patch explicit SMAPI Harmony patch classes directly instead of calling harmony.PatchAll(),
-            // avoiding full Assembly.GetTypes() reflection scans across all SMAPI types at boot.
-            Type[] patchTypes =
+            // Patch explicit SMAPI boot-critical Harmony classes directly instead of calling harmony.PatchAll().
+            // Purely in-game/save-load classes are deferred past Title Screen (and flushed before SaveGame.Load / newGame).
+            Type[] bootPatchTypes =
             [
                 typeof(AndroidPatcher),
                 typeof(AndroidGameLoopManager),
                 typeof(AndroidGameOptions),
                 typeof(Audio.CustomAudioCueModificationManager),
-                typeof(LetterViewerMenuRewriter),
-                typeof(MenuWithInventoryPatcher),
-                typeof(OptionsPageFacade),
                 typeof(MobileFarmChooserPatcher),
-                typeof(Optimizer.LazyTilesheetOptimizer),
                 typeof(Optimizer.FastMenuTransitionOptimizer),
                 typeof(Texture2DRewriter)
             ];
-            foreach (Type patchType in patchTypes)
+            foreach (Type patchType in bootPatchTypes)
                 harmony!.CreateClassProcessor(patchType).Patch();
 
-            monitor.Log($"Done explicit Harmony patches ({patchTypes.Length} classes).");
+            monitor.Log($"Done explicit boot Harmony patches ({bootPatchTypes.Length} classes).");
         }
         catch (Exception ex)
         {
@@ -99,12 +95,21 @@ internal static class AndroidPatcher
 
         SetupModFix();
         ApplyHarmonyPatchAll();
-        Optimizer.UpdateLocationsOptimizer.Apply(harmony!);
-        Optimizer.RenderTargetOptimizer.Apply(harmony!);
-        Optimizer.WorldRenderOptimizer.Apply(harmony!);
         VectorTypeConverterFix.ApplyPatch(harmony);
         MobileFarmChooserPatcher.Patch(harmony);
-        LetterViewerMenuRewriter.ApplyPatch(harmony);
+
+        // Defer purely in-game / save-load Harmony patches past Title Screen (flushed automatically
+        // before SaveGame.Load / loadForNewGame so save-load & gameplay always get every optimizer!).
+        var modFix = AndroidModFixManager.Instance;
+        modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(Optimizer.LazyTilesheetOptimizer)).Patch());
+        modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(Optimizer.PathfindingOptimizer)).Patch());
+        modFix.RegisterDeferredCoreAction(() => Optimizer.UpdateLocationsOptimizer.Apply(harmony!));
+        modFix.RegisterDeferredCoreAction(() => Optimizer.RenderTargetOptimizer.Apply(harmony!));
+        modFix.RegisterDeferredCoreAction(() => Optimizer.WorldRenderOptimizer.Apply(harmony!));
+        modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(LetterViewerMenuRewriter)).Patch());
+        modFix.RegisterDeferredCoreAction(() => LetterViewerMenuRewriter.ApplyPatch(harmony));
+        modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(MenuWithInventoryPatcher)).Patch());
+        modFix.RegisterDeferredCoreAction(() => harmony!.CreateClassProcessor(typeof(OptionsPageFacade)).Patch());
     }
 
 

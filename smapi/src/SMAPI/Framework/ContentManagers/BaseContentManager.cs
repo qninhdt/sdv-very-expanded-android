@@ -232,6 +232,9 @@ internal abstract class BaseContentManager : LocalizedContentManager, IContentMa
     ** Cache invalidation
     ****/
     /// <inheritdoc />
+    public int CachedAssetCount => this.Cache.Count;
+
+    /// <inheritdoc />
     public IEnumerable<KeyValuePair<string, object>> GetCachedAssets()
     {
         foreach (string key in this.Cache.Keys)

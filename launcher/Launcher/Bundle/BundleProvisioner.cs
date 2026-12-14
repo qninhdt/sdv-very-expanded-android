@@ -83,6 +83,37 @@ internal static class BundleProvisioner
             || !Directory.Exists(ModInstaller.ModsDirPath);
     }
 
+    /// <summary>
+    /// Publish the already-parsed streamed asset inventory into AppContext so SMAPI (<c>ApkContent</c>) and
+    /// Content Patcher (<c>ContentConfigBinaryCache</c>) do not re-parse 6.2 MB of JSON 2 more times on boot.
+    /// </summary>
+    internal static void PublishSharedStreamedInventory()
+    {
+        try
+        {
+            var active = ContentStore.Installed;
+            var layout = Layout.Value;
+            if (active?.Layout is null || layout?.Id != active.Layout)
+                return;
+
+            var streamed = new System.Collections.Generic.Dictionary<string, (string AssetName, long Size, string Sha256)>(
+                active.Files.Count,
+                StringComparer.OrdinalIgnoreCase
+            );
+            foreach (var (path, file) in active.Files)
+            {
+                if (layout.TryGetStreamed(path, file, out var asset))
+                    streamed[path] = (asset.Name, file.Size, file.Sha256);
+            }
+
+            AppContext.SetData("SVVE.StreamedAssets", (FileTool.InternalFilesDir, streamed));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"SVVE shared inventory publish skipped: {ex.Message}");
+        }
+    }
+
     static T ReadAsset<T>(Context context, string path)
     {
         using var stream = context.Assets!.Open(path);

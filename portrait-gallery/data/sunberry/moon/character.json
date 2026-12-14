@@ -1,0 +1,431 @@
+{
+  "id": "moon",
+  "name": "Moon",
+  "group": "sunberry",
+  "mod": "Sunberry Village",
+  "age": "Child",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "MoonSBV",
+  "sourceModId": "skellady.SBVCP",
+  "designSpec": {
+    "persona": "Sinh vật xanh nhỏ quanh cầu và quán cà phê. Học chiêm tinh từ Diala, luôn xưng bằng tên và vừa tò mò vừa dè chừng người chơi.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Natural eyes, muzzle or beak expressions for this creature.",
+    "hair": "A round cyan slime child with compact dark eyes, a tiny curved mouth, pink cheeks and a red crescent and star atop a thin stalk.",
+    "bodyAndFace": "A round cyan slime child with compact dark eyes, a tiny curved mouth, pink cheeks and a red crescent and star atop a thin stalk.",
+    "pose": "Show the whole species silhouette, centered low enough to leave room above the crescent. Keep the original curve and size of the facial marks.",
+    "expressions": [
+      "Small suspicious glance, beaming closed eyes, worried half-frown, vivid childlike surprise."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/moon_tile0_128.png"
+    ],
+    "ageBracket": "Child",
+    "framing": "Use an animal or creature portrait fitted to a square. Keep the full species silhouette and appendages.",
+    "anatomy": "Retain the source animal or creature anatomy, markings and proportions."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/MoonSBV/MoonSBV.png",
+      "label": "Default",
+      "outfit": "Match the clothing or markings, fabric layers, neckline, accessories and colors in the reference tile.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show the whole species silhouette, centered low enough to leave room above the crescent. Keep the original curve and size of the facial marks.",
+      "expression": "Small suspicious glance, beaming closed eyes, worried half-frown, vivid childlike surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 384,
+        "columns": 2,
+        "rows": 6,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/MoonSBV/MoonSBV.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from MoonSBV.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show the whole species silhouette, centered low enough to leave room above the crescent. Keep the original curve and size of the facial marks.",
+      "expression": "Small suspicious glance, beaming closed eyes, worried half-frown, vivid childlike surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 384,
+        "columns": 2,
+        "rows": 6,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "spirits_eve": {
+      "sourceSheet": "mods-content/Sunberry Village/[CP] Sunberry Village/Assets/Portraits/MoonSBV/MoonSBV_SpiritsEve.png",
+      "label": "Spirits Eve",
+      "outfit": "Match tile 0 from MoonSBV_SpiritsEve.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Show the whole species silhouette, centered low enough to leave room above the crescent. Keep the original curve and size of the facial marks.",
+      "expression": "Small suspicious glance, beaming closed eyes, worried half-frown, vivid childlike surprise.",
+      "originalMeta": {
+        "width": 128,
+        "height": 192,
+        "columns": 2,
+        "rows": 3,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Natural eyes, muzzle or beak expressions for this creature.",
+    "slots": {
+      "0": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Round dark eyes, tiny curved smile and two separate pink cheek patches."
+      },
+      "1": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes into bright arcs and retain the two blush patches and small smile."
+      },
+      "2": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes, raise their inner sides and turn the tiny mouth down."
+      },
+      "3": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Make the eyes round and draw the little open O mouth."
+      },
+      "4": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Relax the eyes and retain a low, closed smile."
+      },
+      "5": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Tighten the brows and turn the mouth down. Keep the antenna and crescent silhouette fixed."
+      },
+      "6": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 6 in the exact outfit sheet before rendering."
+      },
+      "7": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 7 in the exact outfit sheet before rendering."
+      },
+      "8": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 8 in the exact outfit sheet before rendering."
+      },
+      "9": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 9 in the exact outfit sheet before rendering."
+      },
+      "10": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 10 in the exact outfit sheet before rendering."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/moon.md",
+    "registry": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/Dispositions.json",
+    "disposition": {
+      "TextureName": "MoonSBV/MoonSBV",
+      "DisplayName": "{{i18n:Name.Moon}}",
+      "BirthSeason": "winter",
+      "BirthDay": 13,
+      "HomeRegion": "Town",
+      "Gender": "Female",
+      "Age": "Child",
+      "Manner": "Polite",
+      "SocialAnxiety": "Shy",
+      "Optimism": "Positive",
+      "CanBeRomanced": false,
+      "CanReceiveGifts": true,
+      "CanGreetNearbyCharacters": false,
+      "Calendar": "AlwaysShown",
+      "SocialTab": "HiddenUntilMet",
+      "MugShotSourceRect": {
+        "X": 16,
+        "Y": 224,
+        "Width": 14,
+        "Height": 19
+      },
+      "IntroductionsQuest": true,
+      "ItemDeliveryQuests": "RANDOM 0.08",
+      "PerfectionScore": "{{IncludeNPCsInPerfection}}",
+      "EndSlideShow": "MainGroup",
+      "DumpsterDiveEmote": 32,
+      "DumpsterDiveFriendshipEffect": 10,
+      "WinterStarGifts": [
+        {
+          "Id": "skellady.SBVCP_MoonGems",
+          "RandomItemId": [
+            "(O)60",
+            "(O)62",
+            "(O)64",
+            "(O)66",
+            "(O)68",
+            "(O)70",
+            "(O)80",
+            "(O)82",
+            "(O)84"
+          ],
+          "MinStack": 2,
+          "MaxStack": 3,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_MoonPrismaticShard",
+          "ItemId": "(O)74",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": "PLAYER_HEARTS Current MoonSBV 4"
+        },
+        {
+          "Id": "skellady.SBVCP_MoonMuffin",
+          "ItemId": "(O)651",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        },
+        {
+          "Id": "skellady.SBVCP_ChocoChipCookies",
+          "ItemId": "skellady.SBVCP_ChocoChipCookies",
+          "MinStack": 1,
+          "MaxStack": -1,
+          "Quality": -1,
+          "Condition": null
+        }
+      ],
+      "SpawnIfMissing": true,
+      "Appearance": [
+        {
+          "Id": "skellady.SBV.CPMoonSpiritsEve",
+          "Portrait": "Portraits/MoonSBV/MoonSBV_SpiritsEve",
+          "Sprite": "Characters/MoonSBV/MoonSBV_SpiritsEve",
+          "Condition": "DAY_OF_MONTH 26, SEASON Fall",
+          "Precedence": -200,
+          "Weight": 0
+        }
+      ],
+      "SpouseRoom": {
+        "MapAsset": "SBVSpouseRooms",
+        "MapSourceRect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 6,
+          "Height": 9
+        }
+      },
+      "SpousePatio": {
+        "MapAsset": "SBVSpousePatios",
+        "MapSourceRect": {
+          "X": 0,
+          "Y": 0,
+          "Width": 4,
+          "Height": 4
+        },
+        "SpriteAnimationFrames": [
+          [
+            0,
+            100
+          ],
+          [
+            0,
+            100
+          ],
+          [
+            0,
+            100
+          ],
+          [
+            0,
+            100
+          ],
+          [
+            1,
+            100
+          ],
+          [
+            1,
+            100
+          ],
+          [
+            1,
+            100
+          ],
+          [
+            1,
+            100
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            2,
+            200
+          ],
+          [
+            3,
+            300
+          ],
+          [
+            3,
+            100
+          ],
+          [
+            3,
+            300
+          ],
+          [
+            3,
+            100
+          ]
+        ]
+      },
+      "Home": [
+        {
+          "Id": "Default",
+          "Location": "Custom_SBV_DDHouse",
+          "Tile": {
+            "X": 9,
+            "Y": 6
+          },
+          "Direction": "down"
+        }
+      ],
+      "Size": {
+        "X": 16,
+        "Y": 32
+      },
+      "Breather": false
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Base Portraits and Sprites",
+        "Action": "Load",
+        "Target": "Characters/MoonSBV/MoonSBV, Characters/ReihanaSBV/ReihanaSBV, Characters/PanSBV/PanSBV, Characters/AminaSBV/AminaSBV, Characters/AriSBV/AriSBV, Characters/BlakeSBV/BlakeSBV, Characters/EliasSBV/EliasSBV, Characters/EzraSBV/EzraSBV, Characters/ImanSBV/ImanSBV, Characters/LyenneSBV/LyenneSBV, Characters/MaiaSBV/MaiaSBV, Characters/MiyoungSBV/MiyoungSBV, Characters/NadiaSBV/NadiaSBV, Characters/OpheliaSBV/OpheliaSBV, Characters/SilasSBV/SilasSBV, Characters/DialaSBV/DialaSBV, Characters/DeryaSBV/DeryaSBV, Characters/AichaSBV/AichaSBV, Characters/JumanaSBV/JumanaSBV, Portraits/MoonSBV/MoonSBV, Portraits/ReihanaSBV/ReihanaSBV, Portraits/PanSBV/PanSBV, Portraits/AminaSBV/AminaSBV, Portraits/AriSBV/AriSBV, Portraits/BlakeSBV/BlakeSBV, Portraits/EliasSBV/EliasSBV, Portraits/EzraSBV/EzraSBV, Portraits/ImanSBV/ImanSBV, Portraits/LyenneSBV/LyenneSBV, Portraits/MaiaSBV/MaiaSBV, Portraits/MiyoungSBV/MiyoungSBV, Portraits/NadiaSBV/NadiaSBV, Portraits/OpheliaSBV/OpheliaSBV, Portraits/SilasSBV/SilasSBV, Portraits/DialaSBV/DialaSBV, Portraits/DeryaSBV/DeryaSBV, Portraits/AichaSBV/AichaSBV, Portraits/JumanaSBV/JumanaSBV, Characters/DialaSBV/DialaSBV_Spring, Characters/DeryaSBV/DeryaSBV_Spring, Characters/AichaSBV/AichaSBV_Spring, Characters/JumanaSBV/JumanaSBV_Spring, Characters/EliasSBV/EliasSBV_Spring, Portraits/DialaSBV/DialaSBV_Spring, Portraits/DeryaSBV/DeryaSBV_Spring, Portraits/AichaSBV/AichaSBV_Spring, Portraits/JumanaSBV/JumanaSBV_Spring, Portraits/EliasSBV/EliasSBV_Spring, Characters/DialaSBV/DialaSBV_Summer, Characters/DeryaSBV/DeryaSBV_Summer, Characters/AichaSBV/AichaSBV_Summer, Characters/JumanaSBV/JumanaSBV_Summer, Characters/EliasSBV/EliasSBV_Summer, Portraits/DialaSBV/DialaSBV_Summer, Portraits/DeryaSBV/DeryaSBV_Summer, Portraits/AichaSBV/AichaSBV_Summer, Portraits/JumanaSBV/JumanaSBV_Summer, Portraits/EliasSBV/EliasSBV_Summer, Characters/DialaSBV/DialaSBV_Fall, Characters/DeryaSBV/DeryaSBV_Fall, Characters/AichaSBV/AichaSBV_Fall, Characters/JumanaSBV/JumanaSBV_Fall, Characters/EliasSBV/EliasSBV_Fall, Portraits/DialaSBV/DialaSBV_Fall, Portraits/DeryaSBV/DeryaSBV_Fall, Portraits/AichaSBV/AichaSBV_Fall, Portraits/JumanaSBV/JumanaSBV_Fall, Portraits/EliasSBV/EliasSBV_Fall, Characters/DialaSBV/DialaSBV_Winter, Characters/DeryaSBV/DeryaSBV_Winter, Characters/AichaSBV/AichaSBV_Winter, Characters/JumanaSBV/JumanaSBV_Winter, Characters/EliasSBV/EliasSBV_Winter, Characters/AminaSBV/AminaSBV_Winter, Portraits/DialaSBV/DialaSBV_Winter, Portraits/DeryaSBV/DeryaSBV_Winter, Portraits/AichaSBV/AichaSBV_Winter, Portraits/JumanaSBV/JumanaSBV_Winter, Portraits/EliasSBV/EliasSBV_Winter, Portraits/AminaSBV/AminaSBV_Winter, Characters/RaccoonSBV/RaccoonSBV, Characters/RaccoonSBV/RaccoonSBV_spring, Characters/RaccoonSBV/RaccoonSBV_summer, Characters/RaccoonSBV/RaccoonSBV_fall, Characters/RaccoonSBV/RaccoonSBV_winter, Portraits/RaccoonSBV/RaccoonSBV, Portraits/RaccoonSBV/RaccoonSBV_spring, Portraits/RaccoonSBV/RaccoonSBV_summer, Portraits/RaccoonSBV/RaccoonSBV_fall,Portraits/RaccoonSBV/RaccoonSBV_winter",
+        "FromFile": "Assets/{{Target}}.png"
+      },
+      {
+        "file": "mods-content/Sunberry Village/[CP] Sunberry Village/Data/NPCData/ImageLoads.json",
+        "LogName": "Spirit's Eve Portraits",
+        "Action": "Load",
+        "Target": "Portraits/DialaSBV/DialaSBV_SpiritsEve, Portraits/DeryaSBV/DeryaSBV_SpiritsEve, Portraits/MoonSBV/MoonSBV_SpiritsEve",
+        "FromFile": "Assets/{{Target}}.png"
+      }
+    ],
+    "bio": "Sinh vật xanh nhỏ quanh cầu và quán cà phê. Học chiêm tinh từ Diala, luôn xưng bằng tên và vừa tò mò vừa dè chừng người chơi.",
+    "appearance": "Thân cyan tròn như slime, mắt đen nhỏ sáng, má hồng, trăng và sao đỏ trên cuống mảnh.",
+    "pose": "Toàn bộ silhouette chính diện, chừa khoảng phía trên cho trăng sao; thân hơi nghiêng kiểu sinh vật đàn hồi.",
+    "expressions": "Chớp mắt, tròn mắt vui, liếc nghi, cau mắt, buồn rũ nhẹ. Mắt miệng nhỏ nằm trong thân, giữ trăng sao làm mốc.",
+    "outfitNotes": "Default và Đêm Linh Hồn ngày 26. Dùng sub-base khi thân đổi hình thật sự, giữ cuống và species.",
+    "dialogueEvidence": "Moon.Dialogue.Introduction, Moon.Dialogue.Mon, Moon.Dialogue.Fri",
+    "vietnameseVoice": "Moon – @. Câu ngắn, giữ tên lặp chỗ có dụng ý.",
+    "assetRouting": [
+      "`Portraits/MoonSBV/MoonSBV` qua ImageLoads.json.",
+      "`Portraits/MoonSBV/MoonSBV_SpiritsEve` qua Data/Characters Appearance, ImageLoads.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create a single dialogue portrait of Moon from Stardew Valley for the VeryExpanded portrait pack.\n\nCharacter identity. A round cyan slime child with compact dark eyes, a tiny curved mouth, pink cheeks and a red crescent and star atop a thin stalk.\nPose and baseline expression. Show the whole species silhouette, centered low enough to leave room above the crescent. Keep the original curve and size of the facial marks.\nAge and anatomy. Retain the original animal or creature anatomy. Use material-colored outlines and keep the source silhouette. Scale the crop to fit the occupied shape.\nStyle and framing. Make one isolated square dialogue portrait, delivered at 128×128 logical pixels after reduction. Leave a narrow clean margin above the silhouette and use empty alpha-zero background. Follow the identity reference for hair, skin or fur tones, eyes, costume construction and accessories. Use the Oho Davi 1.6.7 style samples for material-colored outlines, three-to-four tone pixel clusters and readable highlights. Use crisp pixel edges, restrained highlights and a single image with no text or extra props.",
+      "layer2": "Revise the approved Moon master to match the visible silhouette, markings and accessories in the supplied original cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Match each body or accessory difference that is visible in the original cell. Keep animal or creature anatomy throughout. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Moon. Expression degrees for this character. Small suspicious glance, beaming closed eyes, worried half-frown, vivid childlike surprise.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

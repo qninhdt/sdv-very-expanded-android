@@ -395,58 +395,148 @@ internal class ContentCoordinator : IDisposable
         {
             Dictionary<string, string> localizedAssetNames = this.LocalizedAssetNames.Value;
 
-            foreach (IAssetName target in targetAssetNames)
+            // Collect only non-empty content managers (typically 1-5 out of ~135 at boot!)
+            var nonEmptyManagers = new List<IContentManager>(8);
+            bool anyNeedsInverted = false;
+            bool anyNeedsForward = false;
+            foreach (IContentManager cm in this.ContentManagers)
             {
-                string baseName = target.BaseName;
-                if (!anyMapTarget && (baseName.StartsWith("Maps/", StringComparison.OrdinalIgnoreCase) || baseName.StartsWith("Maps\\", StringComparison.OrdinalIgnoreCase)))
-                    anyMapTarget = true;
+                int count = cm.CachedAssetCount;
+                if (count <= 0)
+                    continue;
+                nonEmptyManagers.Add(cm);
+                if (count < targetAssetNames.Count)
+                    anyNeedsInverted = true;
+                else
+                    anyNeedsForward = true;
+            }
 
-                // Check exact key, base key, and localized key directly in O(1) per content manager
-                string? localizedKey = hasLocale ? $"{baseName}.{locale}" : null;
-                string? trackedLocalized = localizedAssetNames.TryGetValue(baseName, out string? mappedLoc) ? mappedLoc : null;
-
-                foreach (IContentManager contentManager in this.ContentManagers)
+            if (nonEmptyManagers.Count > 0)
+            {
+                // Inverted fast-path: when targetAssetNames (e.g. 8,109 on CP Tick 1) >> cm.CachedAssetCount (~60),
+                // iterate the ~60 cached keys and test against a flat HashSet of target names (O(cached) vs O(8109*135)!).
+                if (anyNeedsInverted)
                 {
-                    // 1. Base key
-                    if (contentManager.TryGetCachedAsset(baseName, out object? asset) && asset != null)
+                    var targetNames = new HashSet<string>(targetAssetNames.Count * 2, StringComparer.OrdinalIgnoreCase);
+                    foreach (IAssetName target in targetAssetNames)
                     {
-                        AssetName parsed = this.ParseAssetName(baseName, allowLocales: true);
-                        if (asset is not Texture2D)
-                            contentManager.InvalidateCache(parsed, dispose);
-                        invalidatedAssets.TryAdd(parsed, asset.GetType());
+                        string baseName = target.BaseName;
+                        targetNames.Add(baseName);
+                        if (!string.Equals(target.Name, baseName, StringComparison.OrdinalIgnoreCase))
+                            targetNames.Add(target.Name);
+                        if (!anyMapTarget && (baseName.StartsWith("Maps/", StringComparison.OrdinalIgnoreCase) || baseName.StartsWith("Maps\\", StringComparison.OrdinalIgnoreCase)))
+                            anyMapTarget = true;
                     }
 
-                    // 2. Exact target key if different (e.g. target had explicit locale)
-                    if (!string.Equals(target.Name, baseName, StringComparison.OrdinalIgnoreCase)
-                        && contentManager.TryGetCachedAsset(target.Name, out object? exactAsset) && exactAsset != null)
+                    var keysToInvalidate = new List<(AssetName Parsed, object Asset)>();
+                    foreach (IContentManager contentManager in nonEmptyManagers)
                     {
-                        AssetName parsed = this.ParseAssetName(target.Name, allowLocales: true);
-                        if (exactAsset is not Texture2D)
-                            contentManager.InvalidateCache(parsed, dispose);
-                        invalidatedAssets.TryAdd(parsed, exactAsset.GetType());
-                    }
+                        if (contentManager.CachedAssetCount >= targetAssetNames.Count)
+                            continue;
 
-                    // 3. Current locale variant
-                    if (localizedKey != null
-                        && !string.Equals(localizedKey, target.Name, StringComparison.OrdinalIgnoreCase)
-                        && contentManager.TryGetCachedAsset(localizedKey, out object? locAsset) && locAsset != null)
-                    {
-                        AssetName parsed = this.ParseAssetName(localizedKey, allowLocales: true);
-                        if (locAsset is not Texture2D)
-                            contentManager.InvalidateCache(parsed, dispose);
-                        invalidatedAssets.TryAdd(parsed, locAsset.GetType());
-                    }
+                        keysToInvalidate.Clear();
+                        foreach (KeyValuePair<string, object> entry in contentManager.GetCachedAssets())
+                        {
+                            if (entry.Value == null)
+                                continue;
 
-                    // 4. Previously tracked localized variant
-                    if (trackedLocalized != null
-                        && !string.Equals(trackedLocalized, baseName, StringComparison.OrdinalIgnoreCase)
-                        && !string.Equals(trackedLocalized, localizedKey, StringComparison.OrdinalIgnoreCase)
-                        && contentManager.TryGetCachedAsset(trackedLocalized, out object? trAsset) && trAsset != null)
+                            string rawKey = entry.Key;
+                            bool matched = targetNames.Contains(rawKey);
+                            AssetName? parsed = null;
+                            if (!matched)
+                            {
+                                parsed = this.ParseAssetName(rawKey, allowLocales: true);
+                                matched = targetNames.Contains(parsed.BaseName) || targetNames.Contains(parsed.Name);
+                            }
+
+                            if (matched)
+                            {
+                                parsed ??= this.ParseAssetName(rawKey, allowLocales: true);
+                                keysToInvalidate.Add((parsed, entry.Value));
+                            }
+                        }
+
+                        for (int i = 0; i < keysToInvalidate.Count; i++)
+                        {
+                            var (parsed, asset) = keysToInvalidate[i];
+                            if (asset is not Texture2D)
+                                contentManager.InvalidateCache(parsed, dispose);
+                            invalidatedAssets.TryAdd(parsed, asset.GetType());
+                        }
+                    }
+                }
+
+                // Forward fast-path: when targetAssetNames is small (e.g. 1-50) relative to cached assets
+                if (anyNeedsForward)
+                {
+                    foreach (IAssetName target in targetAssetNames)
                     {
-                        AssetName parsed = this.ParseAssetName(trackedLocalized, allowLocales: true);
-                        if (trAsset is not Texture2D)
-                            contentManager.InvalidateCache(parsed, dispose);
-                        invalidatedAssets.TryAdd(parsed, trAsset.GetType());
+                        string baseName = target.BaseName;
+                        if (!anyMapTarget && (baseName.StartsWith("Maps/", StringComparison.OrdinalIgnoreCase) || baseName.StartsWith("Maps\\", StringComparison.OrdinalIgnoreCase)))
+                            anyMapTarget = true;
+
+                        string? localizedKey = hasLocale ? $"{baseName}.{locale}" : null;
+                        string? trackedLocalized = localizedAssetNames.TryGetValue(baseName, out string? mappedLoc) ? mappedLoc : null;
+
+                        foreach (IContentManager contentManager in nonEmptyManagers)
+                        {
+                            if (contentManager.CachedAssetCount < targetAssetNames.Count)
+                                continue;
+
+                            // 1. Base key
+                            if (contentManager.TryGetCachedAsset(baseName, out object? asset) && asset != null)
+                            {
+                                AssetName parsed = this.ParseAssetName(baseName, allowLocales: true);
+                                if (asset is not Texture2D)
+                                    contentManager.InvalidateCache(parsed, dispose);
+                                invalidatedAssets.TryAdd(parsed, asset.GetType());
+                            }
+
+                            // 2. Exact target key if different (e.g. target had explicit locale)
+                            if (!string.Equals(target.Name, baseName, StringComparison.OrdinalIgnoreCase)
+                                && contentManager.TryGetCachedAsset(target.Name, out object? exactAsset) && exactAsset != null)
+                            {
+                                AssetName parsed = this.ParseAssetName(target.Name, allowLocales: true);
+                                if (exactAsset is not Texture2D)
+                                    contentManager.InvalidateCache(parsed, dispose);
+                                invalidatedAssets.TryAdd(parsed, exactAsset.GetType());
+                            }
+
+                            // 3. Current locale variant
+                            if (localizedKey != null
+                                && !string.Equals(localizedKey, target.Name, StringComparison.OrdinalIgnoreCase)
+                                && contentManager.TryGetCachedAsset(localizedKey, out object? locAsset) && locAsset != null)
+                            {
+                                AssetName parsed = this.ParseAssetName(localizedKey, allowLocales: true);
+                                if (locAsset is not Texture2D)
+                                    contentManager.InvalidateCache(parsed, dispose);
+                                invalidatedAssets.TryAdd(parsed, locAsset.GetType());
+                            }
+
+                            // 4. Previously tracked localized variant
+                            if (trackedLocalized != null
+                                && !string.Equals(trackedLocalized, baseName, StringComparison.OrdinalIgnoreCase)
+                                && !string.Equals(trackedLocalized, localizedKey, StringComparison.OrdinalIgnoreCase)
+                                && contentManager.TryGetCachedAsset(trackedLocalized, out object? trAsset) && trAsset != null)
+                            {
+                                AssetName parsed = this.ParseAssetName(trackedLocalized, allowLocales: true);
+                                if (trAsset is not Texture2D)
+                                    contentManager.InvalidateCache(parsed, dispose);
+                                invalidatedAssets.TryAdd(parsed, trAsset.GetType());
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                foreach (IAssetName target in targetAssetNames)
+                {
+                    string baseName = target.BaseName;
+                    if (baseName.StartsWith("Maps/", StringComparison.OrdinalIgnoreCase) || baseName.StartsWith("Maps\\", StringComparison.OrdinalIgnoreCase))
+                    {
+                        anyMapTarget = true;
+                        break;
                     }
                 }
             }

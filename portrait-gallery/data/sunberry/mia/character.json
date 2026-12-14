@@ -1,0 +1,1466 @@
+{
+  "id": "mia",
+  "name": "Mia",
+  "group": "sunberry",
+  "mod": "Always Raining in the Valley",
+  "age": "Adult",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "Mia",
+  "sourceModId": "Himetarts.ARV.CP",
+  "designSpec": {
+    "persona": "Ở Custom_ARVHouse. Nhắc Sterling làm ở tiệm Pierre, thích hoa và chuẩn bị chocolate hình thỏ cho bọn trẻ.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Sunny spring glamour with an open romantic look framed by copper waves.",
+    "hair": "Long rolling copper waves with golden highlights and a loose side-swept forelock.",
+    "bodyAndFace": "Fresh adult features, clear green eyes, fair warm skin and copper waves. Preserve the recognizable ivory and navy balance from her approved spring master.",
+    "pose": "Tilt her head gently right, draw the far shoulder back and let copper waves spill softly either side of the navy straps.",
+    "expressions": [
+      "Use a sunny, slightly parted smile, a soft warm blush and a bright catchlight that lifts the green eyes."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/mia_tile0_128.png"
+    ],
+    "ageBracket": "Adult",
+    "framing": "Use a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.",
+    "anatomy": "Keep her stated adult age and natural proportions. Rounded medium-full silhouette. Ivory fabric meets the upper curve cleanly between the dark straps, as in the approved master.",
+    "bustSize": "Rounded medium-full silhouette."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/spring_mia.png",
+      "label": "Default",
+      "outfit": "Ivory spring blouse with a relaxed low scoop, soft gathered front and fitted navy straps that read clearly against the light cloth.",
+      "accessories": "Retain the navy straps and use only jewelry actually visible in the source.",
+      "hairStyle": "Long rolling copper waves with golden highlights and a loose side-swept forelock.",
+      "bodyPose": "Tilt her head gently right, draw the far shoulder back and let copper waves spill softly either side of the navy straps.",
+      "expression": "Use a sunny, slightly parted smile, a soft warm blush and a bright catchlight that lifts the green eyes.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "generationModel": "reli/gpt-image-2",
+      "handPose": "Keep both hands outside the frame below the fold, leaving the ivory scoop and loose copper waves free.",
+      "bust": "Rounded medium-full silhouette. Ivory fabric meets the upper curve cleanly between the dark straps, as in the approved master.",
+      "faceBbox": [
+        46,
+        27,
+        43,
+        45
+      ]
+    },
+    "spring": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/spring_mia.png",
+      "label": "Spring",
+      "outfit": "Match tile 0 from spring_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        46,
+        27,
+        43,
+        45
+      ],
+      "mirrorOf": "default"
+    },
+    "cat": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/cat_mia.png",
+      "label": "Cat",
+      "outfit": "Match tile 0 from cat_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        44,
+        29,
+        40,
+        44
+      ]
+    },
+    "fall": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/fall_mia.png",
+      "label": "Fall",
+      "outfit": "Match tile 0 from fall_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        43,
+        29,
+        40,
+        40
+      ]
+    },
+    "aerobics": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_aerobics.png",
+      "label": "Aerobics",
+      "outfit": "Match tile 0 from mia_aerobics.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        44,
+        29,
+        40,
+        43
+      ]
+    },
+    "beach": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_beach.png",
+      "label": "Beach",
+      "outfit": "Match tile 0 from mia_beach.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        46,
+        27,
+        43,
+        44
+      ]
+    },
+    "eggfestival": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_eggfestival.png",
+      "label": "Eggfestival",
+      "outfit": "Match tile 0 from mia_eggfestival.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        46,
+        25,
+        43,
+        45
+      ]
+    },
+    "flower_dance": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_flowerdance.png",
+      "label": "Flower Dance",
+      "outfit": "Match tile 0 from mia_flowerdance.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        46,
+        25,
+        43,
+        47
+      ]
+    },
+    "icefestival": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_icefestival.png",
+      "label": "Icefestival",
+      "outfit": "Match tile 0 from mia_icefestival.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        44,
+        29,
+        43,
+        43
+      ]
+    },
+    "moonlightjellies": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_moonlightjellies.png",
+      "label": "Moonlightjellies",
+      "outfit": "Match tile 0 from mia_moonlightjellies.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        47,
+        27,
+        40,
+        45
+      ]
+    },
+    "royal": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_royal.png",
+      "label": "Royal",
+      "outfit": "Match tile 0 from mia_royal.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        44,
+        23,
+        43,
+        48
+      ]
+    },
+    "sports": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_sports.png",
+      "label": "Sports",
+      "outfit": "Match tile 0 from mia_sports.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        45,
+        25,
+        44,
+        47
+      ]
+    },
+    "super": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_super.png",
+      "label": "Super",
+      "outfit": "Match tile 0 from mia_super.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        45,
+        29,
+        40,
+        43
+      ]
+    },
+    "svfair": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_svfair.png",
+      "label": "Svfair",
+      "outfit": "Match tile 0 from mia_svfair.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        47,
+        25,
+        40,
+        45
+      ]
+    },
+    "winterstar01": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_winterstar01.png",
+      "label": "Winterstar01",
+      "outfit": "Match tile 0 from mia_winterstar01.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        44,
+        29,
+        40,
+        43
+      ]
+    },
+    "winterstar02": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/mia_winterstar02.png",
+      "label": "Winterstar02",
+      "outfit": "Match tile 0 from mia_winterstar02.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        49,
+        31,
+        40,
+        40
+      ]
+    },
+    "summer": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/summer_mia.png",
+      "label": "Summer",
+      "outfit": "Match tile 0 from summer_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        45,
+        27,
+        44,
+        46
+      ]
+    },
+    "winter": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/Mia/winter_mia.png",
+      "label": "Winter",
+      "outfit": "Match tile 0 from winter_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "faceBbox": [
+        48,
+        25,
+        43,
+        47
+      ]
+    },
+    "nyapu_cat": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/cat_mia.png",
+      "label": "Nyapu Cat",
+      "outfit": "Match tile 0 from cat_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_fall": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/fall_mia.png",
+      "label": "Nyapu Fall",
+      "outfit": "Match tile 0 from fall_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_aerobics": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_aerobics.png",
+      "label": "Nyapu Aerobics",
+      "outfit": "Match tile 0 from mia_aerobics.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_beach": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_beach.png",
+      "label": "Nyapu Beach",
+      "outfit": "Match tile 0 from mia_beach.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_eggfestival": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_eggfestival.png",
+      "label": "Nyapu Eggfestival",
+      "outfit": "Match tile 0 from mia_eggfestival.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_flower_dance": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_flowerdance.png",
+      "label": "Nyapu Flower Dance",
+      "outfit": "Match tile 0 from mia_flowerdance.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_icefestival": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_icefestival.png",
+      "label": "Nyapu Icefestival",
+      "outfit": "Match tile 0 from mia_icefestival.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_moonlightjellies": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_moonlightjellies.png",
+      "label": "Nyapu Moonlightjellies",
+      "outfit": "Match tile 0 from mia_moonlightjellies.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_royal": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_royal.png",
+      "label": "Nyapu Royal",
+      "outfit": "Match tile 0 from mia_royal.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_sports": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_sports.png",
+      "label": "Nyapu Sports",
+      "outfit": "Match tile 0 from mia_sports.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_super": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_super.png",
+      "label": "Nyapu Super",
+      "outfit": "Match tile 0 from mia_super.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_svfair": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_svfair.png",
+      "label": "Nyapu Svfair",
+      "outfit": "Match tile 0 from mia_svfair.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_winterstar01": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_winterstar01.png",
+      "label": "Nyapu Winterstar01",
+      "outfit": "Match tile 0 from mia_winterstar01.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_winterstar02": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/mia_winterstar02.png",
+      "label": "Nyapu Winterstar02",
+      "outfit": "Match tile 0 from mia_winterstar02.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_spring": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/spring_mia.png",
+      "label": "Nyapu Spring",
+      "outfit": "Match tile 0 from spring_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_summer": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/summer_mia.png",
+      "label": "Nyapu Summer",
+      "outfit": "Match tile 0 from summer_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "nyapu_winter": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/PortraitsNyapu/Mia/winter_mia.png",
+      "label": "Nyapu Winter",
+      "outfit": "Match tile 0 from winter_mia.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Tip her head gently right with the far shoulder drawn back and copper curls spilling over both shoulders.",
+      "expression": "An openly affectionate smile and a playful upward glance. Keep her leaf-green eyes and the weight of her side-swept fringe.",
+      "originalMeta": {
+        "width": 128,
+        "height": 256,
+        "columns": 2,
+        "rows": 4,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Sunny spring glamour with an open romantic look framed by copper waves.",
+    "slots": {
+      "0": {
+        "label": "Neutral",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Keep the eyes open and the mouth resting in a small soft line."
+      },
+      "1": {
+        "label": "Smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes and show the upper teeth in a bright smile."
+      },
+      "2": {
+        "label": "Worried",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Tilt the inner brows up and pull the closed mouth down."
+      },
+      "3": {
+        "label": "Laugh",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes with high cheek arcs and an open, toothy grin."
+      },
+      "4": {
+        "label": "Blush",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Color the cheeks warmly, keep the eyes open and pinch the mouth into a small uneasy shape."
+      },
+      "5": {
+        "label": "Open smile",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Bring the gaze forward and raise the mouth corners in a cheerful smile."
+      },
+      "6": {
+        "label": "Surprise",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Widen the eyes and round the lips into a small open mouth."
+      },
+      "7": {
+        "label": "Suspicion",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Narrow the eyes and turn the gaze to one side with a small skeptical mouth."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/mia.md",
+    "registry": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/NPCData.json",
+    "disposition": {
+      "DisplayName": "{{i18n:ext.field.characters.mia.displayname.32b640}}",
+      "Gender": "Female",
+      "Age": "Adult",
+      "Manner": "Polite",
+      "SocialAnxiety": "Outgoing",
+      "Optimism": "Positive",
+      "BirthSeason": "Spring",
+      "BirthDay": 8,
+      "HomeRegion": "Town",
+      "CanBeRomanced": false,
+      "CanSocialize": false,
+      "LoveInterest": null,
+      "SocializeConditions": false,
+      "IntroductionsQuest": false,
+      "PerfectionScore": false,
+      "EndSlideShow": "MainGroup",
+      "Home": [
+        {
+          "ID": "Default",
+          "Location": "Custom_ARVHouse",
+          "Tile": {
+            "X": "17",
+            "Y": "4"
+          },
+          "Direction": "Down"
+        }
+      ]
+    },
+    "conditions": null,
+    "portraitRules": [
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/content.json",
+        "LogName": "Default Load",
+        "Action": "Load",
+        "Target": "Characters/Mia, Portraits/Mia, Characters/Sterling, Portraits/Sterling, Characters/Henry, Portraits/Henry",
+        "FromFile": "assets/{{Target}}/spring_{{TargetWithoutPath}}.png",
+        "Priority": "Low"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/content.json",
+        "LogName": "Mia & Henry Sprites & Portraits",
+        "Action": "Load",
+        "Target": "Characters/Mia, Portraits/Mia, Characters/Henry, Portraits/Henry",
+        "FromFile": "assets/{{Target}}/{{season}}_{{TargetWithoutPath}}.png",
+        "When": {
+          "SeasonalsLite": "false"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/content.json",
+        "LogName": "Seasonals LITE",
+        "Action": "Load",
+        "Target": "Characters/Mia, Portraits/Mia, Characters/Sterling, Portraits/Sterling, Characters/Henry, Portraits/Henry",
+        "FromFile": "assets/{{Target}}/{{season}}_{{TargetWithoutPath}}.png",
+        "When": {
+          "SeasonalsLite": "true"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Portrait Workout",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_sports.png",
+        "When": {
+          "LocationName": "SeedShop",
+          "DayOfWeek": "Tuesday"
+        },
+        "Update": "OnLocationChange"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Portrait Mia Beach",
+        "Action": "Load",
+        "Target": "Portraits/Mia_Beach",
+        "FromFile": "assets/Portraits/Mia/mia_beach.png"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Portrait Mia Eve",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia, Characters/Mia",
+        "FromFile": "assets/{{Target}}/mia_{{Random:royal, super|key=dressup}}.png",
+        "When": {
+          "Day |contains= 26,27": true,
+          "Season": "Fall"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait EggFestival",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_eggfestival.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "egg festival",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait Flower Dance",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_flowerdance.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "flower dance",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait Luau",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_beach.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "luau",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait Jellies",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_moonlightjellies.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "dance of the moonlight jellies",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait SDV Fair",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_svfair.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "stardew valley fair",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait Ice Festival",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_icefestival.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "festival of ice",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Winter Star",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia, Characters/Mia",
+        "FromFile": "assets/{{Target}}/mia_{{Random:winterstar01,winterstar02 |key=mia-winterstar}}.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "feast of the winter star",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/DynamicChanges.json",
+        "LogName": "Mia Portrait RSV Gathering",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/Portraits/Mia/mia_svfair.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "Ridgeside Gathering",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Default Portrait",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia, Portraits/Henry, Portraits/Sterling",
+        "FromFile": "assets/PortraitsNyapu/{{TargetWithoutPath}}/{{season}}_{{TargetWithoutPath}}.png"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Workout",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_sports.png",
+        "When": {
+          "LocationName": "SeedShop",
+          "DayOfWeek": "Tuesday"
+        },
+        "Update": "OnLocationChange"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Ginger Island",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia_Beach",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_beach.png"
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Eve",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_{{Random:royal, super|key=dressup}}.png",
+        "When": {
+          "Day": "27",
+          "Season": "Fall"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia EggFestival",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_eggfestival.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "egg festival",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Flower Dance",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_flowerdance.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "flower dance",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Luau",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_beach.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "luau",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Jellies",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_moonlightjellies.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "dance of the moonlight jellies",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia SDV Fair",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_svfair.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "stardew valley fair",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Ice Festival",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_icefestival.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "festival of ice",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia Winter Star",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_{{Random:winterstar01,winterstar02 |key=mia-winterstar}}.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "feast of the winter star",
+          "LocationName": "Temp"
+        }
+      },
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/PortraitsNyapu.json",
+        "LogName": "Nyapu Mia RSV Gathering",
+        "Action": "EditImage",
+        "Target": "Portraits/Mia",
+        "FromFile": "assets/PortraitsNyapu/Mia/mia_svfair.png",
+        "Update": "OnLocationChange",
+        "When": {
+          "DayEvent": "Ridgeside Gathering",
+          "LocationName": "Temp"
+        }
+      }
+    ],
+    "bio": "Ở Custom_ARVHouse. Nhắc Sterling làm ở tiệm Pierre, thích hoa và chuẩn bị chocolate hình thỏ cho bọn trẻ.",
+    "appearance": "Tóc dài gợn cam đỏ ánh mật, mái lệch, mắt xanh lá, áo sáng với dây xanh đậm theo sheet xuân.",
+    "pose": "Nghiêng đầu sang phải, mắt ngước thân thiện, cười sáng, giữ tóc bao vai.",
+    "expressions": "Hỏi han, cười vui lễ hội, bất ngờ, lo về gia đình. Khóa hướng mái và lớp tóc rơi xuống vai.",
+    "outfitNotes": "Spring làm master, sau đó mùa, biển, thể thao, lễ, royal/super và hai Winter Star. Nyapu phụ thuộc cấu hình, cần so parity trước khi override.",
+    "dialogueEvidence": "Mia.Dialogue.Introduction, Mia.Dialogue.spring_Mon, Mia.Dialogue.spring_12",
+    "vietnameseVoice": "Tôi – cậu hoặc gọi @, giọng chăm sóc và hiếu khách.",
+    "assetRouting": [
+      "`Portraits/Mia` qua DynamicChanges.json, PortraitsNyapu.json, content.json.",
+      "`Portraits/Mia_Beach` qua DynamicChanges.json, PortraitsNyapu.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create ONE single 1:1 square dialogue portrait of Mia (Always Raining in the Valley) in authentic Oho Davi 1.6.7 Korean anime pixel-art style. Target 128x128 pixels.\n\nREFERENCES\n- The final image is Mia's identity reference. Match her hair, face, complexion, distinguishing features and costume palette and construction. Render the specific pose and framing below instead of copying the source zoom or old pixel texture.\n- Image 1 is a 2x2 STYLE MOODBOARD of 4 different characters showing ONLY the target rendering style (colored pixel outlines, anime eye shading, cel-shading clusters, under-bust framing). Output ONE SINGLE portrait (NEVER a grid or collage), and follow the exact POSE & GESTURE below — do NOT copy any pose from Image 1, and do NOT include any held props/objects.\n\nMANDATORY OHO DAVI PIXEL ART & COLORED LINEWORK (NO BLACK BORDERS, NO 2D RPG STYLE):\n- Strictly match Korean bishoujo anime pixel art (Oho Davi 1.6.7), NEVER generic Western or RPG comic lineart:\n  * Delicate anime V-line jawline & chin fitting her age, tiny 1-2px anime nose shadow dot (NO heavy nose bridge), dainty soft-tinted parted lips (NO heavy thick lipstick).\n  * Large jewel-like luminous anime eyes with crisp upper lashes, vivid iris gradients, and tiny pure-white 1px catchlights, plus subtle 1px white specular sparkles on cheeks/hair/collarbones.\n  * CRITICAL — COLORED OUTLINES ONLY, ZERO BLACK BORDERS: Use fine, harmonized colored outlines matching each material (warm peach-brown/terracotta on skin and chin, deep saturated hair-color hues on hair strands, rich cloth-toned edges on outfits — NEVER wrap the character, hair, fingers, or chin in thick or pure-black ink lines!).\n  * Clean pixel-art cel shading: crisp 3-to-4 tone flat color clusters, NO blurry airbrush haze, NO stipple noise, NO textured grit.\n\nUse a square 128×128 dialogue portrait cropped just below the bust. Leave 6–8% transparent margin above the hair or hat and keep the face, shoulders and neckline readable.\n\nCHARACTER DESIGN: Mia (Always Raining in the Valley)\n- Body Pose: Tilt her head gently right, draw the far shoulder back and let copper waves spill softly either side of the navy straps.\n- Arms & Hands: Keep both hands outside the frame below the fold, leaving the ivory scoop and loose copper waves free.\n- Age and framing: Adult. Keep her stated adult age and natural proportions. Rounded medium-full silhouette. Ivory fabric meets the upper curve cleanly between the dark straps, as in the approved master.\n- Personality feel: Ở Custom_ARVHouse. Nhắc Sterling làm ở tiệm Pierre, thích hoa và chuẩn bị chocolate hình thỏ cho bọn trẻ.\n- Archetype: Sunny spring glamour with an open romantic look framed by copper waves.\n- Hairstyle: Long rolling copper waves with golden highlights and a loose side-swept forelock.\n- Expression: Use a sunny, slightly parted smile, a soft warm blush and a bright catchlight that lifts the green eyes.\n- Face & Body: Fresh adult features, clear green eyes, fair warm skin and copper waves. Preserve the recognizable ivory and navy balance from her approved spring master.\n- Outfit (Default — spritesheet-faithful colors): Ivory spring blouse with a relaxed low scoop, soft gathered front and fitted navy straps that read clearly against the light cloth.\n- Accessories: Retain the navy straps and use only jewelry actually visible in the source.\n\nCanvas: isolated single portrait on a completely empty transparent alpha=0 background.",
+      "layer2": "Revise the approved Mia master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Mia. Expression degrees for this character. Welcoming, openly delighted, pleasantly surprised, practical concern for family.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

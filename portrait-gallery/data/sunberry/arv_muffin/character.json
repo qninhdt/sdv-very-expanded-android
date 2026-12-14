@@ -1,0 +1,355 @@
+{
+  "id": "arv_muffin",
+  "name": "Muffin",
+  "group": "sunberry",
+  "mod": "Always Raining in the Valley",
+  "age": "Child",
+  "romanceable": false,
+  "hasOhoRef": false,
+  "runtimeId": "ARVMuffin",
+  "sourceModId": "Himetarts.ARV.CP",
+  "designSpec": {
+    "persona": "Con gái theo cấu hình tên và giới tính nhà Sterling, nạp khi kết hôn phù hợp. Tên hiển thị lấy từ ChildNames.",
+    "style": "Oho Davi 1.6.7 pixel art and 128×128 RGBA",
+    "sexyArchetype": "Wholesome, age-appropriate everyday portrait.",
+    "hair": "A red-brown-haired girl with blue eyes, pale-blue hair accessories and a high pale-blue neckline. Preserve the child's build and source outfit.",
+    "bodyAndFace": "A red-brown-haired girl with blue eyes, pale-blue hair accessories and a high pale-blue neckline. Preserve the child's build and source outfit.",
+    "pose": "Ordinary head-and-shoulders crop in a relaxed frontal pose. A small shy smile gives the initial appearance.",
+    "expressions": [
+      "Delighted, timid, sad, surprised, animated but natural laughter."
+    ],
+    "styleRefs": [
+      "data/_style_refs/sunberry/arv_muffin_tile0_128.png"
+    ],
+    "ageBracket": "Child",
+    "framing": "Use a modest head-and-shoulders dialogue crop in fully covered everyday clothes.",
+    "anatomy": "Use age-appropriate features and preserve the age shown by the original reference."
+  },
+  "outfits": {
+    "default": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/ARVMuffin.png",
+      "label": "Default",
+      "outfit": "Match the clothing or markings, fabric layers, neckline, accessories and colors in the reference tile.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Ordinary head-and-shoulders crop in a relaxed frontal pose. A small shy smile gives the initial appearance.",
+      "expression": "Delighted, timid, sad, surprised, animated but natural laughter.",
+      "originalMeta": {
+        "width": 128,
+        "height": 704,
+        "columns": 2,
+        "rows": 11,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    "upstream_default": {
+      "sourceSheet": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/assets/Portraits/ARVMuffin.png",
+      "label": "Upstream Default",
+      "outfit": "Match tile 0 from ARVMuffin.png, including all visible fabric or creature markings and its source palette.",
+      "accessories": "Keep accessories shown in the reference for this specific sheet.",
+      "hairStyle": "Retain hair, fur or silhouette in the outfit reference.",
+      "bodyPose": "Ordinary head-and-shoulders crop in a relaxed frontal pose. A small shy smile gives the initial appearance.",
+      "expression": "Delighted, timid, sad, surprised, animated but natural laughter.",
+      "originalMeta": {
+        "width": 128,
+        "height": 704,
+        "columns": 2,
+        "rows": 11,
+        "tileSize": 64,
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    }
+  },
+  "expressionSet": {
+    "sensualTone": "Wholesome, age-appropriate everyday portrait.",
+    "slots": {
+      "0": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Bright blue eyes and a little friendly closed smile."
+      },
+      "1": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open a small cheerful grin while retaining the vertical eye glints."
+      },
+      "2": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Let the brows and mouth droop into a quiet worried look."
+      },
+      "3": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close both eyes in joyful arcs and widen the toothy grin."
+      },
+      "4": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Close the eyes with pink cheeks and a small pursed mouth."
+      },
+      "5": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Open the eyes, angle the brows inward and form a small round mouth."
+      },
+      "6": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 6 in the exact outfit sheet before rendering."
+      },
+      "7": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 7 in the exact outfit sheet before rendering."
+      },
+      "8": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 8 in the exact outfit sheet before rendering."
+      },
+      "9": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 9 in the exact outfit sheet before rendering."
+      },
+      "10": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 10 in the exact outfit sheet before rendering."
+      },
+      "11": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 11 in the exact outfit sheet before rendering."
+      },
+      "12": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 12 in the exact outfit sheet before rendering."
+      },
+      "13": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 13 in the exact outfit sheet before rendering."
+      },
+      "14": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 14 in the exact outfit sheet before rendering."
+      },
+      "15": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 15 in the exact outfit sheet before rendering."
+      },
+      "16": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 16 in the exact outfit sheet before rendering."
+      },
+      "17": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 17 in the exact outfit sheet before rendering."
+      },
+      "18": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 18 in the exact outfit sheet before rendering."
+      },
+      "19": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 19 in the exact outfit sheet before rendering."
+      },
+      "20": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 20 in the exact outfit sheet before rendering."
+      },
+      "21": {
+        "label": "Source expression",
+        "brows": "Match brow or eyelid geometry in the source slot",
+        "eyes": "Match gaze and eye openness in the source slot",
+        "mouth": "Match lips, beak or muzzle in the source slot",
+        "cheeks": "Match cheek marks and highlights in the source slot",
+        "sourceDirection": "Inspect the original tile at index 21 in the exact outfit sheet before rendering."
+      }
+    }
+  },
+  "scout": {
+    "sourceDocument": "plans/sunberry-east-scarp/portraits/arv_muffin.md",
+    "registry": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/Data/NPCData.json",
+    "disposition": {
+      "DisplayName": "{{ChildNames|valueAt=0}}",
+      "Gender": "Female",
+      "Age": "Child",
+      "Manner": "Polite",
+      "SocialAnxiety": "Neutral",
+      "Optimism": "Positive",
+      "HomeRegion": "Other",
+      "CanBeRomanced": false,
+      "CanSocialize": false,
+      "LoveInterest": null,
+      "SocializeConditions": false,
+      "IntroductionsQuest": false,
+      "PerfectionScore": false,
+      "EndSlideShow": "MainGroup",
+      "Home": [
+        {
+          "ID": "Default",
+          "Location": "Custom_SBV_SunberryWarpRoom",
+          "Tile": {
+            "X": "800",
+            "Y": "800"
+          },
+          "Direction": "Down"
+        }
+      ]
+    },
+    "conditions": {
+      "ChildGenders": "Female",
+      "Relationship:Sterling": "Married"
+    },
+    "portraitRules": [
+      {
+        "file": "mods-content/Always Raining in the Valley SBV/[CP] Always Raining in the Valley/content.json",
+        "LogName": "Muffin Portrait Load",
+        "Action": "Load",
+        "Target": "Characters/ARVMuffin, Portraits/ARVMuffin, Characters/ARVCookie, Portraits/ARVCookie",
+        "FromFile": "assets/{{TargetPathOnly}}/{{TargetWithoutPath}}.png"
+      }
+    ],
+    "bio": "Con gái theo cấu hình tên và giới tính nhà Sterling, nạp khi kết hôn phù hợp. Tên hiển thị lấy từ ChildNames.",
+    "appearance": "Tóc gợn đỏ nâu, mắt xanh lam, hai phụ kiện sáng bên tóc, cổ áo xanh nhạt và khuôn mặt trẻ.",
+    "pose": "Chính diện đầu vai, hơi nghiêng lúc chào, giữ vị trí hai phụ kiện và phục trang kín như nguồn.",
+    "expressions": "Thích thú, bẽn lẽn, buồn, ngạc nhiên, cười. Chân mày mềm, giữ tỷ lệ tuổi và toàn bộ slot cao.",
+    "outfitNotes": "Portraits/ARVMuffin là mục tiêu. QA ChildGenders, ChildNames và sau kết hôn, không ảnh hưởng Cookie.",
+    "dialogueEvidence": "Data/NPCData.json ARVMuffin, content.json ChildNames",
+    "vietnameseVoice": "Cháu – @, dùng con trong đối thoại với bố mẹ.",
+    "assetRouting": [
+      "`Portraits/ARVMuffin` qua content.json."
+    ],
+    "qa": [
+      "So ảnh mốc và ảnh 128 cạnh nhau ở kích thước thoại thật, đánh dấu từng chi tiết nhận diện ở phần thiết kế và ở trang phục nguồn.",
+      "Duyệt slot đầu, một slot giữa, slot cuối có ảnh và các slot phụ kiện hoặc đổi hình. Đọc lời thoại tham chiếu để giữ sắc thái.",
+      "Mở Android ngang, chạm để nói, tiếp lời có đổi biểu cảm và thử cảnh đổi trang phục. Kiểm log Content Patcher xác nhận đúng target và nguồn."
+    ],
+    "plannedPrompts": {
+      "layer1": "Create a single dialogue portrait of Muffin from Stardew Valley for the VeryExpanded portrait pack.\n\nCharacter identity. A red-brown-haired girl with blue eyes, pale-blue hair accessories and a high pale-blue neckline. Preserve the child's build and source outfit.\nPose and baseline expression. Ordinary head-and-shoulders crop in a relaxed frontal pose. A small shy smile gives the initial appearance.\nAge and anatomy. Use an age-appropriate, non-suggestive head-and-shoulders portrait. Maintain youthful proportions and ordinary activity-appropriate clothing.\nStyle and framing. Make one isolated square dialogue portrait, delivered at 128×128 logical pixels after reduction. Leave a narrow clean margin above the silhouette and use empty alpha-zero background. Follow the identity reference for hair, skin or fur tones, eyes, costume construction and accessories. Use the Oho Davi 1.6.7 style samples for material-colored outlines, three-to-four tone pixel clusters and readable highlights. Use crisp pixel edges, restrained highlights and a single image with no text or extra props.",
+      "layer2": "Revise the approved Muffin master to match the apparel and accessory geometry shown in the supplied original outfit cell. Use the approved master as the primary identity anchor and crop the matching outfit source at its native tile zero. Change only the visible clothing layers, accessory placement or hairstyle required by that outfit. Keep the character age, species, facial landmarks, camera scale and lighting. Export another isolated 128×128 RGBA master.",
+      "layer3": "Edit the provided tight-crop grid for Muffin. Expression degrees for this character. Delighted, timid, sad, surprised, animated but natural laughter.\nEdit only the brows, eyes, mouth and cheek region inside each active tight crop. Use the exact row, column and original expression index in the batch instructions. Preserve the hair or fur boundary, pose, palette and accessory silhouette, preserve the pure-black gutters and leave unused cells solid black.\nKeep the silhouette, identity marks and fitted outfit unchanged. Assign each expression only where the source sheet and dialogue command confirm the index. For a shape or gesture change outside the face box, reference the matching original and build a sub-base before the grid edit."
+    }
+  }
+}

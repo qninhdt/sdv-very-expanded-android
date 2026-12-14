@@ -16,8 +16,8 @@ static class DisableSaveBackup
     static bool isApplyPatched = false;
     public static void Init(AndroidModFixManager modFix)
     {
-        modFix.RegisterOnModLoaded(SpaceCoreFix.SpaceCoreDllFileName, OnModLoaded);
-        modFix.RegisterOnModLoaded(FarmTypeManagerFix.DllFileName, OnModLoaded);
+        modFix.RegisterOnModLoadedDeferred(SpaceCoreFix.SpaceCoreDllFileName, OnModLoaded);
+        modFix.RegisterOnModLoadedDeferred(FarmTypeManagerFix.DllFileName, OnModLoaded);
     }
 
     static void OnModLoaded(Assembly assembly)

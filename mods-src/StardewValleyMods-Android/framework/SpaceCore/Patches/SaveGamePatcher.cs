@@ -100,12 +100,13 @@ namespace SpaceCore.Patches
             if (System.Threading.Interlocked.Exchange(ref _warmupScheduled, 1) != 0)
                 return;
 
-            // Defer the cost of building writers until after the first load.
-            _ = Task.Run(async () =>
+            // Defer the cost of building writers until after gameplay stabilizes, on a lowest-priority thread
+            // so it never starves the 2 big ARM64 cores and causes 60->40fps lag spikes right after loading.
+            var warmupThread = new System.Threading.Thread(() =>
             {
                 try
                 {
-                    await Task.Delay(5000).ConfigureAwait(false);
+                    System.Threading.Thread.Sleep(12000);
                     SerializerManager.RunTaskInitializeSerializers();
                     SaveReadSerializer.WarmWriters();
                 }
@@ -113,7 +114,13 @@ namespace SpaceCore.Patches
                 {
                     Log.Trace($"Save serializer warmup failed, will retry on demand: {ex.Message}");
                 }
-            });
+            })
+            {
+                IsBackground = true,
+                Priority = System.Threading.ThreadPriority.Lowest,
+                Name = "SpaceCore-SerializerWarmup"
+            };
+            warmupThread.Start();
         }
 
         /// <summary>Get the <see cref="SaveGame.getLoadEnumerator"/> methods that should be patched.</summary>
@@ -200,6 +207,8 @@ namespace SpaceCore.Patches
         /// <summary>The method to call before <see cref="SaveGame.Load"/>.</summary>
         private static void Before_Load(string filename)
         {
+            // Ensure all deferred SpaceCore in-game Harmony patchers are installed before save load starts.
+            SpaceCore.Instance?.FlushDeferredInGamePatchers();
             // Do NOT block waiting on RefEmit serializer initialization here: DeserializeProxy<SaveGame> uses
             // vanilla pre-compiled SaveGameSerializer for the 99% zero-modNodes fast path (with automatic fallback).
             SaveGamePatcher.SerializerManager.LoadFileContext = filename;

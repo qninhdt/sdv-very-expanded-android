@@ -8,12 +8,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+from catalog import GROUPS
 from layer3_grid_batch import choose_grid_dim
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 CLASSIFICATION_JSON = DATA_DIR / "layer3_classification.json"
-GROUPS = ("vanilla", "sve", "rsv", "east_scarp", "others")
 
 BANNED_PINK_ELEPHANT = (
     "no emote",
@@ -115,9 +115,14 @@ def build_grid_prompt(
     for c_idx, s_idx in enumerate(slots):
         sp = es["slots"].get(str(s_idx))
         if sp is None:
+            if d.get("sourceModId"):
+                raise ValueError(f"Missing expression metadata for {group}/{npc_id}:{outfit} slot {s_idx}")
             lbl, br, ey, mo, ch = fallback_cycle[s_idx % len(fallback_cycle)]
             sp = {"label": lbl, "brows": br, "eyes": ey, "mouth": mo, "cheeks": ch}
         coord = _cell_coord_name(c_idx, grid_dim)
+        if direction := sp.get("sourceDirection"):
+            cell_lines.append(f"  - {coord} (source slot {s_idx}) — {direction}")
+            continue
         cell_lines.append(
             f"  - {coord} — {sp['label']}: {sp['brows']}; {sp['eyes']}; {sp['mouth']}; {sp['cheeks']}."
         )

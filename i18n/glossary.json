@@ -26,41 +26,183 @@
     "Ectoplasm": "Ngoại chất",
     "Squid Kid": "Quái Mực Lửa",
     "Blue Moon Vineyard": "Vườn nho Blue Moon",
-    "Fairhaven Farm": "Trang trại Fairhaven"
+    "Fairhaven Farm": "Trang trại Fairhaven",
+    "Sunberry Village": "Làng Sunberry",
+    "Sunberry Forest": "Rừng Sunberry",
+    "Sunberry Mountain": "Núi Sunberry",
+    "Gem Sea": "Biển Ngọc",
+    "Sunberries": "Dâu Nắng",
+    "Moonberry": "Đá Dâu Trăng",
+    "Alchemy Table": "Bàn giả kim",
+    "Mineral Grinder": "Máy nghiền khoáng vật",
+    "Cinder Leaf": "Lá tro"
   },
   "termAliases": {
-    "Stardew Valley": ["Thung lũng Stardew", "Stardew Valley", "thung lũng"],
-    "Pelican Town": ["Thị trấn Pelican", "Pelican", "trong thị trấn", "thị trấn này", "cả thị trấn"],
-    "Ginger Island": ["Đảo Gừng"],
-    "Calico Desert": ["Sa mạc Calico", "sa mạc"],
-    "Zuzu City": ["Thành phố Zuzu", "Zuzu", "ZuZu"],
-    "Cindersap Forest": ["Rừng Cindersap", "Cindersap"],
-    "Community Center": ["nhà văn hóa"],
-    "Adventurer's Guild": ["Hội Thám Hiểm", "Hội Thám hiểm"],
-    "JojaMart": ["Siêu thị Joja", "JojaMart", "Joja"],
-    "Joja Corp": ["Tập đoàn Joja", "Joja Corp", "Joja"],
-    "Gotoro Empire": ["Đế chế Gotoro", "Đế quốc Gotoro", "Gotoro"],
-    "Ferngill Republic": ["Cộng hòa Ferngill", "Ferngill"],
-    "Prismatic Shard": ["Mảnh Lăng Kính", "Mảnh lăng kính"],
-    "Stardrop": ["Quả Stardrop", "Stardrop"],
-    "Fairy Dust": ["Bụi Tiên", "bụi tiên"],
-    "Ridgeside Village": ["Làng Ridgeside", "Ridgeside"],
-    "East Scarp": ["East Scarp"],
-    "Spirit's Eve": ["Đêm Linh Hồn"],
-    "Blue Moon Vineyard": ["Vườn nho Blue Moon", "Vườn Nho Blue Moon", "rượu nho Blue Moon"],
-    "Fairhaven Farm": ["Trang trại Fairhaven", "Fairhaven"]
+    "Stardew Valley": [
+      "Thung lũng Stardew",
+      "Stardew Valley",
+      "thung lũng"
+    ],
+    "Pelican Town": [
+      "Thị trấn Pelican",
+      "Pelican",
+      "trong thị trấn",
+      "thị trấn này",
+      "cả thị trấn"
+    ],
+    "Ginger Island": [
+      "Đảo Gừng"
+    ],
+    "Calico Desert": [
+      "Sa mạc Calico",
+      "sa mạc"
+    ],
+    "Zuzu City": [
+      "Thành phố Zuzu",
+      "Zuzu",
+      "ZuZu"
+    ],
+    "Cindersap Forest": [
+      "Rừng Cindersap",
+      "Cindersap"
+    ],
+    "Community Center": [
+      "nhà văn hóa"
+    ],
+    "Adventurer's Guild": [
+      "Hội Thám Hiểm",
+      "Hội Thám hiểm"
+    ],
+    "JojaMart": [
+      "Siêu thị Joja",
+      "JojaMart",
+      "Joja"
+    ],
+    "Joja Corp": [
+      "Tập đoàn Joja",
+      "Joja Corp",
+      "Joja"
+    ],
+    "Gotoro Empire": [
+      "Đế chế Gotoro",
+      "Đế quốc Gotoro",
+      "Gotoro"
+    ],
+    "Ferngill Republic": [
+      "Cộng hòa Ferngill",
+      "Ferngill"
+    ],
+    "Prismatic Shard": [
+      "Mảnh Lăng Kính",
+      "Mảnh lăng kính"
+    ],
+    "Stardrop": [
+      "Quả Stardrop",
+      "Stardrop"
+    ],
+    "Fairy Dust": [
+      "Bụi Tiên",
+      "bụi tiên"
+    ],
+    "Ridgeside Village": [
+      "Làng Ridgeside",
+      "Ridgeside"
+    ],
+    "East Scarp": [
+      "East Scarp"
+    ],
+    "Spirit's Eve": [
+      "Đêm Linh Hồn"
+    ],
+    "Blue Moon Vineyard": [
+      "Vườn nho Blue Moon",
+      "Vườn Nho Blue Moon",
+      "rượu nho Blue Moon"
+    ],
+    "Fairhaven Farm": [
+      "Trang trại Fairhaven",
+      "Fairhaven"
+    ],
+    "Sunberry Village": [
+      "Làng Sunberry",
+      "Sunberry"
+    ],
+    "Sunberry Forest": [
+      "Rừng Sunberry"
+    ],
+    "Sunberry Mountain": [
+      "Núi Sunberry",
+      "núi Sunberry"
+    ],
+    "Gem Sea": [
+      "Biển Ngọc"
+    ],
+    "Sunberries": [
+      "Dâu Nắng",
+      "dâu nắng"
+    ],
+    "Moonberry": [
+      "Đá Dâu Trăng",
+      "Dâu Trăng",
+      "dâu trăng"
+    ],
+    "Alchemy Table": [
+      "Bàn giả kim",
+      "bàn giả kim"
+    ],
+    "Mineral Grinder": [
+      "Máy nghiền khoáng vật",
+      "máy nghiền khoáng vật"
+    ],
+    "Cinder Leaf": [
+      "Lá tro",
+      "lá tro"
+    ]
   },
   "knownTypos": [
-    { "pattern": "\\bquá\\s+vật\\b", "reason": "Lỗi chính tả ('quái vật')" },
-    { "pattern": "\\bcửa\\s+hành\\b", "reason": "Lỗi chính tả ('cửa hàng')" },
-    { "pattern": "\\bbán\\s+theo\\s+đồ\\b", "reason": "Lỗi chính tả ('bán thêm đồ')" },
-    { "pattern": "\\bHay\\s+tiếp\\s+tục\\b", "reason": "Lỗi chính tả ('Hãy tiếp tục')" }
+    {
+      "pattern": "\\bquá\\s+vật\\b",
+      "reason": "Lỗi chính tả ('quái vật')"
+    },
+    {
+      "pattern": "\\bcửa\\s+hành\\b",
+      "reason": "Lỗi chính tả ('cửa hàng')"
+    },
+    {
+      "pattern": "\\bbán\\s+theo\\s+đồ\\b",
+      "reason": "Lỗi chính tả ('bán thêm đồ')"
+    },
+    {
+      "pattern": "\\bHay\\s+tiếp\\s+tục\\b",
+      "reason": "Lỗi chính tả ('Hãy tiếp tục')"
+    },
+    {
+      "pattern": "\\bZumzu\\b",
+      "reason": "Lỗi dịch máy tên Thành phố Zuzu ('Zumzu')"
+    }
   ],
   "mixedEnWords": [
-    "okay", "honestly", "actually", "anyway", "basically", "seriously",
-    "literally", "obviously", "definitely", "maybe", "sorry", "please",
-    "thank you", "babe", "baby", "darling", "honey", "sweetheart", "dear",
-    "winter star", "farmer"
+    "okay",
+    "honestly",
+    "actually",
+    "anyway",
+    "basically",
+    "seriously",
+    "literally",
+    "obviously",
+    "definitely",
+    "maybe",
+    "sorry",
+    "please",
+    "thank you",
+    "babe",
+    "baby",
+    "darling",
+    "honey",
+    "sweetheart",
+    "dear",
+    "winter star",
+    "farmer"
   ],
   "forbiddenTerms": [
     {
@@ -181,7 +323,7 @@
       "casePreserve": true
     },
     {
-      "pattern": "\\bhông\\b",
+      "pattern": "(?<!đau )(?<!chống )(?<!ngang )(?<!bên )(?<!vòng )(?<!phần )(?<!khớp )(?<!xương )(?<!lắc )\\bhông\\b(?!\\s+(?:và|với|phải|trái|của|anh|em|cô|cậu|tôi))",
       "replace": "không",
       "casePreserve": true
     },
@@ -247,7 +389,7 @@
     },
     {
       "pattern": "\\bquá trời\\b",
-      "replace": "quá chừng",
+      "replace": "lắm",
       "casePreserve": true
     },
     {
@@ -284,15 +426,57 @@
       "pattern": "\\bbả\\b",
       "replace": "bà ấy",
       "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi\\s+anh\\b",
+      "replace": "bọn anh",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi\\s+em\\b",
+      "replace": "bọn em",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi\\s+tôi\\b",
+      "replace": "bọn tôi",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\btụi\\s+bay\\b",
+      "replace": "bọn mày",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bhết\\s+sẩy\\b",
+      "replace": "tuyệt đỉnh",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bnói\\s+xạo\\b",
+      "replace": "nói dối",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bcoi\\s+bộ\\b",
+      "replace": "xem ra",
+      "casePreserve": true
+    },
+    {
+      "pattern": "\\bghiền\\b",
+      "replace": "nghiện",
+      "casePreserve": true
     }
   ],
   "southReviewPatterns": [
-    "\\bthiệt\\b(?!\\s+(?:hại|thòi))",
+    "\\bthiệt\\b(?!\\s+(?:hại|thòi|mạng))",
     "\\btui\\b(?!\\s+và\\s+La\\b)",
     "\\bbự\\b",
     "\\blẹ\\b",
     "\\bráng\\b",
-    "\\bđi vô\\b|\\bvô đây\\b|\\bvô nhà\\b"
+    "\\bđi vô\\b|\\bvô đây\\b|\\bvô nhà\\b",
+    "(?<!ngất )(?<!bất )(?<!chết )\\b(?:muốn\\s+)?xỉu\\b",
+    "\\bghê\\b(?!\\s+(?:tởm|rợn|gớm|sợ))"
   ],
   "aiSlopPatterns": [
     "người bạn của tôi",
@@ -347,7 +531,7 @@
       "reason": "Calque động từ nhẹ 'make/take a ...'"
     },
     {
-      "pattern": "\\b(?:sự|việc)\\s+[a-zà-ỹ]+\\s+của\\b",
+      "pattern": "(?<!công )\\b(?:sự|việc)\\s+[a-zà-ỹ]+\\s+của\\b",
       "reason": "Calque danh từ hóa ('the [N] of ...')"
     },
     {
@@ -375,14 +559,62 @@
     "phân\\s+tâm"
   ],
   "motCachAllowedNext": [
-    "để", "nào", "này", "đó", "kia", "ấy", "khác", "tự", "riêng", "mới",
-    "hay", "tuyệt", "tốt", "hiệu", "đơn", "ngắn", "dễ", "nhanh", "thông",
-    "bình", "tự\\s+nhiên", "hiệu\\s+quả", "tuyệt\\s+vời", "tốt\\s+nhất", "rõ\\s+ràng"
+    "để",
+    "nào",
+    "này",
+    "đó",
+    "kia",
+    "ấy",
+    "khác",
+    "tự",
+    "riêng",
+    "mới",
+    "hay",
+    "tuyệt",
+    "tốt",
+    "hiệu",
+    "đơn",
+    "ngắn",
+    "dễ",
+    "nhanh",
+    "thông",
+    "bình",
+    "tự\\s+nhiên",
+    "hiệu\\s+quả",
+    "tuyệt\\s+vời",
+    "tốt\\s+nhất",
+    "rõ\\s+ràng"
   ],
   "nonAdverbLyWords": [
-    "only", "family", "early", "daily", "weekly", "monthly", "yearly",
-    "friendly", "lovely", "lonely", "ugly", "holy", "silly", "belly",
-    "supply", "reply", "apply", "rely", "fly", "july", "ally", "bully",
-    "rally", "jelly", "lily", "folly", "italy", "emily", "lily", "haley"
+    "only",
+    "family",
+    "early",
+    "daily",
+    "weekly",
+    "monthly",
+    "yearly",
+    "friendly",
+    "lovely",
+    "lonely",
+    "ugly",
+    "holy",
+    "silly",
+    "belly",
+    "supply",
+    "reply",
+    "apply",
+    "rely",
+    "fly",
+    "july",
+    "ally",
+    "bully",
+    "rally",
+    "jelly",
+    "lily",
+    "folly",
+    "italy",
+    "emily",
+    "lily",
+    "haley"
   ]
 }

@@ -65,6 +65,9 @@ internal interface IContentManager : IDisposable
     /// <param name="assetName">The asset path relative to the loader root directory, not including the <c>.xnb</c> extension.</param>
     bool IsLoaded(IAssetName assetName);
 
+    /// <summary>The number of assets currently cached in this content manager.</summary>
+    int CachedAssetCount { get; }
+
     /// <summary>Get all assets in the cache.</summary>
     IEnumerable<KeyValuePair<string, object>> GetCachedAssets();
 

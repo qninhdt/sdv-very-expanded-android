@@ -20,9 +20,10 @@ internal class LogFileManager : IDisposable
     private readonly object _lock_WriteLine = new();
 
 #if SMAPI_FOR_ANDROID
-    private static readonly long FlushIntervalTicks = Stopwatch.Frequency / 4; // 250ms
-    private long LastFlushTicks = Stopwatch.GetTimestamp();
-    private bool HasUnflushedData;
+    private const int BackgroundFlushIntervalMs = 500;
+    private readonly System.Threading.Timer BackgroundFlushTimer;
+    private volatile bool HasUnflushedData;
+    private volatile bool IsDisposed;
 #endif
 
 
@@ -50,8 +51,10 @@ internal class LogFileManager : IDisposable
 
         // open log file stream
 #if SMAPI_FOR_ANDROID
-        // Avoid thousands of synchronous flash write() syscalls during boot while still flushing on Warn/Error/250ms/Dispose.
-        this.Stream = new StreamWriter(path, append: false, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), bufferSize: 16384) { AutoFlush = false };
+        // Avoid main-thread FUSE write()/flush() stalls during gameplay & boot:
+        // periodic flushes run on a background timer while Warn/Error/Crash/Dispose flush immediately.
+        this.Stream = new StreamWriter(path, append: false, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), bufferSize: 32768) { AutoFlush = false };
+        this.BackgroundFlushTimer = new System.Threading.Timer(_ => this.Flush(), null, BackgroundFlushIntervalMs, BackgroundFlushIntervalMs);
 #else
         this.Stream = new StreamWriter(path, append: false) { AutoFlush = true };
 #endif
@@ -72,14 +75,14 @@ internal class LogFileManager : IDisposable
         long t0 = StardewModdingAPI.Mobile.Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
         lock (this._lock_WriteLine)
         {
+            if (this.IsDisposed)
+                return;
             this.Stream.Write(message);
             this.Stream.Write("\r\n");
             this.HasUnflushedData = true;
-            long now = Stopwatch.GetTimestamp();
-            if (flushNow || now - this.LastFlushTicks >= FlushIntervalTicks)
+            if (flushNow)
             {
                 this.Stream.Flush();
-                this.LastFlushTicks = now;
                 this.HasUnflushedData = false;
             }
         }
@@ -94,12 +97,13 @@ internal class LogFileManager : IDisposable
     public void Flush()
     {
 #if SMAPI_FOR_ANDROID
+        if (!this.HasUnflushedData || this.IsDisposed)
+            return;
         lock (this._lock_WriteLine)
         {
-            if (this.HasUnflushedData)
+            if (!this.IsDisposed && this.HasUnflushedData)
             {
                 this.Stream.Flush();
-                this.LastFlushTicks = Stopwatch.GetTimestamp();
                 this.HasUnflushedData = false;
             }
         }
@@ -112,6 +116,8 @@ internal class LogFileManager : IDisposable
     public void Dispose()
     {
 #if SMAPI_FOR_ANDROID
+        this.IsDisposed = true;
+        this.BackgroundFlushTimer.Dispose();
         lock (this._lock_WriteLine)
         {
             if (this.HasUnflushedData)

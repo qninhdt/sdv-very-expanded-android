@@ -275,6 +275,18 @@ internal static class WorldRenderOptimizer
     // =========================================================================
     // E3a: Row-Major xTile.Layer.DrawNormal Fast Path
     // =========================================================================
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool HasNonZeroTileTransform(xTile.ObjectModel.IPropertyCollection properties)
+    {
+        if (properties.TryGetValue("@Flip", out xTile.ObjectModel.PropertyValue? flipVal)
+            && flipVal != null && int.TryParse(flipVal, out int flip) && flip != 0)
+            return true;
+        if (properties.TryGetValue("@Rotation", out xTile.ObjectModel.PropertyValue? rotVal)
+            && rotVal != null && int.TryParse(rotVal, out int rot) && (rot % 360) != 0)
+            return true;
+        return false;
+    }
+
     private static int WrapCoord(int value, int span)
     {
         value %= span;
@@ -424,8 +436,9 @@ internal static class WorldRenderOptimizer
                 int skip = rmSkip[cellIdx];
                 Tile? tile = rmTiles[cellIdx];
 
-                // Let the display device apply Tiled transforms to individual tiles.
-                if (tile?.Properties is { Count: > 0 } properties && (properties.ContainsKey("@Flip") || properties.ContainsKey("@Rotation")))
+                // Let the display device apply Tiled transforms ONLY when @Flip or @Rotation is actually non-zero.
+                // (99.3% of raw TMX tiles carry no-op @Flip=0 / @Rotation=0 properties.)
+                if (tile?.Properties is { Count: > 0 } properties && HasNonZeroTileTransform(properties))
                 {
                     displayDevice.DrawTile(tile, new Location((int)posX, (int)posY), layerDepth);
                 }

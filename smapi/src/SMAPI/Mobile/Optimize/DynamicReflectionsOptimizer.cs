@@ -58,6 +58,10 @@ internal static class DynamicReflectionsOptimizer
     private static Func<bool>? GetIsFilteringPuddles;
     private static Func<bool>? GetIsFilteringSky;
     private static Func<bool>? GetIsFilteringStar;
+    private static Action<bool>? SetIsDrawingPuddles;
+    private static Action<bool>? SetIsDrawingWater;
+    private static Action<bool>? SetIsDrawingMirror;
+    private static bool GmcmRegisteredOnce;
     private static FieldInfo? ShouldSkipWaterOverlayField;
     private static FieldInfo? ShouldDrawMirrorField;
     private static FieldInfo? ShouldDrawNightSkyField;
@@ -274,6 +278,21 @@ internal static class DynamicReflectionsOptimizer
             LayerPatchWaterColorField = layerPatchType?.GetField("_waterColor", SF);
 
             // 1. Debounced OnWindowResized (LoadRenderers was already patched eagerly at assembly load)
+            SetIsDrawingPuddles = CreateStaticBoolSetter(IsDrawingPuddlesField);
+            SetIsDrawingWater = CreateStaticBoolSetter(IsDrawingWaterField);
+            SetIsDrawingMirror = CreateStaticBoolSetter(IsDrawingMirrorField);
+
+            // Skip redundant 440-location GMCMHelper.Register re-registrations on every DayStarted
+            Type? gmcmHelperType = asm.GetType("DynamicReflections.Framework.Utilities.GMCMHelper");
+            MethodInfo? gmcmRegister = gmcmHelperType?.GetMethod("Register", IF | SF);
+            if (gmcmRegister != null)
+            {
+                AndroidPatcher.harmony!.Patch(
+                    original: gmcmRegister,
+                    prefix: new HarmonyMethod(typeof(DynamicReflectionsOptimizer), nameof(Prefix_GmcmHelper_Register))
+                );
+            }
+
             MethodInfo? onWindowResized = drType.GetMethod("OnWindowResized", IF);
             MethodInfo? onUpdateTicked = drType.GetMethod("OnUpdateTicked", IF);
 
@@ -628,9 +647,18 @@ internal static class DynamicReflectionsOptimizer
         if (loc == null)
             return false;
 
-        IsDrawingPuddlesField!.SetValue(null, false);
-        IsDrawingWaterField!.SetValue(null, false);
-        IsDrawingMirrorField!.SetValue(null, false);
+        if (SetIsDrawingPuddles != null)
+        {
+            SetIsDrawingPuddles(false);
+            SetIsDrawingWater!(false);
+            SetIsDrawingMirror!(false);
+        }
+        else
+        {
+            IsDrawingPuddlesField!.SetValue(null, false);
+            IsDrawingWaterField!.SetValue(null, false);
+            IsDrawingMirrorField!.SetValue(null, false);
+        }
 
         // During active pinch-zoom resizing, skip reflections cleanly (0 FBO stalls!)
         if (ResizePending)
@@ -916,6 +944,34 @@ internal static class DynamicReflectionsOptimizer
         object? list = TileManagerObjectsField!.GetValue(__instance);
         if (list != null)
             CachedMapPresets.AddOrUpdate(__state, list);
+    }
+
+    private static bool Prefix_GmcmHelper_Register(bool loadLocationNames = false)
+    {
+        // Skip redundant 440-location GMCM re-registration on every DayStarted after initial registration.
+        if (loadLocationNames && GmcmRegisteredOnce)
+            return false;
+        if (!loadLocationNames)
+            GmcmRegisteredOnce = true;
+        return true;
+    }
+
+    private static Action<bool>? CreateStaticBoolSetter(FieldInfo? field)
+    {
+        if (field == null)
+            return null;
+        var dm = new System.Reflection.Emit.DynamicMethod(
+            "DR_Set_" + field.Name,
+            typeof(void),
+            new[] { typeof(bool) },
+            field.DeclaringType ?? typeof(DynamicReflectionsOptimizer),
+            skipVisibility: true
+        );
+        var il = dm.GetILGenerator();
+        il.Emit(System.Reflection.Emit.OpCodes.Ldarg_0);
+        il.Emit(System.Reflection.Emit.OpCodes.Stsfld, field);
+        il.Emit(System.Reflection.Emit.OpCodes.Ret);
+        return dm.CreateDelegate<Action<bool>>();
     }
 }
 #endif

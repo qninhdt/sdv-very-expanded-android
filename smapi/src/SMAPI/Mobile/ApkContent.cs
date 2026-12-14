@@ -18,6 +18,17 @@ internal static class ApkContent
 
     private static Dictionary<string, PackagedFile> ReadAssets()
     {
+        // Fast path: reuse the inventory already deserialized by Launcher's BundleProvisioner
+        // (avoids re-parsing 3.24 MB content-layout.json + 2.96 MB .svve-content-index.json a 2nd time!).
+        if (AppContext.GetData("SVVE.StreamedAssets") is ValueTuple<string, Dictionary<string, (string AssetName, long Size, string Sha256)>> shared
+            && shared.Item2 is { Count: > 0 } sharedMap)
+        {
+            var reused = new Dictionary<string, PackagedFile>(sharedMap.Count, StringComparer.OrdinalIgnoreCase);
+            foreach (var (path, info) in sharedMap)
+                reused.Add(path, new PackagedFile(info.AssetName, true));
+            return reused;
+        }
+
         var assets = new Dictionary<string, PackagedFile>(StringComparer.OrdinalIgnoreCase);
         string indexPath = Path.Combine(DataRoot, ContentLayout.InstalledIndexName);
         if (!File.Exists(indexPath))

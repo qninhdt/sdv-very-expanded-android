@@ -18,6 +18,7 @@ DATA_DIR = ROOT / "data"
 OHO_DIR = REPO_ROOT / "game-refs" / "portrait-study" / "oho"
 VANILLA_DIR = REPO_ROOT / "game-refs" / "portrait-study" / "vanilla"
 OLD_128_DIR = ROOT / "assets" / "portraits-128"
+GROUPS = ("vanilla", "sve", "rsv", "east_scarp", "others", "sunberry")
 
 
 def slugify_outfit(stem: str, prefixes: list[str]) -> str:
@@ -289,6 +290,18 @@ def build_roster() -> list[dict[str, Any]]:
             "age": age, "romanceable": rom, "hasOho": True, "originals": originals, "oho": oho_map,
         })
 
+    for group in ("sunberry", "east_scarp"):
+        for path in sorted((DATA_DIR / group).glob("*/character.json")):
+            spec = json.loads(path.read_text(encoding="utf-8"))
+            if "sourceModId" not in spec:
+                continue
+            originals = {key: REPO_ROOT / outfit["sourceSheet"] for key, outfit in spec["outfits"].items()}
+            roster.append({
+                "id": spec["id"], "name": spec["name"], "group": group, "mod": spec["mod"],
+                "age": spec["age"], "romanceable": spec["romanceable"], "hasOho": False,
+                "originals": originals, "oho": {}, "sourceModId": spec["sourceModId"],
+            })
+
     return roster
 
 
@@ -324,7 +337,7 @@ def sync_all() -> dict[str, Any]:
         # Copy originals & oho refs cleanly
         for k, src in entry["originals"].items():
             dst = orig_dir / f"{k}.png"
-            if not dst.exists():
+            if not dst.exists() or ("sourceModId" in entry and src.stat().st_mtime_ns != dst.stat().st_mtime_ns):
                 shutil.copy2(src, dst)
         for k, src in entry["oho"].items():
             dst = oho_dir / f"{k}.png"
@@ -390,7 +403,7 @@ def sync_all() -> dict[str, Any]:
             rel_base = f"data/{entry['group']}/{entry['id']}"
             outfits_manifest.append({
                 "key": k,
-                "label": k.replace("_", " ").title(),
+                "label": char_data["outfits"][k]["label"] if "sourceModId" in entry else k.replace("_", " ").title(),
                 "status": status,
                 "original": f"{rel_base}/original/{k}.png",
                 "originalMeta": orig_meta,
@@ -423,6 +436,7 @@ def sync_all() -> dict[str, Any]:
     groups_meta = [
         {"id": "sve", "label": "Stardew Valley Expanded", "order": 1},
         {"id": "east_scarp", "label": "East Scarp", "order": 2},
+        {"id": "sunberry", "label": "Sunberry Village", "order": 6},
         {"id": "rsv", "label": "Ridgeside Village", "order": 3},
         {"id": "others", "label": "Mod mở rộng khác", "order": 4},
         {"id": "vanilla", "label": "Bản gốc (Oho Ref → 128+)", "order": 5},

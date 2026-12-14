@@ -20,8 +20,7 @@ internal static class AndroidGameLoopManager
 {
     internal delegate bool OnGameUpdatingDelegate(GameTime gameTime);
     static HashSet<OnGameUpdatingDelegate> listOnGameUpdating = new();
-    static Queue<OnGameUpdatingDelegate> queueOnGameUpdatingToAdd = new();
-    static Queue<OnGameUpdatingDelegate> queueOnGameUpdatingToRemove = new();
+    static Queue<(bool IsAdd, OnGameUpdatingDelegate Callback)> pendingQueueChanges = new();
 
     /// <summary>
     /// Register On Main Thread Only!!
@@ -29,7 +28,7 @@ internal static class AndroidGameLoopManager
     /// <param name="onGameUpdate"></param>
     internal static void RegisterOnGameUpdating(OnGameUpdatingDelegate onGameUpdate)
     {
-        queueOnGameUpdatingToAdd.Enqueue(onGameUpdate);
+        pendingQueueChanges.Enqueue((true, onGameUpdate));
     }
 
     /// <summary>
@@ -38,7 +37,7 @@ internal static class AndroidGameLoopManager
     /// <param name="onGameUpdate"></param>
     internal static void UnregisterOnGameUpdating(OnGameUpdatingDelegate onGameUpdate)
     {
-        queueOnGameUpdatingToRemove.Enqueue(onGameUpdate);
+        pendingQueueChanges.Enqueue((false, onGameUpdate));
     }
 
     private static long audioOnlySince;
@@ -56,20 +55,14 @@ internal static class AndroidGameLoopManager
         //reset
         IsSkipOriginalGameUpdating = false;
 
-        if (queueOnGameUpdatingToAdd.Count > 0)
+        // Apply add/remove mutations in exact FIFO registration order so Unregister followed by Register
+        // in the same frame never drops the newly registered callback.
+        while (pendingQueueChanges.TryDequeue(out var change))
         {
-            while (queueOnGameUpdatingToAdd.TryDequeue(out OnGameUpdatingDelegate item))
-            {
-                listOnGameUpdating.Add(item);
-            }
-        }
-
-        if (queueOnGameUpdatingToRemove.Count > 0)
-        {
-            while (queueOnGameUpdatingToRemove.TryDequeue(out OnGameUpdatingDelegate item))
-            {
-                listOnGameUpdating.Remove(item);
-            }
+            if (change.IsAdd)
+                listOnGameUpdating.Add(change.Callback);
+            else
+                listOnGameUpdating.Remove(change.Callback);
         }
 
         //Console.WriteLine("Android Looper OnGameUpdating...");

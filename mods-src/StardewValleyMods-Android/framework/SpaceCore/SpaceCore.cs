@@ -456,25 +456,89 @@ namespace SpaceCore
 
             var serializerManager = new SerializerManager(helper.ModRegistry);
 
+            // Apply boot/menu/save-critical patchers eagerly; defer 13 purely in-game patchers until
+            // after Title Screen appears (or flush immediately before SaveGame.Load / SaveCreating).
             this.Harmony = HarmonyPatcher.Apply(this,
+                new Game1Patcher(),
+                new LoadGameMenuPatcher(serializerManager),
+                new SaveGamePatcher(serializerManager),
+                new SerializationPatcher()
+            );
+
+            this.DeferredInGamePatchers = new Queue<IPatcher>(new IPatcher[]
+            {
                 new CraftingRecipePatcher(),
                 new FarmerPatcher(),
                 new ForgeMenuPatcher(),
-                new Game1Patcher(),
                 new GameLocationPatcher(),
                 new GameServerPatcher(),
-                new LoadGameMenuPatcher(serializerManager),
                 new MultiplayerPatcher(),
                 new NpcPatcher(),
                 new ReadBookPatcher(),
-                new SaveGamePatcher(serializerManager),
-                new SerializationPatcher(),
                 new UtilityPatcher(),
                 new HoeDirtPatcher(),
                 new SkillBuffPatcher(),
                 new SpriteBatchPatcher(),
                 new ToolDataDefinitionPatcher()
-            );
+            });
+            helper.Events.GameLoop.UpdateTicked += this.OnUpdateTickedApplyDeferredPatchers;
+            helper.Events.GameLoop.SaveCreating += (_, _) => this.FlushDeferredInGamePatchers();
+            helper.Events.GameLoop.SaveLoaded += (_, _) => this.FlushDeferredInGamePatchers();
+        }
+
+        private Queue<IPatcher>? DeferredInGamePatchers;
+
+        internal void FlushDeferredInGamePatchers()
+        {
+            var queue = this.DeferredInGamePatchers;
+            if (queue == null)
+                return;
+
+            while (queue.Count > 0)
+            {
+                IPatcher patcher = queue.Dequeue();
+                try
+                {
+                    patcher.Apply(this.Harmony, this.Monitor);
+                }
+                catch (Exception ex)
+                {
+                    this.Monitor.Log($"Failed to apply deferred '{patcher.GetType().FullName}' patcher:\n{ex}", LogLevel.Error);
+                }
+            }
+
+            this.DeferredInGamePatchers = null;
+            this.Helper.Events.GameLoop.UpdateTicked -= this.OnUpdateTickedApplyDeferredPatchers;
+        }
+
+        private void OnUpdateTickedApplyDeferredPatchers(object? sender, UpdateTickedEventArgs e)
+        {
+            if (Game1.ticks < 3)
+                return;
+
+            var queue = this.DeferredInGamePatchers;
+            if (queue == null || queue.Count == 0)
+            {
+                this.DeferredInGamePatchers = null;
+                this.Helper.Events.GameLoop.UpdateTicked -= this.OnUpdateTickedApplyDeferredPatchers;
+                return;
+            }
+
+            IPatcher patcher = queue.Dequeue();
+            try
+            {
+                patcher.Apply(this.Harmony, this.Monitor);
+            }
+            catch (Exception ex)
+            {
+                this.Monitor.Log($"Failed to apply deferred '{patcher.GetType().FullName}' patcher:\n{ex}", LogLevel.Error);
+            }
+
+            if (queue.Count == 0)
+            {
+                this.DeferredInGamePatchers = null;
+                this.Helper.Events.GameLoop.UpdateTicked -= this.OnUpdateTickedApplyDeferredPatchers;
+            }
         }
 
         private void ReSetUpCharactersCommand(Event @event, string[] args, EventContext context)

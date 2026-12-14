@@ -13,13 +13,14 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from catalog import GROUPS
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 QA_DIR = ROOT / "qa" / "layer3_classify"
 STAGE1_JSON = DATA_DIR / "layer3_stage1_raw.json"
 REVIEWS_JSON = DATA_DIR / "layer3_manual_reviews.json"
 FINAL_JSON = DATA_DIR / "layer3_classification.json"
-GROUPS = ("vanilla", "sve", "rsv", "east_scarp", "others")
 
 # Face interior bounding box on 64x64 SDV portrait tile (generous for eyes/brows/nose/mouth/cheeks)
 FACE_Y0, FACE_Y1 = 12, 47

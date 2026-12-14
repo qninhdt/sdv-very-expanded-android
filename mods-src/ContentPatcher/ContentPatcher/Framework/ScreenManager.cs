@@ -435,6 +435,11 @@ internal class ScreenManager
 
         var timings = this.Monitor.IsVerbose ? new (long Start, long End, long Commit)[workItems.Count] : null;
         long scheduleMs = timer.ElapsedMilliseconds;
+        var progressCallback = AppContext.GetData("SVVE.ContentPatcherProgress") as Action<int, int>;
+        int totalWeight = 0;
+        for (int i = 0; i < workItems.Count; i++)
+            totalWeight += Math.Max(1, workItems[i].Weight);
+        int completedWeight = 0;
         // Parallel.For partitions ranges. Hand out expensive subtrees first even on slower cores.
         int next = -1;
         System.Threading.Tasks.Parallel.For(
@@ -470,6 +475,11 @@ internal class ScreenManager
                     this.PatchManager.EndParallelBatch();
                     if (timings != null)
                         timings[workIdx].End = timer.ElapsedMilliseconds;
+                    if (progressCallback != null)
+                    {
+                        int done = System.Threading.Interlocked.Add(ref completedWeight, Math.Max(1, item.Weight));
+                        progressCallback(done, totalWeight);
+                    }
                 }
             }
         );

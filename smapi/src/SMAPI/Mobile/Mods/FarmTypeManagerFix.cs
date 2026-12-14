@@ -21,6 +21,7 @@ internal static class FarmTypeManagerFix
     internal static void Init(AndroidModFixManager modFix)
     {
         modFix.RegisterOnModLoaded(DllFileName, OnAsmLoaded);
+        modFix.RegisterOnModLoadedDeferred(DllFileName, OnAsmLoadedDeferred);
     }
     static void OnAsmLoaded(Assembly asm)
     {
@@ -37,19 +38,41 @@ internal static class FarmTypeManagerFix
         monitor.Log("done FarmTypeManagerFix");
     }
 
+    static void OnAsmLoadedDeferred(Assembly asm)
+    {
+        IMonitor monitor = SCore.Instance.SMAPIMonitor;
+        try
+        {
+            // Monster.findPlayer is 100% in-game only; combine prefix + postfix into ONE Harmony patch call
+            // deferred past Title Screen instead of two separate patches during Loading mods (~500ms saved!).
+            MethodInfo? findPlayer = AccessTools.Method(typeof(Monster), "findPlayer", Type.EmptyTypes);
+            if (findPlayer != null)
+            {
+                AndroidPatcher.harmony!.Patch(
+                    original: findPlayer,
+                    prefix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(Monster_findPlayer_Prefix)),
+                    postfix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(Monster_findPlayer_Postfix))
+                );
+                monitor.Log("FarmTypeManagerFix: applied deferred combined Monster.findPlayer patch.", LogLevel.Trace);
+            }
+        }
+        catch (Exception ex)
+        {
+            monitor.Log(ex.ToString(), LogLevel.Error);
+        }
+    }
+
     static void ApplyFix(Assembly ftm)
     {
         IMonitor monitor = SCore.Instance.SMAPIMonitor;
-        monitor.Log("Start patching fix");
-        Harmony harmony = new Harmony(nameof(FarmTypeManagerFix));
+        Harmony harmony = AndroidPatcher.harmony ?? new Harmony(nameof(FarmTypeManagerFix));
         Type? utilityType = ftm.GetType("FarmTypeManager.ModEntry+Utility");
         MethodInfo? getAllSubclassTypes = AccessTools.Method(utilityType, "GetAllSubclassTypes", new[] { typeof(Type) });
         if (getAllSubclassTypes != null)
         {
             harmony.Patch(
                 original: getAllSubclassTypes,
-                prefix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(GetAllSubclassTypes_Prefix)),
-                postfix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(GetAllSubclassTypes_Postfix))
+                prefix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(GetAllSubclassTypes_Prefix))
             );
         }
         Type? HarmonyPatch_OptimizeMonsterCode = ftm.GetType("FarmTypeManager.ModEntry+HarmonyPatch_OptimizeMonsterCode");
@@ -57,18 +80,6 @@ internal static class FarmTypeManagerFix
         harmony.Patch(
             original: ApplyPatch_Original,
             prefix: AccessTools.Method(typeof(FarmTypeManagerFix), nameof(ApplyPatch_EmptyImpl))
-        );
-
-        monitor.Log($"Applying Harmony patch \"{nameof(FarmTypeManagerFix)}\": prefixing SDV method \"Monster.findPlayer\".", LogLevel.Trace);
-        harmony.Patch(
-            original: AccessTools.Method(typeof(Monster), "findPlayer", new Type[] { }),
-            prefix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(Monster_findPlayer_Prefix))
-        );
-
-        monitor.Log($"Applying Harmony patch \"{nameof(FarmTypeManagerFix)}\": postfixing SDV method \"Monster.findPlayer\".", LogLevel.Trace);
-        harmony.Patch(
-            original: AccessTools.Method(typeof(Monster), "findPlayer", new Type[] { }),
-            postfix: new HarmonyMethod(typeof(FarmTypeManagerFix), nameof(Monster_findPlayer_Postfix))
         );
     }
     public static bool ApplyPatch_EmptyImpl(Harmony harmony)
@@ -152,28 +163,83 @@ internal static class FarmTypeManagerFix
         }
     }
 
-    private static bool GetAllSubclassTypes_Prefix(Type baseClass, ref List<Type> __result, out (Type BaseClass, int AssemblyCount) __state)
+    private static bool IsNonGameFrameworkAssembly(string? name)
     {
-        if (baseClass != null)
-        {
-            int asmCount = AppDomain.CurrentDomain.GetAssemblies().Length;
-            __state = (baseClass, asmCount);
-            if (SubclassTypeCache.TryGetValue(__state, out List<Type>? cached))
-            {
-                __result = new List<Type>(cached);
-                return false;
-            }
-        }
-        else
-        {
-            __state = default;
-        }
-        return true;
+        if (string.IsNullOrEmpty(name))
+            return true;
+        return name.StartsWith("System", StringComparison.Ordinal)
+            || name.StartsWith("Microsoft.", StringComparison.Ordinal)
+            || name.StartsWith("Mono.", StringComparison.Ordinal)
+            || name.StartsWith("Xamarin.", StringComparison.Ordinal)
+            || name.StartsWith("Java.", StringComparison.Ordinal)
+            || name.StartsWith("Android.", StringComparison.Ordinal)
+            || name.StartsWith("_Microsoft.", StringComparison.Ordinal)
+            || name.StartsWith("MonoMod.", StringComparison.Ordinal)
+            || name.Equals("mscorlib", StringComparison.Ordinal)
+            || name.Equals("netstandard", StringComparison.Ordinal)
+            || name.Equals("0Harmony", StringComparison.Ordinal)
+            || name.Equals("Newtonsoft.Json", StringComparison.Ordinal)
+            || name.Equals("SkiaSharp", StringComparison.Ordinal)
+            || name.Equals("NVorbis", StringComparison.Ordinal)
+            || name.Equals("SharpCompress", StringComparison.Ordinal)
+            || name.Equals("Octokit", StringComparison.Ordinal)
+            || name.Equals("MonoGame.Framework", StringComparison.Ordinal)
+            || name.Equals("xTile", StringComparison.Ordinal)
+            || name.Equals("BmFont", StringComparison.Ordinal)
+            || name.Equals("Lidgren.Network", StringComparison.Ordinal)
+            || name.Equals("SMAPIGameLoader", StringComparison.Ordinal)
+            || name.Equals("StardewModdingAPI", StringComparison.Ordinal)
+            || name.StartsWith("StardewModdingAPI.", StringComparison.Ordinal);
     }
 
-    private static void GetAllSubclassTypes_Postfix((Type BaseClass, int AssemblyCount) __state, List<Type> __result)
+    private static bool GetAllSubclassTypes_Prefix(Type baseClass, ref List<Type> __result)
     {
-        if (__state.BaseClass != null && __result != null)
-            SubclassTypeCache.TryAdd(__state, new List<Type>(__result));
+        if (baseClass == null)
+            return true;
+
+        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+        var key = (baseClass, assemblies.Length);
+        if (SubclassTypeCache.TryGetValue(key, out List<Type>? cached))
+        {
+            __result = new List<Type>(cached);
+            return false;
+        }
+
+        // Only scan StardewValley + loaded mod assemblies (skipping Mono.Android's 15,000+ Java binding types & BCL!).
+        var found = new List<Type>();
+        for (int i = 0; i < assemblies.Length; i++)
+        {
+            Assembly asm = assemblies[i];
+            if (asm.IsDynamic)
+                continue;
+            string? asmName = asm.GetName().Name;
+            if (IsNonGameFrameworkAssembly(asmName))
+                continue;
+
+            Type[] types;
+            try
+            {
+                types = asm.GetTypes();
+            }
+            catch (ReflectionTypeLoadException ex)
+            {
+                types = ex.Types.Where(t => t != null).ToArray()!;
+            }
+            catch
+            {
+                continue;
+            }
+
+            for (int j = 0; j < types.Length; j++)
+            {
+                Type t = types[j];
+                if (t != null && t.IsSubclassOf(baseClass))
+                    found.Add(t);
+            }
+        }
+
+        SubclassTypeCache.TryAdd(key, found);
+        __result = new List<Type>(found);
+        return false;
     }
 }
