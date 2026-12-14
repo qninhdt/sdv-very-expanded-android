@@ -1,5 +1,7 @@
 # Live Profiling Plan & Measured Baseline Data
 
+> **13/12/2026 · SVVE 1.0.3** — [Kế hoạch giảm thời gian chờ](./08-latency.md) · [Dữ liệu khảo sát](./07-scout-1.0.3.md). Các số đo và đề xuất bên dưới thuộc những bản trước. Ưu tiên vào menu, tải save và chuyển bản đồ.
+
 > **Rule:** Every optimization in this plan is grounded in measured data — zero guesswork. Every wave is re-profiled using the exact same scenarios on BOTH emulator and real phone to verify gains and zero regressions.  
 > **Diagnostic Tools:** [InGamePerfProfiler.cs](../../smapi/src/SMAPI/Mobile/Optimize/InGamePerfProfiler.cs) + [PerfProfileCommand.cs](../../smapi/src/SMAPI/Mobile/Commands/PerfProfileCommand.cs) + [DeepLoadProfiler.cs](../../smapi/src/SMAPI/Mobile/Optimize/DeepLoadProfiler.cs) (0.00 ms overhead when inactive; dynamically attaches/detaches Harmony probes only during profiling runs).
 

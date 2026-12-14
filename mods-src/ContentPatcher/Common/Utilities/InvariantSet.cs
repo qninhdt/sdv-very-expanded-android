@@ -201,3 +201,190 @@ internal class InvariantSet : IInvariantSet
         return new HashSet<string>(values, StringComparer.OrdinalIgnoreCase);
     }
 }
+
+/// <summary>An immutable single-element <see cref="IInvariantSet"/> that avoids allocating a <see cref="HashSet{T}"/>.</summary>
+internal sealed class SingleInvariantSet : IInvariantSet
+{
+    /*********
+    ** Accessors
+    *********/
+    /// <summary>The single stored string value.</summary>
+    public string SingleValue { get; }
+
+    /// <inheritdoc />
+    public int Count => 1;
+
+
+    /*********
+    ** Public methods
+    *********/
+    /// <summary>Construct an instance.</summary>
+    /// <param name="value">The single value in this set.</param>
+    public SingleInvariantSet(string value)
+    {
+        this.SingleValue = value;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public IEnumerator<string> GetEnumerator()
+    {
+        yield return this.SingleValue;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        yield return this.SingleValue;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool Contains(string item)
+    {
+        return string.Equals(this.SingleValue, item, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool Overlaps(IEnumerable<string> other)
+    {
+        if (other is IInvariantSet set)
+            return set.Contains(this.SingleValue);
+
+        foreach (string item in other)
+        {
+            if (this.Contains(item))
+                return true;
+        }
+        return false;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool IsSubsetOf(IEnumerable<string> other)
+    {
+        return this.Overlaps(other);
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool IsProperSubsetOf(IEnumerable<string> other)
+    {
+        if (other is IInvariantSet set)
+            return set.Count > 1 && set.Contains(this.SingleValue);
+
+        bool foundSelf = false;
+        bool foundOther = false;
+        foreach (string item in other)
+        {
+            if (this.Contains(item))
+                foundSelf = true;
+            else
+                foundOther = true;
+
+            if (foundSelf && foundOther)
+                return true;
+        }
+        return false;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool IsSupersetOf(IEnumerable<string> other)
+    {
+        if (other is IInvariantSet set)
+            return set.Count == 0 || (set.Count == 1 && set.Contains(this.SingleValue));
+
+        foreach (string item in other)
+        {
+            if (!this.Contains(item))
+                return false;
+        }
+        return true;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool IsProperSupersetOf(IEnumerable<string> other)
+    {
+        if (other is ICollection<string> col)
+            return col.Count == 0;
+        if (other is IReadOnlyCollection<string> roCol)
+            return roCol.Count == 0;
+
+        using IEnumerator<string> enumerator = other.GetEnumerator();
+        return !enumerator.MoveNext();
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public bool SetEquals(IEnumerable<string> other)
+    {
+        if (other is IInvariantSet set)
+            return set.Count == 1 && set.Contains(this.SingleValue);
+
+        bool foundSelf = false;
+        foreach (string item in other)
+        {
+            if (!this.Contains(item))
+                return false;
+            foundSelf = true;
+        }
+        return foundSelf;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public IInvariantSet GetWith(string other)
+    {
+        if (this.Contains(other))
+            return this;
+
+        return new InvariantSet(this.SingleValue, other);
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public IInvariantSet GetWith(ICollection<string> other)
+    {
+        if (other.Count == 0)
+            return this;
+
+        bool hasNew = false;
+        foreach (string value in other)
+        {
+            if (!this.Contains(value))
+            {
+                hasNew = true;
+                break;
+            }
+        }
+        if (!hasNew)
+            return this;
+
+        HashSet<string> set = new(other.Count + 1, StringComparer.OrdinalIgnoreCase) { this.SingleValue };
+        foreach (string value in other)
+            set.Add(value);
+        return new InvariantSet(set);
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public IInvariantSet GetWithout(string other)
+    {
+        return this.Contains(other)
+            ? InvariantSet.Empty
+            : this;
+    }
+
+    /// <inheritdoc />
+    [Pure]
+    public IInvariantSet GetWithout(IEnumerable<string> other)
+    {
+        return this.Overlaps(other)
+            ? InvariantSet.Empty
+            : this;
+    }
+}

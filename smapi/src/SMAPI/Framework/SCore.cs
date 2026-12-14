@@ -356,6 +356,11 @@ internal partial class SCore : IDisposable
             }
             else if (gameView is MonoGameAndroidGameView androidView)
                 androidView.Resume();
+#if SMAPI_FOR_ANDROID
+            // Overlap ApkContent index parsing, ModDatabase/ModBlacklist loading, and ModResolver.ReadManifests
+            // on background threads while MonoGame/Android initializes GL, Instance_Initialize, and Instance_LoadContent.
+            this.StartEarlyModScan();
+#endif
             Debug.Assert(this.Game.IsActive);
             this.Game.Run();
             Console.WriteLine("done Game.Run()");
@@ -460,6 +465,71 @@ internal partial class SCore : IDisposable
 
 
 
+#if SMAPI_FOR_ANDROID
+    private sealed record EarlyModScanResult(
+        ModToolkit Toolkit,
+        ModDatabase ModDatabase,
+        ModBlacklist ModBlacklist,
+        string ActualBlacklistPath,
+        Exception? FetchedBlacklistError,
+        IModMetadata[] Mods
+    );
+
+    private Task<EarlyModScanResult>? EarlyModScanTask;
+
+    /// <summary>Start loading ApkContent index, mod database/blacklist, and mod manifests in the background while Game.Run() initializes GL.</summary>
+    private void StartEarlyModScan()
+    {
+        if (this.EarlyModScanTask != null)
+            return;
+
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                ApkContent.Preload();
+            }
+            catch
+            {
+                // Deferred to first caller if asset index is invalid
+            }
+        });
+
+        this.EarlyModScanTask = Task.Run(this.RunEarlyModScan);
+    }
+
+    private EarlyModScanResult RunEarlyModScan()
+    {
+        ModToolkit toolkit = new();
+        ModDatabase modDatabase = toolkit.GetModDatabase(Constants.ApiMetadataPath);
+
+        ModBlacklist? modBlacklist = null;
+        string actualBlacklistPath = Constants.ApiBlacklistPath;
+        Exception? fetchedBlacklistError = null;
+        if (File.Exists(Constants.ApiBlacklistFetchedPath) && File.GetLastWriteTimeUtc(Constants.ApiBlacklistFetchedPath) > File.GetLastWriteTimeUtc(Constants.ApiBlacklistPath))
+        {
+            try
+            {
+                modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistFetchedPath);
+                actualBlacklistPath = Constants.ApiBlacklistFetchedPath;
+            }
+            catch (Exception ex)
+            {
+                fetchedBlacklistError = ex;
+            }
+        }
+        if (modBlacklist is null)
+        {
+            modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistPath);
+            actualBlacklistPath = Constants.ApiBlacklistPath;
+        }
+
+        ModResolver resolver = new();
+        IModMetadata[] mods = resolver.ReadManifests(toolkit, this.ModsPath, modBlacklist, modDatabase, useCaseInsensitiveFilePaths: this.Settings.UseCaseInsensitivePaths).ToArray();
+        return new EarlyModScanResult(toolkit, modDatabase, modBlacklist, actualBlacklistPath, fetchedBlacklistError, mods);
+    }
+#endif
+
     /*********
     ** Private methods
     *********/
@@ -475,29 +545,66 @@ internal partial class SCore : IDisposable
         // init TMX support
         xTile.Format.FormatManager.Instance.RegisterMapFormat(new TMXTile.TMXFormat(Game1.tileSize / Game1.pixelZoom, Game1.tileSize / Game1.pixelZoom, Game1.pixelZoom, Game1.pixelZoom));
 
-        // load mod data
-        ModToolkit toolkit = new();
-        ModDatabase modDatabase = toolkit.GetModDatabase(Constants.ApiMetadataPath);
-
-        // load 'malicious mods' blacklist
+        // load mod data (reuse background pre-scan started before Game.Run() on Android when available)
+        ModToolkit toolkit;
+        ModDatabase modDatabase;
         ModBlacklist? modBlacklist = null;
-        if (File.Exists(Constants.ApiBlacklistFetchedPath) && File.GetLastWriteTimeUtc(Constants.ApiBlacklistFetchedPath) > File.GetLastWriteTimeUtc(Constants.ApiBlacklistPath))
+        IModMetadata[]? preloadedMods = null;
+
+#if SMAPI_FOR_ANDROID
+        EarlyModScanResult? earlyScan = null;
+        Task<EarlyModScanResult>? earlyTask = this.EarlyModScanTask;
+        this.EarlyModScanTask = null;
+        if (earlyTask != null)
         {
             try
             {
-                modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistFetchedPath);
-                Constants.ApiBlacklistActualPath = Constants.ApiBlacklistFetchedPath;
+                earlyScan = earlyTask.GetAwaiter().GetResult();
             }
             catch (Exception ex)
             {
-                this.Monitor.Log("Couldn't load mod blacklist fetched from the SMAPI web server. Defaulting to the version included with the SMAPI install.", LogLevel.Warn);
-                this.Monitor.Log(ex.GetLogSummary());
+                this.Monitor.Log($"Early mod metadata pre-scan failed, falling back to synchronous scan: {ex.GetLogSummary()}", LogLevel.Warn);
             }
         }
-        if (modBlacklist is null)
+
+        if (earlyScan != null)
         {
-            modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistPath);
-            Constants.ApiBlacklistActualPath = Constants.ApiBlacklistPath;
+            toolkit = earlyScan.Toolkit;
+            modDatabase = earlyScan.ModDatabase;
+            modBlacklist = earlyScan.ModBlacklist;
+            Constants.ApiBlacklistActualPath = earlyScan.ActualBlacklistPath;
+            preloadedMods = earlyScan.Mods;
+            if (earlyScan.FetchedBlacklistError != null)
+            {
+                this.Monitor.Log("Couldn't load mod blacklist fetched from the SMAPI web server. Defaulting to the version included with the SMAPI install.", LogLevel.Warn);
+                this.Monitor.Log(earlyScan.FetchedBlacklistError.GetLogSummary());
+            }
+        }
+        else
+#endif
+        {
+            toolkit = new();
+            modDatabase = toolkit.GetModDatabase(Constants.ApiMetadataPath);
+
+            // load 'malicious mods' blacklist
+            if (File.Exists(Constants.ApiBlacklistFetchedPath) && File.GetLastWriteTimeUtc(Constants.ApiBlacklistFetchedPath) > File.GetLastWriteTimeUtc(Constants.ApiBlacklistPath))
+            {
+                try
+                {
+                    modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistFetchedPath);
+                    Constants.ApiBlacklistActualPath = Constants.ApiBlacklistFetchedPath;
+                }
+                catch (Exception ex)
+                {
+                    this.Monitor.Log("Couldn't load mod blacklist fetched from the SMAPI web server. Defaulting to the version included with the SMAPI install.", LogLevel.Warn);
+                    this.Monitor.Log(ex.GetLogSummary());
+                }
+            }
+            if (modBlacklist is null)
+            {
+                modBlacklist = toolkit.GetModBlacklist(Constants.ApiBlacklistPath);
+                Constants.ApiBlacklistActualPath = Constants.ApiBlacklistPath;
+            }
         }
 
         // check for malicious loose files (skip full 14k-file FUSE walk on Android when Mods folder & blacklist are unchanged)
@@ -586,8 +693,9 @@ internal partial class SCore : IDisposable
                 }
             }
 
-            // load manifests
-            IModMetadata[] mods = resolver.ReadManifests(toolkit, this.ModsPath, modBlacklist, modDatabase, useCaseInsensitiveFilePaths: this.Settings.UseCaseInsensitivePaths).ToArray();
+            // load manifests (reuse pre-scanned manifests when available on Android)
+            IModMetadata[] mods = preloadedMods
+                ?? resolver.ReadManifests(toolkit, this.ModsPath, modBlacklist, modDatabase, useCaseInsensitiveFilePaths: this.Settings.UseCaseInsensitivePaths).ToArray();
 
             // filter out ignored mods
             foreach (IModMetadata mod in mods.Where(p => p.IsIgnored))
@@ -803,6 +911,13 @@ internal partial class SCore : IDisposable
 #endif
                 this.Toolkit.JsonHelper.ClearPreloadedJsonBytes();
             }
+#if SMAPI_FOR_ANDROID
+            else if (this.AndroidBootUpdateTicks >= 2 && AndroidModFixManager.Instance?.HasPendingDeferredOptimizers == true)
+            {
+                // Apply at most one deferred in-game mod optimizer per frame after Title Screen is interactive.
+                AndroidModFixManager.Instance.RunNextDeferredInGameOptimizer();
+            }
+#endif
             this.UpdateCrashTimer.Reset();
         }
         catch (Exception ex)
@@ -1440,6 +1555,11 @@ internal partial class SCore : IDisposable
         // nothing to do
         if (newStage == Context.LoadStage)
             return;
+
+#if SMAPI_FOR_ANDROID
+        if (newStage is not (LoadStage.None or LoadStage.ReturningToTitle))
+            AndroidModFixManager.Instance?.EnsureDeferredInGameOptimizersApplied();
+#endif
 
         // update data
         LoadStage oldStage = Context.LoadStage;
@@ -2711,23 +2831,47 @@ internal partial class SCore : IDisposable
             this.Translator.SetTranslations(translations);
         }
 
-        // mod translations
-        foreach (IModMetadata metadata in mods)
+        // mod translations — read JSON files in parallel on Android, then apply & log in deterministic mod order
+        IModMetadata[] modList = mods as IModMetadata[] ?? mods.ToArray();
+        var loadedModTranslations = new (IDictionary<string, IDictionary<string, string>> Translations, IList<string> Errors)[modList.Length];
+#if SMAPI_FOR_ANDROID
+        if (modList.Length > 4)
         {
-            // top-level mod
+            int workers = Math.Clamp(Environment.ProcessorCount / 2, 2, 4);
+            Parallel.For(0, modList.Length, new ParallelOptions { MaxDegreeOfParallelism = workers }, i =>
             {
+                IModMetadata metadata = modList[i];
                 var translations = this.ReadCentralTranslationFiles(centralIndex, metadata.Manifest.UniqueID, isSmapiCore: false, out IList<string> errors);
                 if (!translations.Any())
                     translations = this.ReadTranslationFiles(Path.Combine(metadata.DirectoryPath, "i18n"), out errors, allowedLocales);
-                if (errors.Any())
-                {
-                    metadata.LogAsMod("Mod couldn't load some translation files:", LogLevel.Warn);
-                    foreach (string error in errors)
-                        metadata.LogAsMod($"  - {error}", LogLevel.Warn);
-                }
-
-                metadata.Translations!.SetTranslations(translations);
+                loadedModTranslations[i] = (translations, errors);
+            });
+        }
+        else
+#endif
+        {
+            for (int i = 0; i < modList.Length; i++)
+            {
+                IModMetadata metadata = modList[i];
+                var translations = this.ReadCentralTranslationFiles(centralIndex, metadata.Manifest.UniqueID, isSmapiCore: false, out IList<string> errors);
+                if (!translations.Any())
+                    translations = this.ReadTranslationFiles(Path.Combine(metadata.DirectoryPath, "i18n"), out errors, allowedLocales);
+                loadedModTranslations[i] = (translations, errors);
             }
+        }
+
+        for (int i = 0; i < modList.Length; i++)
+        {
+            IModMetadata metadata = modList[i];
+            var (translations, errors) = loadedModTranslations[i];
+            if (errors.Any())
+            {
+                metadata.LogAsMod("Mod couldn't load some translation files:", LogLevel.Warn);
+                foreach (string error in errors)
+                    metadata.LogAsMod($"  - {error}", LogLevel.Warn);
+            }
+
+            metadata.Translations!.SetTranslations(translations);
 
             // fake content packs
             foreach (ContentPack pack in metadata.GetFakeContentPacks())

@@ -41,9 +41,18 @@ internal static class AndroidGameLoopManager
         queueOnGameUpdatingToRemove.Enqueue(onGameUpdate);
     }
 
+    private static long audioOnlySince;
+
     public static bool IsSkipOriginalGameUpdating { get; private set; } = false;
     internal static void UpdateFrame_OnGameUpdating(GameTime gameTime)
     {
+        // Estimate frame intervals where audio was the only callback holding back game updates.
+        if (audioOnlySince != 0)
+        {
+            Optimizer.DeepLoadProfiler.RecordLoadStage("audio-only-frame-interval", audioOnlySince);
+            audioOnlySince = 0;
+        }
+
         //reset
         IsSkipOriginalGameUpdating = false;
 
@@ -68,6 +77,10 @@ internal static class AndroidGameLoopManager
         {
             if (callback(gameTime))
             {
+                if (Optimizer.DeepLoadProfiler.Enabled)
+                    audioOnlySince = !IsSkipOriginalGameUpdating && callback.Target is Audio.CustomAudioCueModificationManager
+                        ? Stopwatch.GetTimestamp()
+                        : 0;
                 IsSkipOriginalGameUpdating = true;
             }
         }

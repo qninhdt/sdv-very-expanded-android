@@ -223,11 +223,14 @@ internal class TokenParser
             if (!this.Migrator.TryMigrate(parsed, out error))
                 return false;
 
-            // validate tokens
-            foreach (LexTokenToken lexToken in parsed.GetTokenStrings().SelectMany(p => p.GetTokenPlaceholders(recursive: false)))
+            // validate tokens without LINQ SelectMany iterator overhead
+            for (int i = 0; i < proxyFields.Length; i++)
             {
-                if (!this.TryValidateToken(lexToken, assumeModIds, out error))
-                    return false;
+                foreach (LexTokenToken lexToken in proxyFields[i].TokenString.GetTokenPlaceholders(recursive: false))
+                {
+                    if (!this.TryValidateToken(lexToken, assumeModIds, out error))
+                        return false;
+                }
             }
         }
 

@@ -175,7 +175,7 @@ internal class Token : IToken
         IEnumerable<string> values = this.Values.GetValues(input);
 
         // apply global input arguments
-        if (input.ReservedArgs.Any())
+        if (input.ReservedArgsList.Length > 0)
         {
             foreach ((string name, IInputArgumentValue value) in input.ReservedArgsList)
             {

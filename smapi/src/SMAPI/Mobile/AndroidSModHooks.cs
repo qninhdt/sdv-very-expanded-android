@@ -61,7 +61,10 @@ internal static class AndroidSModHooks
         if (!hasWork)
             return false;
 
+        long start = Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
         monoGameThreadingRun();
+        if (Optimizer.DeepLoadProfiler.Enabled)
+            Optimizer.DeepLoadProfiler.RecordLoadStage("MonoGame-UI-batch", start);
         return true;
     }
 

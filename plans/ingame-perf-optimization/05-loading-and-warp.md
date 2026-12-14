@@ -1,5 +1,7 @@
 # Boot, Save-Load, QuickSave & Map Warp Performance Audit (`.NET 11.0.0` CoreCLR ARM64)
 
+> **13/12/2026 · SVVE 1.0.3** — [Kế hoạch giảm thời gian chờ](./08-latency.md) · [Dữ liệu khảo sát](./07-scout-1.0.3.md). Các số đo và đề xuất bên dưới thuộc những bản trước. Ưu tiên vào menu, tải save và chuyển bản đồ.
+
 > **Scope:** Map Warp freeze (`~650 ms/warp`), Warm Boot (`ContentPatcher` Tick 1 `11.89s`, `Mod.Entry` `11.57s`, `GameLaunched` `3.43s`), Save Load (`~20s` warm / `35s` cold post-APK), and QuickSave Restore/Write on `Redmi Note 13 Pro+` (Dimensity 7200-Ultra `[2× Cortex-A715 + 6× Cortex-A510]`, Android 15 FUSE).  
 > **Prior Work Already Shipped:** `FastMapCache` (RLE binary map cache + parallel preload), `LazyTilesheetOptimizer` (defers unused tilesheets/portraits/NPC sprites during `loadForNewGame`/`loadDataToLocations`), `ContentPatcherAnimationsOptimizer` (`CollectPatches` `1,700ms → 15ms`), batched `AudioCue` loader, `.NET 11.0.0` CoreCLR RyuJIT (`2.0×–2.7×` speedup over `.NET 9` Mono!).
 

@@ -502,6 +502,13 @@ internal class PatchManager
     /****
     ** Patches
     ****/
+    /// <summary>Queue an asset name to be invalidated together with the initial patch context flush.</summary>
+    /// <param name="assetName">The asset name to invalidate.</param>
+    public void QueueInitialReloadAsset(IAssetName assetName)
+    {
+        this.PendingInitialReloadAssets.Add(assetName);
+    }
+
     /// <summary>Add a patch.</summary>
     /// <param name="patch">The patch to add.</param>
     public void Add(IPatch patch)

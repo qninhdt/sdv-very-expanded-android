@@ -10,7 +10,7 @@ internal class EmptyInputArguments : IInputArguments
     ** Fields
     *********/
     /// <summary>An empty immutable dictionary of input argument values.</summary>
-    private static readonly IDictionary<string, IInputArgumentValue> EmptyArgValues = new ReadOnlyDictionary<string, IInputArgumentValue>(new Dictionary<string, IInputArgumentValue>());
+    internal static readonly IDictionary<string, IInputArgumentValue> EmptyArgValues = new ReadOnlyDictionary<string, IInputArgumentValue>(new Dictionary<string, IInputArgumentValue>());
 
 
     /*********

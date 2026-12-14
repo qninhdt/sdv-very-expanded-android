@@ -44,8 +44,26 @@ internal static class AndroidPatcher
         monitor.Log("On ApplyHarmonyPatchAll()..");
         try
         {
-            harmony.PatchAll();
-            monitor.Log("Done harmony.PatchAll()");
+            // Patch explicit SMAPI Harmony patch classes directly instead of calling harmony.PatchAll(),
+            // avoiding full Assembly.GetTypes() reflection scans across all SMAPI types at boot.
+            Type[] patchTypes =
+            [
+                typeof(AndroidPatcher),
+                typeof(AndroidGameLoopManager),
+                typeof(AndroidGameOptions),
+                typeof(Audio.CustomAudioCueModificationManager),
+                typeof(LetterViewerMenuRewriter),
+                typeof(MenuWithInventoryPatcher),
+                typeof(OptionsPageFacade),
+                typeof(MobileFarmChooserPatcher),
+                typeof(Optimizer.LazyTilesheetOptimizer),
+                typeof(Optimizer.FastMenuTransitionOptimizer),
+                typeof(Texture2DRewriter)
+            ];
+            foreach (Type patchType in patchTypes)
+                harmony!.CreateClassProcessor(patchType).Patch();
+
+            monitor.Log($"Done explicit Harmony patches ({patchTypes.Length} classes).");
         }
         catch (Exception ex)
         {

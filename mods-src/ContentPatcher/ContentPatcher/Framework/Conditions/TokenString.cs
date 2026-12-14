@@ -31,6 +31,12 @@ internal class TokenString : IManagedTokenString
     /// <summary>The string builder with which to build the value.</summary>
     private StringBuilder? StringBuilder;
 
+    /// <summary>The log path builder for lazy <see cref="Path"/> formatting.</summary>
+    private readonly LogPathBuilder PathBuilder;
+
+    /// <summary>The cached formatted <see cref="Path"/>.</summary>
+    private string? CachedPath;
+
 
     /*********
     ** Accessors
@@ -57,7 +63,7 @@ internal class TokenString : IManagedTokenString
     public bool IsReady => this.State.IsReady;
 
     /// <inheritdoc />
-    public string Path { get; }
+    public string Path => this.CachedPath ??= this.PathBuilder.ToString();
 
 
     /*********
@@ -76,21 +82,49 @@ internal class TokenString : IManagedTokenString
     /// <param name="path">The path to the value from the root content file.</param>
     public TokenString(IEnumerable<ILexToken> lexTokens, IContext context, LogPathBuilder path)
     {
-        this.Path = path.ToString();
+        this.PathBuilder = path;
 
-        // get lexical tokens
-        this.Parts =
-            (
-                from token in lexTokens
-                let input = token is LexTokenToken lexToken && lexToken.HasInputArgs()
+        // get lexical tokens without LINQ iterator overhead
+        if (lexTokens is IList<ILexToken> tokenList)
+        {
+            int count = tokenList.Count;
+            TokenStringPart[] parts = new TokenStringPart[count];
+            for (int i = 0; i < count; i++)
+            {
+                ILexToken token = tokenList[i];
+                TokenString? input = token is LexTokenToken lexToken && lexToken.HasInputArgs()
                     ? new TokenString(lexToken.InputArgs.Parts, context, path.With(lexToken.Name))
-                    : null
-                select new TokenStringPart(token, input)
-            )
-            .ToArray();
+                    : null;
+                parts[i] = new TokenStringPart(token, input);
+            }
+            this.Parts = parts;
+        }
+        else
+        {
+            List<TokenStringPart> parts = [];
+            foreach (ILexToken token in lexTokens)
+            {
+                TokenString? input = token is LexTokenToken lexToken && lexToken.HasInputArgs()
+                    ? new TokenString(lexToken.InputArgs.Parts, context, path.With(lexToken.Name))
+                    : null;
+                parts.Add(new TokenStringPart(token, input));
+            }
+            this.Parts = parts.ToArray();
+        }
 
         // set raw value
-        this.Raw = string.Join("", this.Parts.Select(p => p.LexToken)).Trim();
+        if (this.Parts.Length == 0)
+            this.Raw = string.Empty;
+        else if (this.Parts.Length == 1)
+            this.Raw = (this.Parts[0].LexToken.ToString() ?? string.Empty).Trim();
+        else
+        {
+            var rawBuilder = new StringBuilder();
+            for (int i = 0; i < this.Parts.Length; i++)
+                rawBuilder.Append(this.Parts[i].LexToken);
+            this.Raw = rawBuilder.ToString().Trim();
+        }
+
         if (string.IsNullOrWhiteSpace(this.Raw))
         {
             this.Value = this.Raw;
@@ -100,15 +134,21 @@ internal class TokenString : IManagedTokenString
         // extract tokens
         bool isMutable = false;
         bool hasTokens = false;
-        List<string>? tokensUsed = null;
-        foreach (LexTokenToken lexToken in this.GetTokenPlaceholders(this.LexTokens, recursive: true))
+        string? singleToken = null;
+        List<string>? multiTokens = null;
+
+        void VisitToken(LexTokenToken lexToken)
         {
             hasTokens = true;
             IToken? token = context.GetToken(lexToken.Name, enforceContext: false);
             if (token != null)
             {
-                tokensUsed ??= [];
-                tokensUsed.Add(token.Name);
+                if (singleToken == null)
+                    singleToken = token.Name;
+                else if (multiTokens != null)
+                    multiTokens.Add(token.Name);
+                else if (!string.Equals(singleToken, token.Name, StringComparison.OrdinalIgnoreCase))
+                    multiTokens = [singleToken, token.Name];
 
                 if (!token.IsDeterministicForInput)
                 {
@@ -128,11 +168,28 @@ internal class TokenString : IManagedTokenString
 
                 isMutable = true; // can't optimize away the token value if it's invalid
             }
+
+            if (lexToken.HasInputArgs())
+            {
+                foreach (ILexToken sub in lexToken.InputArgs.Parts)
+                {
+                    if (sub is LexTokenToken subToken)
+                        VisitToken(subToken);
+                }
+            }
+        }
+
+        for (int i = 0; i < this.Parts.Length; i++)
+        {
+            if (this.Parts[i].LexToken is LexTokenToken rootToken)
+                VisitToken(rootToken);
         }
 
         // set metadata
-        if (tokensUsed != null)
-            this.TokensUsed = InvariantSets.From(tokensUsed);
+        if (multiTokens != null)
+            this.TokensUsed = InvariantSets.From(multiTokens);
+        else if (singleToken != null)
+            this.TokensUsed = InvariantSets.FromValue(singleToken);
         this.IsMutable = isMutable;
         this.HasAnyTokens = hasTokens;
         this.IsSingleTokenOnly = TokenString.GetIsSingleTokenOnly(this.Parts);
@@ -156,7 +213,7 @@ internal class TokenString : IManagedTokenString
             return false;
 
         // skip if we know it's still broken
-        if (this.State.InvalidTokens.Any() || this.State.UnavailableModTokens.Any())
+        if (!this.State.IsValid)
             return false;
 
         // otherwise try to update
@@ -172,7 +229,18 @@ internal class TokenString : IManagedTokenString
     /// <inheritdoc />
     public IEnumerable<LexTokenToken> GetTokenPlaceholders(bool recursive)
     {
-        return this.GetTokenPlaceholders(this.LexTokens, recursive);
+        if (!recursive)
+        {
+            for (int i = 0; i < this.Parts.Length; i++)
+            {
+                if (this.Parts[i].LexToken is LexTokenToken token)
+                    yield return token;
+            }
+            yield break;
+        }
+
+        foreach (LexTokenToken token in this.GetTokenPlaceholders(this.LexTokens, recursive: true))
+            yield return token;
     }
 
     /// <inheritdoc />
@@ -222,11 +290,22 @@ internal class TokenString : IManagedTokenString
         // update value
         if (this.Parts is [{ LexToken: LexTokenLiteral literal }])
             this.Value = literal.Text;
+        else if (this.Parts.Length == 1)
+        {
+            TokenStringPart part = this.Parts[0];
+            bool ok = this.TryGetTokenText(context, part, this.State, out string? text);
+            this.Value = this.State.IsReady
+                ? (ok ? text! : part.LexToken.ToString() ?? string.Empty).Trim()
+                : null;
+        }
         else
         {
             StringBuilder str = this.StringBuilder ??= new();
-            foreach (TokenStringPart part in this.Parts)
+            for (int i = 0; i < this.Parts.Length; i++)
+            {
+                TokenStringPart part = this.Parts[i];
                 str.Append(this.TryGetTokenText(context, part, this.State, out string? text) ? text : part.LexToken.ToString());
+            }
 
             this.Value = this.State.IsReady
                 ? str.ToString().Trim()

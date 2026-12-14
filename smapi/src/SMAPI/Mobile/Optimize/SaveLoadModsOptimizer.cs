@@ -47,8 +47,9 @@ internal static class SaveLoadModsOptimizer
 
     public static void Init(AndroidModFixManager modFix)
     {
-        modFix.RegisterOnModLoaded("Automate.dll", OnAutomateLoaded);
-        modFix.RegisterOnModLoaded("FarmTypeManager.dll", OnFarmTypeManagerLoaded);
+        // Automate and FTM hooks only execute during save load / DayStarted; defer past Title Screen.
+        modFix.RegisterOnModLoadedDeferred("Automate.dll", OnAutomateLoaded);
+        modFix.RegisterOnModLoadedDeferred("FarmTypeManager.dll", OnFarmTypeManagerLoaded);
     }
 
     /// <summary>Called from <see cref="ContentPack.WriteJsonFile{TModel}"/> to suppress FTM's redundant content.json re-writes.</summary>

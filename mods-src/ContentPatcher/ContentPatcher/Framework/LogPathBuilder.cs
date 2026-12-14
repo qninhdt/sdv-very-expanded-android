@@ -10,6 +10,14 @@ internal class LogPathBuilder : IComparable<LogPathBuilder?>
     /*********
     ** Fields
     *********/
+    private readonly LogPathBuilder? Parent;
+    private readonly string? AddedSegment;
+    private readonly string[]? BaseSegments;
+    private readonly int SegmentCount;
+
+    /// <summary>The materialized segments array, created lazily on first access.</summary>
+    private string[]? CachedSegments;
+
     /// <summary>A string representation of the log path.</summary>
     private string? PathString;
 
@@ -18,7 +26,10 @@ internal class LogPathBuilder : IComparable<LogPathBuilder?>
     ** Accessors
     *********/
     /// <summary>The path values to combine into a breadcrumb path.</summary>
-    public string[] Segments { get; }
+    public string[] Segments => this.CachedSegments ??= this.MaterializeSegments();
+
+    /// <summary>The final segment of this path, without materializing the full array.</summary>
+    public string LastSegment => this.AddedSegment ?? (this.BaseSegments is { Length: > 0 } arr ? arr[^1] : string.Empty);
 
 
     /*********
@@ -28,7 +39,9 @@ internal class LogPathBuilder : IComparable<LogPathBuilder?>
     /// <param name="segments">The initial path values.</param>
     public LogPathBuilder(params string[] segments)
     {
-        this.Segments = segments;
+        this.BaseSegments = segments;
+        this.CachedSegments = segments;
+        this.SegmentCount = segments.Length;
     }
 
     /// <summary>Construct an instance.</summary>
@@ -36,36 +49,33 @@ internal class LogPathBuilder : IComparable<LogPathBuilder?>
     public LogPathBuilder(IEnumerable<string> segments)
         : this(segments.ToArray()) { }
 
+    private LogPathBuilder(LogPathBuilder parent, string addedSegment)
+    {
+        this.Parent = parent;
+        this.AddedSegment = addedSegment;
+        this.SegmentCount = parent.SegmentCount + 1;
+    }
+
     /// <summary>Get a new instance with one path value appended.</summary>
     public LogPathBuilder With(string segment)
     {
-        int len = this.Segments.Length;
-        string[] next = new string[len + 1];
-        Array.Copy(this.Segments, next, len);
-        next[len] = segment;
-        return new LogPathBuilder(next);
+        return new LogPathBuilder(this, segment);
     }
 
     /// <summary>Get a new instance with two path values appended.</summary>
     public LogPathBuilder With(string segment1, string segment2)
     {
-        int len = this.Segments.Length;
-        string[] next = new string[len + 2];
-        Array.Copy(this.Segments, next, len);
-        next[len] = segment1;
-        next[len + 1] = segment2;
-        return new LogPathBuilder(next);
+        return new LogPathBuilder(new LogPathBuilder(this, segment1), segment2);
     }
 
     /// <summary>Get a new instance with the given path values appended.</summary>
     /// <param name="segments">The path values to append.</param>
     public LogPathBuilder With(params string[] segments)
     {
-        int len = this.Segments.Length;
-        string[] next = new string[len + segments.Length];
-        Array.Copy(this.Segments, next, len);
-        Array.Copy(segments, 0, next, len, segments.Length);
-        return new LogPathBuilder(next);
+        LogPathBuilder cur = this;
+        for (int i = 0; i < segments.Length; i++)
+            cur = new LogPathBuilder(cur, segments[i]);
+        return cur;
     }
 
     /// <inheritdoc />
@@ -78,5 +88,25 @@ internal class LogPathBuilder : IComparable<LogPathBuilder?>
     public int CompareTo(LogPathBuilder? other)
     {
         return string.Compare(this.ToString(), other?.ToString(), StringComparison.Ordinal);
+    }
+
+
+    /*********
+    ** Private methods
+    *********/
+    private string[] MaterializeSegments()
+    {
+        string[] result = new string[this.SegmentCount];
+        int idx = this.SegmentCount;
+        for (LogPathBuilder? cur = this; cur != null; cur = cur.Parent)
+        {
+            if (cur.BaseSegments != null)
+            {
+                Array.Copy(cur.BaseSegments, 0, result, 0, cur.BaseSegments.Length);
+                break;
+            }
+            result[--idx] = cur.AddedSegment!;
+        }
+        return result;
     }
 }

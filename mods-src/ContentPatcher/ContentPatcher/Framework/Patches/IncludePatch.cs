@@ -143,10 +143,10 @@ internal class IncludePatch : Patch
                     return;
                 }
 
-                // validate fields
-                string[] invalidFields = this.GetInvalidFields(content).ToArray();
-                if (invalidFields.Any())
+                // validate fields without allocating when the secondary file is valid
+                if (content.Format != null || content.DynamicTokens.Length > 0 || content.AliasTokenNames.Count > 0 || content.CustomLocations.Length > 0 || content.ConfigSchema.Count > 0)
                 {
+                    string[] invalidFields = this.GetInvalidFields(content).ToArray();
                     this.WarnForPatch($"file contains fields which aren't allowed for a secondary file ({string.Join(", ", invalidFields.OrderByHuman())}).");
                     return;
                 }
@@ -210,19 +210,16 @@ internal class IncludePatch : Patch
     /// <param name="content">The content to validate.</param>
     private IEnumerable<string> GetInvalidFields(ContentConfig content)
     {
-        foreach (PropertyInfo property in typeof(ContentConfig).GetProperties())
-        {
-            if (property.Name == nameof(ContentConfig.Changes))
-                continue;
-
-            object? value = property.GetValue(content);
-            bool hasValue = value is IEnumerable list
-                ? list.Cast<object>().Any()
-                : value != null;
-
-            if (hasValue)
-                yield return property.Name;
-        }
+        if (content.Format != null)
+            yield return nameof(ContentConfig.Format);
+        if (content.DynamicTokens.Length > 0)
+            yield return nameof(ContentConfig.DynamicTokens);
+        if (content.AliasTokenNames.Count > 0)
+            yield return nameof(ContentConfig.AliasTokenNames);
+        if (content.CustomLocations.Length > 0)
+            yield return nameof(ContentConfig.CustomLocations);
+        if (content.ConfigSchema.Count > 0)
+            yield return nameof(ContentConfig.ConfigSchema);
     }
 
     /// <summary>Get the root log path for included patches.</summary>
@@ -231,7 +228,7 @@ internal class IncludePatch : Patch
     {
         filePath = PathUtilities.NormalizeAssetName(filePath);
 
-        string logName = PathUtilities.NormalizeAssetName(this.Path.Segments.Last());
+        string logName = PathUtilities.NormalizeAssetName(this.Path.LastSegment);
         return logName.ContainsIgnoreCase(filePath)
             ? this.Path // no need to add file to path if it's already in the name
             : this.Path.With(filePath);

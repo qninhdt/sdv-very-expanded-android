@@ -26,8 +26,17 @@ internal class AndroidModFixManager
         {
             this.callbackList.Add(callback);
         }
+
+        internal void EnqueueAll(Queue<(Action<Assembly> Callback, Assembly Asm)> queue, Assembly asm)
+        {
+            foreach (var callback in this.callbackList)
+                queue.Enqueue((callback, asm));
+        }
     }
     Dictionary<string, OnModLoadedCallbackList> OnModLoadedRegistry = new();
+    Dictionary<string, OnModLoadedCallbackList> OnModLoadedDeferredRegistry = new();
+    readonly Queue<(Action<Assembly> Callback, Assembly Asm)> DeferredInGameQueue = new();
+    readonly object DeferredQueueLock = new();
     public static AndroidModFixManager Instance { get; private set; }
     public IMonitor monitor;
     AndroidModFixManager()
@@ -67,6 +76,14 @@ internal class AndroidModFixManager
                 monitor.Log(ex.ToString(), LogLevel.Error);
             }
         }
+
+        if (this.OnModLoadedDeferredRegistry.TryGetValue(dllFileName, out var deferredList))
+        {
+            lock (this.DeferredQueueLock)
+            {
+                deferredList.EnqueueAll(this.DeferredInGameQueue, asm);
+            }
+        }
     }
 
     public void RegisterOnModLoaded(string asmDllFileName, Action<Assembly> callback)
@@ -79,7 +96,59 @@ internal class AndroidModFixManager
         }
         //added
         cbList.AddCallback(callback);
+    }
 
+    /// <summary>
+    /// Register an in-game-only mod optimizer callback to run after the Title Screen is visible
+    /// (staggered 1 per frame, or flushed immediately before save load) instead of blocking Loading mods.
+    /// </summary>
+    public void RegisterOnModLoadedDeferred(string asmDllFileName, Action<Assembly> callback)
+    {
+        if (!this.OnModLoadedDeferredRegistry.TryGetValue(asmDllFileName, out var cbList))
+        {
+            cbList = new();
+            this.OnModLoadedDeferredRegistry.Add(asmDllFileName, cbList);
+        }
+        cbList.AddCallback(callback);
+    }
+
+    internal bool HasPendingDeferredOptimizers
+    {
+        get
+        {
+            lock (this.DeferredQueueLock)
+                return this.DeferredInGameQueue.Count > 0;
+        }
+    }
+
+    /// <summary>Execute at most one deferred in-game optimizer callback on the main thread.</summary>
+    internal bool RunNextDeferredInGameOptimizer()
+    {
+        (Action<Assembly> Callback, Assembly Asm) item;
+        lock (this.DeferredQueueLock)
+        {
+            if (this.DeferredInGameQueue.Count == 0)
+                return false;
+            item = this.DeferredInGameQueue.Dequeue();
+        }
+
+        try
+        {
+            item.Callback(item.Asm);
+        }
+        catch (Exception ex)
+        {
+            SCore.Instance?.SMAPIMonitor.Log(ex.ToString(), LogLevel.Error);
+        }
+        return true;
+    }
+
+    /// <summary>Synchronously apply all remaining deferred in-game optimizers (called before save load if any remain).</summary>
+    internal void EnsureDeferredInGameOptimizersApplied()
+    {
+        while (this.RunNextDeferredInGameOptimizer())
+        {
+        }
     }
 
     //key: AssemblyName, value: callback

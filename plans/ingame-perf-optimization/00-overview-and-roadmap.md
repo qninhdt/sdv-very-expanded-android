@@ -1,5 +1,7 @@
 # In-Game Performance & Loading Optimization Master Plan (`sdv-very-expanded-android`)
 
+> **13/12/2026 · SVVE 1.0.3** — [Kế hoạch giảm thời gian chờ](./08-latency.md) · [Dữ liệu khảo sát](./07-scout-1.0.3.md). Các số đo và đề xuất bên dưới thuộc những bản trước. Ưu tiên vào menu, tải save và chuyển bản đồ.
+
 > **Status:** Wave 0 (`.NET 11.0.0` CoreCLR Migration) **COMPLETE & VERIFIED** (`9cdd5b28`, `116/116` mods, `0 ERROR`, `0 WARN`) + Final Deep Codebase Research Complete (Ready for User Review Before Wave 1 Implementation)  
 > **Target Device:** Redmi Note 13 Pro+ (`RWYL8D8LLB7T8LNF`, MediaTek Dimensity 7200-Ultra ARM64 `[2× Cortex-A715 + 6× Cortex-A510]`, ARM Mali-G610 MC4 GPU, 8 GB RAM, `2712×1220`, Android 15 / HyperOS)  
 > **Runtime:** `.NET 11.0.0` (`net11.0-android`, CoreCLR RyuJIT + CoreCLR GC, `System.Runtime.TieredCompilation=false`, `Switch.System.Reflection.ForceInterpretedInvoke=false`)  
@@ -12,6 +14,8 @@
 
 | File | Contents |
 |---|---|
+| [08-latency.md](./08-latency.md) | Thứ tự thử nghiệm và cách đo Play, Load, chọn save và warp đến khi nhận thao tác |
+| [07-scout-1.0.3.md](./07-scout-1.0.3.md) | Khảo sát bản 1.0.3, benchmark độc lập và kế hoạch kiểm chứng trên thiết bị |
 | [00-overview-and-roadmap.md](./00-overview-and-roadmap.md) | Executive summary, `.NET 11` CoreCLR baseline gains, ranked Problem → Profile → Solution → Expected Gain master matrix (Loading + Warp + Logic + Rendering), phased Waves 1–4 roadmap |
 | [01-profiling-plan-and-data.md](./01-profiling-plan-and-data.md) | Complete live measured baselines: `.NET 9` Mono (Emu + Phone) vs `.NET 11.0.0` CoreCLR (Emu + Phone) across all 6 in-game scenarios, Boot, Save Load, and Warp |
 | [02-engine-and-monogame.md](./02-engine-and-monogame.md) | Exact 23→3 RenderTarget trace, Mali-G610 TBDR & `RenderTargetUsage` double-clear trap, Streaming 4 MB Ring-VBO + Static IBO, Direct Row-Major `Layer.DrawNormal` → `SpriteBatchItem` emitter, single-pass `GameLocation` culling, 1-line `MaxElapsedTime` catch-up cap |

@@ -111,6 +111,12 @@ internal class ModEntry : Mod
     /// <summary>Whether the next tick is the first one for the main screen.</summary>
     private bool IsFirstTick = true;
 
+    /// <summary>The game tick after which deferred GMCM content-pack registrations begin (after Tick 2 hides the boot overlay).</summary>
+    private int GmcmDeferUntilTick = int.MaxValue;
+
+    /// <summary>The index of the next content pack in <see cref="ContentPacks"/> to register with Generic Mod Config Menu.</summary>
+    private int DeferredGmcmIndex;
+
     /*********
     ** Public methods
     *********/
@@ -226,12 +232,16 @@ internal class ModEntry : Mod
             this.IsFirstTick = false;
             this.Initialize();
             this.ConditionsApiReadyTick = Game1.ticks + 1; // mods can only use conditions API on the next tick, to avoid race conditions
+            this.GmcmDeferUntilTick = Game1.ticks + 2; // defer GMCM pack registration until after Tick 2 dismisses the boot overlay
         }
 
         // run update logic
         LoadedContentPack[] contentPacks = this.ContentPacks!; // set in Initialize() above
         this.InitializeScreenManagerIfNeeded(contentPacks);
         this.ScreenManager.Value.OnUpdateTicked();
+
+        if (this.DeferredGmcmIndex < contentPacks.Length && Game1.ticks >= this.GmcmDeferUntilTick)
+            this.RegisterDeferredGmcmBatch(contentPacks, maxPacksPerTick: 12);
     }
 
     /// <inheritdoc cref="IContentEvents.LocaleChanged" />
@@ -305,7 +315,7 @@ internal class ModEntry : Mod
         helper.Events.Specialized.LoadStageChanged += this.OnLoadStageChanged;
     }
 
-    /// <summary>Register console commands and Generic Mod Config Menu entries.</summary>
+    /// <summary>Register console commands immediately; GMCM pack entries are staggered after Tick 2.</summary>
     private void RegisterCommandsAndGmcm()
     {
         var helper = this.Helper;
@@ -321,30 +331,41 @@ internal class ModEntry : Mod
         );
         this.CommandHandler.RegisterWith(helper.ConsoleCommands);
 
-        // register content packs with Generic Mod Config Menu
-        foreach (LoadedContentPack contentPack in this.ContentPacks!)
-        {
-            if (contentPack.Config.Any())
-            {
-                InvariantDictionary<ConfigField> config = contentPack.Config;
-                var api = new GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>(
-                    modRegistry: this.Helper.ModRegistry,
-                    monitor: this.Monitor,
-                    manifest: contentPack.Manifest,
-                    getConfig: () => config,
-                    reset: () =>
-                    {
-                        foreach (ConfigField configField in config.Values)
-                            configField.SetValue(configField.DefaultValues);
-                    },
-                    saveAndApply: () => this.OnContentPackConfigChanged(contentPack)
-                );
-                if (!api.IsLoaded)
-                    break;
+        this.DeferredGmcmIndex = 0;
+    }
 
-                var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, config);
-                configMenu.Register(api, this.Monitor);
+    /// <summary>Register a batch of content packs with Generic Mod Config Menu after the boot overlay is dismissed.</summary>
+    private void RegisterDeferredGmcmBatch(LoadedContentPack[] contentPacks, int maxPacksPerTick)
+    {
+        int registered = 0;
+        while (this.DeferredGmcmIndex < contentPacks.Length && registered < maxPacksPerTick)
+        {
+            LoadedContentPack contentPack = contentPacks[this.DeferredGmcmIndex++];
+            if (!contentPack.Config.Any())
+                continue;
+
+            InvariantDictionary<ConfigField> config = contentPack.Config;
+            var api = new GenericModConfigMenuIntegration<InvariantDictionary<ConfigField>>(
+                modRegistry: this.Helper.ModRegistry,
+                monitor: this.Monitor,
+                manifest: contentPack.Manifest,
+                getConfig: () => config,
+                reset: () =>
+                {
+                    foreach (ConfigField configField in config.Values)
+                        configField.SetValue(configField.DefaultValues);
+                },
+                saveAndApply: () => this.OnContentPackConfigChanged(contentPack)
+            );
+            if (!api.IsLoaded)
+            {
+                this.DeferredGmcmIndex = contentPacks.Length;
+                break;
             }
+
+            var configMenu = new GenericModConfigMenuIntegrationForContentPack(contentPack.ContentPack, this.ParseCommaDelimitedField, config);
+            configMenu.Register(api, this.Monitor);
+            registered++;
         }
     }
 

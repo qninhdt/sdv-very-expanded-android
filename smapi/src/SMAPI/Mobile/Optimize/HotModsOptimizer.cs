@@ -58,10 +58,13 @@ internal static class HotModsOptimizer
 
     public static void Init(AndroidModFixManager modFix)
     {
-        modFix.RegisterOnModLoaded("NPCMapLocations.dll", OnNpcMapLocationsLoaded);
-        modFix.RegisterOnModLoaded("UIInfoSuite2Alt.dll", OnUiInfoSuite2Loaded);
-        modFix.RegisterOnModLoaded("SwordAndSorcerySMAPI.dll", OnSwordAndSorceryLoaded);
-        modFix.RegisterOnModLoaded("PartOfTheCommunity.dll", OnPartOfTheCommunityLoaded);
+        // In-game-only mod optimizers are deferred until after Title Screen is visible (or before save load)
+        // so they don't add ~420ms of Harmony patching to Loading mods.
+        modFix.RegisterOnModLoadedDeferred("NPCMapLocations.dll", OnNpcMapLocationsLoaded);
+        modFix.RegisterOnModLoadedDeferred("UIInfoSuite2Alt.dll", OnUiInfoSuite2Loaded);
+        modFix.RegisterOnModLoadedDeferred("SwordAndSorcerySMAPI.dll", OnSwordAndSorceryLoaded);
+        modFix.RegisterOnModLoadedDeferred("PartOfTheCommunity.dll", OnPartOfTheCommunityLoaded);
+        // EastScarp hooks ModEntry.Entry to register a SaveLoaded listener; keep eager (single small postfix).
         modFix.RegisterOnModLoaded("EastScarp.dll", OnEastScarpLoaded);
     }
 

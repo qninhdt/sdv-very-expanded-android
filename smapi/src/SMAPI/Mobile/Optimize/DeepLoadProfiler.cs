@@ -33,6 +33,23 @@ internal static class DeepLoadProfiler
     private static readonly ConcurrentDictionary<string, int> ImagePrefixCounts = new();
     private static readonly ConcurrentDictionary<string, long> SlowMaps = new();
 
+    private static readonly ConcurrentDictionary<string, (long Count, long Ticks, long Bytes)> LoadStages = new();
+    private static int UniqueMapPaths;
+    private static int PendingAtCancel;
+
+    public static void RecordMapUsage(int unique, int pending)
+    {
+        UniqueMapPaths = unique;
+        PendingAtCancel = pending;
+    }
+
+    public static void RecordLoadStage(string stage, long start, long bytes = 0)
+    {
+        long ticks = Stopwatch.GetTimestamp() - start;
+        LoadStages.AddOrUpdate(stage, (1, ticks, bytes),
+            (_, old) => (old.Count + 1, old.Ticks + ticks, old.Bytes + bytes));
+    }
+
     private static long MapLoadCount;
     private static long MapGetFileTicks;
     private static long MapFormatTicks;
@@ -163,6 +180,14 @@ internal static class DeepLoadProfiler
         sb.AppendLine($"[JsonHelper] Calls={jsonCalls}, PreloadedHits={jsonPreloadedHits}, Total={ToMs(jsonTicks):F1}ms");
         sb.AppendLine($"[LogFile] Writes={Interlocked.Read(ref LogWriteCount)}, Total={ToMs(Interlocked.Read(ref LogWriteTicks)):F1}ms");
         sb.AppendLine($"[ModContent.LoadMap] Count={Interlocked.Read(ref MapLoadCount)}, TMXFormat={ToMs(Interlocked.Read(ref MapFormatTicks)):F1}ms, FixTilesheets={ToMs(Interlocked.Read(ref MapFixTilesheetTicks)):F1}ms, AllModGetFile={ToMs(Interlocked.Read(ref MapGetFileTicks)):F1}ms, AllModTrack={ToMs(Interlocked.Read(ref ModTrackAssetTicks)):F1}ms, MapCacheHits={Interlocked.Exchange(ref FastMapCache.CacheHits, 0)}, PreloadHits={Interlocked.Exchange(ref FastMapCache.PreloadHits, 0)}, Misses={Interlocked.Exchange(ref FastMapCache.CacheMisses, 0)}");
+        if (!LoadStages.IsEmpty)
+        {
+            sb.AppendLine($"[Loading stages] unique world paths={UniqueMapPaths}, unclaimed at cancel={PendingAtCancel}. Overlapping times, including preload workers:");
+            foreach (var (stage, stats) in LoadStages.OrderByDescending(pair => pair.Value.Ticks))
+                sb.AppendLine($"   {stage} n={stats.Count} total={ToMs(stats.Ticks):F1}ms bytes={stats.Bytes}");
+            LoadStages.Clear();
+            UniqueMapPaths = PendingAtCancel = 0;
+        }
         if (SlowMaps.Count > 0)
         {
             sb.AppendLine("   Top 10 slowest LoadMap:");

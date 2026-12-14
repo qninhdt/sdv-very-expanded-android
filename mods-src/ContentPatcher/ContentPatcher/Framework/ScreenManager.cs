@@ -117,9 +117,10 @@ internal class ScreenManager
         }
 
         // Patches and modContexts were already context-updated during LoadPatchesInParallel;
-        // just flush PendingInitialReloadAssets without recomputing all 40+ global tokens & 55 mod contexts a second time!
+        // coalesce Data/Locations for custom locations into the single initial invalidation pass to avoid double-reloading it!
+        if (this.CustomLocationManager.HasCustomLocations)
+            this.PatchManager.QueueInitialReloadAsset(this.Helper.GameContent.ParseAssetName("Data/Locations"));
         this.PatchManager.UpdateContext(this.Helper.GameContent, InvariantSets.Empty, ContextUpdateType.All);
-        this.CustomLocationManager.OnScreenInitialized();
     }
 
     /// <inheritdoc cref="IContentEvents.AssetRequested" />
@@ -432,6 +433,7 @@ internal class ScreenManager
             .OrderByDescending(idx => workItems[idx].Weight)
             .ToArray();
 
+        var timings = this.Monitor.IsVerbose ? new (long Start, long End, long Commit)[workItems.Count] : null;
         long scheduleMs = timer.ElapsedMilliseconds;
         // Parallel.For partitions ranges. Hand out expensive subtrees first even on slower cores.
         int next = -1;
@@ -442,6 +444,8 @@ internal class ScreenManager
             _ =>
             {
                 int workIdx = scheduleOrder[System.Threading.Interlocked.Increment(ref next)];
+                if (timings != null)
+                    timings[workIdx].Start = timer.ElapsedMilliseconds;
                 var item = workItems[workIdx];
                 LoadedContentPack current = packs[item.PackIndex];
                 PatchManager.ParallelLoadBatch batch = this.PatchManager.BeginParallelBatch();
@@ -464,16 +468,32 @@ internal class ScreenManager
                 finally
                 {
                     this.PatchManager.EndParallelBatch();
+                    if (timings != null)
+                        timings[workIdx].End = timer.ElapsedMilliseconds;
                 }
             }
         );
         long parsedMs = timer.ElapsedMilliseconds;
         for (int i = 0; i < workItems.Count; i++)
         {
+            long committing = timings != null ? timer.ElapsedMilliseconds : 0;
             if (chunkBatches[i] is { } batch)
                 this.PatchManager.CommitParallelBatch(batch, modContexts[workItems[i].PackIndex]);
+            if (timings != null)
+                timings[i].Commit = timer.ElapsedMilliseconds - committing;
         }
         this.Monitor.Log($"Patch load (ms) prepare={prepareMs} schedule={scheduleMs - prepareMs} parse={parsedMs - scheduleMs} commit={timer.ElapsedMilliseconds - parsedMs}", LogLevel.Trace);
+        if (timings != null)
+        {
+            // Include the last worker even when its task was short but started late.
+            var slowest = scheduleOrder.OrderByDescending(i => timings[i].End - timings[i].Start + timings[i].Commit).Take(10);
+            foreach (int i in slowest.Union(scheduleOrder.OrderByDescending(i => timings[i].End).Take(1)))
+            {
+                var item = workItems[i];
+                var timing = timings[i];
+                this.Monitor.VerboseLog($"Patch load {packs[item.PackIndex].Manifest.UniqueID} root={item.Start} count={item.Count} start={timing.Start}ms end={timing.End}ms commit={timing.Commit}ms");
+            }
+        }
     }
 
     /// <summary>Reapply a content pack when its configuration changes.</summary>

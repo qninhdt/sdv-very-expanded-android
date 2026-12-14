@@ -1,10 +1,12 @@
 #if SMAPI_FOR_ANDROID || MAP_COMPILER
 using System;
+using System.Buffers;
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -20,6 +22,105 @@ namespace StardewModdingAPI.Mobile.Optimizer;
 
 internal static partial class FastMapCache
 {
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_tileSheets")]
+    private static extern ref List<TileSheet> GetMapTileSheets(Map map);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_id")]
+    private static extern ref string GetComponentId(Component component);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_propertyCollection")]
+    private static extern ref PropertyCollection GetComponentProperties(Component component);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_layer")]
+    private static extern ref Layer GetTileLayer(Tile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_blendMode")]
+    private static extern ref BlendMode GetStaticTileBlendMode(StaticTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_tileSheet")]
+    private static extern ref TileSheet GetStaticTileSheet(StaticTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_tileIndex")]
+    private static extern ref int GetStaticTileIndex(StaticTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_tileFrames")]
+    private static extern ref StaticTile[] GetAnimatedTileFrames(AnimatedTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_frameInterval")]
+    private static extern ref long GetAnimatedTileFrameInterval(AnimatedTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_animationInterval")]
+    private static extern ref long GetAnimatedTileAnimationInterval(AnimatedTile tile);
+
+    [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_value")]
+    private static extern ref object? GetPropertyValueObject(PropertyValue value);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static StaticTile CreateStaticTileFast(Layer layer, TileSheet sheet, BlendMode blend, int tileIndex)
+    {
+        var tile = (StaticTile)RuntimeHelpers.GetUninitializedObject(typeof(StaticTile));
+        GetComponentId(tile) = string.Empty;
+        GetComponentProperties(tile) = new PropertyCollection();
+        GetTileLayer(tile) = layer;
+        GetStaticTileBlendMode(tile) = blend;
+        GetStaticTileSheet(tile) = sheet;
+        GetStaticTileIndex(tile) = tileIndex;
+        return tile;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static AnimatedTile CreateAnimatedTileFast(Layer layer, StaticTile[] frames, long frameInterval)
+    {
+        if (frameInterval <= 0)
+            throw new InvalidDataException("Frame interval must be strictly positive.");
+
+        var tile = (AnimatedTile)RuntimeHelpers.GetUninitializedObject(typeof(AnimatedTile));
+        GetComponentId(tile) = string.Empty;
+        GetComponentProperties(tile) = new PropertyCollection();
+        GetTileLayer(tile) = layer;
+        GetAnimatedTileFrames(tile) = frames;
+        GetAnimatedTileFrameInterval(tile) = frameInterval;
+        GetAnimatedTileAnimationInterval(tile) = frameInterval * frames.Length;
+        return tile;
+    }
+
+    internal static byte[] ReadStreamPooled(Stream input, out int length)
+    {
+        int capacity = 65536;
+        if (input.CanSeek)
+        {
+            long remaining = input.Length - input.Position;
+            if (remaining > 0 && remaining <= int.MaxValue)
+                capacity = (int)remaining;
+        }
+
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(capacity);
+        length = 0;
+        try
+        {
+            while (true)
+            {
+                if (length == buffer.Length)
+                {
+                    byte[] next = ArrayPool<byte>.Shared.Rent(buffer.Length * 2);
+                    Buffer.BlockCopy(buffer, 0, next, 0, length);
+                    ArrayPool<byte>.Shared.Return(buffer);
+                    buffer = next;
+                }
+
+                int read = input.Read(buffer, length, buffer.Length - length);
+                if (read == 0)
+                    return buffer;
+                length += read;
+            }
+        }
+        catch
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
+            throw;
+        }
+    }
+
     internal const string AssetSuffix = ".v1.xmap";
     private const uint Magic = 0x50414D58; // "XMAP"
     private const ushort FormatVersion = 1;
@@ -261,7 +362,18 @@ internal static partial class FastMapCache
 
     private static Map ReadMapFast(string cachePath)
     {
-        return DecodeMap(File.ReadAllBytes(cachePath));
+        using var fs = new FileStream(cachePath, FileMode.Open, FileAccess.Read, FileShare.Read, 4096);
+        int len = checked((int)fs.Length);
+        byte[] rented = ArrayPool<byte>.Shared.Rent(len);
+        try
+        {
+            fs.ReadExactly(rented, 0, len);
+            return DecodeMap(rented.AsSpan(0, len));
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(rented);
+        }
     }
 
     private static Map DecodeMap(ReadOnlySpan<byte> bytes)
@@ -289,6 +401,8 @@ internal static partial class FastMapCache
 
         int sheetCount = r.ReadInt32();
         var sheets = new TileSheet[sheetCount];
+        List<TileSheet> mapSheets = GetMapTileSheets(map);
+        mapSheets.EnsureCapacity(sheetCount);
         for (int i = 0; i < sheetCount; i++)
         {
             string? id = Str(r.ReadInt32());
@@ -310,7 +424,8 @@ internal static partial class FastMapCache
                 ts.Spacing = new Size(spw, sph);
             ReadPropertiesFast(ref r, ts.Properties, strings);
 
-            map.AddTileSheet(ts);
+            // Preserve exact serialized tilesheet order (including duplicate-ID sheets) without per-sheet re-sorting.
+            mapSheets.Add(ts);
             sheets[i] = ts;
         }
 
@@ -329,36 +444,43 @@ internal static partial class FastMapCache
             layer.Visible = visible;
             ReadPropertiesFast(ref r, layer.Properties, strings);
 
-            TileArray tiles = layer.Tiles;
+            Tile[,] tileGrid = layer.Tiles.Array;
             int total = w * h;
             int pos = 0;
+            int x = 0;
+            int y = 0;
+            int lastDirtyRow = -1;
             while (pos < total)
             {
                 byte tag = r.ReadByte();
                 if (tag == TileTagNullRun)
                 {
-                    pos += r.ReadInt32();
+                    int skip = r.ReadInt32();
+                    pos += skip;
+                    x += skip;
+                    if (x >= w)
+                    {
+                        y += x / w;
+                        x %= w;
+                    }
                     continue;
                 }
 
-                int y = pos / w;
-                int x = pos - y * w;
-                pos++;
-
+                Tile tile;
                 if (tag == TileTagStaticSimple)
                 {
                     short sIdx = r.ReadInt16();
                     int tIdx = r.ReadInt32();
-                    tiles[x, y] = new StaticTile(layer, sheets[sIdx], BlendMode.Alpha, tIdx);
+                    tile = CreateStaticTileFast(layer, sheets[sIdx], BlendMode.Alpha, tIdx);
                 }
                 else if (tag == TileTagStaticFull)
                 {
                     short sIdx = r.ReadInt16();
                     int tIdx = r.ReadInt32();
                     var blend = (BlendMode)r.ReadByte();
-                    var st = new StaticTile(layer, sheets[sIdx], blend, tIdx);
+                    var st = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
                     ReadPropertiesFast(ref r, st.Properties, strings);
-                    tiles[x, y] = st;
+                    tile = st;
                 }
                 else if (tag == TileTagAnimated)
                 {
@@ -370,17 +492,31 @@ internal static partial class FastMapCache
                         short sIdx = r.ReadInt16();
                         int tIdx = r.ReadInt32();
                         var blend = (BlendMode)r.ReadByte();
-                        var ft = new StaticTile(layer, sheets[sIdx], blend, tIdx);
+                        var ft = CreateStaticTileFast(layer, sheets[sIdx], blend, tIdx);
                         ReadPropertiesFast(ref r, ft.Properties, strings);
                         frames[f] = ft;
                     }
-                    var at = new AnimatedTile(layer, frames, interval);
+                    var at = CreateAnimatedTileFast(layer, frames, interval);
                     ReadPropertiesFast(ref r, at.Properties, strings);
-                    tiles[x, y] = at;
+                    tile = at;
                 }
                 else
                 {
                     throw new InvalidDataException($"Unknown tile tag: {tag}");
+                }
+
+                tileGrid[x, y] = tile;
+                if (y != lastDirtyRow)
+                {
+                    layer.MarkRowDirty(y);
+                    lastDirtyRow = y;
+                }
+
+                pos++;
+                if (++x == w)
+                {
+                    x = 0;
+                    y++;
                 }
             }
 
@@ -396,27 +532,26 @@ internal static partial class FastMapCache
         foreach (KeyValuePair<string, PropertyValue> kv in props)
         {
             w.Write(intern(kv.Key));
-            PropertyValue pv = kv.Value;
-            Type t = pv.Type;
-            if (t == typeof(bool))
+            object? raw = kv.Value != null ? GetPropertyValueObject(kv.Value) : null;
+            if (raw is bool b)
             {
                 w.Write(PropTypeBool);
-                w.Write((bool)pv);
+                w.Write(b);
             }
-            else if (t == typeof(int))
+            else if (raw is int iv)
             {
                 w.Write(PropTypeInt);
-                w.Write((int)pv);
+                w.Write(iv);
             }
-            else if (t == typeof(float))
+            else if (raw is float fv)
             {
                 w.Write(PropTypeFloat);
-                w.Write((float)pv);
+                w.Write(fv);
             }
             else
             {
                 w.Write(PropTypeString);
-                w.Write(intern((string)pv));
+                w.Write(intern(raw?.ToString()));
             }
         }
     }
@@ -424,18 +559,35 @@ internal static partial class FastMapCache
     private static void ReadPropertiesFast(ref SpanReader r, IPropertyCollection props, string[] strings)
     {
         int count = r.ReadInt32();
+        if (count == 0)
+            return;
+
+        if (props is PropertyCollection dict)
+            dict.EnsureCapacity(count);
+
         for (int i = 0; i < count; i++)
         {
             string key = strings[r.ReadInt32()];
             byte typeTag = r.ReadByte();
-            PropertyValue val = typeTag switch
+            PropertyValue val;
+            switch (typeTag)
             {
-                PropTypeBool => new PropertyValue(r.ReadBoolean()),
-                PropTypeInt => new PropertyValue(r.ReadInt32()),
-                PropTypeFloat => new PropertyValue(r.ReadSingle()),
-                PropTypeString => new PropertyValue(strings[r.ReadInt32()]),
-                _ => throw new InvalidDataException($"Unknown property type tag: {typeTag}")
-            };
+                case PropTypeBool:
+                    val = new PropertyValue(r.ReadBoolean());
+                    break;
+                case PropTypeInt:
+                    val = new PropertyValue(r.ReadInt32());
+                    break;
+                case PropTypeFloat:
+                    val = new PropertyValue(r.ReadSingle());
+                    break;
+                case PropTypeString:
+                    int sIdx = r.ReadInt32();
+                    val = new PropertyValue(sIdx < 0 ? (string?)null : strings[sIdx]);
+                    break;
+                default:
+                    throw new InvalidDataException($"Unknown property type tag: {typeTag}");
+            }
             props[key] = val;
         }
     }

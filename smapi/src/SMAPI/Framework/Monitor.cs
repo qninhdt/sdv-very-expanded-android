@@ -187,8 +187,9 @@ internal partial class Monitor : IMonitor
             if (this.WriteToConsole && (this.ShowTraceInConsole || level != ConsoleLogLevel.Trace || Monitor.ForceVerboseLoggingForAll || Monitor.ForceVerboseLogging.Contains(this.ModId)))
                 this.ConsoleWriter.WriteLine(consoleMessage, level);
 
-            // write to log file
-            this.LogFile.WriteLine(fullMessage);
+            // write to log file (flush immediately on warnings/errors/alerts)
+            bool flushNow = level is ConsoleLogLevel.Warn or ConsoleLogLevel.Error or ConsoleLogLevel.Alert or ConsoleLogLevel.Critical;
+            this.LogFile.WriteLine(fullMessage, flushNow);
 #if SMAPI_FOR_ANDROID
             AndroidLogger.Log(fullMessage);
 #endif

@@ -41,6 +41,8 @@ internal static class ApkContent
         return assets;
     }
 
+    internal static void Preload() => _ = Assets.Value;
+
     internal static bool TryGet(string fullPath, [NotNullWhen(true)] out PackagedFile? asset)
     {
         if (fullPath.StartsWith(DataRoot, StringComparison.Ordinal))

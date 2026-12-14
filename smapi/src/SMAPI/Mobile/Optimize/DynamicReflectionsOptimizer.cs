@@ -145,6 +145,8 @@ internal static class DynamicReflectionsOptimizer
         string optOutPath = Path.Combine(EarlyConstants.ExternalFilesDir, OptOutMarkerFile);
         IsDisabledByUser = File.Exists(optOutPath);
         modFix.RegisterOnModLoaded("DynamicReflections.dll", OnModLoaded);
+        if (!IsDisabledByUser)
+            modFix.RegisterOnModLoadedDeferred("DynamicReflections.dll", OnModLoadedDeferred);
     }
 
     private static void OnModLoaded(Assembly asm)
@@ -177,7 +179,48 @@ internal static class DynamicReflectionsOptimizer
                 return;
             }
 
-            // Mobile-Lite mode (DEFAULT ON)
+            // Eager boot hook: only patch LoadRenderers so DR does not allocate 14 full-res GL FBOs at boot.
+            // The remaining 6 in-game Harmony patches + 13 delegates are deferred until after Title Screen appears.
+            const BindingFlags SF = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static;
+            const BindingFlags IF = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
+
+            NightSkyRtField = drType.GetField("nightSkyRenderTarget", SF);
+            CloudRtField = drType.GetField("cloudRenderTarget", SF);
+            PlayerWaterRtField = drType.GetField("playerWaterReflectionRender", SF);
+            PlayerPuddleRtField = drType.GetField("playerPuddleReflectionRender", SF);
+            PuddlesRtField = drType.GetField("puddlesRenderTarget", SF);
+            MirrorsLayerRtField = drType.GetField("mirrorsLayerRenderTarget", SF);
+            MirrorsFurnitureRtField = drType.GetField("mirrorsFurnitureRenderTarget", SF);
+            InBetweenRtField = drType.GetField("inBetweenRenderTarget", SF);
+            MaskedMirrorRtsField = drType.GetField("maskedPlayerMirrorReflectionRenders", SF);
+            ComposedMirrorRtsField = drType.GetField("composedPlayerMirrorReflectionRenders", SF);
+            RasterizerField = drType.GetField("rasterizer", SF);
+
+            MethodInfo? loadRenderers = drType.GetMethod("LoadRenderers", IF);
+            if (loadRenderers != null)
+            {
+                AndroidPatcher.harmony!.Patch(
+                    original: loadRenderers,
+                    prefix: new HarmonyMethod(typeof(DynamicReflectionsOptimizer), nameof(Prefix_LoadRenderers_Lazy))
+                );
+            }
+        }
+        catch (Exception ex)
+        {
+            monitor.Log($"DynamicReflectionsOptimizer eager init failed: {ex}", LogLevel.Warn);
+        }
+    }
+
+    private static void OnModLoadedDeferred(Assembly asm)
+    {
+        IMonitor monitor = SCore.Instance.SMAPIMonitor;
+        try
+        {
+            Type? drType = asm.GetType("DynamicReflections.DynamicReflections");
+            if (drType == null || IsDisabledByUser)
+                return;
+
+            // Mobile-Lite mode (DEFAULT ON) — in-game hooks applied after Title Screen appears
             const BindingFlags SF = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static;
             const BindingFlags IF = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance;
 
@@ -199,18 +242,6 @@ internal static class DynamicReflectionsOptimizer
             PuddleManagerField = drType.GetField("puddleManager", SF);
             CurrentWaterSettingsField = drType.GetField("currentWaterSettings", SF);
             CurrentPuddleSettingsField = drType.GetField("currentPuddleSettings", SF);
-
-            NightSkyRtField = drType.GetField("nightSkyRenderTarget", SF);
-            CloudRtField = drType.GetField("cloudRenderTarget", SF);
-            PlayerWaterRtField = drType.GetField("playerWaterReflectionRender", SF);
-            PlayerPuddleRtField = drType.GetField("playerPuddleReflectionRender", SF);
-            PuddlesRtField = drType.GetField("puddlesRenderTarget", SF);
-            MirrorsLayerRtField = drType.GetField("mirrorsLayerRenderTarget", SF);
-            MirrorsFurnitureRtField = drType.GetField("mirrorsFurnitureRenderTarget", SF);
-            InBetweenRtField = drType.GetField("inBetweenRenderTarget", SF);
-            MaskedMirrorRtsField = drType.GetField("maskedPlayerMirrorReflectionRenders", SF);
-            ComposedMirrorRtsField = drType.GetField("composedPlayerMirrorReflectionRenders", SF);
-            RasterizerField = drType.GetField("rasterizer", SF);
 
             ModConfigWaterEnabledProp = DrConfigField?.FieldType.GetProperty("AreWaterReflectionsEnabled", IF);
             ModConfigSkyEnabledProp = DrConfigField?.FieldType.GetProperty("AreSkyReflectionsEnabled", IF);
@@ -242,18 +273,10 @@ internal static class DynamicReflectionsOptimizer
             );
             LayerPatchWaterColorField = layerPatchType?.GetField("_waterColor", SF);
 
-            // 1. Lazy LoadRenderers + Debounced OnWindowResized
-            MethodInfo? loadRenderers = drType.GetMethod("LoadRenderers", IF);
+            // 1. Debounced OnWindowResized (LoadRenderers was already patched eagerly at assembly load)
             MethodInfo? onWindowResized = drType.GetMethod("OnWindowResized", IF);
             MethodInfo? onUpdateTicked = drType.GetMethod("OnUpdateTicked", IF);
 
-            if (loadRenderers != null)
-            {
-                AndroidPatcher.harmony!.Patch(
-                    original: loadRenderers,
-                    prefix: new HarmonyMethod(typeof(DynamicReflectionsOptimizer), nameof(Prefix_LoadRenderers_Lazy))
-                );
-            }
             if (onWindowResized != null && onUpdateTicked != null)
             {
                 AndroidPatcher.harmony!.Patch(

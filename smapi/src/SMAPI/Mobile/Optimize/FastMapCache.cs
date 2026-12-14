@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.IO;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
@@ -79,34 +80,48 @@ internal static partial class FastMapCache
                 if (manifest == null || !File.Exists(manifest))
                     return;
 
-                var options = new ParallelOptions
-                {
-                    MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 2, 1, lowPriority ? 2 : 3),
-                    CancellationToken = ct
-                };
-                Parallel.ForEach(File.ReadLines(manifest), options, line =>
-                {
-                    int separator = line.IndexOf('|');
-                    if (separator <= 0 || ct.IsCancellationRequested)
-                        return;
+                string[] lines = File.ReadAllLines(manifest);
+                if (lines.Length == 0)
+                    return;
 
-                    try
+                int workers = Math.Clamp(Environment.ProcessorCount / 2, 1, lowPriority ? 2 : 3);
+                int nextIndex = -1;
+                Task[] tasks = new Task[Math.Min(workers, lines.Length)];
+                for (int w = 0; w < tasks.Length; w++)
+                {
+                    tasks[w] = Task.Run(() =>
                     {
-                        string path = line[..separator];
-                        if (!ApkContent.Exists(path))
-                            return;
+                        while (!ct.IsCancellationRequested)
+                        {
+                            int idx = Interlocked.Increment(ref nextIndex);
+                            if (idx >= lines.Length)
+                                break;
 
-                        // Recompute after updates. A saved cache path may belong to an older APK.
-                        string key = GetCachePath(CacheDir.Value!, new FileInfo(path));
-                        var entry = new Lazy<Map?>(() => ReadCachedMap(path, key));
-                        if (pending.TryAdd(key, entry))
-                            _ = entry.Value;
-                    }
-                    catch (Exception ex)
-                    {
-                        System.Diagnostics.Debug.WriteLine(ex);
-                    }
-                });
+                            string line = lines[idx];
+                            int separator = line.IndexOf('|');
+                            if (separator <= 0)
+                                continue;
+
+                            try
+                            {
+                                string path = line[..separator];
+                                if (!ApkContent.Exists(path))
+                                    continue;
+
+                                // Recompute after updates. A saved cache path may belong to an older APK.
+                                string key = GetCachePath(CacheDir.Value!, new FileInfo(path));
+                                var entry = new Lazy<Map?>(() => ReadCachedMap(path, key));
+                                if (pending.TryAdd(key, entry))
+                                    _ = entry.Value;
+                            }
+                            catch (Exception ex)
+                            {
+                                System.Diagnostics.Debug.WriteLine(ex);
+                            }
+                        }
+                    }, ct);
+                }
+                Task.WaitAll(tasks, ct);
             }
             catch (OperationCanceledException) { }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
@@ -117,21 +132,42 @@ internal static partial class FastMapCache
     {
         if (File.Exists(key))
         {
-            try { return ReadMapFast(key); }
+            try
+            {
+                long start = DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+                Map disk = ReadMapFast(key);
+                if (DeepLoadProfiler.Enabled)
+                    DeepLoadProfiler.RecordLoadStage("disk+decode", start);
+                return disk;
+            }
             catch { try { File.Delete(key); } catch { } }
         }
 
         // TryGet checks the active inventory's SHA-256 against the APK before selecting a sidecar.
         if (ApkContent.TryGet(path, out var asset))
         {
+            byte[]? rented = null;
             try
             {
+                long start = DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
                 using var input = ApkContent.OpenRead(asset with { Name = asset.Name + AssetSuffix });
-                using var data = new MemoryStream();
-                input.CopyTo(data);
-                return DecodeMap(data.GetBuffer().AsSpan(0, (int)data.Length));
+                rented = ReadStreamPooled(input, out int length);
+                if (DeepLoadProfiler.Enabled)
+                {
+                    DeepLoadProfiler.RecordLoadStage("apk+inflate", start, length);
+                    start = Stopwatch.GetTimestamp();
+                }
+                Map map = DecodeMap(rented.AsSpan(0, length));
+                if (DeepLoadProfiler.Enabled)
+                    DeepLoadProfiler.RecordLoadStage("apk-decode", start);
+                return map;
             }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
+            finally
+            {
+                if (rented != null)
+                    System.Buffers.ArrayPool<byte>.Shared.Return(rented);
+            }
         }
         return null;
     }
@@ -146,6 +182,8 @@ internal static partial class FastMapCache
     public static void OnLoadForNewGameCompleted()
     {
         RecordingForNewGame = false;
+        if (DeepLoadProfiler.Enabled)
+            DeepLoadProfiler.RecordMapUsage(ObservedSourceToCache.Count, PreloadedMaps.Count);
         CancelAndClearPreloaded();
 
         try
@@ -190,7 +228,11 @@ internal static partial class FastMapCache
 
         // A worker and the first consumer share one decode. Subsequent callers need fresh mutable maps.
         bool pending = PreloadedMaps.TryRemove(cachePath, out var entry);
+        long start = DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
+        bool ready = DeepLoadProfiler.Enabled && pending && entry!.IsValueCreated;
         Map? cached = pending ? entry!.Value : ReadCachedMap(file.FullName, cachePath);
+        if (DeepLoadProfiler.Enabled)
+            DeepLoadProfiler.RecordLoadStage(!pending ? "foreground-lookup" : ready ? "ready" : "wait-or-decode", start);
         if (cached != null)
         {
             if (pending)
@@ -201,7 +243,11 @@ internal static partial class FastMapCache
 
         // 3. Cache miss: parse via upstream FormatManager & populate binary cache atomically
         Interlocked.Increment(ref CacheMisses);
+        if (DeepLoadProfiler.Enabled)
+            start = Stopwatch.GetTimestamp();
         Map map = LoadSourceMap(file.FullName);
+        if (DeepLoadProfiler.Enabled)
+            DeepLoadProfiler.RecordLoadStage("source-parse", start);
 
         try
         {

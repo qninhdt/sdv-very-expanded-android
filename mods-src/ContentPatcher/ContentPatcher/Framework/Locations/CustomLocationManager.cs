@@ -152,6 +152,9 @@ internal class CustomLocationManager
         }
     }
 
+    /// <summary>Whether any custom locations are registered.</summary>
+    public bool HasCustomLocations => this.CustomLocations.Count > 0;
+
     /// <summary>Handle the mod being initialized for a screen. The content packs are fully loaded at this point and the initial context was set.</summary>
     public void OnScreenInitialized()
     {

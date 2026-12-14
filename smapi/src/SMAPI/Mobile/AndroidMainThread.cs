@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Reflection;
 using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
@@ -18,7 +19,10 @@ internal static class AndroidMainThread
     public static void InvokeOnMainThread(Action callback, string? taskName = null)
     {
         var task = new Task(() => { callback(); });
+        long start = Optimizer.DeepLoadProfiler.Enabled ? Stopwatch.GetTimestamp() : 0;
         AndroidSModHooks.AddTaskRunOnMainThread(task, taskName);
         task.Wait();
+        if (Optimizer.DeepLoadProfiler.Enabled)
+            Optimizer.DeepLoadProfiler.RecordLoadStage("worker-wait-main-including-execution", start);
     }
 }

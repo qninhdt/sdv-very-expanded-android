@@ -10,25 +10,25 @@ internal static class InvariantSets
     ** Fields
     *********/
     /// <summary>A set containing only <see cref="string.Empty"/>.</summary>
-    private static readonly IInvariantSet BlankString = new InvariantSet(string.Empty);
+    private static readonly IInvariantSet BlankString = new SingleInvariantSet(string.Empty);
 
     /// <summary>A set containing only '0'.</summary>
-    private static readonly IInvariantSet Zero = new InvariantSet("0");
+    private static readonly IInvariantSet Zero = new SingleInvariantSet("0");
 
     /// <summary>A set containing only '1'.</summary>
-    private static readonly IInvariantSet One = new InvariantSet("1");
+    private static readonly IInvariantSet One = new SingleInvariantSet("1");
 
     /// <summary>A set containing only 'spring'.</summary>
-    private static readonly IInvariantSet Spring = new InvariantSet("spring");
+    private static readonly IInvariantSet Spring = new SingleInvariantSet("spring");
 
     /// <summary>A set containing only 'summer'.</summary>
-    private static readonly IInvariantSet Summer = new InvariantSet("summer");
+    private static readonly IInvariantSet Summer = new SingleInvariantSet("summer");
 
     /// <summary>A set containing only 'fall'.</summary>
-    private static readonly IInvariantSet Fall = new InvariantSet("fall");
+    private static readonly IInvariantSet Fall = new SingleInvariantSet("fall");
 
     /// <summary>A set containing only 'winter'.</summary>
-    private static readonly IInvariantSet Winter = new InvariantSet("winter");
+    private static readonly IInvariantSet Winter = new SingleInvariantSet("winter");
 
     /*********
     ** Accessors
@@ -37,10 +37,10 @@ internal static class InvariantSets
     public static readonly IInvariantSet Empty = InvariantSet.Empty;
 
     /// <summary>A set containing only 'true'.</summary>
-    public static readonly IInvariantSet True = new InvariantSet("true");
+    public static readonly IInvariantSet True = new SingleInvariantSet("true");
 
     /// <summary>A set containing only 'false'.</summary>
-    public static readonly IInvariantSet False = new InvariantSet("false");
+    public static readonly IInvariantSet False = new SingleInvariantSet("false");
 
     /// <summary>A set containing only 'true' and 'false'.</summary>
     public static readonly IInvariantSet Boolean = new InvariantSet("true", "false");
@@ -106,7 +106,7 @@ internal static class InvariantSets
         {
             0 => InvariantSets.Zero,
             1 => InvariantSets.One,
-            _ => new InvariantSet(value.ToString())
+            _ => new SingleInvariantSet(value.ToString())
         };
     }
 
@@ -116,7 +116,7 @@ internal static class InvariantSets
     {
         return
             InvariantSets.FromPredefinedValueOnly(value)
-            ?? new InvariantSet(value);
+            ?? new SingleInvariantSet(value);
     }
 
     /// <summary>Get an immutable set containing only the given value, including the specific capitalization.</summary>
@@ -125,7 +125,7 @@ internal static class InvariantSets
     {
         return
             InvariantSets.FromPredefinedValueOnlyCaseSensitive(value)
-            ?? new InvariantSet(value);
+            ?? new SingleInvariantSet(value);
     }
 
 

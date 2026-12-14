@@ -69,9 +69,10 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
             int generation = Interlocked.Increment(ref this.loadGeneration);
             Volatile.Write(ref this.registeredGeneration, generation);
 
-            //starting
+            // Never freeze the game/title update loop while mod audio cues decode in the background.
+            // Streamed music cues register synchronously via lazy OGG headers; remaining PCM SFX attach
+            // on the main thread as soon as their background decode completes.
             this.loadStage = LoadStage.Loading;
-            AndroidGameLoopManager.RegisterOnGameUpdating(this.OnGameUpdating);
 
             this.totalCueCount = this.cueModificationData.Count;
             this.settledCueCount = 0;
@@ -313,21 +314,39 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
                     }
 
                     bool is_vorbis = Path.GetExtension(file_path).EqualsIgnoreCase(".ogg");
-                    ctx.Slots.Add(new CueFileSlot
+                    bool streamed_vorbis = is_vorbis
+                        && (modification_data.StreamedVorbis
+                            || (ForceStreamNonStreamedMusicOnAndroid && IsMusicCategory(modification_data.Category)));
+
+                    var slot = new CueFileSlot
                     {
                         FilePath = file_path,
                         IsVorbis = is_vorbis,
-                        StreamedVorbis = is_vorbis
-                            && (modification_data.StreamedVorbis
-                                || (ForceStreamNonStreamedMusicOnAndroid && IsMusicCategory(modification_data.Category))),
-                    });
+                        StreamedVorbis = streamed_vorbis,
+                    };
+
+                    if (streamed_vorbis)
+                    {
+                        // Lazy OGG header: O(1) existence check with zero disk/NVorbis work on boot.
+                        try
+                        {
+                            slot.Ready = OggStreamSoundEffect.CreateOggStreamFromFileName(file_path);
+                        }
+                        catch (Exception ex)
+                        {
+                            slot.Failed = true;
+                            slot.Error = ex;
+                        }
+                    }
+
+                    ctx.Slots.Add(slot);
                 }
             }
 
-            int pending_files = ctx.Slots.Count(slot => !slot.Failed);
+            int pending_files = ctx.Slots.Count(slot => !slot.Failed && slot.Ready is null);
             if (pending_files == 0)
             {
-                // no file work to do: attach the cue right away
+                // All slots are either already prepared (lazy streamed OGG) or have no file work: attach immediately.
                 this.AttachCue(ctx);
                 return;
             }
@@ -335,7 +354,7 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
             ctx.RemainingFiles = pending_files;
             foreach (CueFileSlot slot in ctx.Slots)
             {
-                if (slot.Failed)
+                if (slot.Failed || slot.Ready is not null)
                     continue;
 
                 _ = Task.Run(() => this.DecodeSlotAsync(ctx, slot));
@@ -378,11 +397,11 @@ internal class CustomAudioCueModificationManager : AudioCueModificationManager
 
                 if (slot.StreamedVorbis)
                 {
-                    // streaming only reads the OGG headers, no audio hardware involved
+                    // Lazy stream creation only verifies existence; header is parsed on first playback.
                     var effect = OggStreamSoundEffect.CreateOggStreamFromFileName(slot.FilePath);
                     slot.Ready = effect;
-                    mode = "stream";
-                    detail = $"{effect.StreamDuration.TotalSeconds:F1}s";
+                    mode = "stream-lazy";
+                    detail = "deferred-header";
                 }
                 else
                 {

@@ -237,57 +237,55 @@ internal class Lexer
     /// <param name="trim">Whether the value should be trimmed.</param>
     private IEnumerable<ILexToken> ParseBitQueue(Queue<LexBit> input, bool impliedBraces, bool trim)
     {
-        // perform a raw parse
-        IEnumerable<ILexToken> RawParse()
+        List<ILexToken> tokens = new(Math.Min(input.Count, 8));
+        try
         {
             // 'Implied braces' means we're parsing inside a token. This necessarily starts with a token name,
             // optionally followed by input arguments.
             if (impliedBraces)
             {
-                while (input.Any())
+                while (input.Count > 0)
                 {
                     // extract token
-                    yield return this.ExtractToken(input, impliedBraces: true);
-                    if (!input.Any())
-                        yield break;
+                    tokens.Add(this.ExtractToken(input, impliedBraces: true));
+                    if (input.Count == 0)
+                        break;
 
                     // throw error if there's content after the token ends
                     var next = input.Peek();
                     throw new LexFormatException($"Unexpected {next.Type}, expected {LexBitType.Literal}");
                 }
-                yield break;
             }
-
-            // Otherwise this is a tokenizable string which may contain a mix of literal and {{token}} values.
-            while (input.Any())
+            else
             {
-                LexBit next = input.Peek();
-                switch (next.Type)
+                // Otherwise this is a tokenizable string which may contain a mix of literal and {{token}} values.
+                while (input.Count > 0)
                 {
-                    // start token
-                    case LexBitType.StartToken:
-                        yield return this.ExtractToken(input, impliedBraces: false);
-                        break;
+                    LexBit next = input.Peek();
+                    switch (next.Type)
+                    {
+                        // start token
+                        case LexBitType.StartToken:
+                            tokens.Add(this.ExtractToken(input, impliedBraces: false));
+                            break;
 
-                    // text/separator outside token
-                    case LexBitType.Literal:
-                    case LexBitType.PositionalInputArgSeparator:
-                    case LexBitType.NamedInputArgSeparator:
-                        input.Dequeue();
-                        yield return new LexTokenLiteral(next.Text);
-                        break;
+                        // text/separator outside token
+                        case LexBitType.Literal:
+                        case LexBitType.PositionalInputArgSeparator:
+                        case LexBitType.NamedInputArgSeparator:
+                            input.Dequeue();
+                            if (tokens.Count > 0 && tokens[^1] is LexTokenLiteral prevLit)
+                                prevLit.MigrateTo(prevLit.Text + next.Text);
+                            else
+                                tokens.Add(new LexTokenLiteral(next.Text));
+                            break;
 
-                    // anything else is invalid
-                    default:
-                        throw new LexFormatException($"Unexpected {next.Type}, expected {LexBitType.StartToken} or {LexBitType.Literal}");
+                        // anything else is invalid
+                        default:
+                            throw new LexFormatException($"Unexpected {next.Type}, expected {LexBitType.StartToken} or {LexBitType.Literal}");
+                    }
                 }
             }
-        }
-
-        LinkedList<ILexToken> tokens;
-        try
-        {
-            tokens = new LinkedList<ILexToken>(RawParse());
         }
         catch (Exception ex)
         {
@@ -295,50 +293,49 @@ internal class Lexer
             throw new InvalidOperationException($"Error parsing '{rawInput}' as a tokenizable string", ex);
         }
 
-        // normalize literal values
-        HashSet<LinkedListNode<ILexToken>> removeQueue = new(new ObjectReferenceComparer<LinkedListNode<ILexToken>>());
-        for (LinkedListNode<ILexToken>? node = tokens.First; node != null; node = node.Next)
+        // normalize literal values in-place without LinkedList/HashSet allocations
+        int writeIdx = 0;
+        int count = tokens.Count;
+        for (int i = 0; i < count; i++)
         {
-            // fetch info
-            if (node.Value is not LexTokenLiteral current)
-                continue;
-            ILexToken? previous = node.Previous?.Value;
-            ILexToken? next = node.Next?.Value;
-            string newText = current.Text;
-
-            // collapse sequential literals
-            if (previous is LexTokenLiteral prevLiteral)
+            ILexToken token = tokens[i];
+            if (token is LexTokenLiteral current)
             {
-                newText = prevLiteral.Text + newText;
-                removeQueue.Add(node.Previous!);
-            }
+                ILexToken? previous = i > 0 ? tokens[i - 1] : null;
+                ILexToken? next = i + 1 < count ? tokens[i + 1] : null;
+                string newText = current.Text;
 
-            // trim before/after separator
-            if (next?.Type == LexTokenType.TokenInput)
-                newText = newText.TrimEnd();
-            if (previous?.Type == LexTokenType.TokenInput)
-                newText = newText.TrimStart();
-
-            // trim whole result
-            if (trim && (previous == null || next == null))
-            {
-                if (previous == null)
-                    newText = newText.TrimStart();
-                if (next == null)
+                // trim before/after separator
+                if (next?.Type == LexTokenType.TokenInput)
                     newText = newText.TrimEnd();
+                if (previous?.Type == LexTokenType.TokenInput)
+                    newText = newText.TrimStart();
 
-                if (newText == "")
-                    removeQueue.Add(node);
+                // trim whole result
+                bool remove = false;
+                if (trim && (previous == null || next == null))
+                {
+                    if (previous == null)
+                        newText = newText.TrimStart();
+                    if (next == null)
+                        newText = newText.TrimEnd();
+
+                    if (newText.Length == 0)
+                        remove = true;
+                }
+
+                if (remove)
+                    continue;
+
+                if (current.Text != newText)
+                    current.MigrateTo(newText);
             }
 
-            // replace value if needed
-            if (current.Text != newText)
-                current.MigrateTo(newText);
+            tokens[writeIdx++] = token;
         }
-        foreach (LinkedListNode<ILexToken> entry in removeQueue)
-            tokens.Remove(entry);
+        if (writeIdx < count)
+            tokens.RemoveRange(writeIdx, count - writeIdx);
 
-        // yield result
         return tokens;
     }
 

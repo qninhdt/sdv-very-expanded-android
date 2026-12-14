@@ -100,16 +100,19 @@ namespace SpaceCore.Patches
             if (System.Threading.Interlocked.Exchange(ref _warmupScheduled, 1) != 0)
                 return;
 
-            // Pre-build SpaceCore's RefEmit serializers on a low-priority background thread once in-game
-            // so end-of-day Save / QuickSave is instant without ever slowing down Boot or Save Load.
+            // Defer the cost of building writers until after the first load.
             _ = Task.Run(async () =>
             {
                 try
                 {
                     await Task.Delay(5000).ConfigureAwait(false);
                     SerializerManager.RunTaskInitializeSerializers();
+                    SaveReadSerializer.WarmWriters();
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    Log.Trace($"Save serializer warmup failed, will retry on demand: {ex.Message}");
+                }
             });
         }
 
@@ -190,7 +193,7 @@ namespace SpaceCore.Patches
         /// <summary>The method to call before <see cref="SaveGame.GetSerializer"/>.</summary>
         private static bool Before_GetSerializer(Type type, ref XmlSerializer __result)
         {
-            __result = SaveGamePatcher.SerializerManager.InitializeSerializer(type);
+            __result = SaveReadSerializer.ForNestedType(type) ?? SaveGamePatcher.SerializerManager.InitializeSerializer(type);
             return false;
         }
 
@@ -372,16 +375,14 @@ namespace SpaceCore.Patches
                 SaveGamePatcher.RestoreModNodes(doc: doc, node: node.ChildNodes[i], modNodes: modNodes, curPath: $"{curPath}/{i}");
         }
 
-        private static readonly Lazy<XmlSerializer> VanillaSaveGameSerializer = new(() => new Microsoft.Xml.Serialization.GeneratedAssembly.SaveGameSerializer());
-        private static readonly Lazy<XmlSerializer> VanillaFarmerSerializer = new(() => new Microsoft.Xml.Serialization.GeneratedAssembly.FarmerSerializer());
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<(Type PropType, string XmlName), XmlSerializer> CustomPropSerializers = new();
 
         private static XmlSerializer? TryGetVanillaSerializer(Type type)
         {
             if (type == typeof(SaveGame))
-                return VanillaSaveGameSerializer.Value;
+                return SaveReadSerializer.Save;
             if (type == typeof(Farmer))
-                return VanillaFarmerSerializer.Value;
+                return SaveReadSerializer.Player;
             return null;
         }
 
@@ -524,7 +525,7 @@ namespace SpaceCore.Patches
                                 DtdProcessing = DtdProcessing.Ignore
                             };
                             using var directReader = XmlReader.Create(stream, readerSettings);
-                            object result = vanillaSerializer.Deserialize(directReader, events)!;
+                            object result = SaveReadSerializer.Read(vanillaSerializer, directReader, events);
                             Log.Trace($"DeserializeProxy<{typeof(SType).Name}> (vanilla pre-compiled fast-path): {sw.ElapsedMilliseconds}ms");
                             return result;
                         }

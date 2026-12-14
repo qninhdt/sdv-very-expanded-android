@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.IO;
 using System.Threading;
 using Microsoft.Xna.Framework.Audio;
 using NVorbis;
@@ -24,6 +25,8 @@ public class OggStreamSoundEffect : SoundEffect
 
     private AudioChannels Channels;
 
+    private int HeaderLoaded;
+
     public OggStreamSoundEffect(byte[] buffer, int sampleRate, AudioChannels channels) : base(buffer, sampleRate, channels)
     {
     }
@@ -32,36 +35,111 @@ public class OggStreamSoundEffect : SoundEffect
     {
     }
 
+    /// <summary>
+    /// Create a streamed OGG sound effect without scanning the file to EOF at boot.
+    /// Header metadata (sample rate, channels, total samples) is loaded lazily on first playback or property access.
+    /// </summary>
     public static OggStreamSoundEffect CreateOggStreamFromFileName(string oggFileName)
     {
-        var ogg = AccessTools.CreateInstance<OggStreamSoundEffect>();
-        using (VorbisReader reader = new VorbisReader(ApkContent.OpenRead(oggFileName), closeOnDispose: true))
-        {
-            ogg.OggFileName = oggFileName;
-            ogg.TotalSamplesPerChannel = reader.TotalSamples;
-            ogg.SampleRate = reader.SampleRate;
-            ogg.Channels = ((reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo);
-        }
+        if (!ApkContent.Exists(oggFileName))
+            throw new FileNotFoundException($"Could not find OGG audio file '{oggFileName}'.", oggFileName);
 
+        var ogg = AccessTools.CreateInstance<OggStreamSoundEffect>();
+        ogg.OggFileName = oggFileName;
+        ogg.HeaderLoaded = 0;
         return ogg;
+    }
+
+    private void EnsureHeaderLoaded()
+    {
+        if (Volatile.Read(ref this.HeaderLoaded) != 0)
+            return;
+
+        lock (this)
+        {
+            if (this.HeaderLoaded != 0)
+                return;
+
+            using VorbisReader reader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
+            this.TotalSamplesPerChannel = reader.TotalSamples;
+            this.SampleRate = reader.SampleRate;
+            this.Channels = (reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo;
+            Volatile.Write(ref this.HeaderLoaded, 1);
+        }
     }
 
     /// <summary>The OGG file this stream reads from.</summary>
     public string FileName => this.OggFileName;
 
     /// <summary>The total playback length of the OGG file.</summary>
-    public TimeSpan StreamDuration => this.SampleRate > 0 ? TimeSpan.FromSeconds((double)this.TotalSamplesPerChannel / this.SampleRate) : TimeSpan.Zero;
+    public TimeSpan StreamDuration
+    {
+        get
+        {
+            this.EnsureHeaderLoaded();
+            return this.SampleRate > 0 ? TimeSpan.FromSeconds((double)this.TotalSamplesPerChannel / this.SampleRate) : TimeSpan.Zero;
+        }
+    }
 
     /// <summary>The sample rate in Hz.</summary>
-    public int SampleRateHz => this.SampleRate;
+    public int SampleRateHz
+    {
+        get
+        {
+            this.EnsureHeaderLoaded();
+            return this.SampleRate;
+        }
+    }
 
     /// <summary>Whether the file is mono (instead of stereo).</summary>
-    public bool IsMono => this.Channels == AudioChannels.Mono;
+    public bool IsMono
+    {
+        get
+        {
+            this.EnsureHeaderLoaded();
+            return this.Channels == AudioChannels.Mono;
+        }
+    }
 
     public override SoundEffectInstance GetPooledInstance(bool forXAct)
     {
-        DynamicSoundEffectInstance sound = new DynamicSoundEffectInstance(this.SampleRate, this.Channels);
-        sound._isXAct = forXAct;
+        VorbisReader? preopenedReader = null;
+        if (Volatile.Read(ref this.HeaderLoaded) == 0)
+        {
+            lock (this)
+            {
+                if (this.HeaderLoaded == 0)
+                {
+                    VorbisReader reader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
+                    try
+                    {
+                        this.TotalSamplesPerChannel = reader.TotalSamples;
+                        this.SampleRate = reader.SampleRate;
+                        this.Channels = (reader.Channels != 2) ? AudioChannels.Mono : AudioChannels.Stereo;
+                        Volatile.Write(ref this.HeaderLoaded, 1);
+                        preopenedReader = reader;
+                    }
+                    catch
+                    {
+                        reader.Dispose();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        DynamicSoundEffectInstance sound;
+        try
+        {
+            sound = new DynamicSoundEffectInstance(this.SampleRate, this.Channels);
+            sound._isXAct = forXAct;
+        }
+        catch
+        {
+            preopenedReader?.Dispose();
+            throw;
+        }
+
         ConcurrentQueue<byte[]> queue = new ConcurrentQueue<byte[]>();
         AutoResetEvent signal = new AutoResetEvent(initialState: false);
         AutoResetEvent stop = new AutoResetEvent(initialState: false);
@@ -97,8 +175,12 @@ public class OggStreamSoundEffect : SoundEffect
 
         Thread streamThread = new Thread((ThreadStart)delegate
         {
+            // Reuse the reader opened on first playback to avoid opening/seeking the OGG file twice.
+            VorbisReader vorbisReader = preopenedReader ?? new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
+            long totalSamples = vorbisReader.TotalSamples;
+
             // คำนวณขนาดของบัฟเฟอร์ที่เหลือจากตัวเลขคำนวณ
-            int remainingBufferSize = (int)(this.TotalSamplesPerChannel * (long)this.Channels * 2 % 16384);
+            int remainingBufferSize = (int)(totalSamples * (long)this.Channels * 2 % 16384);
 
             int loopIterationCount = 0; // จำนวนการวนซ้ำสำหรับ loop เล่นเสียง
             float[] floatBuffer = new float[8192]; // บัฟเฟอร์สำหรับเก็บข้อมูลเสียง float
@@ -112,16 +194,6 @@ public class OggStreamSoundEffect : SoundEffect
                 new byte[16384], new byte[16384]
             };
             byte[] finalSmallBuffer = new byte[remainingBufferSize]; // บัฟเฟอร์สำหรับข้อมูลสุดท้ายที่ไม่เต็มขนาด
-
-            // สร้าง VorbisReader สำหรับอ่านข้อมูล Ogg
-            VorbisReader vorbisReader = new(ApkContent.OpenRead(this.OggFileName), closeOnDispose: true);
-
-            //fixme
-            //this works, fix bug:
-            //System.ArgumentOutOfRangeException: Index was out of range.
-            //Must be non - negative and less than the size of the collection. (Parameter 'index')
-            //NVorbis.Ogg.StreamPageReader.GetPageRaw(Int32 pageIndex, Int64& pageGranulePos)
-            long totalSamples = vorbisReader.TotalSamples;
 
             try
             {
@@ -178,7 +250,16 @@ public class OggStreamSoundEffect : SoundEffect
         });
 
         streamThread.Priority = ThreadPriority.Highest;
-        streamThread.Start();
+        try
+        {
+            streamThread.Start();
+        }
+        catch
+        {
+            preopenedReader?.Dispose();
+            sound.Dispose();
+            throw;
+        }
 
         return sound;
     }

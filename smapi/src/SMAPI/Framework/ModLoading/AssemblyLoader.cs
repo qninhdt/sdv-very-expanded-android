@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -64,11 +65,23 @@ internal class AssemblyLoader : IDisposable
     private readonly bool LogTechnicalDetailsForBrokenMods;
 
 #if SMAPI_FOR_ANDROID
+    private const string RewriteEngineVersion = "v5-coreclr-net11";
+    private const string SeedManifestFileName = "seed-manifest.txt";
+    private static readonly Lazy<string> RuntimeAssemblyFingerprint = new(ComputeRuntimeAssemblyFingerprint);
+
     /// <summary>Internal cache directory for pre-rewritten mod assemblies on Android.</summary>
     private readonly string? RewriteCacheDir;
 
-    /// <summary>Fingerprint of the current SMAPI build and rewrite configuration to invalidate stale cached DLLs.</summary>
+    /// <summary>Fingerprint of the current SMAPI build, game assembly, and rewrite configuration to invalidate stale cached DLLs.</summary>
     private readonly string RewriteCacheStamp;
+
+    private int RewriteCacheHits;
+    private int RewriteCacheMisses;
+    private long TotalRewriteElapsedMs;
+    private readonly Dictionary<string, int> RewriteCacheMissReasons = new(StringComparer.Ordinal);
+
+    internal string CurrentRewriteCacheStamp => this.RewriteCacheStamp;
+    internal string? CurrentRewriteCacheDir => this.RewriteCacheDir;
 #endif
 
 
@@ -94,24 +107,40 @@ internal class AssemblyLoader : IDisposable
         Constants.ConfigureAssemblyResolver(this.AssemblyDefinitionResolver);
 
 #if SMAPI_FOR_ANDROID
+        string? resolvedCacheDir = null;
         try
         {
             string? cacheBase = Android.App.Application.Context?.CacheDir?.AbsolutePath;
             if (!string.IsNullOrEmpty(cacheBase))
-            {
-                this.RewriteCacheDir = Path.Combine(cacheBase, "smapi-rewritten-v1");
-                Directory.CreateDirectory(this.RewriteCacheDir);
-            }
+                resolvedCacheDir = Path.Combine(cacheBase, "smapi-rewritten-v1");
         }
         catch
         {
-            this.RewriteCacheDir = null;
+            // Non-Android desktop test host without an Android Context.
         }
 
-        // L6: Key rewrite cache by explicit rewriter engine version (not SMAPI DLL mtime/size),
-        // so SMAPI-only APK updates get 0/51 mod DLL rewrite misses!
-        const string RewriteEngineVersion = "v4-coreclr-net11";
-        this.RewriteCacheStamp = $"{RewriteEngineVersion}|{Constants.ApiVersionForAndroid}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}";
+        if (string.IsNullOrEmpty(resolvedCacheDir))
+        {
+            string? overrideDir = Environment.GetEnvironmentVariable("SMAPI_REWRITE_CACHE_DIR");
+            if (!string.IsNullOrWhiteSpace(overrideDir))
+                resolvedCacheDir = Path.GetFullPath(overrideDir);
+        }
+
+        if (!string.IsNullOrEmpty(resolvedCacheDir))
+        {
+            try
+            {
+                RecoverInterruptedCacheSwap(resolvedCacheDir);
+                Directory.CreateDirectory(resolvedCacheDir);
+                this.RewriteCacheDir = resolvedCacheDir;
+            }
+            catch
+            {
+                this.RewriteCacheDir = null;
+            }
+        }
+
+        this.RewriteCacheStamp = $"{RewriteEngineVersion}|{Constants.ApiVersionForAndroid}|{(rewriteMods ? 1 : 0)}|{(paranoidMode ? 1 : 0)}|{RuntimeAssemblyFingerprint.Value}";
 #else
         this.EnsureCecilInitialized();
 #endif
@@ -165,8 +194,16 @@ internal class AssemblyLoader : IDisposable
     public Assembly Load(IModMetadata mod, FileInfo assemblyFile, bool assumeCompatible)
     {
 #if SMAPI_FOR_ANDROID
-        if (this.TryLoadFromRewriteCache(mod, assemblyFile, assumeCompatible, out Assembly? cachedAssembly))
+        if (this.TryLoadFromRewriteCache(mod, assemblyFile, assumeCompatible, out Assembly? cachedAssembly, out string missReason))
+        {
+            this.RewriteCacheHits++;
             return cachedAssembly!;
+        }
+        this.RewriteCacheMisses++;
+        this.RewriteCacheMissReasons.TryGetValue(missReason, out int prevMissCount);
+        this.RewriteCacheMissReasons[missReason] = prevMissCount + 1;
+        Stopwatch rewriteTimer = Stopwatch.StartNew();
+        Dictionary<string, (string FileName, string Sha256)> rewrittenOutputs = new(StringComparer.OrdinalIgnoreCase);
 #endif
         this.EnsureCecilInitialized();
 
@@ -253,14 +290,17 @@ internal class AssemblyLoader : IDisposable
                     using MemoryStream outSymbolStream = new();
                     assembly.Definition.Write(outAssemblyStream, new WriterParameters { WriteSymbols = true, SymbolStream = outSymbolStream, SymbolWriterProvider = this.SymbolWriterProvider });
                     byte[] bytes = outAssemblyStream.ToArray();
-                    this.TrySaveAssemblyToCache(assembly.File, bytes);
+                    if (this.TrySaveAssemblyToCache(mod, assembly.File, bytes, out string? cachedFileName, out string? cachedSha256) != null && cachedFileName != null && cachedSha256 != null)
+                        rewrittenOutputs[assembly.File.FullName] = (cachedFileName, cachedSha256);
                     lastAssembly = Assembly.Load(bytes, outSymbolStream.ToArray());
                 }
                 else
                 {
                     assembly.Definition.Write(outAssemblyStream, new WriterParameters { WriteSymbols = false });
                     byte[] bytes = outAssemblyStream.ToArray();
-                    string? cachedPath = this.TrySaveAssemblyToCache(assembly.File, bytes);
+                    string? cachedPath = this.TrySaveAssemblyToCache(mod, assembly.File, bytes, out string? cachedFileName, out string? cachedSha256);
+                    if (cachedPath != null && cachedFileName != null && cachedSha256 != null)
+                        rewrittenOutputs[assembly.File.FullName] = (cachedFileName, cachedSha256);
                     lastAssembly = cachedPath != null
                         ? Assembly.UnsafeLoadFrom(cachedPath)
                         : Assembly.Load(bytes);
@@ -290,7 +330,11 @@ internal class AssemblyLoader : IDisposable
             throw new IncompatibleInstructionException();
 
 #if SMAPI_FOR_ANDROID
-        this.TrySaveModCacheMetadata(mod, assemblyFile, assemblies);
+        this.TrySaveModCacheMetadata(mod, assemblyFile, assemblies, rewrittenOutputs);
+        rewriteTimer.Stop();
+        long rewriteMs = rewriteTimer.ElapsedMilliseconds;
+        this.TotalRewriteElapsedMs += rewriteMs;
+        this.Monitor.Log($"      [RewriteCache] miss ({missReason}) for '{assemblyFile.Name}' — rewrote in {rewriteMs}ms.", LogLevel.Trace);
 #endif
 
         // last assembly loaded is the root
@@ -438,63 +482,131 @@ internal class AssemblyLoader : IDisposable
         return modified;
     }
 
-    private static string ComputeFastContentFingerprint(FileInfo file)
+    private static string ComputeRuntimeAssemblyFingerprint()
     {
-        // Fast content fingerprint: SHA256(first 4KB + last 4KB) — immune to APK re-extract mtime changes!
-        using var fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read, FileShare.Read, 4096);
-        long len = fs.Length;
-        if (len <= 8192)
-        {
-            byte[] all = new byte[len];
-            int total = 0;
-            while (total < all.Length)
-            {
-                int r = fs.Read(all, total, all.Length - total);
-                if (r <= 0) break;
-                total += r;
-            }
-            return Convert.ToHexString(SHA256.HashData(all.AsSpan(0, total)), 0, 8);
-        }
+        string gamePath = typeof(StardewValley.Game1).Assembly.Location;
+        if (string.IsNullOrEmpty(gamePath) || !File.Exists(gamePath))
+            gamePath = Path.Combine(EarlyConstants.GamePath, "StardewValley.dll");
+        string smapiPath = typeof(AssemblyLoader).Assembly.Location;
 
-        byte[] sample = new byte[8192];
-        int head = 0;
-        while (head < 4096)
-        {
-            int r = fs.Read(sample, head, 4096 - head);
-            if (r <= 0) break;
-            head += r;
-        }
-        fs.Seek(len - 4096, SeekOrigin.Begin);
-        int tail = 0;
-        while (tail < 4096)
-        {
-            int r = fs.Read(sample, 4096 + tail, 4096 - tail);
-            if (r <= 0) break;
-            tail += r;
-        }
-        return Convert.ToHexString(SHA256.HashData(sample.AsSpan(0, head + tail)), 0, 8);
+        string gameHash = !string.IsNullOrEmpty(gamePath) && File.Exists(gamePath)
+            ? ComputeFullSha256(gamePath)
+            : "unknown-game";
+        string smapiHash = !string.IsNullOrEmpty(smapiPath) && File.Exists(smapiPath)
+            ? ComputeFullSha256(smapiPath)
+            : "unknown-smapi";
+        return $"{gameHash}|{smapiHash}";
     }
 
-    private string GetCacheKey(FileInfo file)
+    internal static string ComputeFullSha256(string filePath)
     {
-        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(file.FullName));
+        using var fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read, 65536);
+        return Convert.ToHexString(SHA256.HashData(fs));
+    }
+
+    private static string? TryGetRelativePathUnderRoot(string rootDir, string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(rootDir) || string.IsNullOrWhiteSpace(filePath))
+            return null;
+
+        string fullRoot = Path.GetFullPath(rootDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string fullFile = Path.GetFullPath(filePath);
+        string rootPrefix = fullRoot + Path.DirectorySeparatorChar;
+        if (!fullFile.StartsWith(rootPrefix, StringComparison.Ordinal))
+            return null;
+
+        string rel = fullFile[rootPrefix.Length..].Replace('\\', '/');
+        return IsSafeRelativePath(rel) ? rel : null;
+    }
+
+    private static bool IsSafeRelativePath(string relPath)
+    {
+        if (string.IsNullOrWhiteSpace(relPath) || Path.IsPathRooted(relPath) || relPath.Contains('\0'))
+            return false;
+        if (relPath.StartsWith('/') || relPath.StartsWith('\\'))
+            return false;
+
+        foreach (string seg in relPath.Split('/', '\\'))
+        {
+            if (seg.Length == 0 || seg == "." || seg == "..")
+                return false;
+        }
+        return true;
+    }
+
+    private static string? TryResolvePathUnderRoot(string rootDir, string relPath)
+    {
+        if (string.IsNullOrWhiteSpace(rootDir) || !IsSafeRelativePath(relPath))
+            return null;
+
+        string fullRoot = Path.GetFullPath(rootDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string candidate = Path.GetFullPath(Path.Combine(fullRoot, relPath.Replace('/', Path.DirectorySeparatorChar)));
+        string rootPrefix = fullRoot + Path.DirectorySeparatorChar;
+        return candidate.StartsWith(rootPrefix, StringComparison.Ordinal) ? candidate : null;
+    }
+
+    private static bool IsSafeFlatFileName(string fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName) || fileName.Contains('\0'))
+            return false;
+        if (fileName.IndexOfAny(['/', '\\']) >= 0)
+            return false;
+        if (fileName is "." or ".." || fileName.Contains("..", StringComparison.Ordinal))
+            return false;
+        return string.Equals(Path.GetFileName(fileName), fileName, StringComparison.Ordinal);
+    }
+
+    private static void RecoverInterruptedCacheSwap(string targetCacheDir)
+    {
+        string fullTarget = Path.GetFullPath(targetCacheDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        string? parentDir = Path.GetDirectoryName(fullTarget);
+        string baseName = Path.GetFileName(fullTarget);
+        string backupDir = fullTarget + ".bak";
+
+        if (!Directory.Exists(fullTarget) && Directory.Exists(backupDir))
+        {
+            Directory.Move(backupDir, fullTarget);
+        }
+        else if (Directory.Exists(fullTarget) && Directory.Exists(backupDir))
+        {
+            try { Directory.Delete(backupDir, recursive: true); } catch { }
+        }
+
+        if (!string.IsNullOrEmpty(parentDir) && Directory.Exists(parentDir))
+        {
+            foreach (string staleStage in Directory.EnumerateDirectories(parentDir, baseName + ".stage.*"))
+            {
+                try { Directory.Delete(staleStage, recursive: true); } catch { }
+            }
+        }
+    }
+
+    private static string GetCacheKey(IModMetadata mod, FileInfo file)
+    {
+        string identity = TryGetRelativePathUnderRoot(mod.RootPath, file.FullName) ?? file.FullName;
+        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(identity));
         string hex = Convert.ToHexString(hash, 0, 8);
         string safeName = Path.GetFileNameWithoutExtension(file.Name);
         return $"{safeName}_{hex}";
     }
 
-    private string? TrySaveAssemblyToCache(FileInfo sourceFile, byte[] rewrittenBytes)
+    private string? TrySaveAssemblyToCache(IModMetadata mod, FileInfo sourceFile, byte[] rewrittenBytes, out string? cachedFileName, out string? cachedSha256)
     {
+        cachedFileName = null;
+        cachedSha256 = null;
         if (this.RewriteCacheDir == null)
             return null;
 
         try
         {
-            string key = this.GetCacheKey(sourceFile);
-            string dllPath = Path.Combine(this.RewriteCacheDir, key + ".dll");
+            string key = GetCacheKey(mod, sourceFile);
+            string fileName = key + ".dll";
+            string dllPath = Path.Combine(this.RewriteCacheDir, fileName);
             string tmpPath = dllPath + ".tmp";
             File.WriteAllBytes(tmpPath, rewrittenBytes);
             File.Move(tmpPath, dllPath, overwrite: true);
+            cachedFileName = fileName;
+            cachedSha256 = Convert.ToHexString(SHA256.HashData(rewrittenBytes));
             return dllPath;
         }
         catch
@@ -503,14 +615,14 @@ internal class AssemblyLoader : IDisposable
         }
     }
 
-    private void TrySaveModCacheMetadata(IModMetadata mod, FileInfo rootFile, AssemblyParseResult[] assemblies)
+    private void TrySaveModCacheMetadata(IModMetadata mod, FileInfo rootFile, AssemblyParseResult[] assemblies, Dictionary<string, (string FileName, string Sha256)> rewrittenOutputs)
     {
         if (this.RewriteCacheDir == null)
             return;
 
         try
         {
-            string key = this.GetCacheKey(rootFile);
+            string key = GetCacheKey(mod, rootFile);
             string metaPath = Path.Combine(this.RewriteCacheDir, key + ".meta");
             var lines = new List<string>
             {
@@ -522,12 +634,17 @@ internal class AssemblyLoader : IDisposable
             {
                 if (!asm.HasDefinition)
                     continue;
-                string asmKey = this.GetCacheKey(asm.File);
-                string cachedDll = Path.Combine(this.RewriteCacheDir, asmKey + ".dll");
-                bool isRewritten = File.Exists(cachedDll);
-                // Format: fullPath|length|contentFingerprint|isRewritten|cachedDll
-                string fp = ComputeFastContentFingerprint(asm.File);
-                lines.Add($"{asm.File.FullName}|{asm.File.Length}|{fp}|{(isRewritten ? 1 : 0)}|{cachedDll}");
+
+                string? relSource = TryGetRelativePathUnderRoot(mod.RootPath, asm.File.FullName);
+                if (relSource == null)
+                    return; // do not cache assemblies outside the allowed mods root
+
+                string sourceSha = ComputeFullSha256(asm.File.FullName);
+                bool isRewritten = rewrittenOutputs.TryGetValue(asm.File.FullName, out var output);
+                string cachedName = isRewritten ? output.FileName : string.Empty;
+                string cachedSha = isRewritten ? output.Sha256 : string.Empty;
+                // Format v5: relSourcePath|length|sourceFullSha256|isRewritten|cachedDllFileName|cachedDllFullSha256
+                lines.Add($"{relSource}|{asm.File.Length}|{sourceSha}|{(isRewritten ? 1 : 0)}|{cachedName}|{cachedSha}");
             }
 
             string tmpPath = metaPath + ".tmp";
@@ -540,54 +657,133 @@ internal class AssemblyLoader : IDisposable
         }
     }
 
-    private bool TryLoadFromRewriteCache(IModMetadata mod, FileInfo rootFile, bool assumeCompatible, out Assembly? loadedRoot)
+    private bool TryLoadFromRewriteCache(IModMetadata mod, FileInfo rootFile, bool assumeCompatible, out Assembly? loadedRoot, out string missReason)
     {
         loadedRoot = null;
-        if (this.RewriteCacheDir == null || !rootFile.Exists)
+        missReason = "unknown";
+        if (this.RewriteCacheDir == null)
+        {
+            missReason = "cache-disabled";
             return false;
+        }
+        if (!rootFile.Exists)
+        {
+            missReason = "source-missing";
+            return false;
+        }
 
         try
         {
-            string key = this.GetCacheKey(rootFile);
+            string key = GetCacheKey(mod, rootFile);
             string metaPath = Path.Combine(this.RewriteCacheDir, key + ".meta");
             if (!File.Exists(metaPath))
+            {
+                missReason = "meta-missing";
                 return false;
+            }
 
             string[] lines = File.ReadAllLines(metaPath);
-            if (lines.Length < 3 || lines[0] != this.RewriteCacheStamp)
+            if (lines.Length < 3)
+            {
+                missReason = "meta-invalid";
                 return false;
+            }
+            if (!string.Equals(lines[0], this.RewriteCacheStamp, StringComparison.Ordinal))
+            {
+                missReason = "stamp-mismatch";
+                return false;
+            }
 
-            ModWarning savedWarnings = (ModWarning)int.Parse(lines[1]);
-            if (!assumeCompatible && savedWarnings.HasFlag(ModWarning.BrokenCodeLoaded))
+            if (!int.TryParse(lines[1], out int rawWarnings))
+            {
+                missReason = "meta-invalid";
                 return false;
+            }
+            ModWarning savedWarnings = (ModWarning)rawWarnings;
+            if (!assumeCompatible && savedWarnings.HasFlag(ModWarning.BrokenCodeLoaded))
+            {
+                missReason = "broken-code-not-assumed";
+                return false;
+            }
 
             var entries = new List<(FileInfo src, string loadPath)>(lines.Length - 2);
             for (int i = 2; i < lines.Length; i++)
             {
                 string[] parts = lines[i].Split('|');
-                if (parts.Length != 5)
+                if (parts.Length != 6)
+                {
+                    missReason = "format-invalid";
                     return false;
+                }
 
-                var src = new FileInfo(parts[0]);
+                string? resolvedSrc = TryResolvePathUnderRoot(mod.RootPath, parts[0]);
+                if (resolvedSrc == null)
+                {
+                    missReason = "path-invalid";
+                    return false;
+                }
+
+                var src = new FileInfo(resolvedSrc);
                 if (!src.Exists)
+                {
+                    missReason = "source-missing";
                     return false;
-                if (src.Length != long.Parse(parts[1]) || !string.Equals(ComputeFastContentFingerprint(src), parts[2], StringComparison.Ordinal))
+                }
+                if (!long.TryParse(parts[1], out long expectedLength) || src.Length != expectedLength)
+                {
+                    missReason = "source-size-mismatch";
                     return false;
+                }
+                if (!string.Equals(ComputeFullSha256(src.FullName), parts[2], StringComparison.OrdinalIgnoreCase))
+                {
+                    missReason = "source-hash-mismatch";
+                    return false;
+                }
 
                 bool isRewritten = parts[3] == "1";
-                string loadPath = isRewritten ? parts[4] : src.FullName;
-                if (isRewritten && !File.Exists(loadPath))
-                    return false;
+                string loadPath;
+                if (isRewritten)
+                {
+                    string cachedFileName = parts[4];
+                    string expectedCachedSha = parts[5];
+                    if (!IsSafeFlatFileName(cachedFileName) || expectedCachedSha.Length != 64)
+                    {
+                        missReason = "cached-dll-invalid";
+                        return false;
+                    }
+
+                    string? resolvedCached = TryResolvePathUnderRoot(this.RewriteCacheDir, cachedFileName);
+                    if (resolvedCached == null || !File.Exists(resolvedCached))
+                    {
+                        missReason = "cached-dll-missing";
+                        return false;
+                    }
+                    if (!string.Equals(ComputeFullSha256(resolvedCached), expectedCachedSha, StringComparison.OrdinalIgnoreCase))
+                    {
+                        missReason = "cached-dll-hash-mismatch";
+                        return false;
+                    }
+                    loadPath = resolvedCached;
+                }
+                else
+                {
+                    loadPath = src.FullName;
+                }
 
                 entries.Add((src, loadPath));
             }
 
             if (entries.Count == 0)
+            {
+                missReason = "meta-empty";
                 return false;
+            }
 
-            // Replay saved warnings
-            if (savedWarnings != ModWarning.None)
-                mod.SetWarning(savedWarnings);
+            if (!string.Equals(Path.GetFullPath(entries[^1].src.FullName), Path.GetFullPath(rootFile.FullName), StringComparison.Ordinal))
+            {
+                missReason = "root-mismatch";
+                return false;
+            }
 
             // Load assemblies in leaf-to-root order, avoiding duplicates
             HashSet<string> alreadyLoaded = new(
@@ -608,7 +804,10 @@ internal class AssemblyLoader : IDisposable
                 if (alreadyLoaded.Contains(simpleName))
                 {
                     if (ReferenceEquals(src, entries[^1].src))
+                    {
+                        missReason = "duplicate-root";
                         return false; // let normal path report duplicate mod error
+                    }
                     continue;
                 }
 
@@ -619,15 +818,327 @@ internal class AssemblyLoader : IDisposable
             }
 
             if (last == null)
+            {
+                missReason = "load-empty";
                 return false;
+            }
+
+            // Replay saved warnings only after cache validation and load succeed
+            if (savedWarnings != ModWarning.None)
+                mod.SetWarning(savedWarnings);
 
             this.Monitor.Log($"      Loaded '{rootFile.Name}' from Android rewrite cache.");
             loadedRoot = last;
+            missReason = "hit";
             return true;
+        }
+        catch (Exception ex)
+        {
+            missReason = $"exception:{ex.GetType().Name}";
+            return false;
+        }
+    }
+
+    /// <summary>Package a verified rewrite cache directory into a portable seed archive with full SHA-256 manifest.</summary>
+    internal static int CreateSeedArchive(string sourceCacheDir, string modsRootPath, string expectedStamp, string outputZipPath)
+    {
+        if (!Directory.Exists(sourceCacheDir))
+            throw new DirectoryNotFoundException(sourceCacheDir);
+
+        string tmpZip = outputZipPath + ".tmp";
+        File.Delete(tmpZip);
+        try
+        {
+            var manifestLines = new List<string> { $"SEED_V1|{expectedStamp}" };
+            var filesToPack = Directory.EnumerateFiles(sourceCacheDir)
+                .Where(p => p.EndsWith(".meta", StringComparison.OrdinalIgnoreCase) || p.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(Path.GetFileName, StringComparer.Ordinal)
+                .ToArray();
+
+            int metaCount = 0;
+            using (var zip = ZipFile.Open(tmpZip, ZipArchiveMode.Create))
+            {
+                foreach (string fullPath in filesToPack)
+                {
+                    string fileName = Path.GetFileName(fullPath);
+                    if (!IsSafeFlatFileName(fileName))
+                        continue;
+
+                    if (fileName.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string[] lines = File.ReadAllLines(fullPath);
+                        if (lines.Length < 3 || !string.Equals(lines[0], expectedStamp, StringComparison.Ordinal))
+                            throw new InvalidDataException($"Stale or invalid metadata '{fileName}'.");
+                        // Ensure all entries reference files inside modsRootPath
+                        for (int i = 2; i < lines.Length; i++)
+                        {
+                            string[] parts = lines[i].Split('|');
+                            if (parts.Length != 6 || TryResolvePathUnderRoot(modsRootPath, parts[0]) == null)
+                                throw new InvalidDataException($"Invalid path in '{fileName}'.");
+                        }
+                        metaCount++;
+                    }
+
+                    var fi = new FileInfo(fullPath);
+                    string sha = ComputeFullSha256(fullPath);
+                    manifestLines.Add($"{fileName}|{fi.Length}|{sha}");
+                    zip.CreateEntryFromFile(fullPath, fileName, CompressionLevel.Optimal);
+                }
+
+                ZipArchiveEntry manifestEntry = zip.CreateEntry(SeedManifestFileName, CompressionLevel.Optimal);
+                using var writer = new StreamWriter(manifestEntry.Open(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+                foreach (string line in manifestLines)
+                    writer.WriteLine(line);
+            }
+
+            File.Move(tmpZip, outputZipPath, overwrite: true);
+            return metaCount;
         }
         catch
         {
+            try { File.Delete(tmpZip); } catch { }
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// Extract, verify (manifest + stamp + full SHA-256 of every source mod DLL and rewritten DLL),
+    /// and atomically activate a rewrite-cache seed archive. Leaves any existing cache intact on failure.
+    /// </summary>
+    internal static bool TryInstallSeedArchive(
+        string seedZipPath,
+        string targetCacheDir,
+        string modsRootPath,
+        string expectedStamp,
+        IMonitor? monitor,
+        out string reason)
+    {
+        reason = "unknown";
+        if (string.IsNullOrWhiteSpace(seedZipPath) || !File.Exists(seedZipPath))
+        {
+            reason = "seed-missing";
             return false;
+        }
+
+        string fullTarget = Path.GetFullPath(targetCacheDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        RecoverInterruptedCacheSwap(fullTarget);
+
+        string stagingDir = fullTarget + ".stage." + Guid.NewGuid().ToString("N");
+        string backupDir = fullTarget + ".bak";
+
+        try
+        {
+            Directory.CreateDirectory(stagingDir);
+            var extractedFiles = new HashSet<string>(StringComparer.Ordinal);
+
+            // 1. Safe flat extraction into staging directory
+            using (ZipArchive zip = ZipFile.OpenRead(seedZipPath))
+            {
+                foreach (ZipArchiveEntry entry in zip.Entries)
+                {
+                    if (string.IsNullOrEmpty(entry.Name) || entry.FullName.EndsWith('/') || entry.FullName.EndsWith('\\'))
+                    {
+                        reason = "seed-invalid-entry";
+                        return false;
+                    }
+                    if (!string.Equals(entry.FullName, entry.Name, StringComparison.Ordinal) || !IsSafeFlatFileName(entry.Name))
+                    {
+                        reason = "seed-path-traversal";
+                        return false;
+                    }
+                    bool allowed = string.Equals(entry.Name, SeedManifestFileName, StringComparison.Ordinal)
+                        || entry.Name.EndsWith(".meta", StringComparison.OrdinalIgnoreCase)
+                        || entry.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase);
+                    if (!allowed)
+                    {
+                        reason = "seed-unexpected-file";
+                        return false;
+                    }
+                    if (!extractedFiles.Add(entry.Name))
+                    {
+                        reason = "seed-duplicate-entry";
+                        return false;
+                    }
+
+                    string? destPath = TryResolvePathUnderRoot(stagingDir, entry.Name);
+                    if (destPath == null)
+                    {
+                        reason = "seed-path-traversal";
+                        return false;
+                    }
+                    entry.ExtractToFile(destPath, overwrite: false);
+                }
+            }
+
+            // 2. Verify seed-manifest.txt and full SHA-256 of every staged artifact
+            string manifestPath = Path.Combine(stagingDir, SeedManifestFileName);
+            if (!File.Exists(manifestPath))
+            {
+                reason = "seed-manifest-missing";
+                return false;
+            }
+
+            string[] manifestLines = File.ReadAllLines(manifestPath);
+            if (manifestLines.Length < 2 || !string.Equals(manifestLines[0], $"SEED_V1|{expectedStamp}", StringComparison.Ordinal))
+            {
+                reason = "seed-stamp-mismatch";
+                return false;
+            }
+
+            var stagedHashes = new Dictionary<string, string>(StringComparer.Ordinal);
+            for (int i = 1; i < manifestLines.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(manifestLines[i]))
+                    continue;
+                string[] parts = manifestLines[i].Split('|');
+                if (parts.Length != 3 || !IsSafeFlatFileName(parts[0]) || !long.TryParse(parts[1], out long expectedLen) || parts[2].Length != 64)
+                {
+                    reason = "seed-manifest-invalid";
+                    return false;
+                }
+                string? stagedPath = TryResolvePathUnderRoot(stagingDir, parts[0]);
+                if (stagedPath == null || !File.Exists(stagedPath))
+                {
+                    reason = "seed-file-missing";
+                    return false;
+                }
+                var fi = new FileInfo(stagedPath);
+                if (fi.Length != expectedLen)
+                {
+                    reason = "seed-file-size-mismatch";
+                    return false;
+                }
+                string actualSha = ComputeFullSha256(stagedPath);
+                if (!string.Equals(actualSha, parts[2], StringComparison.OrdinalIgnoreCase))
+                {
+                    reason = "seed-file-hash-mismatch";
+                    return false;
+                }
+                if (!stagedHashes.TryAdd(parts[0], actualSha))
+                {
+                    reason = "seed-manifest-duplicate";
+                    return false;
+                }
+            }
+
+            // Reject any unmanifested file in staging
+            foreach (string fileName in extractedFiles)
+            {
+                if (!string.Equals(fileName, SeedManifestFileName, StringComparison.Ordinal) && !stagedHashes.ContainsKey(fileName))
+                {
+                    reason = "seed-unlisted-file";
+                    return false;
+                }
+            }
+
+            // 3. Cross-verify every .meta in staging against actual mod DLLs in modsRootPath and staged rewritten DLLs
+            int verifiedMetaCount = 0;
+            var sourceHashMemo = new Dictionary<string, (long Length, string Sha256)>(StringComparer.Ordinal);
+            foreach (string fileName in stagedHashes.Keys)
+            {
+                if (!fileName.EndsWith(".meta", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                string[] lines = File.ReadAllLines(Path.Combine(stagingDir, fileName));
+                if (lines.Length < 3 || !string.Equals(lines[0], expectedStamp, StringComparison.Ordinal) || !int.TryParse(lines[1], out _))
+                {
+                    reason = "seed-meta-invalid";
+                    return false;
+                }
+
+                for (int i = 2; i < lines.Length; i++)
+                {
+                    string[] parts = lines[i].Split('|');
+                    if (parts.Length != 6 || !long.TryParse(parts[1], out long expectedSrcLen) || parts[2].Length != 64)
+                    {
+                        reason = "seed-meta-format";
+                        return false;
+                    }
+
+                    string? resolvedSrc = TryResolvePathUnderRoot(modsRootPath, parts[0]);
+                    if (resolvedSrc == null || !File.Exists(resolvedSrc))
+                    {
+                        reason = "seed-source-missing";
+                        return false;
+                    }
+                    if (!sourceHashMemo.TryGetValue(resolvedSrc, out var srcInfo))
+                    {
+                        var srcFi = new FileInfo(resolvedSrc);
+                        srcInfo = (srcFi.Length, ComputeFullSha256(resolvedSrc));
+                        sourceHashMemo[resolvedSrc] = srcInfo;
+                    }
+                    if (srcInfo.Length != expectedSrcLen || !string.Equals(srcInfo.Sha256, parts[2], StringComparison.OrdinalIgnoreCase))
+                    {
+                        reason = "seed-source-hash-mismatch";
+                        return false;
+                    }
+
+                    if (parts[3] == "1")
+                    {
+                        string cachedDllName = parts[4];
+                        string expectedCachedSha = parts[5];
+                        if (!IsSafeFlatFileName(cachedDllName)
+                            || !stagedHashes.TryGetValue(cachedDllName, out string? actualCachedSha)
+                            || !string.Equals(actualCachedSha, expectedCachedSha, StringComparison.OrdinalIgnoreCase))
+                        {
+                            reason = "seed-output-hash-mismatch";
+                            return false;
+                        }
+                    }
+                }
+                verifiedMetaCount++;
+            }
+
+            if (verifiedMetaCount == 0)
+            {
+                reason = "seed-empty";
+                return false;
+            }
+
+            // 4. Atomic swap with rollback on failure
+            bool movedOld = false;
+            if (Directory.Exists(fullTarget))
+            {
+                if (Directory.Exists(backupDir))
+                    Directory.Delete(backupDir, recursive: true);
+                Directory.Move(fullTarget, backupDir);
+                movedOld = true;
+            }
+
+            try
+            {
+                Directory.Move(stagingDir, fullTarget);
+            }
+            catch
+            {
+                if (movedOld && Directory.Exists(backupDir) && !Directory.Exists(fullTarget))
+                {
+                    try { Directory.Move(backupDir, fullTarget); } catch { }
+                }
+                throw;
+            }
+
+            if (movedOld && Directory.Exists(backupDir))
+            {
+                try { Directory.Delete(backupDir, recursive: true); } catch { }
+            }
+
+            reason = $"ok:{verifiedMetaCount}";
+            monitor?.Log($"[RewriteCache] Installed verified seed archive ({verifiedMetaCount} mod entries).", LogLevel.Trace);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            reason = $"exception:{ex.GetType().Name}";
+            monitor?.Log($"[RewriteCache] Seed archive rejected ({reason}); falling back to normal rewrite.", LogLevel.Warn);
+            return false;
+        }
+        finally
+        {
+            if (Directory.Exists(stagingDir))
+            {
+                try { Directory.Delete(stagingDir, recursive: true); } catch { }
+            }
         }
     }
 #endif
@@ -666,6 +1177,15 @@ internal class AssemblyLoader : IDisposable
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
     {
+#if SMAPI_FOR_ANDROID
+        if (this.RewriteCacheHits > 0 || this.RewriteCacheMisses > 0)
+        {
+            string reasons = this.RewriteCacheMissReasons.Count > 0
+                ? string.Join(", ", this.RewriteCacheMissReasons.OrderByDescending(p => p.Value).Select(p => $"{p.Key}={p.Value}"))
+                : "none";
+            this.Monitor.Log($"[RewriteCache] summary: hits={this.RewriteCacheHits}, misses={this.RewriteCacheMisses}, rewriteMs={this.TotalRewriteElapsedMs}, reasons=[{reasons}]", LogLevel.Trace);
+        }
+#endif
         foreach (IDisposable instance in this.Disposables)
             instance.Dispose();
     }

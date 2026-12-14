@@ -48,9 +48,12 @@ public class SMAPIActivity : AndroidGameActivity
     ProgressBar progress;
     Action runGame;
     bool resumed;
+    readonly System.Diagnostics.Stopwatch launchTime = new();
+    void MarkLaunch(string step) => Console.WriteLine($"[SVVE launch] {step} +{launchTime.ElapsedMilliseconds}ms since OnCreate");
 
     protected override async void OnCreate(Bundle bundle)
     {
+        launchTime.Restart();
         base.OnCreate(null);
         Console.WriteLine("SMAPIActivity.OnCreate()");
 
@@ -82,6 +85,7 @@ public class SMAPIActivity : AndroidGameActivity
         try
         {
             runGame = await Task.Run(PrepareGame);
+            MarkLaunch("PrepareGame continuation");
         }
         catch (Exception error)
         {
@@ -101,6 +105,7 @@ public class SMAPIActivity : AndroidGameActivity
             throw new InvalidDataException("The embedded SVVE bundle is missing.");
 
         BundleProvisioner.Runtime.BeginLaunch();
+        MarkLaunch("manifest");
         BundleProvisioner.ContentStore.Recover();
         try
         {
@@ -114,19 +119,25 @@ public class SMAPIActivity : AndroidGameActivity
             System.Console.WriteLine($"SVVE content update: {error}");
         }
 
+        MarkLaunch("recovery and updates");
         if (BundleProvisioner.NeedsProvisioning(this))
             BundleProvisioner.ProvisionInsideTask(this);
+        MarkLaunch("provision");
 
         ReleaseUpdater.CleanInstalledApks();
         UI.GameCloner.Setup();
+        MarkLaunch("game setup");
 
         // Bootstrap MonoMod.Core 1.4+ / Harmony 3 on .NET 11 CoreCLR for Android (Bionic)
         AndroidCoreClrHarmonyInit.EnsureInitialized();
+        MarkLaunch("Harmony init");
 
         GameAssemblyManager.LoadAssembly(GameAssemblyManager.StardewDllName);
+        MarkLaunch("game assembly");
 
         var harmony = new Harmony("Launcher");
         harmony.PatchAll(typeof(SMAPIActivity).Assembly);
+        MarkLaunch("PatchAll");
         Console.WriteLine("harmony.PatchAll()");
 
         //setup Activity
@@ -137,7 +148,9 @@ public class SMAPIActivity : AndroidGameActivity
         var prepare = smapi.GetType("StardewModdingAPI.Program", true)
             .GetMethod("PrepareAndroid", BindingFlags.Static | BindingFlags.Public);
         Action<View> attach = view => root.AddView(view, 0);
-        return (Action)prepare.Invoke(null, new object[] { attach, (Action<int>)ShowProgress });
+        var launch = (Action)prepare.Invoke(null, new object[] { attach, (Action<int>)ShowProgress });
+        MarkLaunch("PrepareAndroid");
+        return launch;
     }
 
     void ShowProgress(int value)
@@ -159,6 +172,7 @@ public class SMAPIActivity : AndroidGameActivity
             return;
 
         GameKeepAliveService.Start(this);
+        MarkLaunch("LaunchIfReady");
         LaunchGame();
     }
 

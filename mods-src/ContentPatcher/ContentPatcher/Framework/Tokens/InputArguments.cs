@@ -47,10 +47,10 @@ internal class InputArguments : IInputArguments
     private string[] PositionalArgsImpl = [];
 
     /// <summary>The backing field for <see cref="NamedArgs"/>.</summary>
-    private InvariantDictionary<IInputArgumentValue> NamedArgsImpl = new();
+    private IDictionary<string, IInputArgumentValue> NamedArgsImpl = EmptyInputArguments.EmptyArgValues;
 
     /// <summary>The backing field for <see cref="ReservedArgs"/>.</summary>
-    private InvariantDictionary<IInputArgumentValue> ReservedArgsImpl = new();
+    private IDictionary<string, IInputArgumentValue> ReservedArgsImpl = EmptyInputArguments.EmptyArgValues;
 
     /// <summary>The backing field for <see cref="ReservedArgsList"/>.</summary>
     private KeyValuePair<string, IInputArgumentValue>[] ReservedArgsListImpl = [];
@@ -85,11 +85,11 @@ internal class InputArguments : IInputArguments
     ****/
     /// <inheritdoc />
     [MemberNotNullWhen(true, nameof(InputArguments.TokenString))]
-    public bool HasNamedArgs => this.NamedArgs.Any();
+    public bool HasNamedArgs => this.NamedArgs.Count > 0;
 
     /// <inheritdoc />
     [MemberNotNullWhen(true, nameof(InputArguments.TokenString))]
-    public bool HasPositionalArgs => this.PositionalArgs.Any();
+    public bool HasPositionalArgs => this.PositionalArgs.Length > 0;
 
     /// <inheritdoc />
     [MemberNotNullWhen(true, nameof(InputArguments.TokenString))]
@@ -113,7 +113,8 @@ internal class InputArguments : IInputArguments
     /// <inheritdoc />
     public string? GetFirstPositionalArg()
     {
-        return this.PositionalArgs.FirstOrDefault();
+        string[] args = this.PositionalArgs;
+        return args.Length > 0 ? args[0] : null;
     }
 
     /// <summary>Get the raw value for a named argument, if any.</summary>
@@ -140,8 +141,7 @@ internal class InputArguments : IInputArguments
     {
         if (this.LastParsedValue != this.TokenString?.Value || this.LastRawValue != this.TokenString?.Raw)
         {
-            InputArguments.Parse(this.TokenString, out this.PositionalSegment, out this.PositionalArgsImpl, out this.NamedArgsImpl, out this.ReservedArgsImpl, out var reservedArgsList);
-            this.ReservedArgsListImpl = reservedArgsList.ToArray();
+            InputArguments.Parse(this.TokenString, out this.PositionalSegment, out this.PositionalArgsImpl, out this.NamedArgsImpl, out this.ReservedArgsImpl, out this.ReservedArgsListImpl);
             this.LastParsedValue = this.TokenString?.Value;
             this.LastRawValue = this.TokenString?.Raw;
         }
@@ -156,10 +156,52 @@ internal class InputArguments : IInputArguments
     /// <param name="namedArgs">The named arguments.</param>
     /// <param name="reservedArgs">The named arguments handled by Content Patcher.</param>
     /// <param name="reservedArgsList">An ordered list of the <paramref name="reservedArgs"/>, including duplicate args.</param>
-    private static void Parse(ITokenString? input, out string positionalSegment, out string[] positionalArgs, out InvariantDictionary<IInputArgumentValue> namedArgs, out InvariantDictionary<IInputArgumentValue> reservedArgs, out List<KeyValuePair<string, IInputArgumentValue>> reservedArgsList)
+    private static void Parse(ITokenString? input, out string positionalSegment, out string[] positionalArgs, out IDictionary<string, IInputArgumentValue> namedArgs, out IDictionary<string, IInputArgumentValue> reservedArgs, out KeyValuePair<string, IInputArgumentValue>[] reservedArgsList)
     {
+        // Fast path: plain positional arguments with no '|' named args and no nested '{{' tokens (e.g. {{i18n: key}})
+        string? raw = input?.IsReady == true
+            ? input.Value
+            : input?.Raw;
+        raw = raw?.Trim() ?? string.Empty;
+
+        if (raw.Length == 0)
+        {
+            positionalSegment = string.Empty;
+            positionalArgs = [];
+            namedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgsList = [];
+            return;
+        }
+
+        if (raw.IndexOf('|') < 0 && raw.IndexOf("{{", System.StringComparison.Ordinal) < 0)
+        {
+            positionalSegment = raw;
+            namedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgsList = [];
+
+            if (raw.IndexOf(',') < 0)
+            {
+                positionalArgs = [raw];
+            }
+            else
+            {
+                string[] parts = raw.Split(',');
+                var list = new List<string>(parts.Length);
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    string trimmed = parts[i].Trim();
+                    if (trimmed.Length > 0)
+                        list.Add(trimmed);
+                }
+                positionalArgs = list.Count == 0 ? [] : list.ToArray();
+            }
+            return;
+        }
+
         Lexer lexer = Lexer.Instance;
-        InputArguments.GetRawArguments(input, lexer, out positionalSegment, out InvariantDictionary<string> rawNamedArgs);
+        InputArguments.GetRawArguments(raw, lexer, out positionalSegment, out InvariantDictionary<string> rawNamedArgs);
 
         // get value separator
         if (!rawNamedArgs.TryGetValue(InputArguments.InputSeparatorKey, out string? inputSeparator) || string.IsNullOrWhiteSpace(inputSeparator))
@@ -167,36 +209,42 @@ internal class InputArguments : IInputArguments
 
         // parse args
         positionalArgs = lexer.SplitLexically(positionalSegment, delimiter: inputSeparator).ToArray();
-        namedArgs = new InvariantDictionary<IInputArgumentValue>();
-        reservedArgs = new InvariantDictionary<IInputArgumentValue>();
-        reservedArgsList = [];
+        if (rawNamedArgs.Count == 0)
+        {
+            namedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgs = EmptyInputArguments.EmptyArgValues;
+            reservedArgsList = [];
+            return;
+        }
+
+        InvariantDictionary<IInputArgumentValue>? namedDict = null;
+        InvariantDictionary<IInputArgumentValue>? reservedDict = null;
+        List<KeyValuePair<string, IInputArgumentValue>>? reservedList = null;
         foreach ((string key, string value) in rawNamedArgs)
         {
             var values = new InputArgumentValue(value, lexer.SplitLexically(value, delimiter: inputSeparator).ToArray());
 
             if (InputArguments.ReservedArgKeys.Contains(key))
             {
-                reservedArgs[key] = values;
-                reservedArgsList.Add(new KeyValuePair<string, IInputArgumentValue>(key, values));
+                (reservedDict ??= new InvariantDictionary<IInputArgumentValue>())[key] = values;
+                (reservedList ??= []).Add(new KeyValuePair<string, IInputArgumentValue>(key, values));
             }
             else
-                namedArgs[key] = values;
+                (namedDict ??= new InvariantDictionary<IInputArgumentValue>())[key] = values;
         }
+
+        namedArgs = namedDict != null ? namedDict : EmptyInputArguments.EmptyArgValues;
+        reservedArgs = reservedDict != null ? reservedDict : EmptyInputArguments.EmptyArgValues;
+        reservedArgsList = reservedList != null ? reservedList.ToArray() : [];
     }
 
     /// <summary>Get the raw positional and named argument strings.</summary>
-    /// <param name="input">The tokenized string to parse.</param>
+    /// <param name="raw">The trimmed input text to parse.</param>
     /// <param name="lexer">The lexer with which to tokenize the string.</param>
     /// <param name="rawPositional">The positional arguments string.</param>
     /// <param name="rawNamed">The named argument string.</param>
-    private static void GetRawArguments(ITokenString? input, Lexer lexer, out string rawPositional, out InvariantDictionary<string> rawNamed)
+    private static void GetRawArguments(string raw, Lexer lexer, out string rawPositional, out InvariantDictionary<string> rawNamed)
     {
-        // get token text
-        string? raw = input?.IsReady == true
-            ? input.Value
-            : input?.Raw;
-        raw = raw?.Trim() ?? string.Empty;
-
         // split into positional and named segments
         string positionalSegment;
         string[] namedSegments;

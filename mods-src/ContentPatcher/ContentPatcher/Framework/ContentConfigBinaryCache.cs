@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ContentPatcher.Framework.ConfigModels;
@@ -17,9 +18,10 @@ namespace ContentPatcher.Framework;
 /// Lossless per-content-pack binary cache for parsed <see cref="ContentConfig"/> files (<c>content.json</c> and
 /// <c>Include</c> targets), stored in fast internal app cache storage (<see cref="Path.GetTempPath"/>).
 /// <para>
-/// Every entry is validated against exact source file size and last-write timestamp before use, so any manual edit
-/// or modpack update invalidates affected entries automatically. Each cache hit constructs fresh mutable model
-/// instances so in-place migrations, <c>SplitPatches</c>, and GMCM config reloads behave identically to JSON parsing.
+/// Supports both physical files on disk (validated by size + mtime) and APK-streamed content pack files
+/// (validated by exact size + 128-bit SHA-256 fingerprint from <c>.svve-content-index.json</c>, with physical
+/// disk overrides always taking precedence). Each cache hit constructs fresh mutable model instances so in-place
+/// migrations, <c>SplitPatches</c>, and GMCM config reloads behave identically to JSON parsing.
 /// </para>
 /// </summary>
 internal static class ContentConfigBinaryCache
@@ -28,7 +30,8 @@ internal static class ContentConfigBinaryCache
     ** Constants
     *********/
     private const uint Magic = 0x43504243; // "CPBC"
-    private const ushort FormatVersion = 1;
+    private const ushort FormatVersion = 2;
+    private const string InstalledIndexName = ".svve-content-index.json";
 
     private const byte TokenNullRef = 0;
     private const byte TokenJNull = 1;
@@ -43,25 +46,59 @@ internal static class ContentConfigBinaryCache
     private static readonly Lazy<string?> CacheDir = new(InitCacheDir);
     private static readonly ConcurrentDictionary<string, PackCacheState> PackStates = new(StringComparer.OrdinalIgnoreCase);
 
+    private static readonly object StreamedIndexLock = new();
+    private static volatile bool StreamedIndexLoaded;
+    private static string? StreamedIndexRoot;
+    private static Dictionary<string, (long Size, long StampA, long StampB)>? StreamedIndex;
+
     private static int PreparedHits;
     private static long CacheHits;
     private static long CacheMisses;
+    private static long CacheBypasses;
 
 
     /*********
     ** Internal state
     *********/
+    private readonly struct SourceIdentity
+    {
+        public readonly long FileLength;
+        public readonly long StampA;
+        public readonly long StampB;
+        public readonly bool IsStreamed;
+
+        public SourceIdentity(long fileLength, long stampA, long stampB, bool isStreamed)
+        {
+            this.FileLength = fileLength;
+            this.StampA = stampA;
+            this.StampB = stampB;
+            this.IsStreamed = isStreamed;
+        }
+
+        public bool Matches(in EntrySlice slice)
+            => this.FileLength == slice.FileLength
+               && this.StampA == slice.StampA
+               && this.StampB == slice.StampB
+               && this.IsStreamed == slice.IsStreamed;
+    }
+
     private readonly struct EntrySlice
     {
         public readonly long FileLength;
-        public readonly long LastWriteTicks;
+        public readonly long StampA;
+        public readonly long StampB;
+        public readonly bool IsStreamed;
+        public readonly int IncludeWeight;
         public readonly int Offset;
         public readonly int Length;
 
-        public EntrySlice(long fileLength, long lastWriteTicks, int offset, int length)
+        public EntrySlice(long fileLength, long stampA, long stampB, bool isStreamed, int includeWeight, int offset, int length)
         {
             this.FileLength = fileLength;
-            this.LastWriteTicks = lastWriteTicks;
+            this.StampA = stampA;
+            this.StampB = stampB;
+            this.IsStreamed = isStreamed;
+            this.IncludeWeight = includeWeight;
             this.Offset = offset;
             this.Length = length;
         }
@@ -75,7 +112,7 @@ internal static class ContentConfigBinaryCache
         public volatile bool Finished;
         public byte[]? LoadedArchiveBytes;
         public Dictionary<string, EntrySlice>? LoadedIndex;
-        public readonly ConcurrentDictionary<string, (long Length, long Ticks, byte[] Payload)> DirtyEntries = new(StringComparer.OrdinalIgnoreCase);
+        public readonly ConcurrentDictionary<string, (SourceIdentity Identity, int IncludeWeight, byte[] Payload)> DirtyEntries = new(StringComparer.OrdinalIgnoreCase);
         public volatile bool LoadedFromDisk;
         public volatile bool HasDirtyChanges;
 
@@ -108,13 +145,15 @@ internal static class ContentConfigBinaryCache
         if (packList.Count == 0)
             return;
 
+        int workers = Math.Clamp(Environment.ProcessorCount / 2, 2, 4);
         _ = Task.Run(() =>
         {
             try
             {
+                EnsureStreamedIndexLoaded(packList[0].Pack.DirectoryPath);
                 Parallel.ForEach(
                     packList,
-                    new ParallelOptions { MaxDegreeOfParallelism = 2 },
+                    new ParallelOptions { MaxDegreeOfParallelism = workers },
                     item =>
                     {
                         if (PackStates.TryGetValue(item.Key, out PackCacheState? state))
@@ -132,18 +171,18 @@ internal static class ContentConfigBinaryCache
         });
     }
 
-    // Streamed JSON has no FileInfo and bypasses the disk archive. Snapshot child paths before
-    // publishing the mutable model to a single consumer. Never resolve game tokens on a worker.
+    // Pre-decode content.json and static Include subtrees via .cpbin (or JSON on cold miss) in the background,
+    // snapshotting child paths before publishing each mutable model to a single consumer.
     private static int PrepareIncludes(IContentPack pack, PackCacheState state, string path, HashSet<string> seen, int depth)
     {
         if (state.Finished || depth > 32 || !seen.Add(path))
             return 0;
         try
         {
-            if (!pack.HasFile(path) || File.Exists(pack.GetFullPath(path)))
+            if (!pack.HasFile(path))
                 return 0;
 
-            var model = pack.ReadJsonFile<ContentConfig>(path);
+            var model = ReadContentConfigCore(pack, state, path);
             if (model == null)
                 return 0;
 
@@ -173,8 +212,14 @@ internal static class ContentConfigBinaryCache
 
     internal static int GetIncludeWeight(IContentPack pack, string path)
     {
-        return PackStates.TryGetValue(GetPackKey(pack), out var state)
-            && state.Weights.TryGetValue(NormalizeRelativePath(path), out int weight) ? weight : 0;
+        string packKey = GetPackKey(pack);
+        if (!PackStates.TryGetValue(packKey, out var state))
+            return 0;
+
+        if (!state.LoadedFromDisk)
+            EnsureLoaded(state);
+
+        return state.Weights.TryGetValue(NormalizeRelativePath(path), out int weight) ? weight : 0;
     }
 
     /// <summary>
@@ -188,34 +233,25 @@ internal static class ContentConfigBinaryCache
             return pack.ReadJsonFile<ContentConfig>(relativePath);
 
         string normRel = NormalizeRelativePath(relativePath);
-        string fullPath = Path.Combine(pack.DirectoryPath, normRel.Replace('/', Path.DirectorySeparatorChar));
-
-        FileInfo fi;
-        try
-        {
-            fi = new FileInfo(fullPath);
-            if (!fi.Exists)
-            {
-                if (PackStates.TryGetValue(GetPackKey(pack), out var preparedState)
-                    && preparedState.Prepared.TryRemove(normRel, out var prepared))
-                {
-                    Interlocked.Increment(ref PreparedHits);
-                    return prepared;
-                }
-                // Case-insensitive fallback on Android/Linux (handled by SMAPI's FileLookup inside ReadJsonFile)
-                return pack.ReadJsonFile<ContentConfig>(relativePath);
-            }
-        }
-        catch
-        {
-            return pack.ReadJsonFile<ContentConfig>(relativePath);
-        }
-
-        long fileLen = fi.Length;
-        long fileTicks = fi.LastWriteTimeUtc.Ticks;
-
         string packKey = GetPackKey(pack);
         PackCacheState state = PackStates.GetOrAdd(packKey, static (k, d) => new PackCacheState(GetPackCachePath(d, k)), dir);
+
+        if (state.Prepared.TryRemove(normRel, out var prepared))
+        {
+            Interlocked.Increment(ref PreparedHits);
+            return prepared;
+        }
+
+        return ReadContentConfigCore(pack, state, normRel);
+    }
+
+    private static ContentConfig? ReadContentConfigCore(IContentPack pack, PackCacheState state, string normRel)
+    {
+        if (!TryGetSourceIdentity(pack, normRel, out SourceIdentity identity))
+        {
+            Interlocked.Increment(ref CacheBypasses);
+            return pack.ReadJsonFile<ContentConfig>(normRel);
+        }
 
         if (!state.LoadedFromDisk)
             EnsureLoaded(state);
@@ -225,7 +261,7 @@ internal static class ContentConfigBinaryCache
         Dictionary<string, EntrySlice>? index = state.LoadedIndex;
         if (archiveBytes != null && index != null && index.TryGetValue(normRel, out EntrySlice slice))
         {
-            if (slice.FileLength == fileLen && slice.LastWriteTicks == fileTicks
+            if (identity.Matches(in slice)
                 && slice.Offset >= 0 && slice.Length > 0 && slice.Offset + slice.Length <= archiveBytes.Length)
             {
                 try
@@ -243,7 +279,10 @@ internal static class ContentConfigBinaryCache
 
         // 2. Check newly-populated dirty cache in current boot (e.g. if same file read twice before flush)
         if (state.DirtyEntries.TryGetValue(normRel, out var dirty)
-            && dirty.Length == fileLen && dirty.Ticks == fileTicks)
+            && dirty.Identity.FileLength == identity.FileLength
+            && dirty.Identity.StampA == identity.StampA
+            && dirty.Identity.StampB == identity.StampB
+            && dirty.Identity.IsStreamed == identity.IsStreamed)
         {
             try
             {
@@ -256,13 +295,14 @@ internal static class ContentConfigBinaryCache
 
         // 3. Cache miss: parse raw JSON via SMAPI's JsonHelper
         Interlocked.Increment(ref CacheMisses);
-        ContentConfig? parsed = pack.ReadJsonFile<ContentConfig>(relativePath);
+        ContentConfig? parsed = pack.ReadJsonFile<ContentConfig>(normRel);
         if (parsed != null)
         {
             try
             {
                 byte[] payload = SerializeContentConfig(parsed);
-                state.DirtyEntries[normRel] = (fileLen, fileTicks, payload);
+                int weight = state.Weights.TryGetValue(normRel, out int w) ? w : parsed.Changes.Length;
+                state.DirtyEntries[normRel] = (identity, weight, payload);
                 state.HasDirtyChanges = true;
             }
             catch
@@ -280,43 +320,172 @@ internal static class ContentConfigBinaryCache
     /// </summary>
     public static void FlushAndReleaseInBackground(IMonitor monitor)
     {
+        var statesSnapshot = SnapshotAndReleaseStats(monitor);
+        _ = Task.Run(() => FlushStates(statesSnapshot));
+    }
+
+    /// <summary>Synchronous flush variant used by desktop benchmarks/precompilers to guarantee archive persistence before exit.</summary>
+    internal static void FlushAndReleaseSync(IMonitor monitor)
+    {
+        var statesSnapshot = SnapshotAndReleaseStats(monitor);
+        FlushStates(statesSnapshot);
+    }
+
+    private static List<PackCacheState> SnapshotAndReleaseStats(IMonitor monitor)
+    {
         int prepared = Interlocked.Exchange(ref PreparedHits, 0);
-        monitor.Log($"Content Patcher consumed {prepared} preloaded configs.", LogLevel.Trace);
         long hits = Interlocked.Exchange(ref CacheHits, 0);
         long misses = Interlocked.Exchange(ref CacheMisses, 0);
-        if (hits + misses > 0)
-            monitor.Log($"ContentConfigBinaryCache: {hits} hits, {misses} misses.", LogLevel.Trace);
+        long bypasses = Interlocked.Exchange(ref CacheBypasses, 0);
+        monitor.Log($"ContentConfigBinaryCache: hits={hits}, misses={misses}, prepared={prepared}, bypasses={bypasses}.", LogLevel.Trace);
 
         var statesSnapshot = new List<PackCacheState>(PackStates.Values);
         foreach (var state in statesSnapshot)
         {
             state.Finished = true;
             state.Prepared.Clear();
-            state.Weights.Clear();
         }
         PackStates.Clear();
+        return statesSnapshot;
+    }
 
-        _ = Task.Run(() =>
+    private static void FlushStates(List<PackCacheState> statesSnapshot)
+    {
+        foreach (PackCacheState state in statesSnapshot)
         {
-            foreach (PackCacheState state in statesSnapshot)
+            try
             {
-                try
+                if (state.HasDirtyChanges && !state.DirtyEntries.IsEmpty)
+                    WriteMergedArchiveAtomic(state);
+            }
+            catch
+            {
+                // Non-fatal
+            }
+            finally
+            {
+                state.LoadedArchiveBytes = null;
+                state.LoadedIndex = null;
+                state.DirtyEntries.Clear();
+                state.Weights.Clear();
+            }
+        }
+    }
+
+    private static void EnsureStreamedIndexLoaded(string samplePackDir)
+    {
+        if (StreamedIndexLoaded)
+            return;
+
+        lock (StreamedIndexLock)
+        {
+            if (StreamedIndexLoaded)
+                return;
+
+            try
+            {
+                string? indexPath = Environment.GetEnvironmentVariable("SVVE_CONTENT_INDEX_PATH");
+                string? rootDir = Environment.GetEnvironmentVariable("SVVE_CONTENT_INDEX_ROOT");
+
+                if (string.IsNullOrWhiteSpace(indexPath) || !File.Exists(indexPath))
                 {
-                    if (state.HasDirtyChanges && !state.DirtyEntries.IsEmpty)
-                        WriteMergedArchiveAtomic(state);
+                    indexPath = null;
+                    string? cur = Path.GetFullPath(samplePackDir);
+                    for (int depth = 0; depth < 5 && !string.IsNullOrEmpty(cur); depth++)
+                    {
+                        string candidate = Path.Combine(cur, InstalledIndexName);
+                        if (File.Exists(candidate))
+                        {
+                            indexPath = candidate;
+                            rootDir = cur;
+                            break;
+                        }
+                        cur = Path.GetDirectoryName(cur);
+                    }
                 }
-                catch
+                else if (string.IsNullOrWhiteSpace(rootDir))
                 {
-                    // Non-fatal
+                    rootDir = Path.GetDirectoryName(Path.GetFullPath(indexPath));
                 }
-                finally
+
+                if (indexPath != null && !string.IsNullOrWhiteSpace(rootDir))
                 {
-                    state.LoadedArchiveBytes = null;
-                    state.LoadedIndex = null;
-                    state.DirtyEntries.Clear();
+                    using var doc = JsonDocument.Parse(File.ReadAllBytes(indexPath));
+                    if (doc.RootElement.TryGetProperty("files", out JsonElement filesEl) && filesEl.ValueKind == JsonValueKind.Object)
+                    {
+                        var map = new Dictionary<string, (long Size, long StampA, long StampB)>(2048, StringComparer.OrdinalIgnoreCase);
+                        foreach (JsonProperty prop in filesEl.EnumerateObject())
+                        {
+                            if (!prop.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                                continue;
+
+                            if (!prop.Value.TryGetProperty("size", out JsonElement sizeEl)
+                                || !prop.Value.TryGetProperty("sha256", out JsonElement shaEl))
+                                continue;
+
+                            string? sha = shaEl.GetString();
+                            if (sha is null || sha.Length < 32)
+                                continue;
+
+                            byte[] digestPrefix = Convert.FromHexString(sha.AsSpan(0, 32));
+                            long stampA = BitConverter.ToInt64(digestPrefix, 0);
+                            long stampB = BitConverter.ToInt64(digestPrefix, 8);
+                            map[prop.Name.Replace('\\', '/')] = (sizeEl.GetInt64(), stampA, stampB);
+                        }
+
+                        StreamedIndexRoot = Path.GetFullPath(rootDir);
+                        StreamedIndex = map;
+                    }
                 }
             }
-        });
+            catch
+            {
+                // Non-fatal; fall back cleanly to physical-only caching or raw JSON reads.
+            }
+            finally
+            {
+                StreamedIndexLoaded = true;
+            }
+        }
+    }
+
+    private static bool TryGetSourceIdentity(IContentPack pack, string normRel, out SourceIdentity identity)
+    {
+        string fullPath = Path.Combine(pack.DirectoryPath, normRel.Replace('/', Path.DirectorySeparatorChar));
+        try
+        {
+            var fi = new FileInfo(fullPath);
+            if (fi.Exists)
+            {
+                // Physical file on disk always wins over streamed APK entries (supports manual overrides/updates).
+                identity = new SourceIdentity(fi.Length, fi.LastWriteTimeUtc.Ticks, 0, isStreamed: false);
+                return true;
+            }
+        }
+        catch
+        {
+            identity = default;
+            return false;
+        }
+
+        if (!StreamedIndexLoaded)
+            EnsureStreamedIndexLoaded(pack.DirectoryPath);
+
+        var index = StreamedIndex;
+        string? root = StreamedIndexRoot;
+        if (index != null && root != null)
+        {
+            string relFromRoot = Path.GetRelativePath(root, fullPath).Replace('\\', '/');
+            if (!relFromRoot.StartsWith("..", StringComparison.Ordinal)
+                && index.TryGetValue(relFromRoot, out var entry))
+            {
+                identity = new SourceIdentity(entry.Size, entry.StampA, entry.StampB, isStreamed: true);
+                return true;
+            }
+        }
+
+        identity = default;
+        return false;
     }
 
 
@@ -375,6 +544,11 @@ internal static class ContentConfigBinaryCache
                     {
                         state.LoadedArchiveBytes = bytes;
                         state.LoadedIndex = index;
+                        foreach (var kv in index)
+                        {
+                            if (kv.Value.IncludeWeight > 0)
+                                state.Weights.TryAdd(kv.Key, kv.Value.IncludeWeight);
+                        }
                     }
                     else
                     {
@@ -413,12 +587,15 @@ internal static class ContentConfigBinaryCache
         {
             string relPath = br.ReadString();
             long fileLen = br.ReadInt64();
-            long fileTicks = br.ReadInt64();
+            long stampA = br.ReadInt64();
+            long stampB = br.ReadInt64();
+            bool isStreamed = br.ReadByte() != 0;
+            int includeWeight = br.ReadInt32();
             int offset = br.ReadInt32();
             int length = br.ReadInt32();
             if (offset < 0 || length < 0 || offset + length > bytes.Length)
                 return false;
-            index[relPath] = new EntrySlice(fileLen, fileTicks, offset, length);
+            index[relPath] = new EntrySlice(fileLen, stampA, stampB, isStreamed, includeWeight, offset, length);
         }
 
         return true;
@@ -427,7 +604,7 @@ internal static class ContentConfigBinaryCache
     private static void WriteMergedArchiveAtomic(PackCacheState state)
     {
         // Merge existing valid entries with newly parsed dirty entries
-        var merged = new Dictionary<string, (long Length, long Ticks, byte[] Payload)>(StringComparer.OrdinalIgnoreCase);
+        var merged = new Dictionary<string, (SourceIdentity Identity, int Weight, byte[] Payload)>(StringComparer.OrdinalIgnoreCase);
 
         if (state.LoadedArchiveBytes is { } oldBytes && state.LoadedIndex is { } oldIndex)
         {
@@ -439,31 +616,32 @@ internal static class ContentConfigBinaryCache
                 {
                     byte[] copy = new byte[kv.Value.Length];
                     Buffer.BlockCopy(oldBytes, kv.Value.Offset, copy, 0, kv.Value.Length);
-                    merged[kv.Key] = (kv.Value.FileLength, kv.Value.LastWriteTicks, copy);
+                    var id = new SourceIdentity(kv.Value.FileLength, kv.Value.StampA, kv.Value.StampB, kv.Value.IsStreamed);
+                    int weight = state.Weights.TryGetValue(kv.Key, out int w) && w > 0 ? w : kv.Value.IncludeWeight;
+                    merged[kv.Key] = (id, weight, copy);
                 }
             }
         }
 
         foreach (var kv in state.DirtyEntries)
-            merged[kv.Key] = kv.Value;
+        {
+            int weight = state.Weights.TryGetValue(kv.Key, out int w) && w > 0 ? w : kv.Value.IncludeWeight;
+            merged[kv.Key] = (kv.Value.Identity, weight, kv.Value.Payload);
+        }
 
         if (merged.Count == 0)
             return;
 
-        // Compute header table size first so payload offsets are exact
-        using var headerMs = new MemoryStream(merged.Count * 64);
-        using var headerBw = new BinaryWriter(headerMs, Encoding.UTF8, leaveOpen: true);
-
-        // First pass: measure header size with dummy offsets
-        var ordered = new List<(string Key, long Len, long Ticks, byte[] Payload)>(merged.Count);
+        // First pass: measure exact header size
+        var ordered = new List<(string Key, SourceIdentity Identity, int Weight, byte[] Payload)>(merged.Count);
         foreach (var kv in merged)
-            ordered.Add((kv.Key, kv.Value.Length, kv.Value.Ticks, kv.Value.Payload));
+            ordered.Add((kv.Key, kv.Value.Identity, kv.Value.Weight, kv.Value.Payload));
 
         int headerSize = 4 + 2 + 4; // Magic + Version + Count
         foreach (var item in ordered)
         {
             int strBytes = Encoding.UTF8.GetByteCount(item.Key);
-            headerSize += Get7BitEncodedIntSize(strBytes) + strBytes + 8 + 8 + 4 + 4;
+            headerSize += Get7BitEncodedIntSize(strBytes) + strBytes + 8 + 8 + 8 + 1 + 4 + 4 + 4;
         }
 
         string tmpPath = state.CacheFilePath + ".tmp";
@@ -478,8 +656,11 @@ internal static class ContentConfigBinaryCache
             foreach (var item in ordered)
             {
                 bw.Write(item.Key);
-                bw.Write(item.Len);
-                bw.Write(item.Ticks);
+                bw.Write(item.Identity.FileLength);
+                bw.Write(item.Identity.StampA);
+                bw.Write(item.Identity.StampB);
+                bw.Write((byte)(item.Identity.IsStreamed ? 1 : 0));
+                bw.Write(item.Weight);
                 bw.Write(curOffset);
                 bw.Write(item.Payload.Length);
                 curOffset += item.Payload.Length;

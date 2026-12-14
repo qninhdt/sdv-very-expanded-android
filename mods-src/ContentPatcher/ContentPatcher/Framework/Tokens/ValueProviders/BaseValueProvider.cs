@@ -116,14 +116,17 @@ internal abstract class BaseValueProvider : IValueProvider
                 if (input.TokenString.Value != InternalConstants.TokenPlaceholder)
                 {
                     IInvariantSet? validInputs = this.GetValidPositionalArgs();
-                    if (validInputs?.Any() == true)
+                    if (validInputs is { Count: > 0 })
                     {
-                        if (input.PositionalArgs.Any(arg => !validInputs.Contains(arg)))
+                        for (int i = 0; i < input.PositionalArgs.Length; i++)
                         {
-                            string raw = input.TokenString.Raw ?? string.Empty;
-                            string parsed = input.TokenString.Value ?? string.Empty;
-                            error = $"invalid input arguments ({(raw != parsed ? $"{raw} => {parsed}" : parsed)}) for {this.Name} token, expected any of '{string.Join("', '", validInputs.OrderByHuman())}'";
-                            return false;
+                            if (!validInputs.Contains(input.PositionalArgs[i]))
+                            {
+                                string raw = input.TokenString.Raw ?? string.Empty;
+                                string parsed = input.TokenString.Value ?? string.Empty;
+                                error = $"invalid input arguments ({(raw != parsed ? $"{raw} => {parsed}" : parsed)}) for {this.Name} token, expected any of '{string.Join("', '", validInputs.OrderByHuman())}'";
+                                return false;
+                            }
                         }
                     }
                 }
@@ -132,7 +135,7 @@ internal abstract class BaseValueProvider : IValueProvider
             // validate named arguments
             if (!this.AllowAnyNamedArguments && input.HasNamedArgs)
             {
-                if (!this.ValidNamedArguments.Any())
+                if (this.ValidNamedArguments.Count == 0)
                 {
                     error = $"invalid named argument '{input.NamedArgs.First().Key}' for {this.Name} token, which does not accept any named arguments.";
                     return false;
